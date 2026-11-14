@@ -1,0 +1,149 @@
+"""Application configuration loaded from environment variables (and an optional ``.env``)."""
+
+from __future__ import annotations
+
+import re
+from enum import StrEnum
+from functools import lru_cache
+from typing import Annotated, Self
+
+from pydantic import Field, SecretStr, field_validator, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from app.domain.enums import LLMProviderType, PatchFormat
+
+_REPOSITORY_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9._-]{1,100}$")
+
+
+class AppEnv(StrEnum):
+    DEVELOPMENT = "development"
+    TEST = "test"
+    PRODUCTION = "production"
+
+
+class LogFormat(StrEnum):
+    TEXT = "text"
+    JSON = "json"
+
+
+PositiveSeconds = Annotated[int, Field(ge=1, le=3600)]
+
+
+class Settings(BaseSettings):
+    """All runtime settings. Secrets are ``SecretStr`` so they never appear in reprs or logs."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+        case_sensitive=False,
+    )
+
+    # --- application ---------------------------------------------------------------------
+    app_env: AppEnv = AppEnv.DEVELOPMENT
+    app_host: str = "127.0.0.1"
+    app_port: int = Field(default=8000, ge=1, le=65535)
+    log_level: str = "INFO"
+    log_format: LogFormat = LogFormat.TEXT
+    admin_api_key: SecretStr | None = None
+
+    # --- persistence ---------------------------------------------------------------------
+    database_url: str = "sqlite:///./data/app.db"
+
+    # --- background jobs -----------------------------------------------------------------
+    job_queue_maxsize: int = Field(default=100, ge=1, le=10_000)
+    job_worker_concurrency: int = Field(default=1, ge=1, le=16)
+
+    # --- LLM -----------------------------------------------------------------------------
+    llm_provider: LLMProviderType = LLMProviderType.OLLAMA
+    llm_model: str = ""
+    ollama_base_url: str = "http://localhost:11434"
+    llm_api_key: SecretStr | None = None
+    llm_api_base_url: str = ""
+    llm_timeout_seconds: PositiveSeconds = 120
+    llm_temperature: float = Field(default=0.1, ge=0.0, le=2.0)
+    llm_max_output_tokens: int = Field(default=4096, ge=256, le=65_536)
+
+    # --- GitHub --------------------------------------------------------------------------
+    github_token: SecretStr | None = None
+    github_webhook_secret: SecretStr | None = None
+    github_repository: str = ""
+    github_api_url: str = "https://api.github.com"
+    github_allowed_workflows: list[str] = Field(default_factory=list)
+
+    # --- repair loop ---------------------------------------------------------------------
+    max_repair_attempts: int = Field(default=3, ge=1, le=10)
+    patch_format: PatchFormat = PatchFormat.SEARCH_REPLACE
+    allow_test_modification: bool = False
+
+    # --- test runner ---------------------------------------------------------------------
+    test_timeout_seconds: PositiveSeconds = 300
+    docker_image: str = "python:3.13-slim"
+    docker_memory_limit: str = "1g"
+    docker_cpu_limit: float = Field(default=1.0, gt=0, le=16)
+
+    # ----------------------------------------------------------------- validators
+    @field_validator("log_level")
+    @classmethod
+    def _validate_log_level(cls, value: str) -> str:
+        upper = value.upper()
+        if upper not in {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}:
+            raise ValueError(f"invalid LOG_LEVEL: {value!r}")
+        return upper
+
+    @field_validator("github_repository")
+    @classmethod
+    def _validate_repository(cls, value: str) -> str:
+        value = value.strip()
+        if value and not _REPOSITORY_RE.fullmatch(value):
+            raise ValueError("GITHUB_REPOSITORY must look like 'owner/name'")
+        return value
+
+    @field_validator("database_url")
+    @classmethod
+    def _validate_database_url(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("DATABASE_URL must not be empty")
+        return value.strip()
+
+    @model_validator(mode="after")
+    def _validate_cross_field(self) -> Self:
+        if self.llm_provider is LLMProviderType.OPENAI_COMPATIBLE and not self.llm_api_base_url:
+            raise ValueError("LLM_API_BASE_URL is required when LLM_PROVIDER=openai_compatible")
+        if self.app_env is AppEnv.PRODUCTION:
+            missing = [
+                name
+                for name, value in (
+                    ("ADMIN_API_KEY", self.admin_api_key),
+                    ("GITHUB_WEBHOOK_SECRET", self.github_webhook_secret),
+                    ("GITHUB_TOKEN", self.github_token),
+                )
+                if value is None or not value.get_secret_value()
+            ]
+            if not self.github_repository:
+                missing.append("GITHUB_REPOSITORY")
+            if not self.llm_model:
+                missing.append("LLM_MODEL")
+            if missing:
+                raise ValueError("missing required settings for production: " + ", ".join(missing))
+        return self
+
+    # ----------------------------------------------------------------- helpers
+    @property
+    def is_sqlite(self) -> bool:
+        return self.database_url.startswith("sqlite")
+
+    def secret_values(self) -> list[str]:
+        """Concrete secret values, registered with the log redactor at startup."""
+        secrets = (
+            self.admin_api_key,
+            self.llm_api_key,
+            self.github_token,
+            self.github_webhook_secret,
+        )
+        return [s.get_secret_value() for s in secrets if s is not None and s.get_secret_value()]
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    return Settings()

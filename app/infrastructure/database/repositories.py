@@ -1,0 +1,222 @@
+"""Repository layer: the only code that translates between ORM records and domain models.
+
+Repositories operate on a caller-provided ``Session`` and never commit; the unit of work
+(``Database.session()``) owns transaction boundaries.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Collection
+from datetime import datetime
+
+from sqlalchemy import func, select, update
+from sqlalchemy.orm import Session
+
+from app.domain.enums import AttemptOutcome, RunStatus
+from app.domain.models import (
+    Attempt,
+    AttemptUpdate,
+    NewAttempt,
+    NewRun,
+    Run,
+    RunUpdate,
+    StatusTransition,
+)
+from app.infrastructure.database.orm import AttemptRecord, RunRecord, StatusTransitionRecord
+
+
+class RunRepository:
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def add(self, new: NewRun, *, run_id: str, now: datetime) -> Run:
+        record = RunRecord(
+            id=run_id,
+            status=RunStatus.RECEIVED,
+            attempts_count=0,
+            created_at=now,
+            updated_at=now,
+            **new.model_dump(),
+        )
+        self._session.add(record)
+        self._session.flush()
+        return Run.model_validate(record)
+
+    def get(self, run_id: str) -> Run | None:
+        record = self._session.get(RunRecord, run_id)
+        return Run.model_validate(record) if record else None
+
+    def get_by_delivery_id(self, delivery_id: str) -> Run | None:
+        record = self._session.scalar(select(RunRecord).where(RunRecord.delivery_id == delivery_id))
+        return Run.model_validate(record) if record else None
+
+    def find_by_workflow_run(
+        self, repository: str, workflow_run_id: int, workflow_run_attempt: int
+    ) -> list[Run]:
+        stmt = (
+            select(RunRecord)
+            .where(
+                RunRecord.repository == repository,
+                RunRecord.workflow_run_id == workflow_run_id,
+                RunRecord.workflow_run_attempt == workflow_run_attempt,
+            )
+            .order_by(RunRecord.created_at)
+        )
+        return [Run.model_validate(r) for r in self._session.scalars(stmt)]
+
+    def list_runs(
+        self,
+        *,
+        limit: int = 50,
+        offset: int = 0,
+        status: RunStatus | None = None,
+        repository: str | None = None,
+    ) -> list[Run]:
+        stmt = select(RunRecord).order_by(RunRecord.created_at.desc(), RunRecord.id)
+        if status is not None:
+            stmt = stmt.where(RunRecord.status == status)
+        if repository is not None:
+            stmt = stmt.where(RunRecord.repository == repository)
+        stmt = stmt.limit(limit).offset(offset)
+        return [Run.model_validate(r) for r in self._session.scalars(stmt)]
+
+    def count(self, *, status: RunStatus | None = None, repository: str | None = None) -> int:
+        stmt = select(func.count()).select_from(RunRecord)
+        if status is not None:
+            stmt = stmt.where(RunRecord.status == status)
+        if repository is not None:
+            stmt = stmt.where(RunRecord.repository == repository)
+        return int(self._session.scalar(stmt) or 0)
+
+    def list_ids_by_status(self, statuses: Collection[RunStatus]) -> list[str]:
+        stmt = select(RunRecord.id).where(RunRecord.status.in_(list(statuses)))
+        return list(self._session.scalars(stmt))
+
+    def compare_and_set_status(
+        self,
+        run_id: str,
+        *,
+        expected: RunStatus,
+        new: RunStatus,
+        now: datetime,
+        changes: RunUpdate | None = None,
+        started_at: datetime | None = None,
+        finished_at: datetime | None = None,
+    ) -> bool:
+        """Atomically move ``expected -> new``. Returns False if the status changed meanwhile.
+
+        A conditional UPDATE gives optimistic concurrency control without row locks, which
+        SQLite does not support.
+        """
+        values: dict[str, object] = {"status": new, "updated_at": now}
+        if changes is not None:
+            values.update(changes.model_dump(exclude_unset=True))
+        if started_at is not None:
+            values["started_at"] = started_at
+        if finished_at is not None:
+            values["finished_at"] = finished_at
+        result = self._session.execute(
+            update(RunRecord)
+            .where(RunRecord.id == run_id, RunRecord.status == expected)
+            .values(**values)
+            .execution_options(synchronize_session=False)
+        )
+        self._session.expire_all()
+        return bool(getattr(result, "rowcount", 0) == 1)
+
+    def increment_attempts(self, run_id: str, *, expected_count: int, now: datetime) -> bool:
+        result = self._session.execute(
+            update(RunRecord)
+            .where(RunRecord.id == run_id, RunRecord.attempts_count == expected_count)
+            .values(attempts_count=expected_count + 1, updated_at=now)
+            .execution_options(synchronize_session=False)
+        )
+        self._session.expire_all()
+        return bool(getattr(result, "rowcount", 0) == 1)
+
+    def add_transition(
+        self,
+        run_id: str,
+        *,
+        from_status: RunStatus | None,
+        to_status: RunStatus,
+        reason: str | None,
+        now: datetime,
+    ) -> StatusTransition:
+        record = StatusTransitionRecord(
+            run_id=run_id,
+            from_status=from_status,
+            to_status=to_status,
+            reason=reason,
+            created_at=now,
+        )
+        self._session.add(record)
+        self._session.flush()
+        return StatusTransition.model_validate(record)
+
+    def list_transitions(self, run_id: str) -> list[StatusTransition]:
+        stmt = (
+            select(StatusTransitionRecord)
+            .where(StatusTransitionRecord.run_id == run_id)
+            .order_by(StatusTransitionRecord.id)
+        )
+        return [StatusTransition.model_validate(r) for r in self._session.scalars(stmt)]
+
+
+class AttemptRepository:
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def add(self, new: NewAttempt, *, attempt_id: str, now: datetime) -> Attempt:
+        record = AttemptRecord(
+            id=attempt_id,
+            outcome=AttemptOutcome.PENDING,
+            started_at=now,
+            **new.model_dump(),
+        )
+        self._session.add(record)
+        self._session.flush()
+        return Attempt.model_validate(record)
+
+    def get(self, attempt_id: str) -> Attempt | None:
+        record = self._session.get(AttemptRecord, attempt_id)
+        return Attempt.model_validate(record) if record else None
+
+    def list_for_run(self, run_id: str) -> list[Attempt]:
+        stmt = (
+            select(AttemptRecord)
+            .where(AttemptRecord.run_id == run_id)
+            .order_by(AttemptRecord.number)
+        )
+        return [Attempt.model_validate(r) for r in self._session.scalars(stmt)]
+
+    def update(
+        self, attempt_id: str, changes: AttemptUpdate, *, finished_at: datetime | None = None
+    ) -> Attempt | None:
+        record = self._session.get(AttemptRecord, attempt_id)
+        if record is None:
+            return None
+        for key, value in changes.model_dump(exclude_unset=True).items():
+            setattr(record, key, value)
+        if finished_at is not None:
+            record.finished_at = finished_at
+            record.duration_ms = max(
+                0, int((finished_at - record.started_at).total_seconds() * 1000)
+            )
+        self._session.flush()
+        return Attempt.model_validate(record)
+
+    def list_pending_ids(self, run_ids: Collection[str]) -> list[str]:
+        if not run_ids:
+            return []
+        stmt = select(AttemptRecord.id).where(
+            AttemptRecord.run_id.in_(list(run_ids)),
+            AttemptRecord.outcome == AttemptOutcome.PENDING,
+        )
+        return list(self._session.scalars(stmt))
+
+    def patch_hashes_for_run(self, run_id: str) -> set[str]:
+        stmt = select(AttemptRecord.patch_sha256).where(
+            AttemptRecord.run_id == run_id, AttemptRecord.patch_sha256.is_not(None)
+        )
+        return {h for h in self._session.scalars(stmt) if h}
