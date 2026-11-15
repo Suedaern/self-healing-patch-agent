@@ -30,6 +30,7 @@ from app.domain.enums import (
     ErrorType,
     PatchFormat,
     PatchOutcome,
+    PullRequestState,
     RepairOutcomeKind,
     RunStatus,
 )
@@ -90,6 +91,15 @@ class RunRecord(Base):
         ),
         Index("ix_runs_status", "status"),
         Index("ix_runs_created_at", "created_at"),
+        # A run can be retried once (linear retry chain): concurrent or repeated retry
+        # requests for the same run resolve to the same new run.
+        Index(
+            "uq_runs_retry_of",
+            "retry_of",
+            unique=True,
+            sqlite_where=text("retry_of IS NOT NULL"),
+            postgresql_where=text("retry_of IS NOT NULL"),
+        ),
     )
 
     id: Mapped[str] = mapped_column(String(32), primary_key=True)
@@ -115,6 +125,8 @@ class RunRecord(Base):
     branch_name: Mapped[str | None] = mapped_column(String(255))
     pr_url: Mapped[str | None] = mapped_column(String(500))
     retry_of: Mapped[str | None] = mapped_column(ForeignKey("runs.id", ondelete="SET NULL"))
+    retry_root: Mapped[str | None] = mapped_column(String(32))
+    retry_number: Mapped[int] = mapped_column(Integer, default=0)
 
     created_at: Mapped[datetime] = mapped_column(UTCDateTime())
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime())
@@ -408,3 +420,45 @@ class RepairOutcomeRow(Base):
     failure_reason: Mapped[str | None] = mapped_column(Text)
     infra_error_code: Mapped[str | None] = mapped_column(String(100))
     attempt_summaries: Mapped[list[dict[str, Any]] | None] = mapped_column(JSON)
+
+
+class PullRequestOperationRow(Base):
+    """GitHub publication state of a verified run (idempotency + reconciliation record)."""
+
+    __tablename__ = "pull_request_operations"
+    __table_args__ = (
+        Index("ix_pr_ops_state", "state"),
+        Index("ix_pr_ops_experiment", "experiment_id"),
+    )
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("runs.id", ondelete="CASCADE"), unique=True)
+    experiment_id: Mapped[str | None] = mapped_column(String(100))
+    repository: Mapped[str] = mapped_column(String(200))
+    state: Mapped[PullRequestState] = mapped_column(_enum(PullRequestState, "pr_state"))
+    branch_name: Mapped[str] = mapped_column(String(255))
+    base_branch: Mapped[str | None] = mapped_column(String(255))
+    base_commit_sha: Mapped[str | None] = mapped_column(String(64))
+    base_branch_sha: Mapped[str | None] = mapped_column(String(64))
+    base_behind_by: Mapped[int | None] = mapped_column(Integer)
+    verified_commit_sha: Mapped[str] = mapped_column(String(40))
+    pr_number: Mapped[int | None] = mapped_column(Integer)
+    pr_url: Mapped[str | None] = mapped_column(String(500))
+    pr_draft: Mapped[bool | None] = mapped_column(Boolean)
+    pr_state: Mapped[str | None] = mapped_column(String(32))
+    model: Mapped[str | None] = mapped_column(String(200))
+    executions: Mapped[int] = mapped_column(Integer, default=0)
+    github_api_calls: Mapped[int] = mapped_column(Integer, default=0)
+    github_errors: Mapped[int] = mapped_column(Integer, default=0)
+    github_retries: Mapped[int] = mapped_column(Integer, default=0)
+    push_ms: Mapped[int | None] = mapped_column(Integer)
+    pr_ms: Mapped[int | None] = mapped_column(Integer)
+    failure_code: Mapped[str | None] = mapped_column(String(100))
+    failure_detail: Mapped[str | None] = mapped_column(Text)
+    run_cancelled: Mapped[bool] = mapped_column(Boolean, default=False)
+    lease_owner: Mapped[str | None] = mapped_column(String(64))
+    lease_expires_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime())
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime())
+    branch_pushed_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    pr_created_at: Mapped[datetime | None] = mapped_column(UTCDateTime())

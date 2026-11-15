@@ -13,10 +13,13 @@ from app.domain.enums import RunStatus
 
 S = RunStatus
 
-# VERIFIED is terminal while no PR stage exists (phase 5); phase 6 adds VERIFIED -> PR_CREATED.
 TERMINAL_STATUSES: frozenset[RunStatus] = frozenset(
-    {S.VERIFIED, S.PR_CREATED, S.FAILED, S.UNSUPPORTED, S.CANCELLED}
+    {S.PR_CREATED, S.FAILED, S.UNSUPPORTED, S.CANCELLED}
 )
+
+# "Settled" but not terminal: the repair is verified and the run may rest here (PR creation
+# disabled, or waiting for reconciliation with GitHub). Crash recovery never fails such runs.
+SETTLED_STATUSES: frozenset[RunStatus] = frozenset({S.VERIFIED})
 
 # Statuses from which the user may request a new run (``POST /runs/{id}/retry``).
 RETRYABLE_STATUSES: frozenset[RunStatus] = frozenset({S.FAILED, S.UNSUPPORTED})
@@ -32,10 +35,12 @@ _FORWARD_TRANSITIONS: Mapping[RunStatus, frozenset[RunStatus]] = {
     # A generated patch that fails validation / git apply goes back to the agent.
     S.PATCH_GENERATED: frozenset({S.PATCH_APPLIED, S.REPAIRING}),
     S.PATCH_APPLIED: frozenset({S.TESTING}),
-    # VERIFIED: tests confirm the repair. PR_CREATED stays reachable only via testing.
-    S.TESTING: frozenset({S.VERIFIED, S.PR_CREATED, S.REPAIRING}),
+    # VERIFIED: tests confirm the repair. A PR can only be opened for a verified repair.
+    S.TESTING: frozenset({S.VERIFIED, S.REPAIRING}),
     # The agent may declare the failure unfixable after seeing test feedback.
     S.REPAIRING: frozenset({S.PATCH_GENERATED, S.UNSUPPORTED}),
+    # PR publication (phase 6); FAILED = permanent publication failure, CANCELLED = user.
+    S.VERIFIED: frozenset({S.PR_CREATED}),
 }
 
 ALLOWED_TRANSITIONS: Mapping[RunStatus, frozenset[RunStatus]] = {
@@ -50,6 +55,10 @@ ALLOWED_TRANSITIONS: Mapping[RunStatus, frozenset[RunStatus]] = {
 
 def is_terminal(status: RunStatus) -> bool:
     return status in TERMINAL_STATUSES
+
+
+def is_settled(status: RunStatus) -> bool:
+    return status in SETTLED_STATUSES
 
 
 def can_transition(current: RunStatus, target: RunStatus) -> bool:

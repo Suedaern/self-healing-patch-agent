@@ -61,6 +61,8 @@ def detect_legacy_revision(engine: Engine) -> str | None:
                 patch_columns = {c["name"] for c in inspector.get_columns("patch_records")}
                 if "test_records" in tables and "attempt_number" in patch_columns:
                     revision = "0005"
+                    if "pull_request_operations" in tables:
+                        revision = "0006"
     return revision
 
 

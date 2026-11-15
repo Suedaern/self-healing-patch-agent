@@ -100,6 +100,8 @@ def test_create_app_uses_repair_controller_with_a_runner(settings: Settings) -> 
     single = create_app(settings, test_runner=None)
     assert single.state.test_runner is None
     assert not isinstance(single.state.repair_stage, RepairController)
+    for application in (app, single):  # never started: dispose the engines explicitly
+        application.state.database.dispose()
 
 
 # ------------------------------------------------------------------ real Docker (opt-in)
@@ -153,6 +155,22 @@ def test_scenarios_in_real_docker(name: str, status: RunStatus, tmp_path: Path) 
         check=True,
     ).stdout.split()
     assert leftovers == []
+
+
+@pytest.mark.docker
+def test_scenario_to_pull_request_with_real_docker_and_git_push(tmp_path: Path) -> None:
+    if not _docker_ready():
+        pytest.skip(f"docker daemon or image {IMAGE} missing")
+    scenario = SCENARIOS["second_attempt_success"]
+    runner = DockerTestRunner(DockerRunnerConfig(image=IMAGE, test_timeout_seconds=60))
+    result = run_scenario(scenario, workdir=tmp_path, test_runner=runner, pull_requests="git")
+    assert result.status is RunStatus.PR_CREATED, result.failure_reason
+    assert result.github is not None
+    assert result.outcome is not None
+    assert result.github.get_branch_sha(f"self-healing/{result.run_id}") == (
+        result.outcome.verified_commit_sha
+    )
+    assert result.github.pulls[0].draft
 
 
 @pytest.mark.docker

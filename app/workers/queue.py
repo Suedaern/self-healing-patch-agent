@@ -12,7 +12,7 @@ import contextlib
 import logging
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from typing import Protocol, runtime_checkable
+from typing import Literal, Protocol, runtime_checkable
 
 from app.core.exceptions import QueueFullError
 from app.core.logging import run_id_var
@@ -23,6 +23,8 @@ logger = logging.getLogger(__name__)
 @dataclass(frozen=True, slots=True)
 class RepairJob:
     run_id: str
+    # "repair": full pipeline for a RECEIVED run; "pull_request": (re)publish a VERIFIED run.
+    kind: Literal["repair", "pull_request"] = "repair"
 
 
 JobHandler = Callable[[RepairJob], Awaitable[None]]

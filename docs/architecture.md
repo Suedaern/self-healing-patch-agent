@@ -51,11 +51,10 @@ stateDiagram-v2
     PATCH_GENERATED --> REPAIRING: yama doğrulanamadı / uygulanamadı
     PATCH_APPLIED --> TESTING
     TESTING --> VERIFIED: testler doğruladı (FAZ 5)
-    TESTING --> PR_CREATED: testler geçti (FAZ 6)
+    VERIFIED --> PR_CREATED: dal + draft PR (FAZ 6)
     TESTING --> REPAIRING: testler başarısız
     REPAIRING --> PATCH_GENERATED
     REPAIRING --> UNSUPPORTED
-    VERIFIED --> [*]
     PR_CREATED --> [*]
     FAILED --> [*]
     UNSUPPORTED --> [*]
@@ -671,6 +670,7 @@ içeriği, 3. aşama çalışma alanının gerçek durumunu denetler.
 | `0003` | FAZ 3: `analysis_records`; veri: `error_type TEST_FAILURE → PYTEST_ASSERTION_FAILURE` |
 | `0004` | FAZ 4: `patch_records`; veri: `patch_format search_replace → block_replacement` |
 | `0005` | FAZ 5: `test_records`, `repair_outcomes`; `patch_records.attempt_number`, `feedback_chars` |
+| `0006` | FAZ 6: `pull_request_operations`; `runs.retry_root`, `retry_number`, `uq_runs_retry_of` |
 
 - Migration'lar ORM'den türetilmez (açık `op.create_table`); testte `compare_metadata` ile
   migration şeması ve ORM modelleri arasında **sıfır fark** doğrulanır.
@@ -715,8 +715,9 @@ flowchart TD
     F -->|bütçe bitti| X[FAILED repair_failed: max_attempts_exceeded]
 ```
 
-- **Yeni durum:** `VERIFIED` (terminal, şimdilik). Yalnızca `TESTING`'den ulaşılır. `PATCH_APPLIED`
-  doğrulanmış onarım demek değildir. FAZ 6'da `VERIFIED → PR_CREATED` kenarı eklenecektir.
+- **Yeni durum:** `VERIFIED`. Yalnızca `TESTING`'den ulaşılır. `PATCH_APPLIED` doğrulanmış
+  onarım demek değildir. FAZ 6'da `VERIFIED → PR_CREATED` eklendi ve `VERIFIED` yerleşik
+  (terminal olmayan) bir duruma dönüştü (§14.1).
 - **Yeni kenarlar:** `ANALYZING → REPAIRING` (ilk deneme test öncesinde başarısız olursa;
   baseline `ANALYZING` sırasında çalışır) ve `TESTING → VERIFIED`.
 - **Deneme tanımı değişmedi:** her LLM patch önerisi bütçeden düşer: şema hatası, güvenlik reddi,
@@ -866,3 +867,118 @@ log arşivini sunar.
 `patch_records.attempt_number`, `feedback_chars`; yeni `test_records` ve `repair_outcomes`
 (`run_id` benzersiz) tabloları ve indeksleri. Sürümsüz eski veritabanı algılaması `0005`'i tanır.
 Downgrade yalnızca açık komutla yapılır ve bu tabloları siler.
+
+## 14. Uygulama notları — FAZ 6 (GitHub PR, retry/cancel, uçtan uca iş akışı)
+
+### 14.1 Uçtan uca akış ve durum makinesi
+
+```text
+webhook (HMAC) → RECEIVED → VALIDATING → FETCHING_CONTEXT → ANALYZING
+  → [baseline] → PATCH_GENERATED → PATCH_APPLIED → TESTING ⇄ REPAIRING (≤ 3 deneme)
+  → VERIFIED → (PR aşaması) → PR_CREATED
+```
+
+- `VERIFIED` artık **terminal değil, "yerleşik" (settled)** bir durumdur: çıkışları
+  `PR_CREATED`, `FAILED` (kalıcı PR hatası), `CANCELLED`. `PR_ENABLED=false` iken run burada
+  kalır. Yerleşik durumlar `finished_at` alır ve çökme kurtarması (`recover_interrupted_runs`)
+  onları `FAILED` yapmaz; bunun yerine PR aşaması açılışta yeniden kuyruğa alınır.
+- `TESTING → PR_CREATED` kenarı kaldırıldı: PR **yalnızca** `VERIFIED`'dan açılabilir.
+- Her aşama hatası açık bir `failure_reason` önekine dönüşür: `stale_event`, `github_*`,
+  `log_*`, `analysis_*`, `llm_*`, `patch_rejected`, `failure_not_reproduced`,
+  `repair_failed: max_attempts_exceeded`, `test_infra_error`, `pr_failed: <kod>`, `queue_full`,
+  `interrupted`.
+
+### 14.2 PR aşaması (`services/pull_requests/stage.py`)
+
+| Adım | Kural |
+|---|---|
+| Önkoşul | Run `VERIFIED`; `repair_outcomes.verified_commit_sha` = son başarılı `PATCHED` test kaydının `source_ref`'i; dal `self-healing/<run-id>`; run deposu = `GITHUB_REPOSITORY`. Önkoşul reddi GitHub'a hiç istek göndermez. |
+| Depo kontrolü | `full_name` eşleşmesi, arşivlenmemiş, (PAT'te) `permissions.push`; varsayılan dal güvenli bir ad; run `head_branch` = varsayılan dal; `compare(default_head, head_sha)` = `behind`/`identical` (başarısız commit varsayılan dalda). İlerleme `base_behind_by` olarak kaydedilir ve PR'da belirtilir. |
+| Dal | Uzak dal okunur. Yoksa `git push <sha>:refs/heads/<dal>` (refspec'te `+` yok, `--force/--delete/--mirror/--tags` yok); push hatasından sonra uzak dal **yeniden okunur** (push aslında başarılı olmuş olabilir). Farklı bir commit'i gösteren uzak dal asla üzerine yazılmaz. |
+| Push öncesi | Publisher çalışma alanında dalı, `HEAD = doğrulanmış commit`'i ve temiz ağacı kontrol eder (testten sonra değişen çalışma alanı → `verified_commit_mismatch`). Yeniden klonlama yapılmaz (`WorkspaceManager.existing_path`). |
+| PR | Önce mevcut PR aranır (yalnızca bu deponun dalı; fork'lar yok sayılır). Yoksa içerik oluşturulur, doğrulanır, kaydedilir ve PR açılır (`draft`, `maintainer_can_modify=false`). 422 "already exists" → arama ile benimseme; draft desteklenmiyorsa ayara göre normal PR veya `draft_not_supported`. |
+| Belirsiz sonuç | `POST /pulls` zaman aşımı/5xx: istemci tekrar göndermez (idempotent değil); aşama arar, bulamazsa `NEEDS_RECONCILIATION`. Sonraki çalıştırma yine önce arar; GitHub da aynı head/base için ikinci açık PR'ı reddeder. |
+| Bitiş | Operasyon `PR_CREATED` (numara, URL, draft, süreler), run `VERIFIED → PR_CREATED` (`pr_url`). |
+
+**Hata sınıfları:** 401/403/404, 409/422 (yinelenen hariç), geçersiz yanıt, politika reddi →
+kalıcı (`FAILED`, run `FAILED (pr_failed: …)`). Zaman aşımı, bağlantı, 5xx, 429/rate limit
+(istemcinin sınırlı yeniden denemelerinden sonra) → geçici (`NEEDS_RECONCILIATION`, run
+`VERIFIED`). `repair_outcomes` hiçbir durumda değiştirilmez.
+
+### 14.3 Tutarlılık, idempotency ve uzlaştırma
+
+GitHub ile SQLite arasında ortak transaction yoktur. Tasarım:
+
+1. **Kalıcı operasyon kaydı** `pull_request_operations` (run başına benzersiz): durum, dal,
+   doğrulanmış commit, PR kimliği, süreler, API sayaçları, hata kodu.
+2. **Lease:** `claim()` koşullu UPDATE'tir (durum final değil ve lease boş/süresi dolmuş/aynı
+   sahip). İkinci worker `busy_or_final` alır ve hiçbir şey yazmaz. Çöken worker'ın lease'i
+   `PR_LEASE_SECONDS` sonra devralınabilir. Her güncelleme lease sahibini koşul olarak içerir.
+3. **Yazmadan önce oku:** push'tan önce uzak dal, PR oluşturmadan önce PR araması; her
+   çalıştırma kaldığı yerden devam eder (`branch_pushed_at` varsa push atlanır).
+
+| Senaryo | Davranış |
+|---|---|
+| Dal push edildi, DB güncellenemedi | Sonraki çalıştırma uzak dalı doğrulanmış commit'te bulur → benimser, tekrar push etmez |
+| Dal push edildi, PR oluşturulamadı | Geçici → `NEEDS_RECONCILIATION`; sonraki çalıştırmada push atlanır, PR açılır |
+| PR oluşturuldu, yanıt alınamadı | Hemen arama → benimseme; arama da başarısızsa uzlaştırma bekler |
+| PR oluşturuldu, DB yazılamadı / uygulama yeniden başladı | Açılışta `VERIFIED` run'lar yeniden kuyruğa alınır; arama mevcut PR'ı benimser |
+| İki worker eşzamanlı | Lease: yalnızca biri GitHub'a yazar |
+| Rate limit (429 / `x-ratelimit-remaining: 0`) | İstemci `Retry-After` ≤ `GITHUB_MAX_RATE_LIMIT_WAIT_SECONDS` ise bekler; değilse geçici hata |
+| Yetki iptal edildi | 401/403 → kalıcı; push edilmiş dal bırakılır (silinmez) |
+| Varsayılan dal ilerledi | İzin verilir, `base_behind_by` kaydedilir ve PR'da uyarılır; başarısız commit varsayılan dalda değilse ret |
+| Doğrulanan ≠ gönderilen commit | Push öncesi publisher kontrolü + push sonrası uzak dal okuma + PR head SHA kontrolü (`pr_head_mismatch`) |
+
+### 14.4 Kimlik doğrulama (`infrastructure/github/auth.py`)
+
+- `StaticTokenProvider` (fine-grained PAT) veya `GitHubAppTokenProvider`: App özel anahtarıyla
+  RS256 JWT (≤ 10 dk) → `POST /app/installations/{id}/access_tokens` ile **tek depo** ve
+  `actions:read, contents:write, pull_requests:write, metadata:read` izinlerine daraltılmış
+  kurulum token'ı; süresinden 5 dk önce yenilenir; alındığı anda log maskeleyicisine kaydedilir.
+- Push için token, GitHub host'una özel `http.extraHeader` olarak ortamdan verilir; URL, argv,
+  `.git/config` ve commit metadata'sı token içermez (testle doğrulanır).
+
+### 14.5 PR içeriği (`services/pull_requests/content.py`)
+
+Başlık sabit şablon: `[self-healing] Automated fix proposal: <KATEGORİ> in <workflow> (run <id>)`
+(workflow adı karakter allowlist'i ile temizlenir). Gövde: uyarı bloğu (otomatik oluşturuldu,
+insan incelemesi zorunlu, sistem merge yapmaz, testler her davranışı kanıtlamaz), CI hatası ve
+kanıt, kök neden, değişen dosyalar, satır sayıları ve patch hash'i, gerekçe, base ve doğrulanmış
+commit SHA'ları, hedef dal ve ilerleme, baseline/patch test sonuçları, deneme sayısı, retry
+numarası, model ve prompt sürümleri, bilinen sınırlamalar.
+
+- Model/log kaynaklı her metin: secret maskeleme → kontrol ve bidi karakterleri silme → uzunluk
+  sınırı → içerikteki en uzun backtick dizisinden uzun bir fence ile kod bloğu.
+- Tanımlayıcılar (yol, model adı) yalnızca güvenli karakter kümesine uyarsa gösterilir.
+- `validate_content`: başlık öneki ve tek satır, gövde ≤ 60 000 karakter, maskelemeden sonra
+  değişmeyen içerik (secret kalmamış), kod blokları dışında mention veya HTML yok, kapanmamış
+  blok yok. Doğrulamayı geçemeyen içerik GitHub'a gönderilmez (`pr_content_rejected`).
+
+### 14.6 Retry ve cancel (`services/run_actions.py`, `api/routes/runs.py`)
+
+- **Retry:** `FAILED`/`UNSUPPORTED` → yeni run (`retry_of`, `retry_root`, `retry_number`);
+  aynı depo, workflow run ve commit; `GITHUB_REPOSITORY` ve `GITHUB_ALLOWED_WORKFLOWS`
+  kontrolü; zincir başına `MAX_RUN_RETRIES`. `runs.retry_of` üzerinde kısmi benzersiz indeks
+  (`uq_runs_retry_of`): tekrarlanan/eşzamanlı istekler aynı yeni run'ı döndürür (201 → 200).
+  Önceki run ve tüm analiz/patch/test kayıtları değişmez. Kuyruk doluysa yeni run
+  `FAILED (queue_full)` ve 503.
+- **Cancel:** terminal olmayan her durum (`VERIFIED` dahil) → `CANCELLED`; zaten iptal edilmiş →
+  değişiklik yok (idempotent); `PR_CREATED/FAILED/UNSUPPORTED` → 409. Çalışan Docker konteyneri
+  `cancel_check` ile öldürülür; LLM isteği yarıda kesilemez, dönüşünde kontrol edilir; kuyruktaki
+  iş başladığında run `RECEIVED` olmadığı için işlem yapılmaz. Uzak dal/PR asla kapatılmaz.
+- Yarış: iptal ↔ PR oluşturma testleri push öncesi, push ile PR arası ve PR oluşturma
+  sırasında iptali kapsar (son durumda PR açık kalır, `run_cancelled=true`).
+
+### 14.7 Metrikler (`summarize_operations`, `--table pr|run`)
+
+`verified_repairs`, `pr_created`, `verified_to_pr_rate` (= `PR_CREATED` / doğrulanmış onarım),
+`pr_states`, `pr_failure_reasons`, `push_ms`, `pr_ms`, `webhook_to_pr_ms`, `github_api_calls`,
+`github_errors`, `github_retries`, `pr_stage_executions`, `api_retries`, `cancelled_runs`,
+`end_to_end` (son durum dağılımı). PR başarısı Repair Success Rate ile birleştirilmez.
+
+### 14.8 Alembic `0006`
+
+`runs.retry_root`, `runs.retry_number`, `uq_runs_retry_of`; `pull_request_operations` tablosu.
+SQLite'ta `runs` tablosunu yeniden oluşturan batch modu **kullanılmaz**: `foreign_keys=ON`
+iken tablo yeniden oluşturma `attempts` ve tüm bağlı kayıtları cascade ile silerdi (testle
+yakalandı). Bunun yerine yerel `ADD COLUMN` / `DROP COLUMN` kullanılır.

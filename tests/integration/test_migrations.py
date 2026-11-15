@@ -30,6 +30,7 @@ APP_TABLES = {
     "patch_records",
     "test_records",
     "repair_outcomes",
+    "pull_request_operations",
 }
 T0 = "2026-01-01 00:00:00.000000"
 
@@ -87,21 +88,21 @@ def _insert_run(db: Database, run_id: str, *, error_type: str | None = None) -> 
 # ------------------------------------------------------------------ fresh database
 def test_empty_database_upgrades_to_head_matching_models(db: Database) -> None:
     assert detect_legacy_revision(db.engine) is None
-    assert upgrade_database(db.engine) == head_revision() == "0005"
+    assert upgrade_database(db.engine) == head_revision() == "0006"
     assert _tables(db) >= APP_TABLES
     assert _schema_diff(db) == []  # migrations and ORM models describe the same schema
 
 
 def test_upgrade_is_idempotent(db: Database) -> None:
     upgrade_database(db.engine)
-    assert upgrade_database(db.engine) == "0005"
+    assert upgrade_database(db.engine) == "0006"
 
 
 def test_downgrade_to_base_and_back(db: Database) -> None:
     upgrade_database(db.engine)
     assert downgrade_database(db.engine, "base") is None
     assert not (APP_TABLES & _tables(db))
-    assert upgrade_database(db.engine) == "0005"
+    assert upgrade_database(db.engine) == "0006"
     assert _schema_diff(db) == []
 
 
@@ -132,7 +133,7 @@ def test_phase1_legacy_database_upgraded_without_data_loss(db: Database) -> None
     _insert_run(db, "legacy-run", error_type="TEST_FAILURE")
     assert detect_legacy_revision(db.engine) == "0001"
 
-    assert upgrade_database(db.engine) == "0005"
+    assert upgrade_database(db.engine) == "0006"
 
     with db.engine.connect() as connection:
         row = connection.execute(sa.text("SELECT id, error_type FROM runs")).one()
@@ -171,15 +172,15 @@ def test_phase3_legacy_database_detected(db: Database) -> None:
     _make_legacy(db, "0003")
     assert detect_legacy_revision(db.engine) == "0003"
     upgrade_database(db.engine)
-    assert current_revision(db.engine) == "0005"
+    assert current_revision(db.engine) == "0006"
     assert "patch_records" in _tables(db)
 
 
 def test_create_all_database_matches_head(db: Database) -> None:
     """A database created by today's models (as the test fixtures do) is schema-identical."""
     Base.metadata.create_all(db.engine)
-    upgrade_database(db.engine)  # stamped as 0005 (all tables present), nothing to do
-    assert current_revision(db.engine) == "0005"
+    upgrade_database(db.engine)  # stamped as 0006 (all tables present), nothing to do
+    assert current_revision(db.engine) == "0006"
     assert _schema_diff(db) == []
 
 
@@ -198,7 +199,7 @@ def test_app_startup_migrates_legacy_database_and_keeps_rows(
         run = app.state.run_service.get_run("keep-me")
     assert run.id == "keep-me"
     check = Database(db_url)
-    assert current_revision(check.engine) == "0005"
+    assert current_revision(check.engine) == "0006"
     check.dispose()
 
 
@@ -211,6 +212,34 @@ def test_migrate_script(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> N
     assert main(["current", "--database-url", url]) == 0
     assert main(["downgrade", "0003", "--database-url", url]) == 0
     out = capsys.readouterr().out.split()
-    assert out == ["0005", "0005", "0005", "0003"]
+    assert out == ["0006", "0006", "0006", "0003"]
     with pytest.raises(SystemExit):
         main(["downgrade", "--database-url", url])
+
+
+def test_phase6_migration_keeps_child_rows_and_marks_existing_retries(db: Database) -> None:
+    """0006 must not rebuild ``runs`` (SQLite cascade would delete attempts)."""
+    upgrade_database(db.engine, "0005")
+    _insert_run(db, "orig")
+    with db.engine.begin() as connection:
+        connection.execute(
+            sa.text(
+                "INSERT INTO runs (id, repository, workflow_run_id, workflow_run_attempt, status, "
+                "attempts_count, max_attempts, retry_of, created_at, updated_at) VALUES "
+                "('retry1', 'octo/demo', 1, 1, 'FAILED', 0, 3, 'orig', :t, :t)"
+            ),
+            {"t": T0},
+        )
+    upgrade_database(db.engine)
+    with db.engine.connect() as connection:
+        assert connection.execute(sa.text("SELECT count(*) FROM attempts")).scalar() == 1
+        rows = dict(connection.execute(sa.text("SELECT id, retry_number FROM runs")).tuples().all())
+        root = connection.execute(
+            sa.text("SELECT retry_root FROM runs WHERE id = 'retry1'")
+        ).scalar()
+    assert rows == {"orig": 0, "retry1": 1}
+    assert root == "orig"
+    downgrade_database(db.engine, "0005")
+    with db.engine.connect() as connection:
+        assert connection.execute(sa.text("SELECT count(*) FROM attempts")).scalar() == 1
+    assert "pull_request_operations" not in _tables(db)

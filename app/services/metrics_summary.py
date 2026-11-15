@@ -30,8 +30,20 @@ from collections.abc import Iterable
 from statistics import mean, median
 from typing import Any
 
-from app.domain.enums import AnalysisOutcome, PatchOutcome, RepairOutcomeKind
-from app.domain.models import AnalysisRecord, PatchRecord, RepairOutcome
+from app.domain.enums import (
+    AnalysisOutcome,
+    PatchOutcome,
+    PullRequestState,
+    RepairOutcomeKind,
+    RunStatus,
+)
+from app.domain.models import (
+    AnalysisRecord,
+    PatchRecord,
+    PullRequestOperation,
+    RepairOutcome,
+    Run,
+)
 
 RSR_NOTE = "run-level metric: see the repair summary (summarize_repairs)"
 K = RepairOutcomeKind
@@ -175,3 +187,61 @@ def summarize_repairs(
             }
         )
     return summary
+
+
+def summarize_operations(
+    outcomes: Iterable[RepairOutcome],
+    operations: Iterable[PullRequestOperation],
+    runs: Iterable[Run],
+) -> dict[str, Any]:
+    """Operational (phase 6) metrics, deliberately separate from repair success.
+
+    ``verified_to_pr_rate`` = runs whose PR was confirmed / runs with a verified repair (tests
+    passed). A failed PR never lowers the Repair Success Rate, and a created PR is not a
+    repair: the two are reported side by side, never combined.
+    """
+    outcomes, operations, runs = list(outcomes), list(operations), list(runs)
+    by_run = {r.id: r for r in runs}
+    verified = [
+        o
+        for o in outcomes
+        if o.outcome in (RepairOutcomeKind.VERIFIED, RepairOutcomeKind.PASSED_UNVERIFIED_BASELINE)
+    ]
+    states = {s.value: sum(1 for op in operations if op.state is s) for s in PullRequestState}
+    created = [op for op in operations if op.state is PullRequestState.PR_CREATED]
+    failure_codes: dict[str, int] = defaultdict(int)
+    for op in operations:
+        if op.state is not PullRequestState.PR_CREATED and op.failure_code:
+            failure_codes[op.failure_code] += 1
+    webhook_to_pr = [
+        round((op.pr_created_at - by_run[op.run_id].created_at).total_seconds() * 1000)
+        for op in created
+        if op.pr_created_at is not None and op.run_id in by_run
+    ]
+    retries = [r for r in runs if r.retry_of is not None]
+    return {
+        "verified_repairs": len(verified),
+        "pr_operations": len(operations),
+        "pr_states": states,
+        "pr_created": len(created),
+        "verified_to_pr_rate": _rate(len(created), len(verified)),
+        "pr_failure_reasons": dict(sorted(failure_codes.items())),
+        "drafts": sum(1 for op in created if op.pr_draft),
+        "created_after_cancel": sum(1 for op in operations if op.run_cancelled),
+        "push_ms": _stats([op.push_ms for op in operations if op.push_ms is not None]),
+        "pr_ms": _stats([op.pr_ms for op in created if op.pr_ms is not None]),
+        "webhook_to_pr_ms": _stats(webhook_to_pr),
+        "github_api_calls": sum(op.github_api_calls for op in operations),
+        "github_errors": sum(op.github_errors for op in operations),
+        "github_retries": sum(op.github_retries for op in operations),
+        "pr_stage_executions": sum(op.executions for op in operations),
+        "api_retries": len(retries),
+        "max_retry_number": max((r.retry_number for r in runs), default=0),
+        "cancelled_runs": sum(1 for r in runs if r.status is RunStatus.CANCELLED),
+        "end_to_end": {
+            s.value: sum(1 for r in runs if r.status is s)
+            for s in RunStatus
+            if any(r.status is s for r in runs)
+        },
+        "note": "PR creation success is not repair success; see 'repair' for the RSR.",
+    }

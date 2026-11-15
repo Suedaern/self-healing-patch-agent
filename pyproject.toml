@@ -20,7 +20,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# GitHub App authentication (RS256 JWT for installation tokens).
+github-app = ["PyJWT[crypto]>=2.9"]
 dev = [
+    "PyJWT[crypto]>=2.9",
     "pytest>=8.3",
     "pytest-asyncio>=0.24",
     "pytest-cov>=6.0",

@@ -21,24 +21,40 @@ from typing import TextIO
 from pydantic import BaseModel
 
 from app.core.config import get_settings
-from app.domain.models import AnalysisRecord, PatchRecord, RepairOutcome, TestRecord
+from app.domain.models import (
+    AnalysisRecord,
+    PatchRecord,
+    PullRequestOperation,
+    RepairOutcome,
+    Run,
+    TestRecord,
+)
 from app.infrastructure.database.engine import Database
 from app.infrastructure.database.migrator import upgrade_database
 from app.infrastructure.database.repositories import (
     AnalysisRecordRepository,
     PatchRecordRepository,
+    PullRequestOperationRepository,
     RepairOutcomeRepository,
+    RunRepository,
     TestRecordRepository,
 )
 from app.services.metrics_export import write_csv, write_jsonl
-from app.services.metrics_summary import summarize_analyses, summarize_patches, summarize_repairs
+from app.services.metrics_summary import (
+    summarize_analyses,
+    summarize_operations,
+    summarize_patches,
+    summarize_repairs,
+)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Export measurement records.")
     parser.add_argument("--database-url", default=None, help="defaults to DATABASE_URL")
     parser.add_argument(
-        "--table", choices=("analysis", "patch", "test", "repair"), default="analysis"
+        "--table",
+        choices=("analysis", "patch", "test", "repair", "pr", "run"),
+        default="analysis",
     )
     parser.add_argument("--experiment-id", default=None)
     parser.add_argument("--run-id", default=None)
@@ -68,6 +84,18 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 if args.run_id is None or r.run_id == args.run_id
             ]
+            operations = [
+                o
+                for o in PullRequestOperationRepository(session).list_records(
+                    experiment_id=args.experiment_id
+                )
+                if args.run_id is None or o.run_id == args.run_id
+            ]
+            runs = [
+                r
+                for r in RunRepository(session).list_all()
+                if args.run_id is None or r.id == args.run_id
+            ]
     finally:
         database.dispose()
 
@@ -84,6 +112,7 @@ def main(argv: list[str] | None = None) -> int:
                     "analysis": summarize_analyses(analyses),
                     "patch": summarize_patches(patches),
                     "repair": summarize_repairs(repairs, analyses),
+                    "operations": summarize_operations(repairs, operations, runs),
                 },
                 handle,
                 indent=2,
@@ -96,6 +125,8 @@ def main(argv: list[str] | None = None) -> int:
                 "patch": (list(patches), PatchRecord),
                 "test": (list(tests), TestRecord),
                 "repair": (list(repairs), RepairOutcome),
+                "pr": (list(operations), PullRequestOperation),
+                "run": (list(runs), Run),
             }
             records, model = tables[args.table]
             if args.format == "csv":

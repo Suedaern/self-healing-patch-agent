@@ -115,3 +115,18 @@ class PatchOutcome(StrEnum):
 class LLMProviderType(StrEnum):
     OLLAMA = "ollama"
     OPENAI_COMPATIBLE = "openai_compatible"
+
+
+class PullRequestState(StrEnum):
+    """Persistent state of the GitHub publication of one verified run (one row per run).
+
+    GitHub and the local database share no transaction, so every step is recorded and the
+    stage re-reads the remote state before any write (branch push, PR creation).
+    """
+
+    PENDING = "PENDING"  # nothing confirmed on GitHub yet
+    BRANCH_PUSHED = "BRANCH_PUSHED"  # remote repair branch confirmed at the verified commit
+    PR_CREATED = "PR_CREATED"  # pull request confirmed (created or adopted)
+    NEEDS_RECONCILIATION = "NEEDS_RECONCILIATION"  # outcome unknown / transient error
+    FAILED = "FAILED"  # permanent failure (auth, permissions, conflicts, refused by policy)
+    CANCELLED = "CANCELLED"  # run cancelled before the PR was confirmed

@@ -103,6 +103,7 @@ class RepairController:
         settings: RepairSettings | None = None,
         clock: Callable[[], float] = time.perf_counter,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
+        on_verified: Callable[[str], object] | None = None,
     ) -> None:
         if (settings or RepairSettings()).workspace_strategy != "clean":
             raise ValueError("only the 'clean' attempt workspace strategy is implemented")
@@ -115,6 +116,7 @@ class RepairController:
         self._settings = settings or RepairSettings()
         self._clock = clock
         self._now = now
+        self._on_verified = on_verified
 
     # ------------------------------------------------------------------ entry point
     def __call__(self, handoff: AnalysisHandoff) -> None:
@@ -356,6 +358,12 @@ class RepairController:
             "repair verified by tests",
             extra={"run_id": run.id, "attempt": attempt.number, "verdict": verdict.value},
         )
+        if self._on_verified is not None:
+            try:
+                self._on_verified(run.id)  # PR stage (idempotent, records its own failures)
+            except Exception:
+                # The run stays VERIFIED and is reconciled later; never undo a verified repair.
+                logger.exception("pull request stage failed", extra={"run_id": run.id})
 
     # ------------------------------------------------------------------ records
     def _summarise_patch(

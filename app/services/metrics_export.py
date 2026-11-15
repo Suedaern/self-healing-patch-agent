@@ -15,7 +15,14 @@ from typing import Any, TextIO
 
 from pydantic import BaseModel
 
-from app.domain.models import AnalysisRecord, PatchRecord, RepairOutcome, TestRecord
+from app.domain.models import (
+    AnalysisRecord,
+    PatchRecord,
+    PullRequestOperation,
+    RepairOutcome,
+    Run,
+    TestRecord,
+)
 
 _CONFIG_KEYS = (
     "temperature",
@@ -47,6 +54,8 @@ CSV_COLUMNS: list[str] = csv_columns(AnalysisRecord)
 PATCH_CSV_COLUMNS: list[str] = csv_columns(PatchRecord)
 TEST_CSV_COLUMNS: list[str] = csv_columns(TestRecord)
 REPAIR_CSV_COLUMNS: list[str] = csv_columns(RepairOutcome)
+PR_CSV_COLUMNS: list[str] = csv_columns(PullRequestOperation)
+RUN_CSV_COLUMNS: list[str] = csv_columns(Run)
 
 
 def _cell(value: Any) -> Any:

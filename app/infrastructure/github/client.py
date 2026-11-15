@@ -25,7 +25,16 @@ from app.core.file_policy import UnsafePathError, ensure_readable_repo_path
 from app.core.http import shared_ssl_context
 from app.core.security import redact_secrets
 from app.domain.branches import REPAIR_BRANCH_PREFIX, is_repair_branch, is_safe_branch_name
-from app.domain.ci import BranchInfo, FileContent, RepositoryInfo, WorkflowJob, WorkflowRunInfo
+from app.domain.ci import (
+    BranchInfo,
+    CompareResult,
+    FileContent,
+    GitHubCallStats,
+    PullRequestInfo,
+    RepositoryInfo,
+    WorkflowJob,
+    WorkflowRunInfo,
+)
 from app.infrastructure.github.errors import (
     GitHubAuthError,
     GitHubConfigurationError,
@@ -51,6 +60,9 @@ _REPOSITORY_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9._-]{
 _IDEMPOTENT = frozenset({"GET", "HEAD", "PUT", "DELETE", "OPTIONS"})
 _MAX_JOB_PAGES = 10
 _MAX_FILE_BYTES = 1024 * 1024
+_SHA_RE = re.compile(r"[0-9a-f]{40}")
+MAX_PR_TITLE = 256
+MAX_PR_BODY = 60_000
 
 M = TypeVar("M", bound=BaseModel)
 
@@ -85,6 +97,7 @@ class GitHubClient:
         if not token:
             raise GitHubConfigurationError("GitHub token is not configured")
         self.repository = repository
+        self.stats = GitHubCallStats()
         self._repo_path = "/repos/" + "/".join(quote(p, safe="") for p in repository.split("/"))
         self._max_retries = max_retries
         self._backoff = backoff_seconds
@@ -218,6 +231,113 @@ class GitHubClient:
         logger.info("repair branch created", extra={"branch": name})
         return self._parse(BranchInfo, {"name": name, "sha": sha})
 
+    def get_branch_sha(self, name: str) -> str | None:
+        """Head commit of a branch, or None if it does not exist."""
+        try:
+            return self.get_branch(name).sha
+        except GitHubNotFoundError:
+            return None
+
+    def compare_commits(self, base: str, head: str) -> CompareResult:
+        for ref in (base, head):
+            if not (_SHA_RE.fullmatch(ref) or is_safe_branch_name(ref)):
+                raise UnsafeRequestError(f"unsafe ref: {ref!r}")
+        data = self._get_json(
+            f"{self._repo_path}/compare/{quote(base, safe='')}...{quote(head, safe='')}"
+        )
+        return self._parse(
+            CompareResult,
+            {
+                "status": data.get("status") if isinstance(data, dict) else None,
+                "ahead_by": data.get("ahead_by", 0) if isinstance(data, dict) else 0,
+                "behind_by": data.get("behind_by", 0) if isinstance(data, dict) else 0,
+            },
+        )
+
+    def find_pull_request(self, head_branch: str, base_branch: str) -> PullRequestInfo | None:
+        """Existing PR (any state) from ``head_branch`` of THIS repository into ``base_branch``.
+
+        Used before every creation and to reconcile lost responses: the stage never creates a
+        PR without first checking that none exists.
+        """
+        self._check_pr_refs(head_branch, base_branch)
+        owner = self.repository.split("/", 1)[0]
+        data = self._get_json(
+            f"{self._repo_path}/pulls",
+            params={
+                "head": f"{owner}:{head_branch}",
+                "base": base_branch,
+                "state": "all",
+                "per_page": 10,
+            },
+        )
+        if not isinstance(data, list):
+            raise GitHubResponseError("pulls response is not a list")
+        for item in data:
+            info = self._pull_request(item)
+            if info is not None and info.head_ref == head_branch and info.base_ref == base_branch:
+                return info
+        return None
+
+    def create_pull_request(
+        self, *, title: str, body: str, head_branch: str, base_branch: str, draft: bool
+    ) -> PullRequestInfo:
+        """Open a PR from a repair branch. There is intentionally no merge/close/update API."""
+        self._check_pr_refs(head_branch, base_branch)
+        if not title or len(title) > MAX_PR_TITLE or "\n" in title or "\r" in title:
+            raise UnsafeRequestError("invalid pull request title")
+        if len(body) > MAX_PR_BODY:
+            raise UnsafeRequestError("pull request body too large")
+        response = self._request(
+            "POST",
+            f"{self._repo_path}/pulls",
+            json={
+                "title": title,
+                "body": body,
+                "head": head_branch,
+                "base": base_branch,
+                "draft": draft,
+                "maintainer_can_modify": False,
+            },
+            expected=(201,),
+        )
+        info = self._pull_request(self._json(response))
+        if info is None:
+            raise GitHubResponseError("unexpected pull request payload")
+        logger.info("pull request created", extra={"number": info.number, "draft": info.draft})
+        return info
+
+    def _check_pr_refs(self, head_branch: str, base_branch: str) -> None:
+        if not is_repair_branch(head_branch) or not is_safe_branch_name(head_branch):
+            raise UnsafeRequestError(f"PR head must be a '{REPAIR_BRANCH_PREFIX}*' branch")
+        if is_repair_branch(base_branch) or not is_safe_branch_name(base_branch):
+            raise UnsafeRequestError(f"unsafe PR base branch: {base_branch!r}")
+
+    def _pull_request(self, item: Any) -> PullRequestInfo | None:
+        if not isinstance(item, dict):
+            return None
+
+        def obj(value: Any) -> dict[str, Any]:
+            return value if isinstance(value, dict) else {}
+
+        head, base = obj(item.get("head")), obj(item.get("base"))
+        repo = obj(head.get("repo"))
+        if repo.get("full_name") not in (None, self.repository):
+            return None  # same branch name in a fork: never adopt
+        return self._parse(
+            PullRequestInfo,
+            {
+                "number": item.get("number"),
+                "html_url": item.get("html_url"),
+                "state": item.get("state"),
+                "draft": bool(item.get("draft", False)),
+                "merged": bool(item.get("merged_at")),
+                "head_ref": head.get("ref"),
+                "head_sha": head.get("sha"),
+                "base_ref": base.get("ref"),
+            },
+        )
+
     # ------------------------------------------------------------------ internals
     def _get_model(self, path: str, model: type[M]) -> M:
         return self._parse(model, self._get_json(path))
@@ -263,6 +383,7 @@ class GitHubClient:
     ) -> httpx.Response:
         idempotent = method.upper() in _IDEMPOTENT
         for attempt in range(self._max_retries + 1):
+            self.stats.calls += 1
             try:
                 return send()
             except httpx.TimeoutException as exc:
@@ -279,6 +400,7 @@ class GitHubClient:
                 cause = exc
                 retry = exc.retryable and (idempotent or isinstance(exc, GitHubRateLimitError))
 
+            self.stats.errors += 1
             if not retry or attempt >= self._max_retries:
                 if error is cause:
                     raise error
@@ -295,6 +417,7 @@ class GitHubClient:
                     "delay_s": delay,
                 },
             )
+            self.stats.retries += 1
             self._sleep(delay)
         raise AssertionError("unreachable")  # pragma: no cover
 

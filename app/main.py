@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import AsyncIterator, Callable, Iterator
 from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
 from typing import Literal
@@ -13,20 +13,23 @@ from starlette.concurrency import run_in_threadpool
 
 from app import __version__
 from app.api.errors import install_error_handlers, install_request_id_middleware
-from app.api.routes import health, webhooks
+from app.api.routes import health, runs, webhooks
 from app.api.schemas import ErrorResponse
 from app.core.config import Settings, get_settings
 from app.core.logging import configure_logging
 from app.core.security import register_secrets
+from app.domain.enums import RunStatus
+from app.domain.interfaces import BranchPublisher, PullRequestGateway
 from app.domain.models import Run
 from app.domain.source import SourceProvider
 from app.domain.testing import ProjectTestRunner
 from app.infrastructure.database.engine import Database
 from app.infrastructure.database.migrator import upgrade_database
 from app.infrastructure.docker.test_runner import DockerRunnerConfig, DockerTestRunner
+from app.infrastructure.git.publisher import GitBranchPublisher
 from app.infrastructure.git.runner import GitRunner
 from app.infrastructure.git.workspace import GitWorkspace, WorkspaceManager, github_clone_source
-from app.infrastructure.github.factory import build_github_client
+from app.infrastructure.github.factory import build_github_client, build_token_provider
 from app.infrastructure.source.providers import GitHubContentSource, LocalRepositorySource
 from app.infrastructure.storage.artifacts import ArtifactStore
 from app.llm.factory import LLMProviderFactory, build_llm_provider
@@ -37,11 +40,17 @@ from app.services.log_analyzer import LogAnalyzer
 from app.services.log_archive import ArchiveLimits
 from app.services.patch_service import PatchSettings, PatchStage
 from app.services.patching.validator import PatchPolicy
+from app.services.pull_requests.stage import (
+    GatewayFactory,
+    PullRequestSettings,
+    PullRequestStage,
+)
 from app.services.repair_controller import RepairController, RepairSettings
 from app.services.repair_pipeline import CIGatewayFactory, RepairPipeline, make_job_handler
+from app.services.run_actions import RunActions
 from app.services.run_service import RunService
 from app.services.webhook_service import WebhookService
-from app.workers.queue import InProcessJobQueue, JobQueue
+from app.workers.queue import InProcessJobQueue, JobQueue, RepairJob
 
 logger = logging.getLogger(__name__)
 
@@ -157,6 +166,63 @@ def build_test_runner(settings: Settings) -> DockerTestRunner | None:
     )
 
 
+def build_branch_publisher(settings: Settings) -> BranchPublisher:
+    """Real ``git push`` of the verified commit; the token is fetched at push time and passed
+    as an HTTP header scoped to the GitHub host (never in URL, argv or git config)."""
+    root = Path(settings.workspaces_dir)
+    url = settings.git_push_url or (
+        f"{settings.github_web_url.rstrip('/')}/{settings.github_repository}.git"
+    )
+    provider = build_token_provider(settings)
+
+    def auth_env() -> dict[str, str] | None:
+        source = github_clone_source(
+            settings.github_repository,
+            provider.token(),
+            clone_url=url,
+            web_url=settings.github_web_url,
+        )
+        return dict(source.auth_env) if source.auth_env else None
+
+    return GitBranchPublisher(
+        runner_factory=lambda: GitRunner(
+            sandbox_dir=root / ".sandbox", timeout_seconds=settings.git_timeout_seconds
+        ),
+        url=url,
+        auth_env=auth_env,
+    )
+
+
+def build_pull_request_stage(
+    settings: Settings,
+    *,
+    run_service: RunService,
+    database: Database,
+    artifacts: ArtifactStore,
+    manager: WorkspaceManager,
+    gateway_factory: GatewayFactory | None = None,
+    publisher: BranchPublisher | None = None,
+) -> PullRequestStage | None:
+    """``None`` unless ``PR_ENABLED=true``: nothing is pushed to GitHub by default."""
+    if not settings.pr_enabled:
+        return None
+    return PullRequestStage(
+        run_service=run_service,
+        database=database,
+        artifacts=artifacts,
+        gateway_factory=gateway_factory or (lambda: build_github_client(settings)),
+        publisher=publisher or build_branch_publisher(settings),
+        workspace_locator=lambda run: str(manager.existing_path(run.id)),
+        settings=PullRequestSettings(
+            repository=settings.github_repository,
+            draft=settings.pr_draft,
+            draft_fallback=settings.pr_draft_fallback,
+            lease_seconds=settings.pr_lease_seconds,
+            experiment_id=settings.experiment_id,
+        ),
+    )
+
+
 def build_repair_stage(
     settings: Settings,
     *,
@@ -166,6 +232,7 @@ def build_repair_stage(
     manager: WorkspaceManager,
     patch_stage: PatchStage,
     test_runner: ProjectTestRunner | None,
+    pull_request_stage: PullRequestStage | None = None,
 ) -> PatchStageCallable:
     """With a test runner: the iterative repair loop; without: single-shot patching."""
     if test_runner is None:
@@ -182,6 +249,7 @@ def build_repair_stage(
             feedback_max_chars=settings.feedback_max_chars,
             experiment_id=settings.experiment_id,
         ),
+        on_verified=pull_request_stage,
     )
 
 
@@ -233,6 +301,8 @@ def create_app(
     source_factory: SourceFactory | None = None,
     workspace_manager: WorkspaceManager | None = None,
     test_runner: ProjectTestRunner | Literal["default"] | None = "default",
+    pull_request_gateway_factory: Callable[[], PullRequestGateway] | None = None,
+    branch_publisher: BranchPublisher | None = None,
 ) -> FastAPI:
     """Build the application. Tests inject settings, queue, CI gateway, LLM, sources,
     the workspace manager and the test runner (``None`` = single-shot patching)."""
@@ -256,6 +326,15 @@ def create_app(
     runner: ProjectTestRunner | None = (
         build_test_runner(settings) if test_runner == "default" else test_runner
     )
+    pr_stage = build_pull_request_stage(
+        settings,
+        run_service=run_service,
+        database=database,
+        artifacts=artifacts,
+        manager=manager,
+        gateway_factory=pull_request_gateway_factory,
+        publisher=branch_publisher,
+    )
     repair_stage = build_repair_stage(
         settings,
         run_service=run_service,
@@ -264,6 +343,7 @@ def create_app(
         manager=manager,
         patch_stage=patch_stage,
         test_runner=runner,
+        pull_request_stage=pr_stage,
     )
     analysis_stage = build_analysis_stage(
         settings,
@@ -282,13 +362,30 @@ def create_app(
         analysis_stage=analysis_stage,
     )
     queue: JobQueue = job_queue or InProcessJobQueue(
-        make_job_handler(pipeline),
+        make_job_handler(pipeline, pr_stage),
         maxsize=settings.job_queue_maxsize,
         concurrency=settings.job_worker_concurrency,
     )
     webhook_service = WebhookService(
         settings=settings, database=database, run_service=run_service, job_queue=queue
     )
+    run_actions = RunActions(
+        settings=settings, database=database, run_service=run_service, job_queue=queue
+    )
+
+    def reconcile_pull_requests() -> int:
+        """Re-queue the (idempotent) PR stage for VERIFIED runs left by a previous process."""
+        if pr_stage is None:
+            return 0
+        verified, _ = run_service.list_runs(status=RunStatus.VERIFIED, limit=1000)
+        queued = 0
+        for item in verified:
+            try:
+                queue.enqueue(RepairJob(item.id, kind="pull_request"))
+                queued += 1
+            except Exception:
+                logger.warning("could not queue PR reconciliation", extra={"run_id": item.id})
+        return queued
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
@@ -299,9 +396,15 @@ def create_app(
             # Containers/volumes of runs interrupted by a crash are removed (best effort).
             await run_in_threadpool(runner.cleanup_orphans)
         await queue.start()
+        reconciling = reconcile_pull_requests()
         logger.info(
             "service started",
-            extra={"env": settings.app_env.value, "recovered_runs": recovered},
+            extra={
+                "env": settings.app_env.value,
+                "recovered_runs": recovered,
+                "pr_reconciliations": reconciling,
+                "pr_enabled": pr_stage is not None,
+            },
         )
         try:
             yield
@@ -330,11 +433,14 @@ def create_app(
     app.state.workspace_manager = manager
     app.state.test_runner = runner
     app.state.repair_stage = repair_stage
+    app.state.pull_request_stage = pr_stage
+    app.state.run_actions = run_actions
 
     install_request_id_middleware(app)
     install_error_handlers(app)
     app.include_router(health.router)
     app.include_router(webhooks.router)
+    app.include_router(runs.router)
     return app
 
 

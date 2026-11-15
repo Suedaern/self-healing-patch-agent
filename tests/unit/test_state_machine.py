@@ -16,6 +16,7 @@ HAPPY_PATH = [
     S.PATCH_GENERATED,
     S.PATCH_APPLIED,
     S.TESTING,
+    S.VERIFIED,
     S.PR_CREATED,
 ]
 
@@ -30,6 +31,7 @@ REPAIR_LOOP = [
     S.PATCH_GENERATED,
     S.PATCH_APPLIED,
     S.TESTING,
+    S.VERIFIED,
     S.PR_CREATED,
 ]
 
@@ -52,12 +54,15 @@ def test_test_verified_repair_loop_is_allowed() -> None:
     _walk([S.ANALYZING, S.REPAIRING, S.PATCH_GENERATED, S.PATCH_APPLIED, S.TESTING, S.VERIFIED])
 
 
-def test_verified_is_terminal_and_only_reached_from_testing() -> None:
-    assert sm.is_terminal(S.VERIFIED)
+def test_verified_is_settled_and_only_reached_from_testing() -> None:
+    assert not sm.is_terminal(S.VERIFIED)
+    assert sm.is_settled(S.VERIFIED)
     sources = {s for s, targets in sm.ALLOWED_TRANSITIONS.items() if S.VERIFIED in targets}
     assert sources == {S.TESTING}
     assert not sm.can_transition(S.PATCH_APPLIED, S.VERIFIED)  # applied is not verified
     assert not sm.is_retryable(S.VERIFIED)
+    assert sm.ALLOWED_TRANSITIONS[S.VERIFIED] == {S.PR_CREATED, S.FAILED, S.CANCELLED}
+    assert sm.is_cancellable(S.VERIFIED)
 
 
 def test_every_status_has_a_rule() -> None:
@@ -87,6 +92,8 @@ def test_non_terminal_states_can_fail_and_be_cancelled(status: S) -> None:
         (S.ANALYZING, S.TESTING),  # cannot test without a patch
         (S.PATCH_GENERATED, S.PR_CREATED),  # never open a PR for an untested patch
         (S.PATCH_APPLIED, S.PR_CREATED),
+        (S.TESTING, S.PR_CREATED),  # a PR needs a VERIFIED repair
+        (S.PR_CREATED, S.CANCELLED),  # cancelling never touches an opened PR
         (S.TESTING, S.PATCH_APPLIED),
         (S.REPAIRING, S.TESTING),
         (S.PR_CREATED, S.FAILED),
@@ -101,9 +108,9 @@ def test_invalid_transitions_are_rejected(current: S, target: S) -> None:
         sm.ensure_transition(current, target)
 
 
-def test_pr_can_only_be_reached_from_testing() -> None:
+def test_pr_can_only_be_reached_from_verified() -> None:
     sources = {s for s, targets in sm.ALLOWED_TRANSITIONS.items() if S.PR_CREATED in targets}
-    assert sources == {S.TESTING}
+    assert sources == {S.VERIFIED}
 
 
 def test_unsupported_is_reachable_from_analysis_states() -> None:

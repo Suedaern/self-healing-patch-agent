@@ -127,7 +127,8 @@ class RunService:
             started_at = (
                 now if current.started_at is None and target is not RunStatus.RECEIVED else None
             )
-            finished_at = now if state_machine.is_terminal(target) else None
+            settled = state_machine.is_terminal(target) or state_machine.is_settled(target)
+            finished_at = now if settled else None
             if (
                 target in (RunStatus.FAILED, RunStatus.CANCELLED, RunStatus.UNSUPPORTED)
                 and reason
@@ -254,7 +255,13 @@ class RunService:
         stuck forever. They can be re-triggered explicitly through the retry endpoint.
         """
         now = self._clock()
-        non_terminal = [s for s in RunStatus if not state_machine.is_terminal(s)]
+        # VERIFIED runs are settled: their PR publication is reconciled instead (see
+        # PullRequestStage); failing them would discard a verified repair.
+        non_terminal = [
+            s
+            for s in RunStatus
+            if not state_machine.is_terminal(s) and not state_machine.is_settled(s)
+        ]
         with self._db.session() as session:
             runs = RunRepository(session)
             attempts = AttemptRepository(session)

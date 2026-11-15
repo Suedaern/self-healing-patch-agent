@@ -49,6 +49,9 @@ def test_full_successful_lifecycle(
     run = run_service.transition(run.id, S.PATCH_APPLIED)
     run = run_service.transition(run.id, S.TESTING)
     run_service.finish_attempt(attempt.id, AttemptUpdate(outcome=AttemptOutcome.TESTS_PASSED))
+    run = run_service.transition(run.id, S.VERIFIED)
+    verified_at = run.finished_at
+    assert verified_at is not None  # settled: VERIFIED records when the repair was confirmed
     run = run_service.transition(
         run.id,
         S.PR_CREATED,
@@ -73,6 +76,7 @@ def test_full_successful_lifecycle(
         S.PATCH_GENERATED,
         S.PATCH_APPLIED,
         S.TESTING,
+        S.VERIFIED,
         S.PR_CREATED,
     ]
 

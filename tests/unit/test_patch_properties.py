@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import contextlib
 
+import pytest
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
 from app.core.file_policy import UnsafePathError, normalize_repo_path
-from app.services.patching.canonical import render_file_diff
+from app.services.patching.canonical import diff_stats, render_file_diff
 from app.services.patching.diff_parser import apply_file_patch, parse_unified_diff
 from app.services.patching.models import FileEdit, PatchRejected
 from app.services.patching.validator import PatchPolicy, PatchValidator
@@ -105,3 +106,22 @@ def test_validator_rejects_or_returns_safe_paths(parts: list[str]) -> None:
     assert ".git" not in segments
     assert ".env" not in segments
     assert "tests" not in segments[:-1]
+
+
+@pytest.mark.parametrize(
+    ("original", "new", "added", "removed"),
+    [
+        ("", "++", 1, 0),  # Hypothesis counterexample: rendered as "+++", looked like a header
+        ("a\n", "++", 1, 1),
+        ("--\n", "x\n", 1, 1),  # removed line rendered as "---"
+        ("x\n--- a/f.py\n", "x\n+++ b/f.py\n", 1, 1),
+    ],
+)
+def test_content_lines_that_look_like_headers(
+    original: str, new: str, added: int, removed: int
+) -> None:
+    diff = render_file_diff(FileEdit("f.py", original, new))
+    [patch] = parse_unified_diff(diff)
+    assert apply_file_patch(original, patch) == new
+    stats = diff_stats(diff, files_changed=1)
+    assert (stats.lines_added, stats.lines_removed) == (added, removed)

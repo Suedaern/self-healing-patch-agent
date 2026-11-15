@@ -15,15 +15,22 @@ from collections.abc import Callable
 from contextlib import nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Literal
 
 from app.domain.ci import WorkflowJob, WorkflowRunInfo
 from app.domain.enums import AttemptOutcome, PatchFormat, RepairOutcomeKind, RunStatus
-from app.domain.models import NewRun, RepairOutcome, Run
+from app.domain.interfaces import BranchPublisher
+from app.domain.models import NewRun, PullRequestOperation, RepairOutcome, Run
 from app.domain.testing import ProjectTestRunner
+from app.experiments.fake_github import FakeGitHub
 from app.experiments.scenarios import Scenario
 from app.infrastructure.database.engine import Database
 from app.infrastructure.database.migrator import upgrade_database
-from app.infrastructure.database.repositories import RepairOutcomeRepository
+from app.infrastructure.database.repositories import (
+    PullRequestOperationRepository,
+    RepairOutcomeRepository,
+)
+from app.infrastructure.git.publisher import GitBranchPublisher
 from app.infrastructure.git.runner import GitRunner
 from app.infrastructure.git.workspace import CloneSource, GitWorkspace, WorkspaceManager
 from app.infrastructure.source.providers import LocalRepositorySource
@@ -32,6 +39,7 @@ from app.llm.base import LLMProvider, LLMRequest
 from app.llm.mock_provider import MockLLMProvider
 from app.services.analysis_service import AnalysisSettings, AnalysisStage
 from app.services.patch_service import PatchSettings, PatchStage
+from app.services.pull_requests.stage import PullRequestSettings, PullRequestStage
 from app.services.repair_controller import RepairController, RepairSettings
 from app.services.repair_pipeline import RepairPipeline
 from app.services.run_service import RunService
@@ -116,6 +124,10 @@ class ScenarioResult:
     failure_reason: str | None
     outcome: RepairOutcome | None
     attempt_outcomes: list[AttemptOutcome] = field(default_factory=list)
+    pull_request: PullRequestOperation | None = None
+    github: FakeGitHub | None = None
+    pr_stage: PullRequestStage | None = None
+    database: Database | None = None
 
     @property
     def outcome_kind(self) -> RepairOutcomeKind | None:
@@ -132,7 +144,11 @@ def run_scenario(
     experiment_id: str | None = None,
     max_attempts: int = 3,
     patch_format: PatchFormat = PatchFormat.BLOCK_REPLACEMENT,
+    pull_requests: Literal["off", "fake", "git"] = "off",
+    github_setup: Callable[[FakeGitHub], None] | None = None,
 ) -> ScenarioResult:
+    """``pull_requests``: ``fake`` = in-memory GitHub double; ``git`` = the same double backed
+    by a local bare repository that receives a REAL ``git push`` (never a real GitHub)."""
     workdir = workdir.resolve()  # git clone sources must not depend on the cwd
     workdir.mkdir(parents=True, exist_ok=True)
     git = GitRunner(sandbox_dir=workdir / ".sandbox", timeout_seconds=120)
@@ -152,6 +168,30 @@ def run_scenario(
     scripted = scripted_provider(scenario)  # one instance: patch sequence spans attempts
     provider = provider_factory or (lambda: scripted)
     runner = test_runner or FakeTestRunner(scenario.rules)
+    repository = f"local/{scenario.name}"
+    github: FakeGitHub | None = None
+    pr_stage: PullRequestStage | None = None
+    if pull_requests != "off":
+        github = FakeGitHub(repository=repository, default_branch_sha=sha)
+        publisher: BranchPublisher = github
+        if pull_requests == "git":
+            bare = workdir / "remotes" / f"{scenario.name}-{number}.git"
+            bare.parent.mkdir(parents=True, exist_ok=True)
+            git.run(["clone", "--bare", "--quiet", "--", str(repo), str(bare)], cwd=bare.parent)
+            github.remote_path, github.git = bare, git
+            publisher = GitBranchPublisher(runner_factory=lambda: git, url=str(bare))
+        if github_setup is not None:
+            github_setup(github)
+        fake = github
+        pr_stage = PullRequestStage(
+            run_service=runs,
+            database=db,
+            artifacts=artifacts,
+            gateway_factory=lambda: fake,
+            publisher=publisher,
+            workspace_locator=lambda run_obj: str(manager.existing_path(run_obj.id)),
+            settings=PullRequestSettings(repository=repository, experiment_id=experiment_id),
+        )
 
     def workspace(run_obj: Run) -> GitWorkspace:
         return manager.prepare(run_obj.id, run_obj.head_sha or "", run_obj.repository)
@@ -174,6 +214,7 @@ def run_scenario(
         test_runner=runner,
         workspace_provider=workspace,
         settings=RepairSettings(experiment_id=experiment_id),
+        on_verified=pr_stage,
     )
     analysis = AnalysisStage(
         run_service=runs,
@@ -193,7 +234,7 @@ def run_scenario(
     )
     run = runs.register_run(
         NewRun(
-            repository=f"local/{scenario.name}",
+            repository=repository,
             workflow_run_id=workflow_run_id,
             head_sha=sha,
             max_attempts=max_attempts,
@@ -205,6 +246,7 @@ def run_scenario(
     final = runs.get_run(run.id)
     with db.session() as session:
         outcome = RepairOutcomeRepository(session).get_for_run(run.id)
+        operation = PullRequestOperationRepository(session).get_for_run(run.id)
     result = ScenarioResult(
         scenario=scenario.name,
         run_id=run.id,
@@ -212,6 +254,10 @@ def run_scenario(
         failure_reason=final.failure_reason,
         outcome=outcome,
         attempt_outcomes=[a.outcome for a in runs.list_attempts(run.id)],
+        pull_request=operation,
+        github=github,
+        pr_stage=pr_stage,
+        database=database,
     )
     if database is None:
         db.dispose()

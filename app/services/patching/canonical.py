@@ -8,20 +8,26 @@ model expressed them, and ``git apply`` acts as an independent second check.
 from __future__ import annotations
 
 import difflib
+import re
 from collections.abc import Iterable
 
 from app.services.patching.models import FileEdit, PatchStats
 from app.services.patching.text import sha256_text
 
 _NO_NEWLINE = "\\ No newline at end of file\n"
+_HUNK_RE = re.compile(r"^@@ -\d+(?:,(\d+))? \+\d+(?:,(\d+))? @@")
 
 
 def render_file_diff(edit: FileEdit) -> str:
     before = edit.original.splitlines(keepends=True)
     after = edit.new.splitlines(keepends=True)
     out: list[str] = []
-    for line in difflib.unified_diff(before, after, f"a/{edit.path}", f"b/{edit.path}", n=3):
-        if line.startswith(("---", "+++")):
+    for index, line in enumerate(
+        difflib.unified_diff(before, after, f"a/{edit.path}", f"b/{edit.path}", n=3)
+    ):
+        # Only the first two lines are file headers. A content line such as "++" renders as
+        # "+++" and must not be mistaken for one (found by property-based testing).
+        if index < 2:
             out.append(line if line.endswith("\n") else line + "\n")
             continue
         if line.endswith("\n"):
@@ -37,13 +43,26 @@ def render_unified_diff(edits: Iterable[FileEdit]) -> str:
 
 def diff_stats(diff: str, files_changed: int) -> PatchStats:
     added = removed = 0
+    old_left = new_left = 0  # lines still expected in the current hunk
     for line in diff.splitlines():
-        if line.startswith(("+++", "---")):
+        if line.startswith("\\"):
+            continue  # "\ No newline at end of file"
+        if old_left > 0 or new_left > 0:
+            tag = line[:1]
+            if tag == "+":
+                added += 1
+                new_left -= 1
+            elif tag == "-":
+                removed += 1
+                old_left -= 1
+            else:
+                old_left -= 1
+                new_left -= 1
             continue
-        if line.startswith("+"):
-            added += 1
-        elif line.startswith("-"):
-            removed += 1
+        match = _HUNK_RE.match(line)
+        if match:  # file headers ("---"/"+++") are only ever outside hunks
+            old_left = int(match.group(1)) if match.group(1) is not None else 1
+            new_left = int(match.group(2)) if match.group(2) is not None else 1
     return PatchStats(
         files_changed=files_changed,
         lines_added=added,

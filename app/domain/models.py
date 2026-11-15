@@ -18,6 +18,7 @@ from app.domain.enums import (
     ErrorType,
     PatchFormat,
     PatchOutcome,
+    PullRequestState,
     RepairOutcomeKind,
     RunStatus,
 )
@@ -44,6 +45,8 @@ class NewRun(BaseModel):
     llm_provider: str | None = None
     llm_model: str | None = None
     retry_of: str | None = None
+    retry_root: str | None = None  # first run of the retry chain
+    retry_number: int = Field(default=0, ge=0, le=100)  # 0 = original, n = n-th API retry
 
 
 class Run(_Domain):
@@ -66,6 +69,8 @@ class Run(_Domain):
     branch_name: str | None
     pr_url: str | None
     retry_of: str | None
+    retry_root: str | None = None
+    retry_number: int = 0
     created_at: datetime
     updated_at: datetime
     started_at: datetime | None
@@ -359,3 +364,46 @@ class RepairOutcome(BaseModel):
     failure_reason: str | None = None
     infra_error_code: str | None = None
     attempt_summaries: list[dict[str, Any]] | None = None
+
+
+class PullRequestOperation(BaseModel):
+    """Persistent GitHub publication state of one verified run (branch push + pull request).
+
+    It is the idempotency record for the PR stage: the stage resumes from ``state`` and always
+    re-reads GitHub before writing, so a crash or a lost response never causes a second push
+    or a duplicate pull request.
+    """
+
+    model_config = ConfigDict(from_attributes=True, frozen=True)
+
+    id: str
+    run_id: str
+    experiment_id: str | None = None
+    repository: str
+    state: PullRequestState
+    branch_name: str
+    base_branch: str | None = None
+    base_commit_sha: str | None = None  # failing commit the repair started from
+    base_branch_sha: str | None = None  # default branch head when the PR was prepared
+    base_behind_by: int | None = None  # commits the default branch advanced since base
+    verified_commit_sha: str
+    pr_number: int | None = None
+    pr_url: str | None = None
+    pr_draft: bool | None = None
+    pr_state: str | None = None
+    model: str | None = None
+    executions: int = 0
+    github_api_calls: int = 0
+    github_errors: int = 0
+    github_retries: int = 0
+    push_ms: int | None = None
+    pr_ms: int | None = None
+    failure_code: str | None = None
+    failure_detail: str | None = None
+    run_cancelled: bool = False
+    lease_owner: str | None = None
+    lease_expires_at: datetime | None = None
+    created_at: datetime
+    updated_at: datetime
+    branch_pushed_at: datetime | None = None
+    pr_created_at: datetime | None = None

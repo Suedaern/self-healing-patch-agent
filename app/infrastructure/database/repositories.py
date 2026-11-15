@@ -12,7 +12,7 @@ from datetime import datetime
 from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
-from app.domain.enums import AttemptOutcome, DeliveryOutcome, RunStatus
+from app.domain.enums import AttemptOutcome, DeliveryOutcome, PullRequestState, RunStatus
 from app.domain.models import (
     AnalysisRecord,
     Attempt,
@@ -20,6 +20,7 @@ from app.domain.models import (
     NewAttempt,
     NewRun,
     PatchRecord,
+    PullRequestOperation,
     RepairOutcome,
     Run,
     RunUpdate,
@@ -31,6 +32,7 @@ from app.infrastructure.database.orm import (
     AnalysisRecordRow,
     AttemptRecord,
     PatchRecordRow,
+    PullRequestOperationRow,
     RepairOutcomeRow,
     RunRecord,
     StatusTransitionRecord,
@@ -59,6 +61,15 @@ class RunRepository:
     def get(self, run_id: str) -> Run | None:
         record = self._session.get(RunRecord, run_id)
         return Run.model_validate(record) if record else None
+
+    def get_retry_of(self, run_id: str) -> Run | None:
+        """The run created by retrying ``run_id`` (at most one: unique index)."""
+        record = self._session.scalar(select(RunRecord).where(RunRecord.retry_of == run_id))
+        return Run.model_validate(record) if record else None
+
+    def list_all(self) -> list[Run]:
+        stmt = select(RunRecord).order_by(RunRecord.created_at, RunRecord.id)
+        return [Run.model_validate(r) for r in self._session.scalars(stmt)]
 
     def get_by_delivery_id(self, delivery_id: str) -> Run | None:
         record = self._session.scalar(select(RunRecord).where(RunRecord.delivery_id == delivery_id))
@@ -387,3 +398,72 @@ class RepairOutcomeRepository:
         if experiment_id is not None:
             stmt = stmt.where(RepairOutcomeRow.experiment_id == experiment_id)
         return [RepairOutcome.model_validate(r) for r in self._session.scalars(stmt)]
+
+
+class PullRequestOperationRepository:
+    """Lease-guarded access to ``pull_request_operations``.
+
+    Only the lease holder may change an operation; a lease is claimed with a conditional UPDATE
+    (works on SQLite without row locks), so two workers never publish the same run at once.
+    """
+
+    FINAL = (PullRequestState.PR_CREATED, PullRequestState.FAILED, PullRequestState.CANCELLED)
+
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def add(self, record: PullRequestOperation) -> PullRequestOperation:
+        row = PullRequestOperationRow(**record.model_dump())
+        self._session.add(row)
+        self._session.flush()
+        return PullRequestOperation.model_validate(row)
+
+    def get_for_run(self, run_id: str) -> PullRequestOperation | None:
+        row = self._session.scalar(
+            select(PullRequestOperationRow).where(PullRequestOperationRow.run_id == run_id)
+        )
+        return PullRequestOperation.model_validate(row) if row else None
+
+    def claim(self, run_id: str, *, owner: str, now: datetime, until: datetime) -> bool:
+        """Take the lease if the operation is unfinished and not leased by a live worker."""
+        result = self._session.execute(
+            update(PullRequestOperationRow)
+            .where(
+                PullRequestOperationRow.run_id == run_id,
+                PullRequestOperationRow.state.not_in(self.FINAL),
+                (PullRequestOperationRow.lease_owner.is_(None))
+                | (PullRequestOperationRow.lease_expires_at < now)
+                | (PullRequestOperationRow.lease_owner == owner),
+            )
+            .values(
+                lease_owner=owner,
+                lease_expires_at=until,
+                executions=PullRequestOperationRow.executions + 1,
+                updated_at=now,
+            )
+            .execution_options(synchronize_session=False)
+        )
+        self._session.expire_all()
+        return bool(getattr(result, "rowcount", 0) == 1)
+
+    def update(self, run_id: str, *, owner: str, now: datetime, **values: object) -> bool:
+        """Change fields while holding the lease; False if the lease was lost."""
+        result = self._session.execute(
+            update(PullRequestOperationRow)
+            .where(
+                PullRequestOperationRow.run_id == run_id,
+                PullRequestOperationRow.lease_owner == owner,
+            )
+            .values(**values, updated_at=now)
+            .execution_options(synchronize_session=False)
+        )
+        self._session.expire_all()
+        return bool(getattr(result, "rowcount", 0) == 1)
+
+    def list_records(self, *, experiment_id: str | None = None) -> list[PullRequestOperation]:
+        stmt = select(PullRequestOperationRow).order_by(
+            PullRequestOperationRow.created_at, PullRequestOperationRow.id
+        )
+        if experiment_id is not None:
+            stmt = stmt.where(PullRequestOperationRow.experiment_id == experiment_id)
+        return [PullRequestOperation.model_validate(r) for r in self._session.scalars(stmt)]

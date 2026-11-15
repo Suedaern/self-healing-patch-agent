@@ -149,10 +149,25 @@ class RepairPipeline:
         finish(self._runs, run_id, target, reason)
 
 
-def make_job_handler(pipeline: RepairPipeline) -> JobHandler:
+def make_job_handler(
+    pipeline: RepairPipeline, pull_request_stage: Callable[[str], object] | None = None
+) -> JobHandler:
     """Adapt the synchronous pipeline to the async job queue (runs in a worker thread)."""
 
+    def publish(run_id: str) -> None:
+        if pull_request_stage is None:
+            logger.warning("pull request job ignored: PR stage disabled", extra={"run_id": run_id})
+            return
+        try:
+            pull_request_stage(run_id)
+        except Exception:
+            # The stage records its own failures; anything else must not kill the worker.
+            logger.exception("pull request job failed", extra={"run_id": run_id})
+
     async def handle(job: RepairJob) -> None:
-        await asyncio.to_thread(pipeline.run, job.run_id)
+        if job.kind == "pull_request":
+            await asyncio.to_thread(publish, job.run_id)
+        else:
+            await asyncio.to_thread(pipeline.run, job.run_id)
 
     return handle

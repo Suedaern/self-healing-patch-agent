@@ -18,7 +18,7 @@ Ders projesi ve akademik araştırma prototipidir; mühendislik standartlarında
 | 3 | Hata sınıflandırma, context builder, LLM katmanı, ölçüm altyapısı | ✅ |
 | 4 | Güvenli patch üretimi, doğrulama, izole Git dalında uygulama, Alembic | ✅ |
 | 5 | Docker test runner, baseline karşılaştırması, onarım döngüsü, yerel deneyler | ✅ |
-| 6 | Pull Request ve uçtan uca entegrasyon | ⏳ |
+| 6 | GitHub PR entegrasyonu, retry/cancel API, uçtan uca iş akışı | ✅ |
 | 7 | Dağıtım, CI, dokümantasyon | ⏳ |
 
 Mimari ayrıntılar: [docs/architecture.md](docs/architecture.md)
@@ -56,6 +56,10 @@ uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000
 | `GET /health` | Liveness: süreç ayakta mı? Bağımlılık kontrol etmez. |
 | `GET /ready` | Readiness: veritabanı erişilebilir ve arka plan worker'ı çalışıyor mu? Değilse `503`. |
 | `POST /webhooks/github` | GitHub `workflow_run` webhook'u (HMAC-SHA256 ile korunur) |
+| `GET /runs/{id}` | Run durumu, retry zinciri ve PR operasyonu (`X-API-Key`) |
+| `POST /runs/{id}/retry` | Yeni bağlı run (`retry_of`); idempotent (201 / 200) |
+| `POST /runs/{id}/cancel` | Terminal olmayan run'ı iptal eder; idempotent |
+| `POST /runs/{id}/pull-request` | `VERIFIED` run için PR aşamasını (yeniden) kuyruğa alır |
 | `GET /docs` | Swagger UI |
 | `GET /openapi.json` | OpenAPI şeması |
 
@@ -81,6 +85,9 @@ için [.env.example](.env.example) dosyasına bakın. `.env` içinde boş bırak
 - `TEST_RUNNER=docker` (varsayılan) onarım döngüsünü açar; `none` tek seferlik patch moduna döner.
   `PATCH_PROMPT_VERSION=patch-v2` geri bildirimli prompt'tur. `TEST_INSTALL_NETWORK` varsayılan
   `none`'dır (ağsız); `host` reddedilir. Docker sınırları `DOCKER_*` ayarlarıyla belirlenir.
+- `PR_ENABLED=false` (varsayılan): GitHub'a hiçbir şey yazılmaz; doğrulanmış run'lar `VERIFIED`
+  kalır. `GITHUB_AUTH_MODE=app` GitHub App, `token` fine-grained PAT kullanır. Ayrıntılar:
+  [docs/github-setup.md](docs/github-setup.md).
 - `ADMIN_API_KEY` boşsa yönetim API'si kapalı kalır (fail-closed).
 - Geçersiz `PROMPT_VERSION` uygulamanın açılışında hata verir.
 
@@ -284,6 +291,42 @@ Katı RSR = 3/4 = 0.75. `name_error`'da model `c` değişkenini düzeltmek yerin
 ekledi (`def add(a, b, c)`, sonra `c=0`); geri bildirim davranışı değiştirdi ama doğru düzeltmeye
 ulaşamadı.
 
+## GitHub Pull Request aşaması (FAZ 6)
+
+```text
+VERIFIED → önkoşullar (doğrulanmış commit = testleri geçen commit, depo allowlist, commit varsayılan dalda)
+        → uzak dal kontrolü → git push <tam-sha>:refs/heads/self-healing/<run-id> (force yok)
+        → mevcut PR araması → draft PR → PR_CREATED
+```
+
+- **Asla otomatik merge yok.** İstemci ve publisher'da merge, PR kapatma, dal silme, force-push
+  veya varsayılan dala yazma yeteneği yoktur (testlerle statik olarak da doğrulanır).
+- Push edilen commit, FAZ 5'te test edilen commit'in kendisidir; çalışma alanı testten sonra
+  değişmişse (kirli ağaç, HEAD farklı) push reddedilir.
+- **Tutarlılık:** GitHub ile veritabanı arasında transaction yoktur; bu yüzden run başına kalıcı
+  bir `pull_request_operations` kaydı, lease (tek worker) ve "yazmadan önce oku" kuralı
+  kullanılır. Yanıtı kaybolan PR oluşturma körlemesine tekrarlanmaz, önce aranır; geçici
+  hatalar `NEEDS_RECONCILIATION` olarak bekler ve açılışta otomatik uzlaştırılır.
+- PR açıklaması yapılandırılmıştır; model/log kaynaklı metinler güvenilmez kabul edilip kod
+  bloklarında aynen gösterilir (prompt injection, mention, HTML etkisiz), secret'lar maskelenir.
+- **PR başarısı onarım başarısı değildir:** `verified_to_pr_rate` ayrı raporlanır; PR hatası
+  Repair Success Rate'i değiştirmez.
+
+Kurulum (GitHub App / PAT izinleri, webhook), PR yaşam döngüsü ve retry/cancel kullanımı:
+**[docs/github-setup.md](docs/github-setup.md)**.
+
+```bash
+python scripts/run_experiment.py --pull-requests git   # yerel bare repo'ya gerçek push + sahte GitHub API
+python scripts/export_metrics.py --table pr --output results/pull_requests.csv
+python scripts/export_metrics.py --table run --output results/runs.csv
+python scripts/export_metrics.py --summary              # analysis / patch / repair / operations
+```
+
+Operasyonel metrikler (`operations` özeti): branch push süresi, PR oluşturma süresi, GitHub API
+çağrı / hata / retry sayıları, webhook → PR süresi, `VERIFIED → PR_CREATED` dönüşüm oranı, PR
+başarısızlık nedenleri, retry ve iptal sayıları, uçtan uca sonuç dağılımı; model ve doğrulanmış
+commit kimlikleri `pr` tablosundadır.
+
 ## Veritabanı ve migration'lar (Alembic)
 
 Şema Alembic migration'larıyla yönetilir ve uygulama açılışında otomatik olarak `head`'e yükseltilir.
@@ -326,11 +369,12 @@ worker'ında çalışır. Her run'ın durumu ve hata nedeni (`failure_reason`) v
 |---|---|---|
 | Metadata | Read | Zorunlu |
 | Actions | Read | Workflow run, job ve log okuma |
-| Contents | Read and write | Kaynak dosya okuma (FAZ 3); onarım dalı oluşturma (FAZ 4–6) |
-| Pull requests | Read and write | PR açma (FAZ 6) |
+| Contents | Read and write | Kaynak dosya okuma; `self-healing/*` dalına push (FAZ 6) |
+| Pull requests | Read and write | Draft PR açma ve mevcut PR'ı sorgulama (FAZ 6) |
 
-İstemci yalnızca `self-healing/*` adlı dallar oluşturabilir; merge, silme veya force-push
-işlemi içermez. Hedef depoda `main` için branch protection (zorunlu inceleme) önerilir.
+GitHub App (önerilen) aynı dört izinle kurulur; ayrıntılar [docs/github-setup.md](docs/github-setup.md).
+İstemci yalnızca `self-healing/*` dalları ve PR'lar oluşturabilir; merge, kapatma, silme veya
+force-push işlemi içermez. Hedef depoda varsayılan dal için branch protection önerilir.
 
 ## Testler ve kalite kontrolleri
 
@@ -362,6 +406,8 @@ app/
 ├── llm/                        # sağlayıcı arayüzü, Ollama, OpenAI-uyumlu, mock, fabrika
 ├── services/
 │   ├── run_service.py          # run/attempt yaşam döngüsü
+│   ├── run_actions.py          # retry (bağlı yeni run) ve cancel, idempotent
+│   ├── pull_requests/          # PR aşaması (lease, uzlaştırma), güvenli PR içeriği
 │   ├── webhook_service.py      # olay filtreleme, idempotency, run kaydı
 │   ├── repair_pipeline.py      # arka plan pipeline'ı (doğrulama, log alma, analiz)
 │   ├── log_archive.py          # güvenli ZIP işleme → yapılandırılmış loglar
@@ -380,8 +426,8 @@ app/
 ├── infrastructure/
 │   ├── database/               # engine, ORM, repository'ler, Alembic migration'ları, migrator
 │   ├── docker/                 # Docker CLI, test runner, pytest rapor eklentisi, kurulum yardımcısı
-│   ├── git/                    # sertleştirilmiş git runner, izole çalışma alanı
-│   ├── github/                 # REST istemcisi, hata tipleri, fabrika
+│   ├── git/                    # sertleştirilmiş git runner, izole çalışma alanı, branch publisher
+│   ├── github/                 # REST istemcisi (PR uçları dahil), App/PAT kimlik doğrulama
 │   ├── source/providers.py     # yerel / GitHub Contents kaynak okuyucuları
 │   └── storage/artifacts.py    # run başına artifact dosyaları
 └── workers/queue.py            # arka plan iş kuyruğu (JobQueue protokolü + in-process)
@@ -433,6 +479,10 @@ docs/architecture.md
   ortam değişkeniyle iletilir.
 - Çalışma alanı run başına ayrı bir klondur; varsayılan dal ve kaynak depo değiştirilmez, mevcut
   dallar yeniden kullanılmaz; push/merge/force işlemi kod tabanında yoktur.
+- GitHub'a yazma yalnızca `PR_ENABLED=true` iken, yalnızca doğrulanmış commit için ve yalnızca
+  `self-healing/<run-id>` dalına yapılır; PR başlığı sabit şablondur, açıklamadaki güvenilmez
+  metinler kod bloklarında gösterilir ve gönderimden önce son bir doğrulamadan geçer.
+- Yönetim uçları (`/runs/...`) `X-API-Key` ister; anahtar yoksa kapalıdır (503).
 - Depo testleri güvenilmeyen koddur ve yalnızca kısıtlı Docker konteynerlerinde çalışır: ağ yok,
   root yok, capability yok, salt okunur kök dosya sistemi, kaynak sınırları, timeout; host dizini,
   Docker soketi veya kimlik bilgisi bağlanmaz; ortam değişkenleri açıkça verilir. Bağımlılık
@@ -451,7 +501,16 @@ docs/architecture.md
 - Kuyruk doluyken gelen olay `FAILED (queue_full)` olarak kaydedilir ve 503 döner; GitHub'ın
   aynı delivery'yi yeniden göndermesi `duplicate` sayılır. Yeniden deneme retry endpoint'iyle
   yapılacaktır (FAZ 6).
-- `VERIFIED` şimdilik terminaldir; Pull Request oluşturma FAZ 6'dadır.
+- PR aşaması gerçek GitHub'a karşı henüz çalıştırılmadı (yalnızca sahte GitHub API'si ve yerel
+  bare depoya gerçek `git push` ile test edildi); ilk gerçek bağlantı için
+  [docs/github-setup.md §6](docs/github-setup.md).
+- Yalnızca varsayılan dalda başarısız olan run'lar için PR açılır (başka dallar
+  `run_not_on_default_branch` ile reddedilir).
+- İş kuyruğu süreç içidir; birden fazla süreç aynı veritabanını kullanırsa PR operasyonu lease
+  ile korunur ama run pipeline'ı için dağıtık kilit yoktur.
+- Push zaman aşımına uğrayıp uzak dal da okunamazsa işlem `NEEDS_RECONCILIATION`'da bekler;
+  çalışma alanı silinirse doğrulanmış commit kaybolur ve PR `verified_commit_unavailable` ile
+  başarısız olur.
 - Docker güçlü bir izolasyon sınırı değildir; güvenilmeyen depolar için ayrı worker VM önerilir.
   Docker Desktop (Windows) altında ek VM katmanı ve ~1–1.5 s konteyner başlatma maliyeti vardır.
 - Varsayılan çevrimdışı kurulum yalnızca imajda bulunan bağımlılıklarla çalışır; başka paketler

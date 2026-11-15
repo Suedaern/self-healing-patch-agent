@@ -22,7 +22,14 @@ from collections.abc import Callable
 from pathlib import Path
 
 from app.domain.enums import PatchFormat
-from app.domain.models import AnalysisRecord, PatchRecord, RepairOutcome, TestRecord
+from app.domain.models import (
+    AnalysisRecord,
+    PatchRecord,
+    PullRequestOperation,
+    RepairOutcome,
+    Run,
+    TestRecord,
+)
 from app.domain.testing import ProjectTestRunner
 from app.experiments.runner import run_scenario
 from app.experiments.scenarios import SCENARIOS, Scenario
@@ -31,14 +38,20 @@ from app.infrastructure.database.migrator import upgrade_database
 from app.infrastructure.database.repositories import (
     AnalysisRecordRepository,
     PatchRecordRepository,
+    PullRequestOperationRepository,
     RepairOutcomeRepository,
+    RunRepository,
     TestRecordRepository,
 )
 from app.infrastructure.docker.test_runner import DockerRunnerConfig, DockerTestRunner
 from app.llm.base import GenerationConfig, LLMProvider
 from app.llm.ollama_provider import OllamaProvider
 from app.services.metrics_export import write_csv
-from app.services.metrics_summary import summarize_patches, summarize_repairs
+from app.services.metrics_summary import (
+    summarize_operations,
+    summarize_patches,
+    summarize_repairs,
+)
 
 
 def _provider(args: argparse.Namespace) -> Callable[[], LLMProvider] | None:
@@ -80,6 +93,13 @@ def main(argv: list[str] | None = None) -> int:
         "--patch-format", choices=[f.value for f in PatchFormat], default="block_replacement"
     )
     parser.add_argument("--max-attempts", type=int, default=3)
+    parser.add_argument(
+        "--pull-requests",
+        choices=("off", "fake", "git"),
+        default="off",
+        help="PR stage against an in-memory GitHub double (fake) or a local bare repo (git); "
+        "never a real GitHub",
+    )
     parser.add_argument("--repetitions", type=int, default=1)
     parser.add_argument("--experiment-id", default=None)
     parser.add_argument("--workdir", type=Path, default=Path("data/experiments"))
@@ -116,6 +136,7 @@ def main(argv: list[str] | None = None) -> int:
                 experiment_id=experiment,
                 max_attempts=args.max_attempts,
                 patch_format=PatchFormat(args.patch_format),
+                pull_requests=args.pull_requests,
             )
             kind = result.outcome_kind.value if result.outcome_kind else None
             rows.append(
@@ -124,6 +145,9 @@ def main(argv: list[str] | None = None) -> int:
                     "repetition": repetition,
                     "status": result.status.value,
                     "outcome": kind,
+                    "pull_request": result.pull_request.state.value
+                    if result.pull_request
+                    else None,
                 }
             )
             print(
@@ -151,6 +175,13 @@ def main(argv: list[str] | None = None) -> int:
                 list(RepairOutcomeRepository(session).list_records(experiment_id=experiment)),
                 RepairOutcome,
             ),
+            "pr": (
+                list(
+                    PullRequestOperationRepository(session).list_records(experiment_id=experiment)
+                ),
+                PullRequestOperation,
+            ),
+            "run": (list(RunRepository(session).list_all()), Run),
         }
     database.dispose()
     for table, (records, model) in tables.items():
@@ -162,6 +193,11 @@ def main(argv: list[str] | None = None) -> int:
         "runs": rows,
         "repair": summarize_repairs(tables["repair"][0], tables["analysis"][0]),  # type: ignore[arg-type]
         "patch": summarize_patches(tables["patch"][0]),  # type: ignore[arg-type]
+        "operations": summarize_operations(
+            tables["repair"][0],  # type: ignore[arg-type]
+            tables["pr"][0],  # type: ignore[arg-type]
+            tables["run"][0],  # type: ignore[arg-type]
+        ),
     }
     (workdir / "summary.json").write_bytes(json.dumps(summary, indent=2).encode("utf-8"))
     print(f"\nresults: {workdir}", file=sys.stderr)

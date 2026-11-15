@@ -494,6 +494,19 @@ class WorkspaceManager:
         with self._lock:
             return self._workspaces.get(run_id)
 
+    def existing_path(self, run_id: str) -> Path:
+        """Directory of the run's workspace WITHOUT re-cloning (a re-clone would lose the
+        verified local commit). Used by the PR stage, also after a restart; the publisher
+        then verifies branch, HEAD and cleanliness itself."""
+        if not _RUN_ID_RE.fullmatch(run_id):
+            raise WorkspacePathError(f"invalid run id: {run_id!r}")
+        with self._lock:
+            cached = self._workspaces.get(run_id)
+        path = cached.path if cached is not None else (self.root / run_id).resolve()
+        if path.parent != self.root or not (path / ".git").is_dir():
+            raise WorkspaceError(f"workspace of run {run_id} is not available")
+        return path
+
     def discard(self, run_id: str) -> None:
         with self._lock:
             workspace = self._workspaces.pop(run_id, None)

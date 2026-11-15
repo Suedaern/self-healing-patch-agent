@@ -93,6 +93,26 @@ class Settings(BaseSettings):
     github_max_retries: int = Field(default=3, ge=0, le=10)
     github_retry_backoff_seconds: float = Field(default=1.0, ge=0, le=60)
     github_max_rate_limit_wait_seconds: int = Field(default=60, ge=0, le=3600)
+    # "token": GITHUB_TOKEN (fine-grained PAT). "app": GitHub App installation token.
+    github_auth_mode: Literal["token", "app"] = "token"
+    github_app_id: str = Field(default="", pattern=r"^[0-9]{0,20}$")
+    github_app_installation_id: int | None = Field(default=None, ge=1)
+    github_app_private_key: SecretStr | None = None
+    github_app_private_key_path: str = ""
+    github_web_url: str = "https://github.com"
+
+    # --- pull requests (phase 6) ---------------------------------------------------------
+    # Off by default: nothing is ever pushed to GitHub unless explicitly enabled.
+    pr_enabled: bool = False
+    pr_draft: bool = True
+    # When the repository does not support draft PRs: open a normal PR, or fail.
+    pr_draft_fallback: Literal["ready", "fail"] = "ready"
+    pr_lease_seconds: int = Field(default=600, ge=30, le=86_400)
+    git_push_url: str = Field(
+        default="",
+        description="Push target; defaults to https://github.com/<GITHUB_REPOSITORY>.git.",
+    )
+    max_run_retries: int = Field(default=3, ge=0, le=20)
 
     # --- webhook -------------------------------------------------------------------------
     webhook_max_body_bytes: int = Field(default=5 * 1024 * 1024, ge=1024, le=25 * 1024 * 1024)
@@ -191,15 +211,34 @@ class Settings(BaseSettings):
     def _validate_cross_field(self) -> Self:
         if self.llm_provider is LLMProviderType.OPENAI_COMPATIBLE and not self.llm_api_base_url:
             raise ValueError("LLM_API_BASE_URL is required when LLM_PROVIDER=openai_compatible")
-        if self.app_env is AppEnv.PRODUCTION:
-            missing = [
+        if self.github_auth_mode == "app" and (
+            self.pr_enabled or self.app_env is AppEnv.PRODUCTION
+        ):
+            app_missing = [
                 name
-                for name, value in (
-                    ("ADMIN_API_KEY", self.admin_api_key),
-                    ("GITHUB_WEBHOOK_SECRET", self.github_webhook_secret),
-                    ("GITHUB_TOKEN", self.github_token),
+                for name, ok in (
+                    ("GITHUB_APP_ID", bool(self.github_app_id)),
+                    ("GITHUB_APP_INSTALLATION_ID", self.github_app_installation_id is not None),
+                    (
+                        "GITHUB_APP_PRIVATE_KEY or GITHUB_APP_PRIVATE_KEY_PATH",
+                        bool(self.github_app_private_key or self.github_app_private_key_path),
+                    ),
                 )
-                if value is None or not value.get_secret_value()
+                if not ok
+            ]
+            if app_missing:
+                raise ValueError("GITHUB_AUTH_MODE=app requires: " + ", ".join(app_missing))
+        if self.pr_enabled and not self.github_repository:
+            raise ValueError("PR_ENABLED=true requires GITHUB_REPOSITORY")
+        if self.app_env is AppEnv.PRODUCTION:
+            secrets = [
+                ("ADMIN_API_KEY", self.admin_api_key),
+                ("GITHUB_WEBHOOK_SECRET", self.github_webhook_secret),
+            ]
+            if self.github_auth_mode == "token":
+                secrets.append(("GITHUB_TOKEN", self.github_token))
+            missing = [
+                name for name, value in secrets if value is None or not value.get_secret_value()
             ]
             if not self.github_repository:
                 missing.append("GITHUB_REPOSITORY")
@@ -221,6 +260,7 @@ class Settings(BaseSettings):
             self.llm_api_key,
             self.github_token,
             self.github_webhook_secret,
+            self.github_app_private_key,
         )
         return [s.get_secret_value() for s in secrets if s is not None and s.get_secret_value()]
 
