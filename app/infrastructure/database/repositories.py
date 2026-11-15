@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 
 from app.domain.enums import AttemptOutcome, DeliveryOutcome, RunStatus
 from app.domain.models import (
+    AnalysisRecord,
     Attempt,
     AttemptUpdate,
     NewAttempt,
@@ -24,6 +25,7 @@ from app.domain.models import (
     WebhookDelivery,
 )
 from app.infrastructure.database.orm import (
+    AnalysisRecordRow,
     AttemptRecord,
     RunRecord,
     StatusTransitionRecord,
@@ -277,3 +279,26 @@ class WebhookDeliveryRepository:
         if run_id is not None:
             record.run_id = run_id
         self._session.flush()
+
+
+class AnalysisRecordRepository:
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def add(self, record: AnalysisRecord) -> AnalysisRecord:
+        row = AnalysisRecordRow(**record.model_dump())
+        self._session.add(row)
+        self._session.flush()
+        return AnalysisRecord.model_validate(row)
+
+    def list_records(
+        self, *, run_id: str | None = None, experiment_id: str | None = None
+    ) -> list[AnalysisRecord]:
+        stmt = select(AnalysisRecordRow).order_by(
+            AnalysisRecordRow.created_at, AnalysisRecordRow.id
+        )
+        if run_id is not None:
+            stmt = stmt.where(AnalysisRecordRow.run_id == run_id)
+        if experiment_id is not None:
+            stmt = stmt.where(AnalysisRecordRow.experiment_id == experiment_id)
+        return [AnalysisRecord.model_validate(r) for r in self._session.scalars(stmt)]

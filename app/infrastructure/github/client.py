@@ -11,11 +11,9 @@ import base64
 import binascii
 import logging
 import re
-import ssl
 import time
 from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
-from functools import lru_cache
 from typing import Any, Self, TypeVar
 from urllib.parse import quote, urlsplit
 
@@ -23,6 +21,8 @@ import httpx
 from pydantic import BaseModel, ValidationError
 
 from app import __version__
+from app.core.file_policy import UnsafePathError, ensure_readable_repo_path
+from app.core.http import shared_ssl_context
 from app.core.security import redact_secrets
 from app.domain.branches import REPAIR_BRANCH_PREFIX, is_repair_branch, is_safe_branch_name
 from app.domain.ci import BranchInfo, FileContent, RepositoryInfo, WorkflowJob, WorkflowRunInfo
@@ -55,25 +55,12 @@ _MAX_FILE_BYTES = 1024 * 1024
 M = TypeVar("M", bound=BaseModel)
 
 
-@lru_cache(maxsize=1)
-def _shared_ssl_context() -> ssl.SSLContext:
-    """Loading CA certificates is slow (notably on Windows); one verified context is shared
-    by all clients. SSLContext objects are safe to share between connections/threads."""
-    return httpx.create_ssl_context()
-
-
 def _validate_repo_path(path: str) -> str:
-    """Repository-relative file path; rejects traversal, absolute and odd paths."""
-    if not path or len(path) > 1024 or "\x00" in path or "\\" in path:
-        raise UnsafeRequestError(f"unsafe repository path: {path!r}")
-    if path.startswith("/") or re.match(r"^[A-Za-z]:", path):
-        raise UnsafeRequestError(f"absolute paths are not allowed: {path!r}")
-    parts = path.split("/")
-    if any(p in ("", ".", "..") for p in parts):
-        raise UnsafeRequestError(f"path traversal or empty segment: {path!r}")
-    if parts[0] == ".git":
-        raise UnsafeRequestError("access to .git is not allowed")
-    return path
+    """Repository-relative file path; rejects traversal, absolute, odd and sensitive paths."""
+    try:
+        return ensure_readable_repo_path(path)
+    except UnsafePathError as exc:
+        raise UnsafeRequestError(f"unsafe repository path: {exc}") from exc
 
 
 class GitHubClient:
@@ -119,7 +106,7 @@ class GitHubClient:
             timeout=timeouts,
             follow_redirects=False,
             transport=transport,
-            verify=_shared_ssl_context(),
+            verify=shared_ssl_context(),
         )
         # Separate client WITHOUT credentials for pre-signed download URLs.
         self._download_client = httpx.Client(
@@ -127,7 +114,7 @@ class GitHubClient:
             timeout=timeouts,
             follow_redirects=False,
             transport=transport,
-            verify=_shared_ssl_context(),
+            verify=shared_ssl_context(),
         )
 
     # ------------------------------------------------------------------ lifecycle

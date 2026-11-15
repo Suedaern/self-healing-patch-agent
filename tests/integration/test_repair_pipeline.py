@@ -365,8 +365,9 @@ def test_webhook_to_log_artifact_end_to_end(
         client.portal.call(app.state.job_queue.join)  # type: ignore[union-attr]
         run = app.state.run_service.get_run(run_id)
 
-    assert run.status is S.FAILED
-    assert run.failure_reason.startswith("analysis_unavailable")
+    assert run.status is S.UNSUPPORTED
+    # Log has no pytest context -> classifier cannot categorise -> UNSUPPORTED (no LLM call).
+    assert run.failure_reason.startswith("unsupported_error_category")
     store = ArtifactStore(e2e_settings.artifacts_dir)
     logs = WorkflowLogs.model_validate(store.read_json(run_id, LOGS_ARTIFACT))
     assert logs.failed_jobs[0].name == "test"

@@ -1,0 +1,15 @@
+2026-01-01T10:00:00.0000000Z ##[group]Run pytest -q
+2026-01-01T10:00:00.1000000Z pytest -q
+2026-01-01T10:00:00.2000000Z ##[endgroup]
+2026-01-01T10:00:01.0000000Z ==================================== ERRORS ====================================
+2026-01-01T10:00:01.0000000Z _____________________ ERROR collecting tests/test_calc.py ______________________
+2026-01-01T10:00:01.0000000Z /opt/hostedtoolcache/Python/3.13.0/x64/lib/python3.13/site-packages/_pytest/python.py:493: in importtestmodule
+2026-01-01T10:00:01.0000000Z     mod = import_path(
+2026-01-01T10:00:01.0000000Z E     File "/home/runner/work/demo/demo/src/calc.py", line 3
+2026-01-01T10:00:01.0000000Z E       def add(a, b)
+2026-01-01T10:00:01.0000000Z E                    ^
+2026-01-01T10:00:01.0000000Z E   SyntaxError: expected ':'
+2026-01-01T10:00:01.0000000Z =========================== short test summary info ============================
+2026-01-01T10:00:01.0000000Z ERROR tests/test_calc.py
+2026-01-01T10:00:01.0000000Z !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+2026-01-01T10:00:01.0000000Z ##[error]Process completed with exit code 2.

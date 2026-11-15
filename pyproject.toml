@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "CI/CD self-healing patch agent: analyzes failed GitHub Actions runs, proposes LLM-generated patches, tests them in Docker and opens pull requests."
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "MIT" }
+license = "MIT"
 dependencies = [
     "fastapi>=0.115,<1.0",
     "uvicorn[standard]>=0.32",
@@ -30,6 +30,9 @@ dev = [
 
 [tool.setuptools.packages.find]
 include = ["app*"]
+
+[tool.setuptools.package-data]
+"app.agents.prompts" = ["*/*.md"]
 
 # ---------------------------------------------------------------- ruff
 [tool.ruff]
@@ -61,6 +64,8 @@ known-first-party = ["app", "tests"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106", "S108"]
+# "token_source" (provider token counts) is not a credential.
+"app/{agents/analysis_agent,domain/models,llm/base}.py" = ["S105"]
 
 # ---------------------------------------------------------------- mypy
 [tool.mypy]
@@ -68,7 +73,7 @@ python_version = "3.13"
 strict = true
 plugins = ["pydantic.mypy"]
 warn_unreachable = true
-files = ["app", "tests"]
+files = ["app", "tests", "scripts"]
 
 [[tool.mypy.overrides]]
 module = "tests.*"

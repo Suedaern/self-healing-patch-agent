@@ -1,0 +1,177 @@
+"""Structured analysis output and its validation.
+
+``AnalysisResult`` is what the model must return. It is validated in two steps:
+1. Schema validation (Pydantic): types, enum values, lengths, ``confidence`` in [0, 1].
+2. Grounding checks against what the system actually knows: referenced files must be safe
+   repository paths and must belong to the provided context or the log findings.
+
+``confidence`` is the model's self-reported estimate. It is NOT a calibrated probability
+that a repair will succeed and must not be reported as one.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import re
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from app.core.file_policy import UnsafePathError, is_sensitive_path, normalize_repo_path
+from app.domain.enums import ErrorType
+
+
+class AnalysisResult(BaseModel):
+    model_config = ConfigDict(extra="ignore", frozen=True)
+
+    error_category: ErrorType
+    root_cause: str = Field(min_length=1, max_length=2000)
+    explanation: str = Field(min_length=1, max_length=4000)
+    affected_files: list[str] = Field(max_length=10)
+    evidence: list[str] = Field(max_length=20)
+    proposed_fix: str = Field(min_length=1, max_length=4000)
+    confidence: float = Field(ge=0.0, le=1.0, description="Self-reported, not calibrated")
+    is_supported: bool
+    requires_human_review: bool
+    limitations: list[str] = Field(default_factory=list, max_length=10)
+
+
+class ValidatedAnalysis(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    result: AnalysisResult
+    classifier_category: ErrorType
+    final_category: ErrorType
+    warnings: list[str] = Field(default_factory=list)
+
+
+class OutputValidationError(ValueError):
+    """The model output cannot be accepted. ``reason`` is short and safe to log/store."""
+
+    def __init__(self, reason: str) -> None:
+        super().__init__(reason)
+        self.reason = reason
+
+
+def _inline_refs(schema: dict[str, Any]) -> dict[str, Any]:
+    """Inline ``$defs`` references: some local runtimes do not resolve ``$ref``."""
+    defs = schema.pop("$defs", {})
+
+    def resolve(node: Any) -> Any:
+        if isinstance(node, dict):
+            ref = node.get("$ref")
+            if isinstance(ref, str) and ref.startswith("#/$defs/"):
+                return resolve(copy.deepcopy(defs[ref.removeprefix("#/$defs/")]))
+            return {k: resolve(v) for k, v in node.items()}
+        if isinstance(node, list):
+            return [resolve(v) for v in node]
+        return node
+
+    resolved: dict[str, Any] = resolve(schema)
+    return resolved
+
+
+def analysis_json_schema() -> dict[str, Any]:
+    return _inline_refs(AnalysisResult.model_json_schema())
+
+
+_FENCE_RE = re.compile(r"^```(?:json)?\s*(?P<body>.*?)\s*```$", re.DOTALL | re.IGNORECASE)
+
+
+def parse_model_output(text: str) -> AnalysisResult:
+    """Parse raw model text into ``AnalysisResult`` or raise ``OutputValidationError``."""
+    stripped = text.strip()
+    if not stripped:
+        raise OutputValidationError("empty response")
+    fence = _FENCE_RE.match(stripped)
+    if fence:
+        stripped = fence.group("body").strip()
+    if not stripped.startswith("{"):
+        start, end = stripped.find("{"), stripped.rfind("}")
+        if start == -1 or end <= start:
+            raise OutputValidationError("response contains no JSON object")
+        stripped = stripped[start : end + 1]
+    try:
+        data = json.loads(stripped)
+    except json.JSONDecodeError as exc:
+        raise OutputValidationError(f"invalid JSON ({exc.msg} at char {exc.pos})") from exc
+    if not isinstance(data, dict):
+        raise OutputValidationError("top-level JSON value is not an object")
+    try:
+        return AnalysisResult.model_validate(data)
+    except ValidationError as exc:
+        problems = sorted(
+            {f"{'.'.join(str(p) for p in e['loc']) or '<root>'}: {e['type']}" for e in exc.errors()}
+        )
+        raise OutputValidationError("schema violation: " + "; ".join(problems[:8])) from exc
+
+
+def ground_analysis(
+    result: AnalysisResult,
+    *,
+    allowed_files: set[str],
+    classifier_category: ErrorType,
+    review_threshold: float,
+) -> ValidatedAnalysis:
+    """Check the analysis against known facts; adjust conservatively and record warnings.
+
+    Unsafe or sensitive paths reject the whole output (the model is either confused or
+    manipulated). Safe but unknown paths are dropped and force human review.
+    """
+    warnings: list[str] = []
+    kept: list[str] = []
+    for raw in result.affected_files:
+        try:
+            path = normalize_repo_path(raw.strip())
+        except UnsafePathError as exc:
+            raise OutputValidationError(f"unsafe path in affected_files: {exc}") from exc
+        if is_sensitive_path(path):
+            raise OutputValidationError("affected_files references a sensitive file")
+        if path not in allowed_files:
+            warnings.append(f"dropped_ungrounded_file:{path[:200]}")
+            continue
+        if path not in kept:
+            kept.append(path)
+
+    is_supported = result.is_supported
+    review = result.requires_human_review
+    if len(kept) != len(result.affected_files):
+        review = True
+    if is_supported and result.error_category is ErrorType.UNKNOWN:
+        is_supported, review = False, True
+        warnings.append("unknown_category_marked_unsupported")
+    if is_supported and not kept:
+        is_supported, review = False, True
+        warnings.append("no_grounded_affected_files")
+    if (
+        classifier_category is not ErrorType.UNKNOWN
+        and result.error_category != classifier_category
+    ):
+        review = True
+        warnings.append(
+            f"category_mismatch:classifier={classifier_category.value},"
+            f"model={result.error_category.value}"
+        )
+    if result.confidence < review_threshold:
+        review = True
+        warnings.append("low_confidence")
+
+    final_category = (
+        classifier_category
+        if classifier_category is not ErrorType.UNKNOWN
+        else result.error_category
+    )
+    adjusted = result.model_copy(
+        update={
+            "affected_files": kept,
+            "is_supported": is_supported,
+            "requires_human_review": review,
+        }
+    )
+    return ValidatedAnalysis(
+        result=adjusted,
+        classifier_category=classifier_category,
+        final_category=final_category,
+        warnings=warnings,
+    )

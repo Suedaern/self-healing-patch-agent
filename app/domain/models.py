@@ -11,7 +11,14 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.domain.enums import AttemptOutcome, DeliveryOutcome, ErrorType, PatchFormat, RunStatus
+from app.domain.enums import (
+    AnalysisOutcome,
+    AttemptOutcome,
+    DeliveryOutcome,
+    ErrorType,
+    PatchFormat,
+    RunStatus,
+)
 
 
 class _Domain(BaseModel):
@@ -138,3 +145,58 @@ class WebhookDelivery(_Domain):
     reason: str | None
     run_id: str | None
     received_at: datetime
+
+
+class AnalysisRecord(BaseModel):
+    """Measurement record of one analysis step (see docs/architecture.md, metrics)."""
+
+    model_config = ConfigDict(from_attributes=True, frozen=True)
+
+    id: str
+    run_id: str
+    attempt_id: str | None = None
+    experiment_id: str | None = None
+    created_at: datetime
+
+    outcome: AnalysisOutcome
+    error_code: str | None = None
+    error_detail: str | None = None
+
+    provider: str | None = None
+    model: str | None = None
+    model_config_json: dict[str, Any] | None = None
+    prompt_version: str | None = None
+    prompt_sha256: str | None = None
+    input_sha256: str | None = None
+
+    classifier_category: ErrorType
+    classifier_ambiguous: bool = False
+    model_category: ErrorType | None = None
+    final_category: ErrorType | None = None
+    findings_count: int = 0
+
+    schema_valid: bool = False
+    json_attempts: int = 0
+    is_supported: bool | None = None
+    requires_human_review: bool | None = None
+    confidence: float | None = None
+    warnings: list[str] | None = None
+
+    llm_calls: int = 0
+    llm_latency_ms: int | None = None
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    token_source: str = "unavailable"
+    estimated_input_tokens: int | None = None
+
+    classification_ms: int | None = None
+    context_build_ms: int | None = None
+    total_analysis_ms: int | None = None
+    context_files: int = 0
+    context_snippets: int = 0
+    context_chars: int = 0
+    context_estimated_tokens: int = 0
+    context_omitted: int = 0
+    log_excerpt_chars: int = 0
+
+    result: dict[str, Any] | None = None

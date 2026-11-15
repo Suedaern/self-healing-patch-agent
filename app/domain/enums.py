@@ -34,6 +34,7 @@ class AttemptOutcome(StrEnum):
     TESTS_FAILED = "TESTS_FAILED"
     TESTS_PASSED = "TESTS_PASSED"
     ERROR = "ERROR"  # infrastructure error (LLM timeout, docker failure, ...)
+    INCOMPLETE = "INCOMPLETE"  # pipeline ended (cancelled / later stage unavailable) before testing
 
 
 class ErrorType(StrEnum):
@@ -44,7 +45,7 @@ class ErrorType(StrEnum):
     MODULE_NOT_FOUND = "MODULE_NOT_FOUND"
     ATTRIBUTE_ERROR = "ATTRIBUTE_ERROR"
     NAME_ERROR = "NAME_ERROR"
-    TEST_FAILURE = "TEST_FAILURE"
+    PYTEST_ASSERTION_FAILURE = "PYTEST_ASSERTION_FAILURE"
     DEPENDENCY_CONFLICT = "DEPENDENCY_CONFLICT"
     UNKNOWN = "UNKNOWN"
 
@@ -57,6 +58,17 @@ class DeliveryOutcome(StrEnum):
     DUPLICATE = "DUPLICATE"  # same workflow run already registered under another delivery
     INVALID = "INVALID"  # signature ok but payload malformed
     FAILED = "FAILED"  # accepted but could not be queued
+
+
+class AnalysisOutcome(StrEnum):
+    """Result of one analysis step (recorded per analysis for experiments)."""
+
+    SUCCESS = "SUCCESS"  # schema-valid analysis that claims the error is fixable
+    UNSUPPORTED_BY_CLASSIFIER = "UNSUPPORTED_BY_CLASSIFIER"  # deterministic gate, no LLM call
+    UNSUPPORTED_BY_MODEL = "UNSUPPORTED_BY_MODEL"  # valid analysis with is_supported=false
+    INVALID_OUTPUT = "INVALID_OUTPUT"  # model output could not be turned into a valid analysis
+    PROVIDER_ERROR = "PROVIDER_ERROR"  # timeout, connection, auth, model missing, ...
+    CANCELLED = "CANCELLED"
 
 
 class PatchFormat(StrEnum):

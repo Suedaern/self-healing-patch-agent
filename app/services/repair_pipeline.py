@@ -1,14 +1,16 @@
 """Background repair pipeline executed by the job queue.
 
-Phase 2 implements the first two stages:
+Stages:
 
 * ``VALIDATING``: re-read the workflow run from GitHub and drop stale events (the run was
   re-run, is no longer failed, or points to another commit).
 * ``FETCHING_CONTEXT``: list failed jobs, download the log archive, parse it safely and store
   structured, redacted logs as a run artifact.
 
-The analysis stage is injected (phase 3). Without it the run ends as ``FAILED`` with an
-explicit ``analysis_unavailable`` reason, so no run is ever left in a non-terminal state.
+* analysis (injected, ``AnalysisStage``): classification, repository context, LLM analysis.
+
+Without an analysis stage the run ends as ``FAILED`` with an explicit
+``analysis_unavailable`` reason, so no run is ever left in a non-terminal state.
 """
 
 from __future__ import annotations
@@ -18,17 +20,17 @@ import logging
 from collections.abc import Callable
 from contextlib import closing
 
-from app.core.exceptions import ConflictError, NotFoundError
-from app.core.security import redact_secrets
-from app.domain import state_machine
+from app.core.exceptions import NotFoundError
 from app.domain.ci import WorkflowLogs, WorkflowRunInfo
 from app.domain.enums import RunStatus
 from app.domain.interfaces import CIGateway
 from app.domain.models import Run
 from app.infrastructure.github.errors import GitHubError
 from app.infrastructure.storage.artifacts import ArtifactStore
+from app.llm.base import LLMError
 from app.services.log_archive import ArchiveLimits, LogArchiveError, parse_workflow_logs
 from app.services.run_service import RunService
+from app.services.stage_support import PipelineStageError, RunNoLongerActive, advance, finish
 from app.workers.queue import JobHandler, RepairJob
 
 logger = logging.getLogger(__name__)
@@ -36,10 +38,6 @@ logger = logging.getLogger(__name__)
 LOGS_ARTIFACT = "workflow_logs.json"
 CIGatewayFactory = Callable[[], CIGateway]
 AnalysisStage = Callable[[Run, WorkflowLogs], None]
-
-
-class _RunNoLongerActive(Exception):  # noqa: N818 - internal control flow
-    """The run was cancelled (or otherwise finished) concurrently; stop quietly."""
 
 
 class RepairPipeline:
@@ -84,8 +82,12 @@ class RepairPipeline:
                 )
                 return
             self._analysis_stage(run, logs)
-        except _RunNoLongerActive:
+        except RunNoLongerActive:
             logger.info("run stopped: no longer active", extra={"run_id": run_id})
+        except PipelineStageError as exc:
+            self._finish(run_id, RunStatus.FAILED, f"{exc.code}: {exc.message}")
+        except LLMError as exc:
+            self._finish(run_id, RunStatus.FAILED, f"{exc.code}: {exc.message}")
         except GitHubError as exc:
             self._finish(run_id, RunStatus.FAILED, f"{exc.code}: {exc.message}")
         except LogArchiveError as exc:
@@ -140,23 +142,10 @@ class RepairPipeline:
 
     # ------------------------------------------------------------------ helpers
     def _advance(self, run_id: str, target: RunStatus) -> None:
-        try:
-            self._runs.transition(run_id, target)
-        except ConflictError as exc:
-            if state_machine.is_terminal(self._runs.get_run(run_id).status):
-                raise _RunNoLongerActive from exc
-            raise
+        advance(self._runs, run_id, target)
 
     def _finish(self, run_id: str, target: RunStatus, reason: str) -> None:
-        reason = redact_secrets(reason)[:1000]
-        try:
-            self._runs.transition(run_id, target, reason=reason)
-        except ConflictError:
-            # Already terminal (e.g. cancelled meanwhile): keep the existing outcome.
-            logger.info(
-                "run already finished; not overriding",
-                extra={"run_id": run_id, "wanted": target.value, "reason": reason},
-            )
+        finish(self._runs, run_id, target, reason)
 
 
 def make_job_handler(pipeline: RepairPipeline) -> JobHandler:

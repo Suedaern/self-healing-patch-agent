@@ -97,3 +97,17 @@ def test_secrets_hidden_in_repr_and_collected() -> None:
     s = _settings(github_token=SecretStr("ghp_supersecretvalue1234567890"), llm_api_key="")
     assert "supersecret" not in repr(s)
     assert s.secret_values() == ["ghp_supersecretvalue1234567890"]
+
+
+def test_empty_values_in_env_file_mean_unset(tmp_path: Path) -> None:
+    env = tmp_path / ".env"
+    env.write_text("LLM_SEED=\nLLM_NUM_CTX=\nEXPERIMENT_ID=\nADMIN_API_KEY=\n", encoding="utf-8")
+    s = Settings(_env_file=env)
+    assert (s.llm_seed, s.llm_num_ctx, s.experiment_id, s.admin_api_key) == (None, None, None, None)
+
+
+def test_shipped_env_example_is_valid() -> None:
+    example = Path(__file__).resolve().parents[2] / ".env.example"
+    s = Settings(_env_file=example)
+    assert s.prompt_version == "analysis-v1"
+    assert s.max_repair_attempts == 3

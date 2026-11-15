@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from enum import StrEnum
 from functools import lru_cache
-from typing import Annotated, Self
+from typing import Annotated, Literal, Self
 
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -37,6 +37,8 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=False,
+        # "KEY=" in .env means "not set": use the default instead of failing to parse "".
+        env_ignore_empty=True,
     )
 
     # --- application ---------------------------------------------------------------------
@@ -63,6 +65,23 @@ class Settings(BaseSettings):
     llm_timeout_seconds: PositiveSeconds = 120
     llm_temperature: float = Field(default=0.1, ge=0.0, le=2.0)
     llm_max_output_tokens: int = Field(default=4096, ge=256, le=65_536)
+    llm_seed: int | None = Field(default=None, description="Fixed seed for reproducible runs")
+    llm_response_format: Literal["json_schema", "json_object", "none"] = "json_schema"
+    llm_num_ctx: int | None = Field(default=None, ge=512, le=1_048_576)
+    llm_max_retries: int = Field(default=1, ge=0, le=5)
+    llm_json_repair_attempts: int = Field(default=1, ge=0, le=3)
+
+    # --- analysis ------------------------------------------------------------------------
+    prompt_version: str = Field(default="analysis-v1", pattern=r"^[a-z0-9][a-z0-9._-]{0,63}$")
+    analyze_unknown_errors: bool = False
+    analysis_review_confidence_threshold: float = Field(default=0.5, ge=0.0, le=1.0)
+    context_window_lines: int = Field(default=20, ge=1, le=500)
+    context_max_file_bytes: int = Field(default=200_000, ge=1_000, le=5_000_000)
+    context_max_snippet_chars: int = Field(default=8_000, ge=500, le=200_000)
+    context_max_files: int = Field(default=8, ge=1, le=100)
+    context_max_tokens: int = Field(default=6_000, ge=500, le=500_000)
+    log_excerpt_max_chars: int = Field(default=6_000, ge=500, le=200_000)
+    experiment_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9._-]{1,100}$")
 
     # --- GitHub --------------------------------------------------------------------------
     github_token: SecretStr | None = None

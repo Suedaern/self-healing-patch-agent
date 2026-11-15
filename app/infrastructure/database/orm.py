@@ -7,8 +7,10 @@ from typing import Any
 
 from sqlalchemy import (
     JSON,
+    Boolean,
     DateTime,
     Enum,
+    Float,
     ForeignKey,
     Index,
     Integer,
@@ -22,6 +24,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 from sqlalchemy.types import TypeDecorator
 
 from app.domain.enums import (
+    AnalysisOutcome,
     AttemptOutcome,
     DeliveryOutcome,
     ErrorType,
@@ -172,3 +175,63 @@ class WebhookDeliveryRecord(Base):
     reason: Mapped[str | None] = mapped_column(String(500))
     run_id: Mapped[str | None] = mapped_column(ForeignKey("runs.id", ondelete="SET NULL"))
     received_at: Mapped[datetime] = mapped_column(UTCDateTime())
+
+
+class AnalysisRecordRow(Base):
+    """One analysis step (classification + context + LLM). Flat columns for CSV export;
+    the full structured result is kept as JSON. All outcomes are recorded, not only successes."""
+
+    __tablename__ = "analysis_records"
+    __table_args__ = (
+        Index("ix_analysis_experiment", "experiment_id"),
+        Index("ix_analysis_created_at", "created_at"),
+    )
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("runs.id", ondelete="CASCADE"), index=True)
+    attempt_id: Mapped[str | None] = mapped_column(ForeignKey("attempts.id", ondelete="SET NULL"))
+    experiment_id: Mapped[str | None] = mapped_column(String(100))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime())
+
+    outcome: Mapped[AnalysisOutcome] = mapped_column(_enum(AnalysisOutcome, "analysis_outcome"))
+    error_code: Mapped[str | None] = mapped_column(String(100))
+    error_detail: Mapped[str | None] = mapped_column(Text)
+
+    provider: Mapped[str | None] = mapped_column(String(50))
+    model: Mapped[str | None] = mapped_column(String(200))
+    model_config_json: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+    prompt_version: Mapped[str | None] = mapped_column(String(64))
+    prompt_sha256: Mapped[str | None] = mapped_column(String(64))
+    input_sha256: Mapped[str | None] = mapped_column(String(64))
+
+    classifier_category: Mapped[ErrorType] = mapped_column(_enum(ErrorType, "error_type"))
+    classifier_ambiguous: Mapped[bool] = mapped_column(Boolean, default=False)
+    model_category: Mapped[ErrorType | None] = mapped_column(_enum(ErrorType, "error_type"))
+    final_category: Mapped[ErrorType | None] = mapped_column(_enum(ErrorType, "error_type"))
+    findings_count: Mapped[int] = mapped_column(Integer, default=0)
+
+    schema_valid: Mapped[bool] = mapped_column(Boolean, default=False)
+    json_attempts: Mapped[int] = mapped_column(Integer, default=0)
+    is_supported: Mapped[bool | None] = mapped_column(Boolean)
+    requires_human_review: Mapped[bool | None] = mapped_column(Boolean)
+    confidence: Mapped[float | None] = mapped_column(Float)
+    warnings: Mapped[list[str] | None] = mapped_column(JSON)
+
+    llm_calls: Mapped[int] = mapped_column(Integer, default=0)
+    llm_latency_ms: Mapped[int | None] = mapped_column(Integer)
+    input_tokens: Mapped[int | None] = mapped_column(Integer)
+    output_tokens: Mapped[int | None] = mapped_column(Integer)
+    token_source: Mapped[str] = mapped_column(String(20), default="unavailable")
+    estimated_input_tokens: Mapped[int | None] = mapped_column(Integer)
+
+    classification_ms: Mapped[int | None] = mapped_column(Integer)
+    context_build_ms: Mapped[int | None] = mapped_column(Integer)
+    total_analysis_ms: Mapped[int | None] = mapped_column(Integer)
+    context_files: Mapped[int] = mapped_column(Integer, default=0)
+    context_snippets: Mapped[int] = mapped_column(Integer, default=0)
+    context_chars: Mapped[int] = mapped_column(Integer, default=0)
+    context_estimated_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    context_omitted: Mapped[int] = mapped_column(Integer, default=0)
+    log_excerpt_chars: Mapped[int] = mapped_column(Integer, default=0)
+
+    result: Mapped[dict[str, Any] | None] = mapped_column(JSON)

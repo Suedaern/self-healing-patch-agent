@@ -15,7 +15,7 @@ Ders projesi ve akademik araştırma prototipidir; mühendislik standartlarında
 | 0 | Mimari ve risk analizi | ✅ |
 | 1 | Backend altyapısı: config, logging, veritabanı, durum makinesi, health/ready | ✅ |
 | 2 | GitHub entegrasyonu: webhook, HMAC, REST istemcisi, log indirme | ✅ |
-| 3 | Log analizi, context builder, LLM katmanı | ⏳ |
+| 3 | Hata sınıflandırma, context builder, LLM katmanı, ölçüm altyapısı | ✅ |
 | 4 | Patch üretimi ve doğrulama | ⏳ |
 | 5 | Docker test runner ve onarım döngüsü | ⏳ |
 | 6 | Pull Request ve uçtan uca entegrasyon | ⏳ |
@@ -30,7 +30,8 @@ pytest · Ruff · mypy (strict) · Docker · Ollama / OpenAI-uyumlu API
 
 ## Kurulum (geliştirme)
 
-Gereksinimler: Python ≥ 3.12 (3.13.3 ile test edildi), Git. Sonraki fazlar için Docker ve Ollama.
+Gereksinimler: Python ≥ 3.12 (3.13.3 ile test edildi), Git, analiz için Ollama veya OpenAI-uyumlu
+bir API. Sonraki fazlar için Docker.
 
 ```bash
 git clone <repo-url> self-healing-patch-agent
@@ -41,6 +42,8 @@ python -m venv .venv
 pip install -e ".[dev]"
 cp .env.example .env      # değerleri düzenleyin; .env asla commit edilmez
 ```
+
+VS Code kullanıyorsanız yorumlayıcı olarak `.venv` seçin (*Python: Select Interpreter*).
 
 ## Çalıştırma
 
@@ -65,15 +68,95 @@ Tüm hatalar tek tip bir formatta döner ve her yanıtta `X-Request-ID` başlı�
 ## Konfigürasyon
 
 Tüm ayarlar environment variable'lardan (veya `.env` dosyasından) okunur. Tam liste ve açıklamalar
-için [.env.example](.env.example) dosyasına bakın. Önemli noktalar:
+için [.env.example](.env.example) dosyasına bakın. `.env` içinde boş bırakılan değer (`KEY=`)
+"ayarlanmamış" sayılır ve varsayılan kullanılır. Önemli noktalar:
 
 - `APP_ENV=production` iken `ADMIN_API_KEY`, `GITHUB_WEBHOOK_SECRET`, `GITHUB_TOKEN`,
   `GITHUB_REPOSITORY` ve `LLM_MODEL` zorunludur; eksikse uygulama açılışta anlaşılır bir hatayla durur.
 - `LLM_PROVIDER=openai_compatible` için `LLM_API_BASE_URL` zorunludur.
 - `MAX_REPAIR_ATTEMPTS` varsayılan 3'tür (1–10).
 - `PATCH_FORMAT`: `search_replace` (varsayılan; LLM eski/yeni blok verir, diff'i sistem üretir) veya
-  `unified_diff` (LLM diff'i kendisi yazar). İkisi de aynı güvenlik doğrulamasından geçer.
+  `unified_diff` (LLM diff'i kendisi yazar). İkisi de aynı güvenlik doğrulamasından geçer (FAZ 4).
 - `ADMIN_API_KEY` boşsa yönetim API'si kapalı kalır (fail-closed).
+- Geçersiz `PROMPT_VERSION` uygulamanın açılışında hata verir.
+
+## Hata analizi ve LLM
+
+Başarısız bir run için arka plan pipeline'ı şu adımları izler:
+
+1. **Deterministik sınıflandırma** ([log_analyzer.py](app/services/log_analyzer.py)): loglar
+   temizlenir (ANSI, zaman damgaları, tekrarlar); Python traceback'leri, pytest çıktıları ve
+   pip/poetry çözümleme hataları ayrıştırılır. Kategoriler: `SYNTAX_ERROR`, `IMPORT_ERROR`,
+   `MODULE_NOT_FOUND`, `ATTRIBUTE_ERROR`, `NAME_ERROR`, `PYTEST_ASSERTION_FAILURE`,
+   `DEPENDENCY_CONFLICT`, `UNKNOWN`. Her bulgu dosya, satır, mesaj ve kanıt log satırlarını içerir.
+   Birden fazla hata varsa kök nedene en yakın olan seçilir (bağımlılık → sözdizimi → eksik modül →
+   import → isim/öznitelik → assertion); eşit öncelikte farklı kategoriler `UNKNOWN (ambiguous)`
+   olur. `UNKNOWN` varsayılan olarak LLM'e gönderilmez ve run `UNSUPPORTED` biter.
+2. **Repository context** ([context_builder.py](app/services/context_builder.py)): yalnızca hatayla
+   ilişkili dosyalar ve kod parçaları seçilir (hata satırını içeren fonksiyon, import bloğu,
+   bağımlılık dosyaları, başarısız testin import ettiği tanımlar). Dosya/parça/token bütçeleri
+   uygulanır; her parça için dosya yolu, satır aralığı ve seçilme gerekçesi kaydedilir.
+   Hassas dosyalar, symlink'ler, repo dışı yollar ve binary dosyalar okunmaz.
+3. **LLM analizi** ([analysis_agent.py](app/agents/analysis_agent.py)): sürümlü prompt şablonları
+   ([app/agents/prompts/](app/agents/prompts/)), güvenilmeyen veriler için sınır işaretleri,
+   Pydantic şema doğrulaması, bozuk JSON için sınırlı onarım denemesi, dosya yolu doğrulaması.
+
+Bu fazda yama uygulanmaz: başarılı analizden sonra run `FAILED (patch_stage_unavailable)` olarak
+biter ve deneme `INCOMPLETE` kaydedilir. **Analiz başarısı onarım başarısı değildir.**
+
+### Model değiştirme
+
+Sağlayıcı ve model yalnızca ortam değişkenleriyle seçilir; kod değişikliği gerekmez:
+
+```env
+# Yerel Ollama
+LLM_PROVIDER=ollama
+OLLAMA_BASE_URL=http://localhost:11434
+LLM_MODEL=qwen2.5-coder:7b
+
+# OpenAI uyumlu herhangi bir API (vLLM, LM Studio, llama.cpp server, barındırılan servisler)
+LLM_PROVIDER=openai_compatible
+LLM_API_BASE_URL=https://<host>/v1
+LLM_API_KEY=<anahtar>
+LLM_MODEL=<model-adı>
+```
+
+Ollama kurulumu: <https://ollama.com> → `ollama pull qwen2.5-coder:7b` (veya donanımınıza uygun
+başka bir model, ör. `qwen2.5-coder:3b`). Sistem belirli bir modelin kurulu olduğunu varsaymaz;
+model yoksa run `llm_model_not_found` koduyla ve `ollama pull <model>` ipucuyla `FAILED` olur.
+Tekrarlanabilir deneyler için `LLM_TEMPERATURE=0` ve `LLM_SEED=42` önerilir.
+
+### Analiz çıktısı
+
+```json
+{
+  "error_category": "NAME_ERROR",
+  "root_cause": "...", "explanation": "...", "proposed_fix": "...",
+  "affected_files": ["src/calc.py"], "evidence": ["NameError: name 'c' is not defined"],
+  "confidence": 0.9, "is_supported": true, "requires_human_review": false, "limitations": []
+}
+```
+
+`confidence` modelin **kendi bildirdiği** değerdir; kalibre edilmiş bir başarı olasılığı değildir.
+Bağlamda olmayan dosya yolları atılır ve insan incelemesi zorunlu kılınır; güvensiz veya hassas
+dosya yolu içeren çıktı tamamen reddedilir.
+
+### Ölçümler ve dışa aktarma
+
+Her analiz adımı (başarılı veya başarısız) `analysis_records` tablosuna yazılır: sağlayıcı/model,
+generation ayarları, prompt sürümü ve hash'i, girdi hash'i (aynı girdiyi farklı modellerle
+karşılaştırmak için), sınıflandırıcı/model/nihai kategori, şema doğrulama sonucu, JSON deneme
+sayısı, token sayıları (yalnızca sağlayıcı bildirirse; tahmin ayrı kolonda), LLM süresi, context
+oluşturma süresi, toplam analiz süresi, context boyutu ve hata kodları. Alan tanımları:
+[docs/architecture.md §11](docs/architecture.md).
+
+```bash
+python scripts/export_metrics.py --output results/analysis.csv
+python scripts/export_metrics.py --experiment-id qwen-7b --format jsonl --output qwen.jsonl
+```
+
+Her run için `ARTIFACTS_DIR/<run_id>/` altında `workflow_logs.json`, `analysis.json` ve modele
+gönderilen tam prompt ile ham yanıtları içeren `analysis_prompt.json` saklanır.
 
 ## GitHub webhook kurulumu
 
@@ -95,7 +178,7 @@ Webhook yanıtları:
 | `pong` | 200 | `ping` olayı |
 | hata | 400 / 401 / 413 / 415 / 503 | Eksik header veya geçersiz payload / imza yok ya da hatalı / gövde çok büyük / yanlış content type / secret tanımlı değil veya kuyruk dolu |
 
-Webhook yalnızca doğrulama ve kayıt yapar; GitHub API çağrıları ve log indirme arka plan
+Webhook yalnızca doğrulama ve kayıt yapar; GitHub API çağrıları, log indirme ve analiz arka plan
 worker'ında çalışır. Her run'ın durumu ve hata nedeni (`failure_reason`) veritabanında tutulur.
 
 ### GitHub token izinleri (fine-grained PAT, yalnızca hedef depo)
@@ -104,7 +187,7 @@ worker'ında çalışır. Her run'ın durumu ve hata nedeni (`failure_reason`) v
 |---|---|---|
 | Metadata | Read | Zorunlu |
 | Actions | Read | Workflow run, job ve log okuma |
-| Contents | Read and write | Kaynak dosya okuma; onarım dalı oluşturma (FAZ 4–6) |
+| Contents | Read and write | Kaynak dosya okuma (FAZ 3); onarım dalı oluşturma (FAZ 4–6) |
 | Pull requests | Read and write | PR açma (FAZ 6) |
 
 İstemci yalnızca `self-healing/*` adlı dallar oluşturabilir; merge, silme veya force-push
@@ -113,40 +196,51 @@ işlemi içermez. Hedef depoda `main` için branch protection (zorunlu inceleme)
 ## Testler ve kalite kontrolleri
 
 ```bash
-pytest                         # unit + integration (gerçek GitHub/LLM/Docker gerektirmez)
+pytest                         # unit + integration + mock E2E (gerçek GitHub/LLM/Docker gerektirmez)
 pytest --cov --cov-report=term-missing
 ruff check . && ruff format --check .
 mypy
 ```
 
 Pytest işaretleri: `live` (gerçek GitHub/LLM kimlik bilgisi gerekir) ve `docker` (Docker daemon
-gerekir) varsayılan olarak çalıştırılmaz; ör. `pytest -m docker`.
+gerekir) varsayılan olarak çalıştırılmaz; ör. `pytest -m docker`. Symlink testleri, symlink
+oluşturma yetkisi olmayan Windows ortamlarında atlanır (Linux CI'da çalışır).
 
 ## Proje yapısı (güncel)
 
 ```text
 app/
-├── main.py                     # uygulama fabrikası, lifespan (şema, kurtarma, worker)
+├── main.py                     # uygulama fabrikası, bağımlılık bağlantıları, lifespan
 ├── api/                        # HTTP katmanı: route'lar, şemalar, hata formatı, bağımlılıklar
-├── core/                       # config, logging (redaksiyonlu), security, exceptions
-├── domain/                     # enum'lar, durum makinesi, domain modelleri (saf, I/O yok)
+├── core/                       # config, logging, security, file_policy, http, exceptions
+├── domain/                     # enum'lar, durum makinesi, domain modelleri, portlar (saf, I/O yok)
+├── agents/                     # analiz ajanı, çıktı şeması, sürümlü prompt şablonları
+├── llm/                        # sağlayıcı arayüzü, Ollama, OpenAI-uyumlu, mock, fabrika
 ├── services/
 │   ├── run_service.py          # run/attempt yaşam döngüsü
 │   ├── webhook_service.py      # olay filtreleme, idempotency, run kaydı
-│   ├── repair_pipeline.py      # arka plan pipeline'ı (doğrulama, log alma)
-│   └── log_archive.py          # güvenli ZIP işleme → yapılandırılmış loglar
+│   ├── repair_pipeline.py      # arka plan pipeline'ı (doğrulama, log alma, analiz)
+│   ├── log_archive.py          # güvenli ZIP işleme → yapılandırılmış loglar
+│   ├── log_analyzer.py         # deterministik hata sınıflandırma
+│   ├── context_builder.py      # hatayla ilişkili kod parçalarının seçimi
+│   ├── analysis_service.py     # analiz aşaması (kayıt, artifact, durum geçişleri)
+│   ├── stage_support.py        # aşamalar için ortak durum geçişi / iptal yardımcıları
+│   └── metrics_export.py       # ölçüm kayıtlarını CSV/JSONL'e aktarma
 ├── infrastructure/
 │   ├── database/               # engine, ORM tabloları, repository'ler
 │   ├── github/                 # REST istemcisi, hata tipleri, fabrika
+│   ├── source/providers.py     # yerel / GitHub Contents kaynak okuyucuları
 │   └── storage/artifacts.py    # run başına artifact dosyaları
 └── workers/queue.py            # arka plan iş kuyruğu (JobQueue protokolü + in-process)
+scripts/export_metrics.py       # ölçüm kayıtlarını dışa aktarma
 tests/
 ├── unit/                       # saf modüller
-└── integration/                # SQLite, servisler, FastAPI
+├── integration/                # SQLite, servisler, sağlayıcılar (respx), FastAPI, mock E2E
+└── fixtures/logs/              # gerçekçi CI log örnekleri
 docs/architecture.md
 ```
 
-## Güvenlik (bu fazda uygulananlar)
+## Güvenlik
 
 - Secret'lar yalnızca environment'tan okunur, `SecretStr` ile tutulur, repr/loglarda görünmez.
 - Tüm log kayıtları (mesaj, argümanlar, `extra` alanları, exception metni) GitHub token'ları,
@@ -162,17 +256,31 @@ docs/architecture.md
   URL'leri kimlik bilgisi olmadan, yalnızca HTTPS üzerinden ve boyut sınırıyla indirilir.
 - Log arşivleri diske açılmaz; path traversal, mutlak yol, symlink, şifreli ve tekrarlı girdiler
   reddedilir; arşiv/girdi/toplam boyut ve sıkıştırma oranı (zip bomb) sınırlanır.
-- Saklanan yapılandırılmış loglar secret maskelemesinden geçer.
+- Saklanan yapılandırılmış loglar ve kod parçaları secret maskelemesinden geçer.
+- Repository okumaları ortak yol politikasından geçer ([file_policy.py](app/core/file_policy.py)):
+  traversal, mutlak yol, symlink/junction ile repo dışına çıkış reddedilir; `.env`, anahtar,
+  sertifika, credential ve `.git/` dosyaları hiçbir zaman okunmaz.
+- Log ve kaynak kod güvenilmeyen veri olarak ele alınır: prompt'ta içerikten türetilen ve tahmin
+  edilemeyen sınır işaretleri arasına konur, içerideki işaret benzeri diziler etkisizleştirilir,
+  sistem talimatı bu bloklardaki talimatların uygulanmamasını açıkça belirtir.
+- LLM çıktısı güvenilmeyen veridir: şema ve dosya yolu doğrulamasından geçer; hiçbir çıktı
+  çalıştırılmaz.
 
 ## Bilinen sınırlılıklar
 
 - Arka plan kuyruğu süreç içidir; süreç yeniden başlarsa yarım kalan run'lar `FAILED`
   (`interrupted`) olarak kapatılır ve retry ile yeniden başlatılabilir.
 - Şema `create_all` ile oluşturulur: yeni tablolar eklenir ama mevcut tablolardaki değişiklikler
-  uygulanmaz. FAZ 2 `runs` tablosundaki indeksi değiştirdi; FAZ 1'den kalan bir yerel
-  `data/app.db` varsa silinmelidir. Şema değişiklikleri için ileride Alembic eklenecektir.
+  uygulanmaz. Önceki fazlardan kalan bir yerel `data/app.db` varsa silinmelidir. Şema
+  değişiklikleri için ileride Alembic eklenecektir.
 - Kuyruk doluyken gelen olay `FAILED (queue_full)` olarak kaydedilir ve 503 döner; GitHub'ın
   aynı delivery'yi yeniden göndermesi `duplicate` sayılır. Yeniden deneme retry endpoint'iyle
   yapılacaktır (FAZ 6).
-- FAZ 2 sonunda pipeline log alma aşamasında durur ve run'ı açık bir nedenle
-  (`analysis_unavailable`) `FAILED` olarak kapatır; analiz aşaması FAZ 3'te eklenecektir.
+- FAZ 3 sonunda pipeline analizden sonra durur (`patch_stage_unavailable`); yama üretimi FAZ 4'te.
+- Kaynak dosyalar GitHub Contents API ile tek tek okunur (dosya başına bir istek, ≤ 1 MiB);
+  FAZ 4'te yerel klon kullanılacaktır.
+- Token tahmini `karakter/4` yaklaşımıdır (tokenizer kullanılmaz); gerçek token sayısı yalnızca
+  sağlayıcı bildirdiğinde kaydedilir.
+- Sınıflandırıcı kural tabanlıdır; desteklenen formatlar dışındaki loglarda `UNKNOWN` döner.
+- Prompt injection önlemleri riski azaltır ama ortadan kaldırmaz; bu nedenle çıktı doğrulaması
+  ve (FAZ 4'te) yama güvenlik politikası ayrı katmanlar olarak korunur.

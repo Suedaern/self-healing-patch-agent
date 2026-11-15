@@ -28,6 +28,8 @@ workspaces/
 experiments/results/
 *.db
 *.log
+# CI log samples used by the test suite
+!tests/fixtures/**/*.log
 
 # IDE / OS
 .vscode/

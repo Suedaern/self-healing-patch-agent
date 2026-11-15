@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+collected 2 items
+
+tests/test_calc.py F.                                                    [100%]
+
+=================================== FAILURES ===================================
+___________________________________ test_add ___________________________________
+
+    def test_add():
+>       assert add(1, 2) == 3
+
+tests/test_calc.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = 1, b = 2
+
+    def add(a, b):
+>       return a + c
+E       NameError: name 'c' is not defined
+
+src/calc.py:2: NameError
+=========================== short test summary info ============================
+FAILED tests/test_calc.py::test_add - NameError: name 'c' is not defined
+========================= 1 failed, 1 passed in 0.03s ==========================

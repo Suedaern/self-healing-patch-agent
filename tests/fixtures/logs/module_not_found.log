@@ -1,0 +1,14 @@
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_app.py ______________________
+ImportError while importing test module '/home/runner/work/demo/demo/tests/test_app.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/hostedtoolcache/Python/3.13.0/x64/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_app.py:1: in <module>
+    from app.utils import slugify
+src/app/utils.py:2: in <module>
+    import requessts
+E   ModuleNotFoundError: No module named 'requessts'
+=========================== short test summary info ============================
+ERROR tests/test_app.py

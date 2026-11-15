@@ -1,6 +1,6 @@
 # Mimari — CI/CD Self-Healing Patch Agent
 
-> Durum: FAZ 2 tamamlandı (2026-11-15). Uygulama notları §9 (FAZ 1) ve §10 (FAZ 2).
+> Durum: FAZ 3 tamamlandı (2026-11-15). Uygulama notları §9 (FAZ 1), §10 (FAZ 2), §11 (FAZ 3).
 
 ## 1. Kapsam
 
@@ -357,3 +357,174 @@ Pipeline istemciye doğrudan değil `CIGateway` protokolüne (`domain/interfaces
 
 Neden metinleri secret maskelemesinden geçer ve 1000 karakterle sınırlıdır; ayrıntılı yığın izleri
 yalnızca uygulama loglarında tutulur.
+
+## 11. Uygulama notları — FAZ 3 (hata analizi, context, LLM)
+
+### 11.1 Akış
+
+```mermaid
+flowchart LR
+    L[WorkflowLogs<br/>failed jobs] --> C[LogAnalyzer<br/>regex + kurallar]
+    C -->|UNKNOWN ve ANALYZE_UNKNOWN_ERRORS=false| U[UNSUPPORTED<br/>LLM çağrısı yok]
+    C -->|Classification| B[ContextBuilder]
+    S[SourceProvider<br/>GitHub Contents @ head_sha<br/>veya yerel checkout] --> B
+    B -->|RepositoryContext| A[AnalysisAgent]
+    P[Prompt şablonları<br/>analysis-v1] --> A
+    A -->|LLMRequest| M[LLMProvider<br/>Ollama / OpenAI-uyumlu / Mock]
+    M -->|LLMResponse| A
+    A -->|parse + şema + grounding| V{Geçerli?}
+    V -->|hayır, deneme kaldı| A
+    V -->|hayır| F[FAILED llm_invalid_output]
+    V -->|is_supported=false| U2[UNSUPPORTED model_declined]
+    V -->|evet| N[Patch aşaması<br/>FAZ 4 · yoksa FAILED patch_stage_unavailable]
+    A --> R[(analysis_records)]
+```
+
+Durum geçişleri: `FETCHING_CONTEXT` (loglar + kaynak context) → `ANALYZING` (deneme 1 başlar,
+LLM çağrısı) → `UNSUPPORTED` / `FAILED` / (FAZ 4) `PATCH_GENERATED`. İptal her geçişte ve LLM
+çağrısından sonra kontrol edilir; iptal edilmiş bir run hiçbir zaman yeniden ilerletilmez.
+
+### 11.2 Deterministik sınıflandırıcı (`services/log_analyzer.py`)
+
+- **Temizleme:** ANSI kodları, runner zaman damgaları, `##[group]`/`##[error]` işaretleri;
+  ardışık tekrar eden satırlar "repeated N times" olarak birleştirilir.
+- **Tanınan yapılar:** Python traceback'leri (`File "...", line N`), pytest'in `E` önekli
+  satırları, `path.py:N: ExcType` konum satırları, `FAILED/ERROR path::test - msg` özetleri,
+  pip/poetry çözümleme çıktıları.
+- **Kategori eşlemesi:** `SyntaxError/IndentationError/TabError` → `SYNTAX_ERROR`,
+  `ModuleNotFoundError` → `MODULE_NOT_FOUND`, `ImportError` → `IMPORT_ERROR`,
+  `AttributeError` → `ATTRIBUTE_ERROR`, `NameError/UnboundLocalError` → `NAME_ERROR`,
+  pytest bağlamında `AssertionError` → `PYTEST_ASSERTION_FAILURE`, resolver çıktıları →
+  `DEPENDENCY_CONFLICT`; diğer her şey `UNKNOWN`.
+- **Yol eşleme:** runner çalışma dizinleri (`/home/runner/work/<r>/<r>/`, `D:\a\<r>\<r>\`,
+  `/__w/...`, `/github/workspace/`) repo-göreli yola çevrilir; site-packages, stdlib,
+  `<frozen ...>` ve bilinmeyen mutlak yollar dış kaynak (`None`) sayılır.
+- **Önceliklendirme:** bağımlılık (0) → sözdizimi (1) → eksik modül (2) → import (3) →
+  isim/öznitelik (4) → assertion (5) → bilinmeyen (9). En düşük sıralı bulgu birincildir;
+  aynı sırada farklı kategoriler varsa sonuç `UNKNOWN` ve `ambiguous=true` olur. Tüm bulgular
+  korunur; tekrarlar `occurrences` ile sayılır.
+- **Çıktı:** her bulgu için kategori, istisna tipi, mesaj, dosya, satır, sembol (eksik modül /
+  isim / öznitelik), stack frame'ler, kanıt satırları (en fazla 20, maskelenmiş), job adı ve log
+  satır numarası; ayrıca prompt için sınırlı bir log özeti.
+
+### 11.3 Context builder (`services/context_builder.py`)
+
+| Aday | Ne zaman | Seçilen aralık |
+|---|---|---|
+| Birincil hata konumu | her zaman | hata satırını içeren en içteki fonksiyon/sınıf (≤ 80 satır), yoksa ±`CONTEXT_WINDOW_LINES` |
+| Modül import bloğu | Python dosyalarında | modül düzeyindeki import'lar (≤ 40 satır) |
+| Stack frame'ler | repo içindeki frame'ler, en derinden başlayarak | aynı kural |
+| Bağımlılık dosyaları | `MODULE_NOT_FOUND`, `IMPORT_ERROR`, `DEPENDENCY_CONFLICT` | dosyanın başı (≤ 200 satır) |
+| Test tarafından import edilen tanımlar | `PYTEST_ASSERTION_FAILURE` | yalnızca import edilen fonksiyon/sınıf tanımları |
+| İkincil bulgular | kalan bütçe ile | aynı kural |
+
+Bütçeler: `CONTEXT_MAX_FILE_BYTES` (dosya), `CONTEXT_MAX_SNIPPET_CHARS` (parça),
+`CONTEXT_MAX_FILES` ve `CONTEXT_MAX_TOKENS` (toplam; `ceil(karakter/4)` ile **tahmini**).
+Çakışan aralıklar birleştirilir. Okunamayan veya bütçe dışı kalan dosyalar gerekçesiyle
+`omitted` listesine yazılır (`not_found`, `forbidden`, `too_large`, `binary_or_not_utf8`,
+`max_files limit reached`, `token budget exhausted`).
+
+Kaynak erişimi `SourceProvider` portu üzerindendir:
+- `GitHubContentSource`: Contents API, `ref = head_sha` (hatanın oluştuğu commit). Dizin,
+  symlink ve submodule girdileri metin dosyası sayılmaz. Kimlik doğrulama veya rate limit
+  hataları "dosya yok" sayılmaz, run'ı `FAILED` yapar.
+- `LocalRepositorySource`: yoldaki her bileşende symlink reddi; çözülmüş yol repo kökü içinde
+  olmalı (Windows junction'larını da kapsar); boyut ve UTF-8 kontrolü.
+
+### 11.4 LLM sağlayıcı mimarisi (`llm/`)
+
+```text
+LLMProvider (Protocol): name, model, config, generate(LLMRequest) -> LLMResponse, close()
+├── OllamaProvider            POST /api/chat (stream=false, format=<JSON schema>|"json")
+├── OpenAICompatibleProvider  POST /chat/completions (response_format json_schema|json_object)
+└── MockLLMProvider           betikli yanıtlar / hatalar, istekleri kaydeder (testler)
+```
+
+- **Model değiştirme:** `build_llm_provider(settings)` sağlayıcıyı `LLM_PROVIDER`, modeli
+  `LLM_MODEL`, parametreleri `LLM_TEMPERATURE`, `LLM_MAX_OUTPUT_TOKENS`, `LLM_SEED`,
+  `LLM_TIMEOUT_SECONDS`, `LLM_RESPONSE_FORMAT` ve `LLM_NUM_CTX` değişkenlerinden alır. Uygulama
+  kodu yalnızca protokolü görür.
+- **Hatalar:** `llm_not_configured`, `llm_unauthorized`, `llm_model_not_found` (Ollama'da
+  `ollama pull` ipucu), `llm_timeout` (yeniden denenmez), `llm_connection_error`,
+  `llm_rate_limited`, `llm_server_error` (bu üçü `LLM_MAX_RETRIES` kadar yeniden denenir),
+  `llm_invalid_provider_response`, `llm_output_truncated`.
+- **Token sayıları:** yalnızca sağlayıcının bildirdiği değerler (`prompt_eval_count`/`eval_count`,
+  `usage.prompt_tokens`/`completion_tokens`). Eksikse `None` ve `token_source="unavailable"`.
+
+### 11.5 Prompt yönetimi ve injection önlemleri (`agents/`)
+
+- Şablonlar `app/agents/prompts/<sürüm>/{system,user,repair}.md` altındadır ve `string.Template`
+  ile yalnızca metin yerleştirilir. Üç dosyanın içerik hash'i (`prompt_sha256`) her kayda yazılır;
+  sürüm adı değiştirilmeden yapılan bir düzenleme de böylece tespit edilir.
+- System prompt şunları tanımlar: görev, desteklenen kategoriler, güven sınırları,
+  değiştirilemeyecek dosya ve işlemler, belirsizlikte davranış (`is_supported=false`, tahmin yok)
+  ve JSON şeması.
+- Güvenilmeyen veri (log özeti, kod parçaları) `BEGIN_UNTRUSTED_* id=…` / `END_UNTRUSTED_* id=…`
+  işaretleri arasına konur. `id`, verinin SHA-256 özetinden türetilir: aynı girdi aynı prompt'u
+  üretir (tekrarlanabilirlik), veri ise kendi sınır kimliğini önceden bilemez. Verideki üçlü açılı
+  ayraç dizileri sıfır genişlikli karakterle etkisizleştirilir.
+- `ALLOWED_FILES` listesi = context'teki dosyalar ∪ loglarda geçen repo içi dosyalar.
+
+### 11.6 Çıktı şeması ve doğrulama (`agents/output_models.py`)
+
+`AnalysisResult`: `error_category` (enum), `root_cause`, `explanation`, `affected_files` (≤ 10),
+`evidence` (≤ 20), `proposed_fix`, `confidence` ∈ [0, 1], `is_supported`,
+`requires_human_review`, `limitations`.
+
+| Durum | Davranış |
+|---|---|
+| Boş yanıt, JSON yok, bozuk JSON, nesne olmayan JSON | geçersiz → onarım isteği (`LLM_JSON_REPAIR_ATTEMPTS`), sonra `llm_invalid_output` |
+| Eksik alan, geçersiz enum, aralık dışı `confidence`, yanlış tip | aynı |
+| Markdown çiti veya JSON çevresinde metin | tolere edilir (ilk `{` … son `}`) |
+| Fazladan alanlar | yok sayılır |
+| `affected_files` içinde güvensiz/hassas yol | çıktı tamamen reddedilir |
+| Bağlamda olmayan (uydurma) dosya | atılır, `requires_human_review=true`, uyarı |
+| Geçerli dosya kalmadıysa veya kategori `UNKNOWN` ise | `is_supported=false` |
+| Sınıflandırıcıyla kategori uyuşmazlığı | `requires_human_review=true`; nihai kategori sınıflandırıcınınki |
+| `confidence` < `ANALYSIS_REVIEW_CONFIDENCE_THRESHOLD` | `requires_human_review=true` |
+
+`confidence` modelin öz değerlendirmesidir; kalibre edilmiş bir başarı olasılığı **değildir** ve
+raporlarda öyle sunulmamalıdır.
+
+### 11.7 Kayıtlar ve artifact'ler
+
+- `attempts`: analiz, deneme 1'in parçasıdır. Olası sonuçlar: `NOT_FIXABLE` (model reddetti),
+  `INVALID_RESPONSE`, `ERROR` (sağlayıcı), `INCOMPLETE` (iptal veya patch aşaması yok).
+  Başarılı analizde `proposal` alanı doğrulanmış analizi içerir ve deneme patch aşamasına
+  `PENDING` olarak devredilir.
+- `runs.error_type` = nihai kategori, `runs.error_analysis` = kök neden.
+- Artifact'ler: `analysis.json` (sınıflandırma, context, analiz) ve `analysis_prompt.json` (tam
+  prompt, girdi hash'i, ham model yanıtları).
+
+### 11.8 Ölçüm alanları (`analysis_records`)
+
+Her analiz adımı için **bir** kayıt yazılır; başarısız ve desteklenmeyen sonuçlar dahil.
+
+| Alan | Tanım |
+|---|---|
+| `run_id`, `attempt_id`, `experiment_id` | İlişkili run, deneme ve `EXPERIMENT_ID` etiketi |
+| `outcome` | `SUCCESS`, `UNSUPPORTED_BY_CLASSIFIER`, `UNSUPPORTED_BY_MODEL`, `INVALID_OUTPUT`, `PROVIDER_ERROR`, `CANCELLED` |
+| `error_code`, `error_detail` | Sağlayıcı veya geçersiz çıktı hata kodu ve açıklaması |
+| `provider`, `model`, `model_config_json` | Sağlayıcı, model adı ve generation ayarları (temperature, max token, seed, response format, timeout, num_ctx) |
+| `prompt_version`, `prompt_sha256` | Şablon sürümü ve şablon içerik hash'i |
+| `input_sha256` | Gönderilen system+user mesajının hash'i; aynı değer = aynı girdi (modeller arası karşılaştırma) |
+| `classifier_category`, `classifier_ambiguous`, `model_category`, `final_category`, `findings_count` | Sınıflandırma sonuçları |
+| `schema_valid` | Nihai çıktı şema ve grounding doğrulamasından geçti mi |
+| `json_attempts` | Toplam model çağrısı denemesi (1 = ilk yanıt geçerli) |
+| `is_supported`, `requires_human_review`, `confidence`, `warnings` | Doğrulanmış analizden |
+| `llm_calls`, `llm_latency_ms` | Çağrı sayısı ve toplam süre (sağlayıcı isteğinin duvar saati süresi) |
+| `input_tokens`, `output_tokens`, `token_source` | Sağlayıcı bildirdiyse gerçek toplamlar (`provider`); herhangi bir çağrıda eksikse boş (`unavailable`) |
+| `estimated_input_tokens` | `ceil(len(system+user)/4)`; **tahmindir**, gerçek değerle karıştırılmaz |
+| `classification_ms`, `context_build_ms`, `total_analysis_ms` | Sınıflandırma, context oluşturma ve toplam analiz süresi |
+| `context_files`, `context_snippets`, `context_chars`, `context_estimated_tokens`, `context_omitted` | Context boyutu |
+| `log_excerpt_chars` | Prompt'a giren log özetinin uzunluğu |
+| `result` | Doğrulanmış analizin tamamı (JSON) |
+
+Dışa aktarma: `scripts/export_metrics.py` (CSV: düz kolonlar, `cfg_*` kolonları ve isteğe bağlı
+`result_json`; JSONL: kaydın tamamı). Eksik değerler boş bırakılır.
+
+**Karşılaştırmalı deney önerisi:** aynı senaryo setini farklı `LLM_MODEL` değerleriyle ve sabit
+`LLM_TEMPERATURE=0`, `LLM_SEED` ve `PROMPT_VERSION` ile çalıştırın; her model için ayrı bir
+`EXPERIMENT_ID` kullanın ve kayıtları `input_sha256` üzerinden eşleştirin. Analiz başarısı
+(`schema_valid`, kategori doğruluğu) onarım başarısından ayrı raporlanmalıdır; onarım başarısı
+ancak FAZ 5'teki testlerden geçen yamalarla ölçülebilir.
