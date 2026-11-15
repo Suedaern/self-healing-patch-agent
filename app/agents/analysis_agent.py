@@ -14,20 +14,20 @@ import logging
 from dataclasses import dataclass, field
 
 from app.agents.output_models import (
-    OutputValidationError,
     ValidatedAnalysis,
     analysis_json_schema,
     ground_analysis,
     parse_model_output,
 )
 from app.agents.prompts import PromptTemplates
+from app.agents.structured import CallStats, call_structured
 from app.domain.analysis import Classification, RepositoryContext
-from app.llm.base import ChatMessage, LLMError, LLMProvider, LLMRequest, LLMResponse
+from app.llm.base import ChatMessage, LLMError, LLMProvider
 from app.services.context_builder import estimate_tokens
 
 logger = logging.getLogger(__name__)
 
-_MAX_ASSISTANT_ECHO = 4000
+__all__ = ["AgentOutcome", "AnalysisAgent", "CallStats", "RenderedPrompt", "neutralize_markers"]
 
 
 def neutralize_markers(text: str) -> str:
@@ -44,27 +44,6 @@ class RenderedPrompt:
     user: str
     input_sha256: str
     boundary: str
-
-
-@dataclass(slots=True)
-class CallStats:
-    calls: int = 0
-    latency_ms: int = 0
-    input_tokens: int | None = 0
-    output_tokens: int | None = 0
-    token_source: str = "provider"
-
-    def add(self, response: LLMResponse) -> None:
-        self.calls += 1
-        self.latency_ms += response.latency_ms
-        if response.token_source != "provider" or self.token_source != "provider":
-            # One call without provider counts makes the total unknown: never mix in guesses.
-            self.input_tokens = None
-            self.output_tokens = None
-            self.token_source = "unavailable"
-            return
-        self.input_tokens = (self.input_tokens or 0) + (response.input_tokens or 0)
-        self.output_tokens = (self.output_tokens or 0) + (response.output_tokens or 0)
 
 
 @dataclass(slots=True)
@@ -153,44 +132,31 @@ class AnalysisAgent:
             stats=CallStats(),
             estimated_input_tokens=estimate_tokens(len(prompt.system) + len(prompt.user)),
         )
-        messages = [
-            ChatMessage(role="system", content=prompt.system),
-            ChatMessage(role="user", content=prompt.user),
-        ]
         allowed = self.allowed_files(classification, context)
 
-        for attempt in range(self._repair_attempts + 1):
-            outcome.json_attempts = attempt + 1
-            try:
-                response = self._provider.generate(
-                    LLMRequest(messages=messages, json_schema=self._schema)
-                )
-            except LLMError as exc:
-                outcome.provider_error = exc
-                return outcome
-            outcome.stats.add(response)
-            outcome.raw_outputs.append(response.text)
-            try:
-                parsed = parse_model_output(response.text)
-                outcome.analysis = ground_analysis(
-                    parsed,
-                    allowed_files=allowed,
-                    classifier_category=classification.category,
-                    review_threshold=self._review_threshold,
-                )
-                outcome.invalid_reason = None
-                return outcome
-            except OutputValidationError as exc:
-                outcome.invalid_reason = exc.reason
-                logger.warning(
-                    "llm output rejected",
-                    extra={"reason": exc.reason, "attempt": attempt + 1},
-                )
-                messages = [
-                    *messages,
-                    ChatMessage(role="assistant", content=response.text[:_MAX_ASSISTANT_ECHO]),
-                    ChatMessage(
-                        role="user", content=self._prompts.repair.substitute(error=exc.reason)
-                    ),
-                ]
+        def parse(text: str) -> ValidatedAnalysis:
+            return ground_analysis(
+                parse_model_output(text),
+                allowed_files=allowed,
+                classifier_category=classification.category,
+                review_threshold=self._review_threshold,
+            )
+
+        result = call_structured(
+            self._provider,
+            [
+                ChatMessage(role="system", content=prompt.system),
+                ChatMessage(role="user", content=prompt.user),
+            ],
+            schema=self._schema,
+            parse=parse,
+            repair_template=self._prompts.repair,
+            repair_attempts=self._repair_attempts,
+        )
+        outcome.stats = result.stats
+        outcome.analysis = result.value
+        outcome.invalid_reason = result.invalid_reason
+        outcome.provider_error = result.provider_error
+        outcome.json_attempts = result.json_attempts
+        outcome.raw_outputs = result.raw_outputs
         return outcome

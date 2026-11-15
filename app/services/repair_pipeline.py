@@ -25,6 +25,7 @@ from app.domain.ci import WorkflowLogs, WorkflowRunInfo
 from app.domain.enums import RunStatus
 from app.domain.interfaces import CIGateway
 from app.domain.models import Run
+from app.infrastructure.git.runner import GitError
 from app.infrastructure.github.errors import GitHubError
 from app.infrastructure.storage.artifacts import ArtifactStore
 from app.llm.base import LLMError
@@ -86,7 +87,7 @@ class RepairPipeline:
             logger.info("run stopped: no longer active", extra={"run_id": run_id})
         except PipelineStageError as exc:
             self._finish(run_id, RunStatus.FAILED, f"{exc.code}: {exc.message}")
-        except LLMError as exc:
+        except (LLMError, GitError) as exc:
             self._finish(run_id, RunStatus.FAILED, f"{exc.code}: {exc.message}")
         except GitHubError as exc:
             self._finish(run_id, RunStatus.FAILED, f"{exc.code}: {exc.message}")

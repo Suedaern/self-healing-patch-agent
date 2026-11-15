@@ -19,6 +19,7 @@ from app.domain.models import (
     AttemptUpdate,
     NewAttempt,
     NewRun,
+    PatchRecord,
     Run,
     RunUpdate,
     StatusTransition,
@@ -27,6 +28,7 @@ from app.domain.models import (
 from app.infrastructure.database.orm import (
     AnalysisRecordRow,
     AttemptRecord,
+    PatchRecordRow,
     RunRecord,
     StatusTransitionRecord,
     WebhookDeliveryRecord,
@@ -126,6 +128,18 @@ class RunRepository:
         result = self._session.execute(
             update(RunRecord)
             .where(RunRecord.id == run_id, RunRecord.status == expected)
+            .values(**values)
+            .execution_options(synchronize_session=False)
+        )
+        self._session.expire_all()
+        return bool(getattr(result, "rowcount", 0) == 1)
+
+    def update_details(self, run_id: str, changes: RunUpdate, *, now: datetime) -> bool:
+        """Update descriptive fields only (never status / lifecycle fields)."""
+        values: dict[str, object] = {**changes.model_dump(exclude_unset=True), "updated_at": now}
+        result = self._session.execute(
+            update(RunRecord)
+            .where(RunRecord.id == run_id)
             .values(**values)
             .execution_options(synchronize_session=False)
         )
@@ -302,3 +316,24 @@ class AnalysisRecordRepository:
         if experiment_id is not None:
             stmt = stmt.where(AnalysisRecordRow.experiment_id == experiment_id)
         return [AnalysisRecord.model_validate(r) for r in self._session.scalars(stmt)]
+
+
+class PatchRecordRepository:
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def add(self, record: PatchRecord) -> PatchRecord:
+        row = PatchRecordRow(**record.model_dump())
+        self._session.add(row)
+        self._session.flush()
+        return PatchRecord.model_validate(row)
+
+    def list_records(
+        self, *, run_id: str | None = None, experiment_id: str | None = None
+    ) -> list[PatchRecord]:
+        stmt = select(PatchRecordRow).order_by(PatchRecordRow.created_at, PatchRecordRow.id)
+        if run_id is not None:
+            stmt = stmt.where(PatchRecordRow.run_id == run_id)
+        if experiment_id is not None:
+            stmt = stmt.where(PatchRecordRow.experiment_id == experiment_id)
+        return [PatchRecord.model_validate(r) for r in self._session.scalars(stmt)]

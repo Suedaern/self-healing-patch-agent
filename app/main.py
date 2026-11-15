@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager, contextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from starlette.concurrency import run_in_threadpool
@@ -19,14 +20,19 @@ from app.core.security import register_secrets
 from app.domain.models import Run
 from app.domain.source import SourceProvider
 from app.infrastructure.database.engine import Database
+from app.infrastructure.database.migrator import upgrade_database
+from app.infrastructure.git.runner import GitRunner
+from app.infrastructure.git.workspace import GitWorkspace, WorkspaceManager, github_clone_source
 from app.infrastructure.github.factory import build_github_client
-from app.infrastructure.source.providers import GitHubContentSource
+from app.infrastructure.source.providers import GitHubContentSource, LocalRepositorySource
 from app.infrastructure.storage.artifacts import ArtifactStore
 from app.llm.factory import LLMProviderFactory, build_llm_provider
 from app.services.analysis_service import AnalysisSettings, AnalysisStage, SourceFactory
 from app.services.context_builder import ContextBudget, ContextBuilder
 from app.services.log_analyzer import LogAnalyzer
 from app.services.log_archive import ArchiveLimits
+from app.services.patch_service import PatchSettings, PatchStage
+from app.services.patching.validator import PatchPolicy
 from app.services.repair_pipeline import CIGatewayFactory, RepairPipeline, make_job_handler
 from app.services.run_service import RunService
 from app.services.webhook_service import WebhookService
@@ -45,8 +51,37 @@ def archive_limits_from(settings: Settings) -> ArchiveLimits:
     )
 
 
+def build_workspace_manager(settings: Settings) -> WorkspaceManager:
+    root = Path(settings.workspaces_dir)
+    token = settings.github_token.get_secret_value() if settings.github_token else None
+    return WorkspaceManager(
+        root=root,
+        runner_factory=lambda: GitRunner(
+            sandbox_dir=root / ".sandbox", timeout_seconds=settings.git_timeout_seconds
+        ),
+        source_for=lambda repository: github_clone_source(
+            repository, token, clone_url=settings.git_clone_url
+        ),
+    )
+
+
+def prepare_workspace(manager: WorkspaceManager, run: Run) -> GitWorkspace:
+    return manager.prepare(run.id, run.head_sha or "", run.repository)
+
+
+def workspace_source_factory(manager: WorkspaceManager, settings: Settings) -> SourceFactory:
+    """Analysis reads sources from the run's isolated clone at the failing commit."""
+
+    @contextmanager
+    def factory(run: Run) -> Iterator[SourceProvider]:
+        workspace = prepare_workspace(manager, run)
+        yield LocalRepositorySource(workspace.path, max_file_bytes=settings.context_max_file_bytes)
+
+    return factory
+
+
 def github_source_factory(settings: Settings) -> SourceFactory:
-    """Repository sources read through the Contents API at the run's exact commit."""
+    """Alternative: sources read through the Contents API at the run's exact commit."""
 
     @contextmanager
     def factory(run: Run) -> Iterator[SourceProvider]:
@@ -61,20 +96,54 @@ def github_source_factory(settings: Settings) -> SourceFactory:
     return factory
 
 
+def build_patch_stage(
+    settings: Settings,
+    *,
+    run_service: RunService,
+    database: Database,
+    artifacts: ArtifactStore,
+    manager: WorkspaceManager,
+    llm_provider_factory: LLMProviderFactory | None = None,
+) -> PatchStage:
+    return PatchStage(
+        run_service=run_service,
+        database=database,
+        artifacts=artifacts,
+        workspace_provider=lambda run: prepare_workspace(manager, run),
+        provider_factory=llm_provider_factory or (lambda: build_llm_provider(settings)),
+        settings=PatchSettings(
+            patch_format=settings.patch_format,
+            prompt_version=settings.patch_prompt_version,
+            json_repair_attempts=settings.llm_json_repair_attempts,
+            max_context_chars=settings.patch_context_max_chars,
+            policy=PatchPolicy(
+                max_files=settings.patch_max_files,
+                max_changed_lines=settings.patch_max_changed_lines,
+                max_patch_bytes=settings.patch_max_bytes,
+                allow_test_modification=settings.allow_test_modification,
+            ),
+            author_name=settings.git_author_name,
+            author_email=settings.git_author_email,
+            experiment_id=settings.experiment_id,
+        ),
+    )
+
+
 def build_analysis_stage(
     settings: Settings,
     *,
     run_service: RunService,
     database: Database,
     artifacts: ArtifactStore,
+    source_factory: SourceFactory,
     llm_provider_factory: LLMProviderFactory | None = None,
-    source_factory: SourceFactory | None = None,
+    patch_stage: PatchStage | None = None,
 ) -> AnalysisStage:
     return AnalysisStage(
         run_service=run_service,
         database=database,
         artifacts=artifacts,
-        source_factory=source_factory or github_source_factory(settings),
+        source_factory=source_factory,
         provider_factory=llm_provider_factory or (lambda: build_llm_provider(settings)),
         analyzer=LogAnalyzer(excerpt_max_chars=settings.log_excerpt_max_chars),
         context_builder=ContextBuilder(
@@ -95,6 +164,7 @@ def build_analysis_stage(
             patch_format=settings.patch_format,
             experiment_id=settings.experiment_id,
         ),
+        patch_stage=patch_stage,
     )
 
 
@@ -105,8 +175,10 @@ def create_app(
     ci_gateway_factory: CIGatewayFactory | None = None,
     llm_provider_factory: LLMProviderFactory | None = None,
     source_factory: SourceFactory | None = None,
+    workspace_manager: WorkspaceManager | None = None,
 ) -> FastAPI:
-    """Build the application. Tests inject settings, queue, CI gateway, LLM and sources."""
+    """Build the application. Tests inject settings, queue, CI gateway, LLM, sources and
+    the workspace manager."""
     settings = settings or get_settings()
     configure_logging(settings.log_level, settings.log_format.value)
     register_secrets(settings.secret_values())
@@ -115,13 +187,23 @@ def create_app(
     run_service = RunService(database)
     resolved_settings = settings
     artifacts = ArtifactStore(settings.artifacts_dir)
+    manager = workspace_manager or build_workspace_manager(settings)
+    patch_stage = build_patch_stage(
+        settings,
+        run_service=run_service,
+        database=database,
+        artifacts=artifacts,
+        manager=manager,
+        llm_provider_factory=llm_provider_factory,
+    )
     analysis_stage = build_analysis_stage(
         settings,
         run_service=run_service,
         database=database,
         artifacts=artifacts,
+        source_factory=source_factory or workspace_source_factory(manager, settings),
         llm_provider_factory=llm_provider_factory,
-        source_factory=source_factory,
+        patch_stage=patch_stage,
     )
     pipeline = RepairPipeline(
         run_service=run_service,
@@ -141,7 +223,8 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-        await run_in_threadpool(database.create_schema)
+        # Alembic migrations (never drops data; legacy create_all databases are stamped).
+        await run_in_threadpool(upgrade_database, database.engine)
         recovered = await run_in_threadpool(run_service.recover_interrupted_runs)
         await queue.start()
         logger.info(
@@ -172,6 +255,7 @@ def create_app(
     app.state.job_queue = queue
     app.state.pipeline = pipeline
     app.state.webhook_service = webhook_service
+    app.state.workspace_manager = manager
 
     install_request_id_middleware(app)
     install_error_handlers(app)

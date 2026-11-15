@@ -148,7 +148,7 @@ def test_attempt_lifecycle(database: Database, make_new_run: Callable[..., NewRu
         RunRepository(s).add(make_new_run(), run_id="r1", now=NOW)
         attempts = AttemptRepository(s)
         a1 = attempts.add(
-            NewAttempt(run_id="r1", number=1, patch_format=PatchFormat.SEARCH_REPLACE),
+            NewAttempt(run_id="r1", number=1, patch_format=PatchFormat.BLOCK_REPLACEMENT),
             attempt_id="a1",
             now=NOW,
         )
@@ -186,7 +186,7 @@ def test_attempt_number_unique_per_run(
     with database.session() as s:
         RunRepository(s).add(make_new_run(), run_id="r1", now=NOW)
         AttemptRepository(s).add(
-            NewAttempt(run_id="r1", number=1, patch_format=PatchFormat.SEARCH_REPLACE),
+            NewAttempt(run_id="r1", number=1, patch_format=PatchFormat.BLOCK_REPLACEMENT),
             attempt_id="a1",
             now=NOW,
         )
@@ -201,7 +201,7 @@ def test_attempt_number_unique_per_run(
 def test_attempt_requires_existing_run(database: Database) -> None:
     with pytest.raises(IntegrityError), database.session() as s:
         AttemptRepository(s).add(
-            NewAttempt(run_id="ghost", number=1, patch_format=PatchFormat.SEARCH_REPLACE),
+            NewAttempt(run_id="ghost", number=1, patch_format=PatchFormat.BLOCK_REPLACEMENT),
             attempt_id="a1",
             now=NOW,
         )

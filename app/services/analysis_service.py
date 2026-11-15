@@ -54,7 +54,21 @@ PROMPT_ARTIFACT = "analysis_prompt.json"
 
 SourceFactory = Callable[[Run], AbstractContextManager[SourceProvider]]
 ProviderFactory = Callable[[], LLMProvider]
-PatchStage = Callable[[Run, Attempt, ValidatedAnalysis], None]
+
+
+@dataclass(frozen=True, slots=True)
+class AnalysisHandoff:
+    """Everything the patch stage needs from a successful analysis."""
+
+    run: Run
+    attempt: Attempt
+    analysis: ValidatedAnalysis
+    analysis_record_id: str
+    classification: Classification
+    context: RepositoryContext
+
+
+PatchStage = Callable[[AnalysisHandoff], None]
 
 
 @dataclass(frozen=True, slots=True)
@@ -64,7 +78,7 @@ class AnalysisSettings:
     allow_test_modification: bool = False
     json_repair_attempts: int = 1
     review_threshold: float = 0.5
-    patch_format: PatchFormat = PatchFormat.SEARCH_REPLACE
+    patch_format: PatchFormat = PatchFormat.BLOCK_REPLACEMENT
     experiment_id: str | None = None
 
 
@@ -162,15 +176,25 @@ class AnalysisStage:
             )
             return
 
-        self._save(run, base, AnalysisOutcome.SUCCESS, classification, context, outcome)
-        self._runs.update_attempt(
+        record_id = self._save(run, base, AnalysisOutcome.SUCCESS, classification, context, outcome)
+        attempt = self._runs.update_attempt(
             attempt.id,
             AttemptUpdate(
                 proposal=analysis.model_dump(mode="json"), llm_latency_ms=base.get("llm_latency_ms")
             ),
         )
         if self._patch_stage is not None:
-            self._patch_stage(run, attempt, analysis)
+            annotated = self._runs.annotate(run.id, changes)  # diagnosis is known now
+            self._patch_stage(
+                AnalysisHandoff(
+                    run=annotated,
+                    attempt=attempt,
+                    analysis=analysis,
+                    analysis_record_id=record_id,
+                    classification=classification,
+                    context=context,
+                )
+            )
             return
         self._finish_attempt(
             attempt, AttemptOutcome.INCOMPLETE, "patch stage not implemented yet", analysis
@@ -319,7 +343,7 @@ class AnalysisStage:
         classification: Classification,
         context: RepositoryContext | None,
         agent_outcome: AgentOutcome | None = None,
-    ) -> None:
+    ) -> str:
         record = AnalysisRecord(
             id=uuid.uuid4().hex, created_at=self._now(), outcome=outcome, **base
         )
@@ -350,6 +374,7 @@ class AnalysisStage:
                 "llm_latency_ms": base.get("llm_latency_ms"),
             },
         )
+        return record.id
 
     def _finish_attempt(
         self,

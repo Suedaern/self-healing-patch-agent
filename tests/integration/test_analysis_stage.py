@@ -11,7 +11,7 @@ import pytest
 
 from app.domain.ci import JobLog, WorkflowLogs
 from app.domain.enums import AnalysisOutcome, AttemptOutcome, ErrorType, RunStatus
-from app.domain.models import AnalysisRecord, Attempt, NewRun, Run
+from app.domain.models import AnalysisRecord, NewRun, Run
 from app.infrastructure.database.engine import Database
 from app.infrastructure.database.repositories import AnalysisRecordRepository
 from app.infrastructure.source.providers import LocalRepositorySource
@@ -27,6 +27,7 @@ from app.llm.mock_provider import MockLLMProvider
 from app.services.analysis_service import (
     ANALYSIS_ARTIFACT,
     PROMPT_ARTIFACT,
+    AnalysisHandoff,
     AnalysisSettings,
     AnalysisStage,
 )
@@ -197,25 +198,26 @@ def test_patch_stage_receives_validated_analysis(
     repo_source: LocalRepositorySource,
     active_run: Run,
 ) -> None:
-    received: list[tuple[Run, Attempt, object]] = []
-
-    def patch_stage(run: Run, attempt: Attempt, analysis: object) -> None:
-        received.append((run, attempt, analysis))
-
+    received: list[AnalysisHandoff] = []
     stage = _stage(
         run_service,
         database,
         artifacts,
         repo_source,
         MockLLMProvider([analysis_json()]),
-        patch_stage=patch_stage,
+        patch_stage=received.append,
     )
     stage(active_run, _logs())
-    [(run, attempt, analysis)] = received
-    assert run.id == active_run.id
-    assert attempt.outcome is AttemptOutcome.PENDING  # left for the patch stage to finish
-    assert analysis.result.affected_files == ["src/calc.py"]  # type: ignore[attr-defined]
-    assert run_service.get_run(run.id).status is S.ANALYZING
+    [handoff] = received
+    assert handoff.run.id == active_run.id
+    assert handoff.run.status is S.ANALYZING
+    assert handoff.attempt.outcome is AttemptOutcome.PENDING  # left for the patch stage
+    assert handoff.attempt.proposal is not None
+    assert handoff.analysis.result.affected_files == ["src/calc.py"]
+    assert handoff.classification.category is ErrorType.NAME_ERROR
+    assert "src/calc.py" in handoff.context.files
+    [record] = _records(database)
+    assert handoff.analysis_record_id == record.id
 
 
 # ------------------------------------------------------------------ unsupported

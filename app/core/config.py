@@ -109,8 +109,24 @@ class Settings(BaseSettings):
 
     # --- repair loop ---------------------------------------------------------------------
     max_repair_attempts: int = Field(default=3, ge=1, le=10)
-    patch_format: PatchFormat = PatchFormat.SEARCH_REPLACE
+    patch_format: PatchFormat = PatchFormat.BLOCK_REPLACEMENT
     allow_test_modification: bool = False
+    patch_prompt_version: str = Field(default="patch-v1", pattern=r"^[a-z0-9][a-z0-9._-]{0,63}$")
+    patch_max_files: int = Field(default=3, ge=1, le=20)
+    patch_max_changed_lines: int = Field(default=200, ge=1, le=5_000)
+    patch_max_bytes: int = Field(default=50_000, ge=500, le=1_000_000)
+    patch_context_max_chars: int = Field(default=30_000, ge=1_000, le=500_000)
+
+    # --- git workspace -------------------------------------------------------------------
+    workspaces_dir: str = "./data/workspaces"
+    git_timeout_seconds: PositiveSeconds = 120
+    git_clone_url: str = Field(
+        default="",
+        description="Clone source; defaults to https://github.com/<GITHUB_REPOSITORY>.git. "
+        "A local path is allowed for offline experiments.",
+    )
+    git_author_name: str = "self-healing-agent"
+    git_author_email: str = "self-healing-agent@localhost"
 
     # --- test runner ---------------------------------------------------------------------
     test_timeout_seconds: PositiveSeconds = 300
@@ -119,6 +135,12 @@ class Settings(BaseSettings):
     docker_cpu_limit: float = Field(default=1.0, gt=0, le=16)
 
     # ----------------------------------------------------------------- validators
+    @field_validator("patch_format", mode="before")
+    @classmethod
+    def _legacy_patch_format(cls, value: object) -> object:
+        # Phase 1-3 name of block_replacement; accepted so existing .env files keep working.
+        return "block_replacement" if value == "search_replace" else value
+
     @field_validator("log_level")
     @classmethod
     def _validate_log_level(cls, value: str) -> str:

@@ -54,13 +54,18 @@ def database_url(tmp_path: Path) -> str:
 
 
 @pytest.fixture
-def settings(database_url: str) -> Settings:
+def settings(database_url: str, tmp_path: Path) -> Settings:
     return Settings(
         _env_file=None,
         app_env=AppEnv.TEST,
         database_url=database_url,
         admin_api_key=SecretStr("test-admin-key-123"),
         log_level="DEBUG",
+        artifacts_dir=str(tmp_path / "artifacts"),
+        workspaces_dir=str(tmp_path / "workspaces"),
+        # Safety net: a test that reaches the clone step without configuring a local source
+        # fails immediately instead of contacting github.com.
+        git_clone_url=str(tmp_path / "no-clone-source-configured"),
     )
 
 

@@ -1,0 +1,600 @@
+"""Patch stage: ValidatedAnalysis -> patch generation -> schema -> security policy ->
+isolated workspace -> atomic application -> post-apply validation -> artifact.
+
+Status flow (state machine unchanged): ``ANALYZING`` -> ``PATCH_GENERATED`` (schema-valid
+proposal) -> ``PATCH_APPLIED`` (validated, applied and committed on ``self-healing/<run>``).
+Rejections end the run ``FAILED (patch_rejected: <code>)``; a declining model ends it
+``UNSUPPORTED``. An applied patch is handed to the test stage (phase 5); without one the
+attempt is ``READY_FOR_TESTING`` and the run ends ``FAILED (test_stage_unavailable)``:
+an applied patch is never counted as a successful repair.
+
+Atomicity: every change is computed in memory against the verified base and validated first;
+``git apply`` is all-or-nothing; base file hashes are re-checked right before applying; any
+failure after the working tree was touched rolls the workspace back (``reset --hard`` +
+``clean``) and the commit happens only after the real ``git diff`` passed validation.
+"""
+
+from __future__ import annotations
+
+import logging
+import time
+import uuid
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from typing import Any
+
+from app.agents.patch_agent import PatchAgentOutcome, PatchGenerationAgent, PatchInput
+from app.agents.prompts import load_prompts
+from app.core.security import redact_secrets
+from app.domain.enums import AttemptOutcome, PatchFormat, PatchOutcome, RunStatus
+from app.domain.models import Attempt, AttemptUpdate, PatchRecord, Run, RunUpdate
+from app.infrastructure.database.engine import Database
+from app.infrastructure.database.repositories import PatchRecordRepository
+from app.infrastructure.git.runner import GitError
+from app.infrastructure.git.workspace import GitWorkspace, sha256_bytes
+from app.infrastructure.storage.artifacts import ArtifactStore
+from app.llm.base import LLMError, LLMProvider
+from app.services.analysis_service import AnalysisHandoff
+from app.services.patching.builder import build_edits
+from app.services.patching.canonical import diff_stats, render_unified_diff
+from app.services.patching.models import (
+    FileEdit,
+    PatchOutput,
+    PatchProposal,
+    PatchRejected,
+    PatchRejectionCode,
+    PatchStats,
+)
+from app.services.patching.validator import PatchPolicy, PatchValidator
+from app.services.run_service import RunService
+from app.services.stage_support import (
+    PipelineStageError,
+    RunNoLongerActive,
+    advance,
+    ensure_active,
+    finish,
+)
+
+logger = logging.getLogger(__name__)
+
+PATCH_ARTIFACT = "patch.json"
+PATCH_DIFF_ARTIFACT = "patch.diff"
+PATCH_PROMPT_ARTIFACT = "patch_prompt.json"
+
+WorkspaceProvider = Callable[[Run], GitWorkspace]
+ProviderFactory = Callable[[], LLMProvider]
+
+
+@dataclass(frozen=True, slots=True)
+class PatchSettings:
+    patch_format: PatchFormat = PatchFormat.BLOCK_REPLACEMENT
+    prompt_version: str = "patch-v1"
+    json_repair_attempts: int = 1
+    max_context_chars: int = 30_000
+    policy: PatchPolicy = field(default_factory=PatchPolicy)
+    author_name: str = "self-healing-agent"
+    author_email: str = "self-healing-agent@localhost"
+    experiment_id: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class PatchHandoff:
+    """Result handed to the test stage (phase 5)."""
+
+    run: Run
+    attempt: Attempt
+    proposal: PatchProposal
+    workspace: GitWorkspace
+    commit_sha: str
+    patch_record_id: str
+
+
+TestStage = Callable[[PatchHandoff], None]
+
+
+def _ms(start: float, end: float) -> int:
+    return max(0, round((end - start) * 1000))
+
+
+class PatchStage:
+    def __init__(
+        self,
+        *,
+        run_service: RunService,
+        database: Database,
+        artifacts: ArtifactStore,
+        workspace_provider: WorkspaceProvider,
+        provider_factory: ProviderFactory,
+        settings: PatchSettings | None = None,
+        test_stage: TestStage | None = None,
+        clock: Callable[[], float] = time.perf_counter,
+        now: Callable[[], datetime] = lambda: datetime.now(UTC),
+    ) -> None:
+        self._runs = run_service
+        self._db = database
+        self._artifacts = artifacts
+        self._workspace_provider = workspace_provider
+        self._provider_factory = provider_factory
+        self._settings = settings or PatchSettings()
+        self._validator = PatchValidator(self._settings.policy)
+        self._test_stage = test_stage
+        self._clock = clock
+        self._now = now
+        self._prompts = load_prompts(self._settings.prompt_version)
+
+    # ------------------------------------------------------------------ entry point
+    def __call__(self, handoff: AnalysisHandoff) -> None:
+        run, attempt = handoff.run, handoff.attempt
+        started = self._clock()
+        rec: dict[str, Any] = {
+            "run_id": run.id,
+            "attempt_id": attempt.id,
+            "analysis_record_id": handoff.analysis_record_id,
+            "experiment_id": self._settings.experiment_id,
+            "patch_format": self._settings.patch_format,
+            "prompt_version": self._prompts.version,
+            "prompt_sha256": self._prompts.sha256,
+            "base_commit_sha": run.head_sha,
+        }
+        ensure_active(self._runs, run.id)
+
+        # 1. isolated workspace at the verified commit
+        try:
+            workspace = self._workspace_provider(run)
+            workspace.ensure_clean()
+        except GitError as exc:
+            rec["total_ms"] = _ms(started, self._clock())
+            self._record(rec, PatchOutcome.WORKSPACE_ERROR, code=exc.code, detail=exc.message)
+            self._finish_attempt(attempt, AttemptOutcome.ERROR, f"{exc.code}: {exc.message}")
+            raise PipelineStageError(exc.code, exc.message) from exc
+        rec.update(
+            {
+                "workspace_ms": workspace.prepare_ms,
+                "branch_name": workspace.branch,
+                "base_commit_sha": workspace.base_sha,
+            }
+        )
+
+        # 2. editable files = policy-allowed context files with verified base content
+        bases, focus = self._verified_bases(handoff, workspace)
+        if not bases:
+            self._reject(
+                rec,
+                attempt,
+                run,
+                PatchRejected(
+                    PatchRejectionCode.NO_EDITABLE_FILES,
+                    "no context file is both allowed by the patch policy and readable",
+                ),
+                started,
+            )
+            return
+
+        # 3. generation
+        ensure_active(self._runs, run.id)
+        generation_started = self._clock()
+        outcome = self._generate(rec, attempt, handoff, bases, focus, workspace, started)
+        rec["generation_ms"] = _ms(generation_started, self._clock())
+        output = outcome.output
+        assert output is not None  # noqa: S101 - _generate raises otherwise
+        if self._runs.is_cancelled(run.id):
+            self._cancelled(rec, attempt, started)
+        if output.declined:
+            rec.update({"declined": True, "total_ms": _ms(started, self._clock())})
+            self._record(
+                rec, PatchOutcome.REJECTED, code="model_declined", detail=output.decline_reason
+            )
+            self._finish_attempt(attempt, AttemptOutcome.NOT_FIXABLE, "model declined to patch")
+            finish(
+                self._runs,
+                run.id,
+                RunStatus.UNSUPPORTED,
+                "model_declined_patch: " + (output.decline_reason or "no reason given")[:300],
+            )
+            return
+        advance(self._runs, run.id, RunStatus.PATCH_GENERATED)
+
+        # 4. schema-level + security validation, in memory
+        validation_started = self._clock()
+        try:
+            proposal, stats, edits = self._validate(
+                output, outcome.shown_files, bases, handoff, workspace
+            )
+        except PatchRejected as exc:
+            rec["validation_ms"] = _ms(validation_started, self._clock())
+            rec["security_valid"] = False
+            self._reject(rec, attempt, run, exc, started)
+            return
+        rec.update(
+            {
+                "validation_ms": _ms(validation_started, self._clock()),
+                "security_valid": True,
+                "files_changed": stats.files_changed,
+                "lines_added": stats.lines_added,
+                "lines_removed": stats.lines_removed,
+                "patch_bytes": stats.patch_bytes,
+                "patch_sha256": stats.patch_sha256,
+                "proposal": proposal.model_dump(mode="json"),
+            }
+        )
+        self._runs.update_attempt(
+            attempt.id,
+            AttemptUpdate(
+                patch=proposal.canonical_diff,
+                patch_sha256=stats.patch_sha256,
+                changed_files=proposal.target_files,
+            ),
+        )
+        self._artifacts.write_json(run.id, PATCH_ARTIFACT, proposal.model_dump(mode="json"))
+        self._write_diff(run.id, proposal.canonical_diff)
+
+        # 5. atomic application + post-apply validation + local commit
+        ensure_active(self._runs, run.id)
+        apply_started = self._clock()
+        try:
+            commit_sha = self._apply(workspace, proposal, edits, stats, run)
+        except PatchRejected as exc:
+            rec["apply_ms"] = _ms(apply_started, self._clock())
+            if exc.code is PatchRejectionCode.BASE_CHANGED:
+                # Unexpected concurrent change: stop, discard it, record as failed application.
+                self._safe_rollback(workspace)
+                rec["total_ms"] = _ms(started, self._clock())
+                self._record(rec, PatchOutcome.APPLY_FAILED, code=exc.code.value, detail=exc.detail)
+                self._finish_attempt(
+                    attempt, AttemptOutcome.APPLY_FAILED, f"{exc.code.value}: {exc.detail}"
+                )
+                finish(
+                    self._runs,
+                    run.id,
+                    RunStatus.FAILED,
+                    f"patch_apply_failed: {exc.code.value}: {exc.detail}",
+                )
+                return
+            self._reject(rec, attempt, run, exc, started, post_apply=True)
+            return
+        except RunNoLongerActive:
+            self._cancelled(rec, attempt, started)
+        except GitError as exc:
+            self._safe_rollback(workspace)
+            rec.update(
+                {
+                    "apply_ms": _ms(apply_started, self._clock()),
+                    "total_ms": _ms(started, self._clock()),
+                }
+            )
+            self._record(rec, PatchOutcome.APPLY_FAILED, code=exc.code, detail=exc.message)
+            self._finish_attempt(attempt, AttemptOutcome.APPLY_FAILED, f"{exc.code}: {exc.message}")
+            finish(
+                self._runs,
+                run.id,
+                RunStatus.FAILED,
+                f"patch_apply_failed: {exc.code}: {exc.message}",
+            )
+            return
+        rec.update(
+            {
+                "apply_ms": _ms(apply_started, self._clock()),
+                "applied": True,
+                "result_commit_sha": commit_sha,
+                "total_ms": _ms(started, self._clock()),
+            }
+        )
+        advance(
+            self._runs,
+            run.id,
+            RunStatus.PATCH_APPLIED,
+            changes=RunUpdate(branch_name=workspace.branch),
+        )
+        record_id = self._record(rec, PatchOutcome.APPLIED)
+        logger.info(
+            "patch applied on isolated branch",
+            extra={"run_id": run.id, "branch": workspace.branch, "commit": commit_sha},
+        )
+
+        if self._test_stage is not None:
+            self._test_stage(
+                PatchHandoff(
+                    run=self._runs.get_run(run.id),
+                    attempt=attempt,
+                    proposal=proposal,
+                    workspace=workspace,
+                    commit_sha=commit_sha,
+                    patch_record_id=record_id,
+                )
+            )
+            return
+        self._finish_attempt(attempt, AttemptOutcome.READY_FOR_TESTING, None)
+        finish(
+            self._runs,
+            run.id,
+            RunStatus.FAILED,
+            f"test_stage_unavailable: patch applied on {workspace.branch} ({commit_sha[:12]}); "
+            "tests are not implemented yet",
+        )
+
+    # ------------------------------------------------------------------ steps
+    def _verified_bases(
+        self, handoff: AnalysisHandoff, workspace: GitWorkspace
+    ) -> tuple[dict[str, str], dict[str, list[tuple[int, int]]]]:
+        from app.agents.analysis_agent import AnalysisAgent
+
+        allowed = AnalysisAgent.allowed_files(handoff.classification, handoff.context)
+        ordered = [
+            *handoff.analysis.result.affected_files,
+            *sorted(allowed - set(handoff.analysis.result.affected_files)),
+        ]
+        bases: dict[str, str] = {}
+        for path in self._validator.editable(p for p in ordered if p in allowed):
+            try:
+                self._validator.check_workspace_file(workspace, path)
+                data = workspace.read_bytes(path)
+                text = data.decode("utf-8")
+            except (PatchRejected, GitError, UnicodeDecodeError, OSError):
+                continue  # not editable: special file, untracked, binary, unreadable
+            if "\x00" in text:
+                continue
+            bases[path] = text
+        focus: dict[str, list[tuple[int, int]]] = {}
+        for snippet in handoff.context.snippets:
+            focus.setdefault(snippet.path, []).append((snippet.start_line, snippet.end_line))
+        for finding in handoff.classification.findings:
+            if finding.file and finding.line:
+                focus.setdefault(finding.file, []).append((finding.line, finding.line))
+        return bases, focus
+
+    def _generate(
+        self,
+        rec: dict[str, Any],
+        attempt: Attempt,
+        handoff: AnalysisHandoff,
+        bases: dict[str, str],
+        focus: dict[str, list[tuple[int, int]]],
+        workspace: GitWorkspace,
+        started: float,
+    ) -> PatchAgentOutcome:
+        try:
+            provider = self._provider_factory()
+        except LLMError as exc:
+            rec["total_ms"] = _ms(started, self._clock())
+            self._record(rec, PatchOutcome.PROVIDER_ERROR, code=exc.code, detail=exc.message)
+            self._finish_attempt(attempt, AttemptOutcome.ERROR, f"{exc.code}: {exc.message}")
+            raise PipelineStageError(exc.code, exc.message) from exc
+        rec.update(
+            {
+                "provider": provider.name,
+                "model": provider.model,
+                "model_config_json": provider.config.model_dump(mode="json"),
+            }
+        )
+        agent = PatchGenerationAgent(
+            provider,
+            self._prompts,
+            patch_format=self._settings.patch_format,
+            policy=self._settings.policy,
+            json_repair_attempts=self._settings.json_repair_attempts,
+            max_context_chars=self._settings.max_context_chars,
+        )
+        try:
+            outcome = agent.generate(
+                PatchInput(
+                    analysis=handoff.analysis,
+                    files=bases,
+                    focus=focus,
+                    base_commit=workspace.base_sha,
+                )
+            )
+        finally:
+            provider.close()
+        rec.update(
+            {
+                "input_sha256": outcome.prompt.input_sha256,
+                "json_attempts": outcome.json_attempts,
+                "llm_calls": outcome.stats.calls,
+                "llm_latency_ms": outcome.stats.latency_ms if outcome.stats.calls else None,
+                "input_tokens": outcome.stats.input_tokens if outcome.stats.calls else None,
+                "output_tokens": outcome.stats.output_tokens if outcome.stats.calls else None,
+                "token_source": outcome.stats.token_source
+                if outcome.stats.calls
+                else "unavailable",
+                "estimated_input_tokens": outcome.estimated_input_tokens,
+                "files_shown": len(outcome.shown_files),
+                "schema_valid": outcome.output is not None,
+            }
+        )
+        self._artifacts.write_json(
+            handoff.run.id,
+            PATCH_PROMPT_ARTIFACT,
+            {
+                "prompt_version": self._prompts.version,
+                "prompt_sha256": self._prompts.sha256,
+                "patch_format": self._settings.patch_format.value,
+                "input_sha256": outcome.prompt.input_sha256,
+                "shown_files": outcome.shown_files,
+                "system": outcome.prompt.system,
+                "user": outcome.prompt.user,
+                "raw_outputs": outcome.raw_outputs,
+            },
+        )
+        if outcome.provider_error is not None:
+            error = outcome.provider_error
+            rec["total_ms"] = _ms(started, self._clock())
+            self._record(rec, PatchOutcome.PROVIDER_ERROR, code=error.code, detail=error.message)
+            self._finish_attempt(attempt, AttemptOutcome.ERROR, f"{error.code}: {error.message}")
+            raise PipelineStageError(error.code, error.message)
+        if outcome.output is None:
+            reason = outcome.invalid_reason or "unknown validation failure"
+            rec["total_ms"] = _ms(started, self._clock())
+            self._record(
+                rec, PatchOutcome.SCHEMA_INVALID, code="llm_invalid_patch_output", detail=reason
+            )
+            self._finish_attempt(
+                attempt, AttemptOutcome.INVALID_RESPONSE, reason, validation_errors=[reason]
+            )
+            raise PipelineStageError(
+                "llm_invalid_patch_output", f"{reason} (after {outcome.json_attempts} attempt(s))"
+            )
+        return outcome
+
+    def _validate(
+        self,
+        output: PatchOutput,
+        shown_files: list[str],
+        bases: dict[str, str],
+        handoff: AnalysisHandoff,
+        workspace: GitWorkspace,
+    ) -> tuple[PatchProposal, PatchStats, list[FileEdit]]:
+        # Only files whose verified content the model actually saw are editable.
+        changed = self._validator.check_declared(output, shown_files)
+        visible = {p: bases[p] for p in shown_files}
+        for path in changed:
+            self._validator.check_workspace_file(workspace, path)
+        edits = build_edits(output, visible)
+        diff = render_unified_diff(edits)
+        stats = diff_stats(diff, files_changed=len(edits))
+        self._validator.check_edits(edits, stats)
+        if stats.patch_sha256 in self._runs.tried_patch_hashes(handoff.run.id):
+            raise PatchRejected(
+                PatchRejectionCode.DUPLICATE_PATCH, "identical patch already tried in this run"
+            )
+        proposal = PatchProposal(
+            patch_format=self._settings.patch_format,
+            target_files=sorted(changed),
+            changes=[c.model_dump() for c in output.changes],
+            rationale=redact_secrets(output.rationale),
+            related_error_category=output.related_error_category,
+            analysis_record_id=handoff.analysis_record_id,
+            base_commit_sha=workspace.base_sha,
+            canonical_diff=diff,
+            files_changed=stats.files_changed,
+            lines_added=stats.lines_added,
+            lines_removed=stats.lines_removed,
+            patch_bytes=stats.patch_bytes,
+            patch_sha256=stats.patch_sha256,
+            base_file_sha256={e.path: sha256_bytes(e.original.encode("utf-8")) for e in edits},
+            new_file_sha256={e.path: sha256_bytes(e.new.encode("utf-8")) for e in edits},
+        )
+        return proposal, stats, edits
+
+    def _apply(
+        self,
+        workspace: GitWorkspace,
+        proposal: PatchProposal,
+        edits: list[FileEdit],
+        stats: PatchStats,
+        run: Run,
+    ) -> str:
+        # Concurrent modification guard: the base must be exactly what was validated.
+        for path, expected in proposal.base_file_sha256.items():
+            if workspace.file_sha256(path) != expected:
+                raise PatchRejected(
+                    PatchRejectionCode.BASE_CHANGED, f"{path} changed after validation"
+                )
+        if workspace.head_sha() != proposal.base_commit_sha:
+            raise PatchRejected(PatchRejectionCode.BASE_CHANGED, "workspace HEAD moved")
+        workspace.ensure_clean()  # also catches unexpected new/untracked files
+        workspace.apply_diff(proposal.canonical_diff)
+        try:
+            self._validator.check_post_apply(workspace, proposal.new_file_sha256, stats)
+            if self._runs.is_cancelled(run.id):
+                raise RunNoLongerActive
+            category = proposal.related_error_category.value.lower()
+            message = (
+                f"fix({category}): self-healing run {run.id}\n\n"
+                f"{proposal.rationale[:1500]}\n\n"
+                f"Analysis record: {proposal.analysis_record_id}\n"
+                "Generated automatically; NOT yet tested. Requires developer review."
+            )
+            commit_sha = workspace.commit(
+                [e.path for e in edits],
+                message,
+                author_name=self._settings.author_name,
+                author_email=self._settings.author_email,
+            )
+            workspace.ensure_clean()
+            return commit_sha
+        except BaseException:
+            self._safe_rollback(workspace)
+            raise
+
+    # ------------------------------------------------------------------ outcomes
+    def _reject(
+        self,
+        rec: dict[str, Any],
+        attempt: Attempt,
+        run: Run,
+        exc: PatchRejected,
+        started: float,
+        *,
+        post_apply: bool = False,
+    ) -> None:
+        rec["total_ms"] = _ms(started, self._clock())
+        outcome = PatchOutcome.POST_APPLY_REJECTED if post_apply else PatchOutcome.REJECTED
+        if post_apply:
+            rec["security_valid"] = False
+        self._record(rec, outcome, code=exc.code.value, detail=exc.detail)
+        self._finish_attempt(
+            attempt,
+            AttemptOutcome.PATCH_REJECTED,
+            f"{exc.code.value}: {exc.detail}",
+            validation_errors=[f"{exc.code.value}: {exc.detail}"],
+        )
+        finish(
+            self._runs, run.id, RunStatus.FAILED, f"patch_rejected: {exc.code.value}: {exc.detail}"
+        )
+
+    def _cancelled(self, rec: dict[str, Any], attempt: Attempt, started: float) -> None:
+        rec["total_ms"] = _ms(started, self._clock())
+        self._record(rec, PatchOutcome.CANCELLED)
+        self._finish_attempt(attempt, AttemptOutcome.INCOMPLETE, "run cancelled")
+        raise RunNoLongerActive
+
+    @staticmethod
+    def _safe_rollback(workspace: GitWorkspace) -> None:
+        try:
+            workspace.rollback()
+        except GitError:
+            logger.exception("workspace rollback failed; discarding workspace")
+            workspace.cleanup()
+
+    def _write_diff(self, run_id: str, diff: str) -> None:
+        path = self._artifacts.path_for(run_id, PATCH_DIFF_ARTIFACT)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(diff.encode("utf-8"))
+
+    def _record(
+        self,
+        rec: dict[str, Any],
+        outcome: PatchOutcome,
+        *,
+        code: str | None = None,
+        detail: str | None = None,
+    ) -> str:
+        record = PatchRecord(
+            id=uuid.uuid4().hex,
+            created_at=self._now(),
+            outcome=outcome,
+            rejection_code=code,
+            rejection_detail=redact_secrets(detail)[:2000] if detail else None,
+            **rec,
+        )
+        with self._db.session() as session:
+            PatchRecordRepository(session).add(record)
+        logger.info(
+            "patch recorded",
+            extra={"run_id": rec["run_id"], "outcome": outcome.value, "code": code},
+        )
+        return record.id
+
+    def _finish_attempt(
+        self,
+        attempt: Attempt,
+        result: AttemptOutcome,
+        message: str | None,
+        *,
+        validation_errors: list[str] | None = None,
+    ) -> None:
+        changes: dict[str, Any] = {"outcome": result, "error_message": message}
+        if validation_errors:
+            changes["validation_errors"] = validation_errors
+        self._runs.finish_attempt(attempt.id, AttemptUpdate(**changes))

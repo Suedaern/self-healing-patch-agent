@@ -27,13 +27,9 @@ def is_safe_branch_name(name: str) -> bool:
     )
 
 
-def repair_branch_name(workflow_run_id: int, attempt_suffix: int | None = None) -> str:
-    """``self-healing/fix-<workflow_run_id>`` (optionally ``-<n>`` when the name is taken)."""
-    if workflow_run_id < 1:
-        raise ValueError("workflow_run_id must be positive")
-    name = f"{REPAIR_BRANCH_PREFIX}fix-{workflow_run_id}"
-    if attempt_suffix is not None:
-        if attempt_suffix < 2:
-            raise ValueError("attempt_suffix must be >= 2")
-        name = f"{name}-{attempt_suffix}"
+def repair_branch_name(run_id: str) -> str:
+    """``self-healing/<run-id>``: one branch per repair run, never reused."""
+    name = f"{REPAIR_BRANCH_PREFIX}{run_id}"
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", run_id) or not is_safe_branch_name(name):
+        raise ValueError(f"invalid run id for a branch name: {run_id!r}")
     return name

@@ -165,6 +165,16 @@ class RunService:
         )
         return updated
 
+    def annotate(self, run_id: str, changes: RunUpdate) -> Run:
+        """Record descriptive fields (diagnosis, branch, ...) without a status change."""
+        with self._db.session() as session:
+            runs = RunRepository(session)
+            if not runs.update_details(run_id, changes, now=self._clock()):
+                raise NotFoundError(f"run {run_id} not found")
+            updated = runs.get(run_id)
+        assert updated is not None  # noqa: S101 - updated in this transaction
+        return updated
+
     def cancel(self, run_id: str, *, reason: str = "cancelled by user") -> Run:
         run = self.get_run(run_id)
         if not state_machine.is_cancellable(run.status):

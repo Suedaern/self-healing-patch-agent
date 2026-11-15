@@ -9,12 +9,10 @@ from app.infrastructure.storage.artifacts import ArtifactPathError, ArtifactStor
 
 
 def test_repair_branch_name() -> None:
-    assert repair_branch_name(42) == "self-healing/fix-42"
-    assert repair_branch_name(42, 2) == "self-healing/fix-42-2"
-    with pytest.raises(ValueError, match="positive"):
-        repair_branch_name(0)
-    with pytest.raises(ValueError, match="suffix"):
-        repair_branch_name(1, 1)
+    assert repair_branch_name("0b96fdb1dce24f09") == "self-healing/0b96fdb1dce24f09"
+    for bad in ("", "../main", "a/b", "a b", "x" * 65, "a..b"):
+        with pytest.raises(ValueError, match="invalid run id"):
+            repair_branch_name(bad)
 
 
 @pytest.mark.parametrize(

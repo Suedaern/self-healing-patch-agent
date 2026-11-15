@@ -14,7 +14,7 @@ from __future__ import annotations
 import copy
 import json
 import re
-from typing import Any
+from typing import Any, TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
@@ -54,6 +54,11 @@ class OutputValidationError(ValueError):
         self.reason = reason
 
 
+def inline_schema(model: type[BaseModel]) -> dict[str, Any]:
+    """JSON schema of ``model`` with ``$defs`` references inlined."""
+    return _inline_refs(model.model_json_schema())
+
+
 def _inline_refs(schema: dict[str, Any]) -> dict[str, Any]:
     """Inline ``$defs`` references: some local runtimes do not resolve ``$ref``."""
     defs = schema.pop("$defs", {})
@@ -81,6 +86,24 @@ _FENCE_RE = re.compile(r"^```(?:json)?\s*(?P<body>.*?)\s*```$", re.DOTALL | re.I
 
 def parse_model_output(text: str) -> AnalysisResult:
     """Parse raw model text into ``AnalysisResult`` or raise ``OutputValidationError``."""
+    return validate_json_model(AnalysisResult, extract_json_object(text))
+
+
+M = TypeVar("M", bound=BaseModel)
+
+
+def validate_json_model[M: BaseModel](model: type[M], data: dict[str, Any]) -> M:
+    try:
+        return model.model_validate(data)
+    except ValidationError as exc:
+        problems = sorted(
+            {f"{'.'.join(str(p) for p in e['loc']) or '<root>'}: {e['type']}" for e in exc.errors()}
+        )
+        raise OutputValidationError("schema violation: " + "; ".join(problems[:8])) from exc
+
+
+def extract_json_object(text: str) -> dict[str, Any]:
+    """Lenient wrapping (markdown fence, prose around the object), strict JSON inside."""
     stripped = text.strip()
     if not stripped:
         raise OutputValidationError("empty response")
@@ -98,13 +121,7 @@ def parse_model_output(text: str) -> AnalysisResult:
         raise OutputValidationError(f"invalid JSON ({exc.msg} at char {exc.pos})") from exc
     if not isinstance(data, dict):
         raise OutputValidationError("top-level JSON value is not an object")
-    try:
-        return AnalysisResult.model_validate(data)
-    except ValidationError as exc:
-        problems = sorted(
-            {f"{'.'.join(str(p) for p in e['loc']) or '<root>'}: {e['type']}" for e in exc.errors()}
-        )
-        raise OutputValidationError("schema violation: " + "; ".join(problems[:8])) from exc
+    return data
 
 
 def ground_analysis(

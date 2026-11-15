@@ -35,6 +35,7 @@ class AttemptOutcome(StrEnum):
     TESTS_PASSED = "TESTS_PASSED"
     ERROR = "ERROR"  # infrastructure error (LLM timeout, docker failure, ...)
     INCOMPLETE = "INCOMPLETE"  # pipeline ended (cancelled / later stage unavailable) before testing
+    READY_FOR_TESTING = "READY_FOR_TESTING"  # patch applied on the isolated branch, not yet tested
 
 
 class ErrorType(StrEnum):
@@ -74,13 +75,27 @@ class AnalysisOutcome(StrEnum):
 class PatchFormat(StrEnum):
     """How the LLM expresses code changes.
 
-    ``search_replace``: the model returns (file, old block, new block) edits and the system
-    renders a canonical unified diff with ``difflib``. ``unified_diff``: the model writes the
-    unified diff itself. Both paths go through the same patch validation.
+    ``block_replacement``: the model returns (file, old block, new block) changes; each old block
+    must occur exactly once in the verified base file, and the system builds the new content and
+    a canonical unified diff with ``difflib``. ``unified_diff``: the model writes a unified diff
+    that is parsed strictly (no fuzz, no offsets). Both go through the same ``PatchValidator``.
     """
 
-    SEARCH_REPLACE = "search_replace"
+    BLOCK_REPLACEMENT = "block_replacement"
     UNIFIED_DIFF = "unified_diff"
+
+
+class PatchOutcome(StrEnum):
+    """Result of one patch step (recorded per patch for experiments)."""
+
+    APPLIED = "APPLIED"  # validated, applied and committed on the isolated branch (NOT tested)
+    SCHEMA_INVALID = "SCHEMA_INVALID"  # model output could not be parsed into the patch schema
+    REJECTED = "REJECTED"  # rejected by PatchValidator before touching the workspace
+    APPLY_FAILED = "APPLY_FAILED"  # git apply / base verification failed; workspace rolled back
+    POST_APPLY_REJECTED = "POST_APPLY_REJECTED"  # real git diff violated the policy; rolled back
+    PROVIDER_ERROR = "PROVIDER_ERROR"
+    WORKSPACE_ERROR = "WORKSPACE_ERROR"  # clone / checkout / git failure
+    CANCELLED = "CANCELLED"
 
 
 class LLMProviderType(StrEnum):

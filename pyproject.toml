@@ -16,6 +16,7 @@ dependencies = [
     "pydantic-settings>=2.6,<3",
     "sqlalchemy>=2.0.36,<2.1",
     "httpx>=0.27,<1.0",
+    "alembic>=1.14,<2.0",
 ]
 
 [project.optional-dependencies]
@@ -24,6 +25,7 @@ dev = [
     "pytest-asyncio>=0.24",
     "pytest-cov>=6.0",
     "respx>=0.21",
+    "hypothesis>=6.100",
     "ruff>=0.8",
     "mypy>=1.13",
 ]
@@ -33,6 +35,7 @@ include = ["app*"]
 
 [tool.setuptools.package-data]
 "app.agents.prompts" = ["*/*.md"]
+"app.infrastructure.database" = ["migrations/*.mako", "migrations/versions/*.py"]
 
 # ---------------------------------------------------------------- ruff
 [tool.ruff]
@@ -65,7 +68,7 @@ known-first-party = ["app", "tests"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106", "S108"]
 # "token_source" (provider token counts) is not a credential.
-"app/{agents/analysis_agent,domain/models,llm/base}.py" = ["S105"]
+"app/{agents/analysis_agent,agents/structured,domain/models,llm/base}.py" = ["S105"]
 
 # ---------------------------------------------------------------- mypy
 [tool.mypy]

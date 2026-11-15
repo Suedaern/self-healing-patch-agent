@@ -29,6 +29,7 @@ from app.domain.enums import (
     DeliveryOutcome,
     ErrorType,
     PatchFormat,
+    PatchOutcome,
     RunStatus,
 )
 
@@ -235,3 +236,67 @@ class AnalysisRecordRow(Base):
     log_excerpt_chars: Mapped[int] = mapped_column(Integer, default=0)
 
     result: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+
+
+class PatchRecordRow(Base):
+    """One patch step (generation, validation, application). Flat columns for CSV export;
+    all outcomes are recorded, not only applied patches."""
+
+    __tablename__ = "patch_records"
+    __table_args__ = (
+        Index("ix_patch_experiment", "experiment_id"),
+        Index("ix_patch_created_at", "created_at"),
+    )
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("runs.id", ondelete="CASCADE"), index=True)
+    attempt_id: Mapped[str | None] = mapped_column(ForeignKey("attempts.id", ondelete="SET NULL"))
+    analysis_record_id: Mapped[str | None] = mapped_column(
+        ForeignKey("analysis_records.id", ondelete="SET NULL")
+    )
+    experiment_id: Mapped[str | None] = mapped_column(String(100))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime())
+
+    patch_format: Mapped[PatchFormat] = mapped_column(_enum(PatchFormat, "patch_format"))
+    outcome: Mapped[PatchOutcome] = mapped_column(_enum(PatchOutcome, "patch_outcome"))
+    rejection_code: Mapped[str | None] = mapped_column(String(100))
+    rejection_detail: Mapped[str | None] = mapped_column(Text)
+
+    provider: Mapped[str | None] = mapped_column(String(50))
+    model: Mapped[str | None] = mapped_column(String(200))
+    model_config_json: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+    prompt_version: Mapped[str | None] = mapped_column(String(64))
+    prompt_sha256: Mapped[str | None] = mapped_column(String(64))
+    input_sha256: Mapped[str | None] = mapped_column(String(64))
+
+    base_commit_sha: Mapped[str | None] = mapped_column(String(40))
+    branch_name: Mapped[str | None] = mapped_column(String(255))
+    result_commit_sha: Mapped[str | None] = mapped_column(String(40))
+
+    schema_valid: Mapped[bool] = mapped_column(Boolean, default=False)
+    security_valid: Mapped[bool | None] = mapped_column(Boolean)
+    applied: Mapped[bool] = mapped_column(Boolean, default=False)
+    declined: Mapped[bool] = mapped_column(Boolean, default=False)
+    json_attempts: Mapped[int] = mapped_column(Integer, default=0)
+
+    llm_calls: Mapped[int] = mapped_column(Integer, default=0)
+    llm_latency_ms: Mapped[int | None] = mapped_column(Integer)
+    input_tokens: Mapped[int | None] = mapped_column(Integer)
+    output_tokens: Mapped[int | None] = mapped_column(Integer)
+    token_source: Mapped[str] = mapped_column(String(20), default="unavailable")
+    estimated_input_tokens: Mapped[int | None] = mapped_column(Integer)
+
+    generation_ms: Mapped[int | None] = mapped_column(Integer)
+    validation_ms: Mapped[int | None] = mapped_column(Integer)
+    workspace_ms: Mapped[int | None] = mapped_column(Integer)
+    apply_ms: Mapped[int | None] = mapped_column(Integer)
+    total_ms: Mapped[int | None] = mapped_column(Integer)
+
+    files_shown: Mapped[int] = mapped_column(Integer, default=0)
+    files_changed: Mapped[int | None] = mapped_column(Integer)
+    lines_added: Mapped[int | None] = mapped_column(Integer)
+    lines_removed: Mapped[int | None] = mapped_column(Integer)
+    patch_bytes: Mapped[int | None] = mapped_column(Integer)
+    patch_sha256: Mapped[str | None] = mapped_column(String(64))
+
+    proposal: Mapped[dict[str, Any] | None] = mapped_column(JSON)

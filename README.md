@@ -16,7 +16,7 @@ Ders projesi ve akademik araştırma prototipidir; mühendislik standartlarında
 | 1 | Backend altyapısı: config, logging, veritabanı, durum makinesi, health/ready | ✅ |
 | 2 | GitHub entegrasyonu: webhook, HMAC, REST istemcisi, log indirme | ✅ |
 | 3 | Hata sınıflandırma, context builder, LLM katmanı, ölçüm altyapısı | ✅ |
-| 4 | Patch üretimi ve doğrulama | ⏳ |
+| 4 | Güvenli patch üretimi, doğrulama, izole Git dalında uygulama, Alembic | ✅ |
 | 5 | Docker test runner ve onarım döngüsü | ⏳ |
 | 6 | Pull Request ve uçtan uca entegrasyon | ⏳ |
 | 7 | Dağıtım, CI, dokümantasyon | ⏳ |
@@ -101,8 +101,8 @@ Başarısız bir run için arka plan pipeline'ı şu adımları izler:
    ([app/agents/prompts/](app/agents/prompts/)), güvenilmeyen veriler için sınır işaretleri,
    Pydantic şema doğrulaması, bozuk JSON için sınırlı onarım denemesi, dosya yolu doğrulaması.
 
-Bu fazda yama uygulanmaz: başarılı analizden sonra run `FAILED (patch_stage_unavailable)` olarak
-biter ve deneme `INCOMPLETE` kaydedilir. **Analiz başarısı onarım başarısı değildir.**
+Kaynak kod, run için oluşturulan izole klondan (hatanın oluştuğu commit) okunur.
+Başarılı analiz patch aşamasına devredilir. **Analiz başarısı onarım başarısı değildir.**
 
 ### Model değiştirme
 
@@ -158,6 +158,63 @@ python scripts/export_metrics.py --experiment-id qwen-7b --format jsonl --output
 Her run için `ARTIFACTS_DIR/<run_id>/` altında `workflow_logs.json`, `analysis.json` ve modele
 gönderilen tam prompt ile ham yanıtları içeren `analysis_prompt.json` saklanır.
 
+## Patch üretimi ve izole uygulama
+
+```text
+ValidatedAnalysis → PatchGenerationAgent → şema doğrulaması → PatchValidator (güvenlik)
+  → izole Git çalışma alanı → atomik uygulama (git apply) → gerçek git diff doğrulaması
+  → yerel commit (self-healing/<run-id>) → patch.diff / patch.json artifact'leri
+```
+
+- **İki format** (`PATCH_FORMAT`):
+  - `block_replacement` (varsayılan): model dosya + eski blok + yeni blok döndürür. Eski blok doğrulanmış
+    base dosyada **tam olarak bir kez** bulunmalıdır; sıfır eşleşme `block_not_found`, birden fazla
+    eşleşme `block_ambiguous` ile reddedilir. Yeni içerik deterministik olarak üretilir.
+  - `unified_diff`: model diff yazar; katı parser fuzz/offset kabul etmez, hunk'lar yalnızca
+    belirtilen satırda ve birebir eşleşirse uygulanır.
+  - Her iki format da aynı kanonik `difflib` diff'ine dönüştürülür: eşdeğer değişiklikler aynı patch
+    hash'ini üretir ve iki format adil biçimde karşılaştırılabilir.
+- **Model yalnızca kendisine içeriği gösterilen dosyaları** değiştirebilir (doğrulanmış base, hedef
+  commit). Güvenli bir düzeltme yoksa `declined=true` ile açıkça vazgeçebilir (run `UNSUPPORTED`).
+- **Atomiklik:** tüm değişiklikler önce bellekte hesaplanıp doğrulanır; uygulamadan hemen önce base
+  dosya hash'leri yeniden kontrol edilir (eşzamanlı değişiklik → `base_changed`); `git apply` ya hep
+  ya hiç çalışır; çalışma ağacı değiştikten sonraki her hata `reset --hard` + `clean` ile geri alınır.
+  Commit yalnızca gerçek `git diff` doğrulamadan geçerse atılır.
+- **Sonuç:** başarılı bir uygulama deneme sonucunu `READY_FOR_TESTING` yapar; testler FAZ 5'te
+  çalışacağı için run `FAILED (test_stage_unavailable)` ile kapanır. **Uygulanmış patch, onarılmış
+  hata demek değildir.** Hiçbir push, merge veya varsayılan dala yazma işlemi yoktur.
+
+Örnek red nedenleri (`patch_rejected: <kod>`): `block_not_found`, `block_ambiguous`,
+`diff_context_mismatch`, `diff_malformed`, `path_unsafe`, `sensitive_file`, `workflow_file`,
+`git_metadata`, `test_file_forbidden`, `file_not_in_context`, `binary_file`, `unsupported_operation`,
+`limit_exceeded`, `duplicate_patch`, `post_apply_violation`. Tam liste: [docs/architecture.md §12](docs/architecture.md).
+
+### Üç metrik ayrı ölçülür
+
+| Metrik | Tanım | Durum |
+|---|---|---|
+| Patch Generation Rate | geçerli formatta (ve reddedilmemiş) patch / model çağrılan patch adımları | FAZ 4 |
+| Patch Application Rate | güvenlik kontrollerinden geçip uygulanan patch / model çağrılan patch adımları | FAZ 4 |
+| Repair Success Rate | testlerle doğrulanmış onarım | FAZ 5 (şimdilik `None`) |
+
+```bash
+python scripts/export_metrics.py --table patch --output results/patches.csv
+python scripts/export_metrics.py --summary      # model ve format bazında oranlar (JSON)
+```
+
+## Veritabanı ve migration'lar (Alembic)
+
+Şema Alembic migration'larıyla yönetilir ve uygulama açılışında otomatik olarak `head`'e yükseltilir.
+**Mevcut veritabanı hiçbir zaman silinmez.** FAZ 1–3'te `create_all` ile oluşturulmuş sürüm bilgisiz
+veritabanları otomatik algılanır, uygun revizyona `stamp` edilir ve oradan yükseltilir (eski enum
+değerleri — `TEST_FAILURE`, `search_replace` — veri migration'ıyla dönüştürülür).
+
+```bash
+python scripts/migrate.py current
+python scripts/migrate.py upgrade
+python scripts/migrate.py downgrade 0003   # yalnızca açık komutla
+```
+
 ## GitHub webhook kurulumu
 
 1. Depoda **Settings → Webhooks → Add webhook**:
@@ -203,8 +260,10 @@ mypy
 ```
 
 Pytest işaretleri: `live` (gerçek GitHub/LLM kimlik bilgisi gerekir) ve `docker` (Docker daemon
-gerekir) varsayılan olarak çalıştırılmaz; ör. `pytest -m docker`. Symlink testleri, symlink
-oluşturma yetkisi olmayan Windows ortamlarında atlanır (Linux CI'da çalışır).
+gerekir) varsayılan olarak çalıştırılmaz; ör. `pytest -m docker`. Git çalışma alanı testleri `git`
+gerektirir (yoksa atlanır). Symlink testleri, symlink oluşturma yetkisi olmayan Windows ortamlarında
+atlanır (Linux CI'da çalışır); Windows junction testleri yalnızca Windows'ta çalışır. Patch parser
+ve yol politikası Hypothesis ile property-based olarak da test edilir.
 
 ## Proje yapısı (güncel)
 
@@ -214,7 +273,7 @@ app/
 ├── api/                        # HTTP katmanı: route'lar, şemalar, hata formatı, bağımlılıklar
 ├── core/                       # config, logging, security, file_policy, http, exceptions
 ├── domain/                     # enum'lar, durum makinesi, domain modelleri, portlar (saf, I/O yok)
-├── agents/                     # analiz ajanı, çıktı şeması, sürümlü prompt şablonları
+├── agents/                     # analiz ve patch ajanları, çıktı şemaları, sürümlü prompt'lar
 ├── llm/                        # sağlayıcı arayüzü, Ollama, OpenAI-uyumlu, mock, fabrika
 ├── services/
 │   ├── run_service.py          # run/attempt yaşam döngüsü
@@ -224,15 +283,20 @@ app/
 │   ├── log_analyzer.py         # deterministik hata sınıflandırma
 │   ├── context_builder.py      # hatayla ilişkili kod parçalarının seçimi
 │   ├── analysis_service.py     # analiz aşaması (kayıt, artifact, durum geçişleri)
+│   ├── patch_service.py        # patch aşaması (üretim, doğrulama, atomik uygulama, kayıt)
+│   ├── patching/               # şemalar, blok değiştirme, katı diff parser, kanonik diff, PatchValidator
 │   ├── stage_support.py        # aşamalar için ortak durum geçişi / iptal yardımcıları
-│   └── metrics_export.py       # ölçüm kayıtlarını CSV/JSONL'e aktarma
+│   ├── metrics_export.py       # ölçüm kayıtlarını CSV/JSONL'e aktarma
+│   └── metrics_summary.py      # Patch Generation / Application Rate özetleri
 ├── infrastructure/
-│   ├── database/               # engine, ORM tabloları, repository'ler
+│   ├── database/               # engine, ORM, repository'ler, Alembic migration'ları, migrator
+│   ├── git/                    # sertleştirilmiş git runner, izole çalışma alanı
 │   ├── github/                 # REST istemcisi, hata tipleri, fabrika
 │   ├── source/providers.py     # yerel / GitHub Contents kaynak okuyucuları
 │   └── storage/artifacts.py    # run başına artifact dosyaları
 └── workers/queue.py            # arka plan iş kuyruğu (JobQueue protokolü + in-process)
-scripts/export_metrics.py       # ölçüm kayıtlarını dışa aktarma
+scripts/export_metrics.py       # ölçüm kayıtlarını dışa aktarma / oran özetleri
+scripts/migrate.py              # şema yönetimi (upgrade / current / downgrade)
 tests/
 ├── unit/                       # saf modüller
 ├── integration/                # SQLite, servisler, sağlayıcılar (respx), FastAPI, mock E2E
@@ -265,22 +329,40 @@ docs/architecture.md
   sistem talimatı bu bloklardaki talimatların uygulanmamasını açıkça belirtir.
 - LLM çıktısı güvenilmeyen veridir: şema ve dosya yolu doğrulamasından geçer; hiçbir çıktı
   çalıştırılmaz.
+- Patch güvenlik politikası ([validator.py](app/services/patching/validator.py)) üç aşamada
+  uygulanır: beyan edilen yollar, bellekte hesaplanan değişiklikler ve uygulama sonrası **gerçek**
+  `git diff`. Hassas dosyalar, `.github/workflows/**` ve `.github/actions/**`, git metadata
+  (`.git/`, `.gitattributes`, `.gitmodules`), test dosyaları (varsayılan), binary dosyalar, dosya
+  oluşturma/silme/yeniden adlandırma/mod değişikliği reddedilir; dosya, satır ve bayt limitleri vardır.
+- Git komutları shell olmadan, argüman listesi ve timeout ile çalışır; kullanıcının global/sistem
+  git yapılandırması (alias, hook, filtre, credential helper) yok sayılır, hook dizini boştur,
+  symlink'ler gerçek dosya olarak açılır, yalnızca `file` ve `https` protokollerine izin verilir.
+  Token URL'ye veya `.git/config`'e yazılmaz; yalnızca GitHub host'una giden isteklerde header olarak
+  ortam değişkeniyle iletilir.
+- Çalışma alanı run başına ayrı bir klondur; varsayılan dal ve kaynak depo değiştirilmez, mevcut
+  dallar yeniden kullanılmaz; push/merge/force işlemi kod tabanında yoktur.
 
 ## Bilinen sınırlılıklar
 
 - Arka plan kuyruğu süreç içidir; süreç yeniden başlarsa yarım kalan run'lar `FAILED`
   (`interrupted`) olarak kapatılır ve retry ile yeniden başlatılabilir.
-- Şema `create_all` ile oluşturulur: yeni tablolar eklenir ama mevcut tablolardaki değişiklikler
-  uygulanmaz. Önceki fazlardan kalan bir yerel `data/app.db` varsa silinmelidir. Şema
-  değişiklikleri için ileride Alembic eklenecektir.
+- SQLite'ta Alembic `ALTER` işlemleri batch modunda (tablo yeniden oluşturma) yapılır; büyük
+  tablolarda yavaş olabilir. Downgrade'ler yalnızca açık komutla çalıştırılır ve FAZ 4 tablolarını
+  siler. Ayrıntılar: [docs/architecture.md §12.7](docs/architecture.md).
 - Kuyruk doluyken gelen olay `FAILED (queue_full)` olarak kaydedilir ve 503 döner; GitHub'ın
   aynı delivery'yi yeniden göndermesi `duplicate` sayılır. Yeniden deneme retry endpoint'iyle
   yapılacaktır (FAZ 6).
-- FAZ 3 sonunda pipeline analizden sonra durur (`patch_stage_unavailable`); yama üretimi FAZ 4'te.
-- Kaynak dosyalar GitHub Contents API ile tek tek okunur (dosya başına bir istek, ≤ 1 MiB);
-  FAZ 4'te yerel klon kullanılacaktır.
+- FAZ 4 sonunda pipeline patch uygulandıktan sonra durur (`test_stage_unavailable`); Docker
+  testleri ve test sonucuna göre yeniden deneme döngüsü FAZ 5'te. Patch reddi şimdilik run'ı
+  sonlandırır (yeniden deneme yok).
+- Çalışma alanları `WORKSPACES_DIR` altında run başına tutulur ve otomatik temizlenmez (FAZ 5
+  testleri ve inceleme için); disk kullanımı izlenmelidir.
+- UNIFIED_DIFF modunda eklenen satırlar dosyanın satır sonu stilini alır; yalnızca satır sonu
+  değiştiren (CRLF→LF) bir değişiklik ifade edilemez (Hypothesis ile bulundu, belgelendi).
+- Büyük dosyalar modele alıntı (excerpt) olarak gösterilir; alıntı da bütçeye sığmazsa dosya
+  düzenlenemez.
 - Token tahmini `karakter/4` yaklaşımıdır (tokenizer kullanılmaz); gerçek token sayısı yalnızca
   sağlayıcı bildirdiğinde kaydedilir.
 - Sınıflandırıcı kural tabanlıdır; desteklenen formatlar dışındaki loglarda `UNKNOWN` döner.
 - Prompt injection önlemleri riski azaltır ama ortadan kaldırmaz; bu nedenle çıktı doğrulaması
-  ve (FAZ 4'te) yama güvenlik politikası ayrı katmanlar olarak korunur.
+  ve yama güvenlik politikası ayrı katmanlar olarak korunur.

@@ -18,7 +18,7 @@ def test_defaults() -> None:
     assert s.app_env is AppEnv.DEVELOPMENT
     assert s.max_repair_attempts == 3
     assert s.llm_provider is LLMProviderType.OLLAMA
-    assert s.patch_format is PatchFormat.SEARCH_REPLACE
+    assert s.patch_format is PatchFormat.BLOCK_REPLACEMENT
     assert s.allow_test_modification is False
     assert s.is_sqlite
 
@@ -111,3 +111,7 @@ def test_shipped_env_example_is_valid() -> None:
     s = Settings(_env_file=example)
     assert s.prompt_version == "analysis-v1"
     assert s.max_repair_attempts == 3
+
+
+def test_legacy_patch_format_name_accepted() -> None:
+    assert _settings(patch_format="search_replace").patch_format is PatchFormat.BLOCK_REPLACEMENT

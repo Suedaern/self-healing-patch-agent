@@ -1,4 +1,4 @@
-"""Export analysis measurement records to CSV / JSONL for offline (academic) evaluation.
+"""Export measurement records (analysis / patch) to CSV / JSONL for offline evaluation.
 
 Missing values stay empty: real token counts are never replaced by estimates; the
 estimate lives in its own ``estimated_input_tokens`` column and ``token_source`` states
@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import csv
 import json
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from enum import Enum
 from typing import Any, TextIO
 
-from app.domain.models import AnalysisRecord
+from pydantic import BaseModel
+
+from app.domain.models import AnalysisRecord, PatchRecord
 
 _CONFIG_KEYS = (
     "temperature",
@@ -23,13 +25,21 @@ _CONFIG_KEYS = (
     "timeout_seconds",
     "num_ctx",
 )
-_EXCLUDED = {"model_config_json", "result", "warnings"}
+# Structured columns are flattened (config) or exported as JSON only on request.
+_STRUCTURED = {"model_config_json", "result", "proposal", "warnings"}
+_RESULT_FIELD = {AnalysisRecord: "result", PatchRecord: "proposal"}
 
-CSV_COLUMNS: list[str] = [
-    *[name for name in AnalysisRecord.model_fields if name not in _EXCLUDED],
-    *[f"cfg_{key}" for key in _CONFIG_KEYS],
-    "warnings",
-]
+
+def csv_columns(model: type[BaseModel]) -> list[str]:
+    columns = [name for name in model.model_fields if name not in _STRUCTURED]
+    columns += [f"cfg_{key}" for key in _CONFIG_KEYS]
+    if "warnings" in model.model_fields:
+        columns.append("warnings")
+    return columns
+
+
+CSV_COLUMNS: list[str] = csv_columns(AnalysisRecord)
+PATCH_CSV_COLUMNS: list[str] = csv_columns(PatchRecord)
 
 
 def _cell(value: Any) -> Any:
@@ -44,22 +54,28 @@ def _cell(value: Any) -> Any:
     return value
 
 
-def record_to_row(record: AnalysisRecord, *, include_result: bool = False) -> dict[str, Any]:
+def record_to_row(record: BaseModel, *, include_result: bool = False) -> dict[str, Any]:
     data = record.model_dump()
-    row = {name: _cell(data[name]) for name in CSV_COLUMNS if name in data and name != "warnings"}
-    config = record.model_config_json or {}
+    row = {k: _cell(v) for k, v in data.items() if k not in _STRUCTURED}
+    config = data.get("model_config_json") or {}
     for key in _CONFIG_KEYS:
         row[f"cfg_{key}"] = _cell(config.get(key))
-    row["warnings"] = "|".join(record.warnings or [])
+    if "warnings" in data:
+        row["warnings"] = "|".join(data["warnings"] or [])
     if include_result:
-        row["result_json"] = json.dumps(record.result, ensure_ascii=False) if record.result else ""
+        payload = data.get(_RESULT_FIELD.get(type(record), "result"))
+        row["result_json"] = json.dumps(payload, ensure_ascii=False, default=str) if payload else ""
     return row
 
 
 def write_csv(
-    records: Iterable[AnalysisRecord], out: TextIO, *, include_result: bool = False
+    records: Sequence[BaseModel] | Iterable[BaseModel],
+    out: TextIO,
+    *,
+    include_result: bool = False,
+    model: type[BaseModel] = AnalysisRecord,
 ) -> int:
-    columns = [*CSV_COLUMNS, *(["result_json"] if include_result else [])]
+    columns = [*csv_columns(model), *(["result_json"] if include_result else [])]
     writer = csv.DictWriter(out, fieldnames=columns, extrasaction="raise")
     writer.writeheader()
     count = 0
@@ -69,7 +85,7 @@ def write_csv(
     return count
 
 
-def write_jsonl(records: Iterable[AnalysisRecord], out: TextIO) -> int:
+def write_jsonl(records: Iterable[BaseModel], out: TextIO) -> int:
     count = 0
     for record in records:
         out.write(record.model_dump_json() + "\n")

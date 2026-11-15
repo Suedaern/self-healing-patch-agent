@@ -18,7 +18,7 @@ from app.infrastructure.database.repositories import RunRepository
 from app.services.run_service import INTERRUPTED_REASON, RunService
 
 S = RunStatus
-SR = PatchFormat.SEARCH_REPLACE
+SR = PatchFormat.BLOCK_REPLACEMENT
 
 
 def test_register_run_records_initial_transition(
@@ -262,3 +262,19 @@ def test_parallel_attempt_reservation_never_exceeds_budget(
     assert len(attempts) <= 3
     assert len({a.number for a in attempts}) == len(attempts)
     assert run_service.get_run(run.id).attempts_count == len(attempts)
+
+
+def test_annotate_updates_details_without_status_change(
+    run_service: RunService, make_new_run: Callable[..., NewRun]
+) -> None:
+    run = run_service.register_run(make_new_run())
+    run_service.transition(run.id, S.VALIDATING)
+    annotated = run_service.annotate(
+        run.id, RunUpdate(error_type=ErrorType.NAME_ERROR, error_analysis="undefined name")
+    )
+    assert annotated.status is S.VALIDATING
+    assert annotated.error_type is ErrorType.NAME_ERROR
+    assert annotated.error_analysis == "undefined name"
+    assert len(run_service.list_transitions(run.id)) == 2  # no transition recorded
+    with pytest.raises(NotFoundError):
+        run_service.annotate("missing", RunUpdate(error_analysis="x"))

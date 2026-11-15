@@ -1,6 +1,6 @@
 # Mimari — CI/CD Self-Healing Patch Agent
 
-> Durum: FAZ 3 tamamlandı (2026-11-15). Uygulama notları §9 (FAZ 1), §10 (FAZ 2), §11 (FAZ 3).
+> Durum: FAZ 4 tamamlandı (2026-11-15). Uygulama notları §9 (FAZ 1), §10 (FAZ 2), §11 (FAZ 3), §12 (FAZ 4).
 
 ## 1. Kapsam
 
@@ -528,3 +528,158 @@ Dışa aktarma: `scripts/export_metrics.py` (CSV: düz kolonlar, `cfg_*` kolonla
 `EXPERIMENT_ID` kullanın ve kayıtları `input_sha256` üzerinden eşleştirin. Analiz başarısı
 (`schema_valid`, kategori doğruluğu) onarım başarısından ayrı raporlanmalıdır; onarım başarısı
 ancak FAZ 5'teki testlerden geçen yamalarla ölçülebilir.
+
+## 12. Uygulama notları — FAZ 4 (patch üretimi, doğrulama, izole uygulama)
+
+### 12.1 Akış ve durum geçişleri
+
+```mermaid
+flowchart TD
+    A[AnalysisHandoff<br/>ValidatedAnalysis + analysis_record_id<br/>+ classification + context] --> W[İzole çalışma alanı<br/>clone @ head_sha, self-healing/run-id]
+    W --> B[Düzenlenebilir dosyalar<br/>context ∩ politika ∩ okunabilir metin]
+    B -->|yok| X1[FAILED patch_rejected: no_editable_files<br/>LLM çağrısı yok]
+    B --> G[PatchGenerationAgent<br/>patch-v1, format talimatı]
+    G -->|şema geçersiz| X2[FAILED llm_invalid_patch_output]
+    G -->|declined| X3[UNSUPPORTED model_declined_patch]
+    G -->|şema geçerli| PG((PATCH_GENERATED))
+    PG --> V[PatchValidator 1+2<br/>yollar, hedefler, blok/diff eşleşmesi, limitler, tekrar]
+    V -->|red| X4[FAILED patch_rejected: kod]
+    V --> H[base hash + HEAD + temizlik kontrolü]
+    H -->|değişmiş| X5[FAILED patch_apply_failed: base_changed · geri alma]
+    H --> AP[git apply --check · git apply]
+    AP -->|git hatası/timeout| X6[FAILED patch_apply_failed · geri alma]
+    AP --> PV[PatchValidator 3<br/>gerçek git diff, modlar, numstat, hash]
+    PV -->|ihlal| X7[FAILED patch_rejected: post_apply_violation · geri alma]
+    PV --> C[yerel commit · varsayılan dal kontrolü]
+    C --> PA((PATCH_APPLIED))
+    PA --> T[Test aşaması FAZ 5<br/>yoksa FAILED test_stage_unavailable<br/>deneme READY_FOR_TESTING]
+```
+
+- Durum makinesinde **yeni kenar gerekmedi**; kullanılan geçişler mevcut kurallardır ve testlerle
+  doğrulanır: `ANALYZING → PATCH_GENERATED → PATCH_APPLIED`, ayrıca `ANALYZING/PATCH_GENERATED/
+  PATCH_APPLIED → FAILED`, `ANALYZING → UNSUPPORTED`, her aşamada `→ CANCELLED`.
+- İptal; çalışma alanından önce, LLM çağrısından önce ve sonra, uygulamadan önce ve commit'ten
+  hemen önce kontrol edilir. Uygulama sonrası iptalde çalışma alanı geri alınır, commit atılmaz.
+- Yeni deneme sonucu `READY_FOR_TESTING`: patch uygulandı, test edilmedi. Onarım başarısı sayılmaz.
+- Analiz aşaması, patch aşamasına devretmeden önce teşhisi (`error_type`, `error_analysis`)
+  run'a durum değiştirmeden yazar (`RunService.annotate`).
+
+### 12.2 Patch çıktı şemaları (`services/patching/models.py`)
+
+Model çıktısı (format başına ayrı Pydantic modeli, `$defs` satır içine alınmış JSON şeması):
+
+| Alan | `block_replacement` | `unified_diff` |
+|---|---|---|
+| `patch_format` | `"block_replacement"` (sabit) | `"unified_diff"` (sabit) |
+| `target_files` | değişen dosyalar | değişen dosyalar |
+| `changes` | `[{path, old_block, new_block}]` | `[{path, diff}]` (değişiklik başına tek dosya) |
+| `rationale`, `related_error_category` | zorunlu | zorunlu |
+| `declined`, `decline_reason` | isteğe bağlı vazgeçme | isteğe bağlı vazgeçme |
+
+Sistem tarafındaki doğrulanmış sonuç `PatchProposal`: format, hedefler, değişiklikler, gerekçe,
+kategori, **`analysis_record_id`**, base commit, kanonik diff, istatistikler, patch hash'i ve dosya
+başına önce/sonra SHA-256 değerleri.
+
+### 12.3 Format semantiği
+
+- **BLOCK_REPLACEMENT:** her `old_block` *orijinal* base dosyada tam bir kez geçmeli (örtüşen
+  geçişler de sayılır). 0 → `block_not_found`, >1 → `block_ambiguous`. Aynı dosyadaki değişiklikler
+  örtüşemez (`overlapping_changes`); sağdan sola uygulanır. Tek normalizasyon: blokların satır
+  sonları dosyanın stiline çevrilir. `old == new` → `no_op_change`.
+- **UNIFIED_DIFF:** katı parser (`diff_parser.py`). Kabul: isteğe bağlı `diff --git`/`index`,
+  `--- a/P`/`+++ b/P`, `@@ -l,s +l,s @@`, `\ No newline at end of file`. Red: `/dev/null`
+  (oluşturma/silme), rename/copy, mod değişikliği, binary patch, tırnaklı yollar, başlık/yol
+  uyuşmazlığı, yanlış satır sayıları, tutarsız yeni-taraf başlangıcı, sırasız/örtüşen hunk, değişiklik
+  içermeyen hunk ve **belirtilen konumda birebir eşleşmeyen** her bağlam/silinen satır. Fuzz ve
+  offset araması yoktur.
+- **Kanonik diff:** iki format da `FileEdit(original, new)` listesine çevrilir ve diff her zaman
+  `difflib` ile yeniden üretilir. Bu diff saklanır, hash'lenir ve `git apply` ile uygulanır; eşdeğer
+  değişiklikler formattan bağımsız aynı hash'i verir (test edildi).
+
+### 12.4 Merkezi güvenlik politikası (`PatchValidator`)
+
+| Aşama | Kontroller | Red kodları |
+|---|---|---|
+| 1. Beyan | yol normalizasyonu (mutlak, `..`, `\`, boş segment, kontrol karakteri), git metadata (`.git/`, `.gitattributes`, `.gitmodules`), `.github/workflows/**` ve `.github/actions/**`, hassas dosya/dizin (`.env*`, anahtarlar, credential, `.env/`, `secrets/` …), test dosyaları (varsayılan), yalnızca modele gösterilen dosyalar, `target_files` = değişen dosyalar, dosya sayısı limiti, çalışma alanında izlenen *normal* dosya (symlink 120000 / submodule 160000 / izlenmeyen dosya reddi; symlink/junction ile kaçış reddi) | `path_unsafe`, `git_metadata`, `workflow_file`, `sensitive_file`, `test_file_forbidden`, `file_not_in_context`, `target_mismatch`, `limit_exceeded`, `special_file`, `file_not_found`, `diff_header_mismatch` |
+| 2. İçerik | blok/diff eşleşmesi, no-op, NUL bayt (binary), dosyayı boşaltma, değişen satır ve bayt limitleri, aynı run'da tekrar eden patch hash'i | `block_*`, `diff_*`, `no_op_change`, `binary_file`, `unsupported_operation`, `limit_exceeded`, `duplicate_patch` |
+| 3. Uygulama sonrası | izlenmeyen yeni dosya yok; gerçek değişen dosya kümesi = doğrulanan küme; her değişiklik `M`; mod değişmemiş; numstat binary değil ve +/- sayıları doğrulananla aynı; dosya SHA-256 = doğrulanan sonuç; politika gerçek yollara yeniden uygulanır | `post_apply_violation`, `unsupported_operation`, `binary_file` |
+
+Karar asla yalnızca modelin beyanına dayanmaz: 2. aşama doğrulanmış base üzerinde hesaplanan
+içeriği, 3. aşama çalışma alanının gerçek durumunu denetler.
+
+### 12.5 İzole Git çalışma alanı (`infrastructure/git/`)
+
+- **Konum:** `WORKSPACES_DIR/<run_id>` (servisin kendi checkout'u değil). Run başına bir klon;
+  analiz kaynakları da buradan okunur (FAZ 3'teki Contents API çağrıları kalktı).
+- **Hazırlık:** `clone --no-checkout --no-recurse-submodules --template=<boş>` → hedef SHA'nın
+  tam 40 haneli küçük harf olması, `^{commit}` ile çözülüp aynı SHA'yı vermesi (gerekirse
+  `fetch origin <sha>`) → `self-healing/<run_id>` (yerel veya `origin/` altında varsa
+  `branch_exists`) → `checkout -b` → `HEAD == sha`, temiz çalışma ağacı. Hata olursa yarım klon silinir.
+- **Sertleştirme (runner):** `shell=True` yok; `--` ayırıcıları; minimal ortam
+  (`GIT_CONFIG_NOSYSTEM=1`, `GIT_CONFIG_GLOBAL=<null>`, `GIT_TERMINAL_PROMPT=0`, ayrı `HOME`);
+  komut bazında `core.hooksPath=<boş dizin>`, `core.symlinks=false`, `core.autocrlf=false`,
+  `core.fsmonitor=false`, `protocol.allow=never` + yalnızca `file`/`https`, LFS filtreleri boş,
+  `submodule.recurse=false`, `credential.helper=` boş, imzalama ve otomatik gc kapalı. Her komutta
+  timeout; stderr maskelenir. Testler: kötü niyetli global config (filtre + hooksPath) ve çalışma
+  alanındaki hook'lar hiç çalışmaz.
+- **Kimlik bilgisi:** `GIT_CONFIG_COUNT/KEY/VALUE` ile yalnızca `https://github.com/` için
+  `http.extraHeader` (Basic `x-access-token`). Token argv'de, URL'de veya `.git/config`'de yer almaz;
+  başka host'lara gönderilmez.
+- **Atomik uygulama:** bkz. §12.1; `git apply` tek çağrıda ya tüm hunk'ları ya hiçbirini uygular
+  (test edildi); geri alma `reset --hard HEAD` + `clean -fdx`, başarısız olursa çalışma alanı silinir.
+- **Commit:** yalnızca doğrulanan dosyalar `git add` edilir; `--no-verify --no-gpg-sign`; yazar
+  `GIT_AUTHOR_NAME/EMAIL`; mesaj "NOT yet tested. Requires developer review." içerir. Commit
+  sonrası varsayılan dal ref'inin klon anındaki değerde kaldığı doğrulanır (`ref_changed`).
+- **Push/merge/force/delete işlemi yoktur.** FAZ 6'da push yalnızca `self-healing/*` dalına yapılacaktır.
+- **Windows/Linux:** `core.autocrlf=false`, CRLF dosyalar bayt düzeyinde korunur, salt-okunur git
+  nesneleri silinirken izin düzeltilir, `os.path.isjunction` ile junction tespiti.
+
+### 12.6 Patch ölçümleri (`patch_records`)
+
+| Alan | Tanım |
+|---|---|
+| `run_id`, `attempt_id`, `analysis_record_id`, `experiment_id` | İlişkiler; patch her zaman analiz kaydına bağlanır |
+| `patch_format`, `outcome` | `APPLIED`, `SCHEMA_INVALID`, `REJECTED`, `APPLY_FAILED`, `POST_APPLY_REJECTED`, `PROVIDER_ERROR`, `WORKSPACE_ERROR`, `CANCELLED` |
+| `rejection_code`, `rejection_detail` | §12.4 kodları, `model_declined`, `llm_*`, `git_*`, `base_changed`, `workspace_dirty` |
+| `provider`, `model`, `model_config_json`, `prompt_version`, `prompt_sha256`, `input_sha256` | Model/prompt kimliği; aynı girdi = aynı `input_sha256` |
+| `base_commit_sha`, `branch_name`, `result_commit_sha` | Girdi commit'i, izole dal, yerel commit |
+| `schema_valid`, `security_valid`, `applied`, `declined`, `json_attempts` | Aşama sonuçları |
+| `llm_calls`, `llm_latency_ms`, `input_tokens`, `output_tokens`, `token_source`, `estimated_input_tokens` | Sağlayıcı metrikleri (tahmin ayrı kolonda) |
+| `generation_ms`, `validation_ms`, `workspace_ms`, `apply_ms`, `total_ms` | Patch üretimi (LLM + ayrıştırma), doğrulama, çalışma alanı hazırlığı (klon), uygulama + sonrası doğrulama + commit, toplam |
+| `files_shown`, `files_changed`, `lines_added`, `lines_removed`, `patch_bytes`, `patch_sha256` | Boyut ve kimlik (kanonik diff üzerinden) |
+| `proposal` | Doğrulanmış `PatchProposal` (JSON) |
+
+**Oran tanımları** (`services/metrics_summary.py`, `scripts/export_metrics.py --summary`):
+
+- *Payda:* modelin gerçekten çağrıldığı (`llm_calls ≥ 1`) ve iptal edilmemiş patch adımları.
+  Modele hiç ulaşılmayan adımlar (yapılandırma/çalışma alanı hataları, düzenlenebilir dosya yok)
+  ve iptaller ayrı sayılır.
+- **Patch Generation Rate** = şema geçerli ve vazgeçilmemiş patch'ler / payda.
+- **Patch Application Rate** = tüm güvenlik kontrollerinden geçip uygulanan patch'ler / payda
+  (`conditional_application_rate` = uygulanan / üretilen).
+- **Repair Success Rate** = testlerle doğrulanmış onarım; FAZ 4'te ölçülemez, `None` raporlanır.
+
+### 12.7 Alembic migration altyapısı
+
+| Revizyon | İçerik |
+|---|---|
+| `0001` | FAZ 1: `runs`, `attempts`, `run_status_transitions` |
+| `0002` | FAZ 2: `webhook_deliveries`; `ix_runs_repo_workflow_run` → kısmi benzersiz `uq_runs_workflow_run_original` |
+| `0003` | FAZ 3: `analysis_records`; veri: `error_type TEST_FAILURE → PYTEST_ASSERTION_FAILURE` |
+| `0004` | FAZ 4: `patch_records`; veri: `patch_format search_replace → block_replacement` |
+
+- Migration'lar ORM'den türetilmez (açık `op.create_table`); testte `compare_metadata` ile
+  migration şeması ve ORM modelleri arasında **sıfır fark** doğrulanır.
+- **Yükseltme stratejisi** (`migrator.upgrade_database`, açılışta otomatik): sürümlü → `upgrade head`;
+  boş → baştan; sürümsüz eski (`create_all`) → tam olarak mevcut olan en yeni fazın revizyonuna
+  `stamp` + `upgrade head`. `0002` ve `0003` mevcut nesneleri kontrol eder: FAZ 2 uygulamasının
+  FAZ 1 veritabanında `create_all` ile tablo eklediği ama indeksi değiştirmediği durum da onarılır.
+- **Veritabanı otomatik silinmez.** Downgrade yalnızca `scripts/migrate.py downgrade <rev>` ile.
+- **SQLite sınırlamaları:** `ALTER` kısıt değişiklikleri desteklenmez → Alembic batch modu
+  (`render_as_batch`, tablo yeniden oluşturma; büyük tablolarda yavaş, işlem süresince kilit).
+  Enum'lar `VARCHAR(32)` olarak saklandığından enum değeri eklemek şema değişikliği gerektirmez;
+  değer yeniden adlandırmaları veri migration'ıdır. Kısmi indeks `sqlite_where`/`postgresql_where`
+  ile iki veritabanında da tanımlıdır.
+- **Geriye dönük uyumsuzluklar:** `PATCH_FORMAT=search_replace` hâlâ kabul edilir (takma ad);
+  `ErrorType.TEST_FAILURE` artık yoktur (veritabanında dönüştürülür); downgrade `0004 → 0003`
+  `patch_records` tablosunu siler ve `patch_format` değerlerini eski adlara çevirir.

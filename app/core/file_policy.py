@@ -58,7 +58,9 @@ _SENSITIVE_NAME_PATTERNS: tuple[str, ...] = (
     "*.tfvars",
 )
 # Any path component with one of these names makes the whole path sensitive.
-_SENSITIVE_DIRS = frozenset({".git", ".ssh", ".aws", ".gnupg", ".azure", ".kube", ".docker"})
+_SENSITIVE_DIRS = frozenset(
+    {".git", ".ssh", ".aws", ".gnupg", ".azure", ".kube", ".docker", ".env", "secrets"}
+)
 
 
 def normalize_repo_path(path: str) -> str:

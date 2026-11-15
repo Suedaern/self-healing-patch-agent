@@ -17,6 +17,7 @@ from app.domain.enums import (
     DeliveryOutcome,
     ErrorType,
     PatchFormat,
+    PatchOutcome,
     RunStatus,
 )
 
@@ -200,3 +201,60 @@ class AnalysisRecord(BaseModel):
     log_excerpt_chars: int = 0
 
     result: dict[str, Any] | None = None
+
+
+class PatchRecord(BaseModel):
+    """Measurement record of one patch step (see docs/architecture.md, patch metrics)."""
+
+    model_config = ConfigDict(from_attributes=True, frozen=True)
+
+    id: str
+    run_id: str
+    attempt_id: str | None = None
+    analysis_record_id: str | None = None
+    experiment_id: str | None = None
+    created_at: datetime
+
+    patch_format: PatchFormat
+    outcome: PatchOutcome
+    rejection_code: str | None = None
+    rejection_detail: str | None = None
+
+    provider: str | None = None
+    model: str | None = None
+    model_config_json: dict[str, Any] | None = None
+    prompt_version: str | None = None
+    prompt_sha256: str | None = None
+    input_sha256: str | None = None
+
+    base_commit_sha: str | None = None
+    branch_name: str | None = None
+    result_commit_sha: str | None = None
+
+    schema_valid: bool = False
+    security_valid: bool | None = None
+    applied: bool = False
+    declined: bool = False
+    json_attempts: int = 0
+
+    llm_calls: int = 0
+    llm_latency_ms: int | None = None
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    token_source: str = "unavailable"
+    estimated_input_tokens: int | None = None
+
+    generation_ms: int | None = None
+    validation_ms: int | None = None
+    workspace_ms: int | None = None
+    apply_ms: int | None = None
+    total_ms: int | None = None
+
+    files_shown: int = 0
+    files_changed: int | None = None
+    lines_added: int | None = None
+    lines_removed: int | None = None
+    patch_bytes: int | None = None
+    patch_sha256: str | None = None
+
+    proposal: dict[str, Any] | None = None
