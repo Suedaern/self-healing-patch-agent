@@ -20,6 +20,29 @@ class AppError(Exception):
         self.detail = detail
 
 
+class BadRequestError(AppError):
+    code = "bad_request"
+    http_status = 400
+    public_message = "The request is malformed."
+
+
+class InvalidWebhookPayloadError(BadRequestError):
+    code = "invalid_payload"
+    public_message = "The webhook payload is invalid."
+
+
+class PayloadTooLargeError(AppError):
+    code = "payload_too_large"
+    http_status = 413
+    public_message = "The request body is too large."
+
+
+class UnsupportedMediaTypeError(AppError):
+    code = "unsupported_media_type"
+    http_status = 415
+    public_message = "Unsupported content type; expected application/json."
+
+
 class NotFoundError(AppError):
     code = "not_found"
     http_status = 404
@@ -46,6 +69,11 @@ class AuthenticationError(AppError):
     code = "unauthorized"
     http_status = 401
     public_message = "Authentication required."
+
+
+class WebhookSignatureError(AuthenticationError):
+    code = "invalid_signature"
+    public_message = "Missing or invalid webhook signature."
 
 
 class ServiceUnavailableError(AppError):

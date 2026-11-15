@@ -70,6 +70,23 @@ class Settings(BaseSettings):
     github_repository: str = ""
     github_api_url: str = "https://api.github.com"
     github_allowed_workflows: list[str] = Field(default_factory=list)
+    github_timeout_seconds: float = Field(default=30.0, gt=0, le=300)
+    github_max_retries: int = Field(default=3, ge=0, le=10)
+    github_retry_backoff_seconds: float = Field(default=1.0, ge=0, le=60)
+    github_max_rate_limit_wait_seconds: int = Field(default=60, ge=0, le=3600)
+
+    # --- webhook -------------------------------------------------------------------------
+    webhook_max_body_bytes: int = Field(default=5 * 1024 * 1024, ge=1024, le=25 * 1024 * 1024)
+
+    # --- workflow logs -------------------------------------------------------------------
+    log_archive_max_bytes: int = Field(default=50 * 1024 * 1024, ge=1024)
+    log_max_uncompressed_bytes: int = Field(default=200 * 1024 * 1024, ge=1024)
+    log_max_entry_bytes: int = Field(default=50 * 1024 * 1024, ge=1024)
+    log_max_entries: int = Field(default=1000, ge=1, le=100_000)
+    log_max_compression_ratio: int = Field(default=200, ge=10, le=10_000)
+
+    # --- artifacts -----------------------------------------------------------------------
+    artifacts_dir: str = "./data/artifacts"
 
     # --- repair loop ---------------------------------------------------------------------
     max_repair_attempts: int = Field(default=3, ge=1, le=10)

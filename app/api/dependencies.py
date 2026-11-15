@@ -12,6 +12,7 @@ from app.core.exceptions import AuthenticationError, ServiceUnavailableError
 from app.core.security import constant_time_equals
 from app.infrastructure.database.engine import Database
 from app.services.run_service import RunService
+from app.services.webhook_service import WebhookService
 from app.workers.queue import JobQueue
 
 _api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
@@ -29,6 +30,11 @@ def get_database(request: Request) -> Database:
 
 def get_run_service(request: Request) -> RunService:
     service: RunService = request.app.state.run_service
+    return service
+
+
+def get_webhook_service(request: Request) -> WebhookService:
+    service: WebhookService = request.app.state.webhook_service
     return service
 
 

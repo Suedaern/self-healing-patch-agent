@@ -1,7 +1,4 @@
-"""Security primitives: secret redaction and constant-time credential comparison.
-
-Webhook HMAC verification is added in phase 2 alongside the webhook receiver.
-"""
+"""Security primitives: secret redaction, webhook signatures, constant-time comparison."""
 
 from __future__ import annotations
 
@@ -75,6 +72,29 @@ def redact_secrets(text: str, *, mask_emails: bool = False) -> str:
     if mask_emails:
         text = _EMAIL_PATTERN.sub("***EMAIL***", text)
     return text
+
+
+SIGNATURE_PREFIX = "sha256="
+_SIGNATURE_RE = re.compile(r"^sha256=[0-9a-f]{64}$")
+
+
+def compute_github_signature(secret: str, body: bytes) -> str:
+    digest = hmac.new(secret.encode("utf-8"), body, "sha256").hexdigest()
+    return SIGNATURE_PREFIX + digest
+
+
+def verify_github_signature(secret: str, body: bytes, signature_header: str | None) -> bool:
+    """Verify ``X-Hub-Signature-256`` (HMAC-SHA256 over the raw request body).
+
+    Malformed headers are rejected before computing anything; the final comparison is
+    constant-time. An empty secret never verifies (fail closed).
+    """
+    if not secret or not signature_header:
+        return False
+    candidate = signature_header.strip().lower()
+    if not _SIGNATURE_RE.fullmatch(candidate):
+        return False
+    return hmac.compare_digest(candidate, compute_github_signature(secret, body))
 
 
 def constant_time_equals(provided: str | None, expected: str | None) -> bool:

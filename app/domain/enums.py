@@ -49,6 +49,16 @@ class ErrorType(StrEnum):
     UNKNOWN = "UNKNOWN"
 
 
+class DeliveryOutcome(StrEnum):
+    """What happened to an authenticated webhook delivery (audit trail)."""
+
+    ACCEPTED = "ACCEPTED"  # run created and queued
+    IGNORED = "IGNORED"  # valid but not relevant (event/action/conclusion/branch filters)
+    DUPLICATE = "DUPLICATE"  # same workflow run already registered under another delivery
+    INVALID = "INVALID"  # signature ok but payload malformed
+    FAILED = "FAILED"  # accepted but could not be queued
+
+
 class PatchFormat(StrEnum):
     """How the LLM expresses code changes.
 

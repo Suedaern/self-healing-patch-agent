@@ -1,6 +1,6 @@
 # Mimari — CI/CD Self-Healing Patch Agent
 
-> Durum: FAZ 1 tamamlandı (2026-11-14). Uygulanan kısımlar §9'da; fazlar ilerledikçe güncellenir.
+> Durum: FAZ 2 tamamlandı (2026-11-15). Uygulama notları §9 (FAZ 1) ve §10 (FAZ 2).
 
 ## 1. Kapsam
 
@@ -273,3 +273,87 @@ api  ──►  services  ──►  domain (saf)
 - Doğrulama hataları yalnızca konum ve mesaj döndürür, gönderilen değeri asla yansıtmaz.
 - Loglama: `LOG_FORMAT=json` ile yapılandırılmış kayıt; her kayıtta `request_id` / `run_id`.
   Redaksiyon filtresi mesaj, argüman, `extra` alanları ve exception metnine uygulanır.
+
+## 10. Uygulama notları — FAZ 2 (GitHub entegrasyonu)
+
+### 10.1 Webhook akışı
+
+```mermaid
+sequenceDiagram
+    participant GH as GitHub
+    participant API as POST /webhooks/github
+    participant WS as WebhookService
+    participant DB as SQLite
+    participant Q as JobQueue
+    participant P as RepairPipeline (worker thread)
+    GH->>API: workflow_run + X-Hub-Signature-256
+    API->>API: secret var mı? · content-type · boyut · HMAC · header'lar
+    API->>WS: handle(event, delivery_id, body)
+    WS->>WS: parse + filtrele (event, action, conclusion, repo, workflow, dal)
+    WS->>DB: tek transaction: delivery kaydı (+ run RECEIVED)
+    WS->>Q: enqueue(RepairJob)
+    API-->>GH: 202 accepted / 200 ignored|duplicate|pong
+    Q->>P: run(run_id)
+    P->>GH: GET run → stale kontrolü (VALIDATING)
+    P->>GH: GET jobs, GET logs → 302 → imzalı URL (FETCHING_CONTEXT)
+    P->>DB: durum + failure_reason
+```
+
+- **İmza:** `X-Hub-Signature-256` biçimi (`sha256=<64 hex>`) önce düzenli ifadeyle kontrol edilir,
+  sonra `hmac.compare_digest` ile karşılaştırılır. Boş secret hiçbir zaman doğrulamaz.
+- **Kayıt yalnızca kimlik doğrulamasından sonra:** imzasız istekler `webhook_deliveries` tablosuna
+  yazılmaz; saldırgan delivery ID'lerini önceden "tüketip" gerçek olayları engelleyemez.
+- **Filtre sırası ve nedenler:** `unsupported_event` → (geçersiz payload: 400) →
+  `action_not_completed` → `conclusion_not_failure` → `repository_not_configured` /
+  `repository_not_allowed` → `workflow_not_allowed` → `self_healing_branch`.
+  Yalnızca `conclusion == "failure"` kabul edilir (`timed_out`, `cancelled` webhook'ta yok sayılır).
+- **Idempotency (iki katman):**
+  1. `webhook_deliveries.delivery_id` birincil anahtar → aynı delivery tekrar işlenmez (yok sayılan
+     olaylar dahil).
+  2. `runs` üzerinde `(repository, workflow_run_id, workflow_run_attempt) WHERE retry_of IS NULL`
+     kısmi benzersiz indeks → farklı delivery ile gelen aynı başarısızlık ikinci run oluşturamaz.
+     GitHub'da "Re-run" yapılırsa `run_attempt` artar ve yeni bir run açılır.
+  Ön kontrol (SELECT) hızlı yol; yarış durumunda `IntegrityError` → `duplicate`.
+- **Atomiklik:** delivery kaydı ve run aynı transaction'da; kuyruğa ekleme commit'ten sonra.
+  Kuyruk doluysa run `FAILED (queue_full)`, delivery `FAILED`, yanıt 503.
+
+### 10.2 GitHub REST istemcisi (`infrastructure/github/client.py`)
+
+| Konu | Davranış |
+|---|---|
+| Kimlik doğrulama | `Authorization: Bearer`, `X-GitHub-Api-Version: 2022-11-28`, sabit `User-Agent` |
+| Kapsam | Tek repository'ye bağlı; path parametreleri URL-encode edilir |
+| Timeout | `GITHUB_TIMEOUT_SECONDS` (connect ≤ 10 sn) |
+| Retry | Idempotent istekler: 5xx, timeout, bağlantı hatası, rate limit. `POST`: yalnızca rate limit ve bağlantı kurulamadan önceki hatalar (yan etkiyi tekrarlamamak için). Üstel backoff `base·2^n`, üst sınır 30 sn |
+| Rate limit | `429` veya `403` + (`x-ratelimit-remaining: 0` / `Retry-After` / "rate limit" mesajı). Bekleme süresi `GITHUB_MAX_RATE_LIMIT_WAIT_SECONDS`'ı aşarsa beklemeden `GitHubRateLimitError` |
+| Hata tipleri | 401 `GitHubAuthError`, 403 `GitHubPermissionError`, 404 `GitHubNotFoundError`, 410 `GitHubGoneError` (süresi dolmuş loglar), 409/422 `GitHubConflictError`, 5xx `GitHubServerError`, timeout/bağlantı, şema dışı yanıt `GitHubResponseError` |
+| Log indirme | API `302` döner; hedef URL yalnızca HTTPS ve kimlik bilgisi içermiyorsa, **token'sız ayrı bir istemciyle** akış halinde ve `LOG_ARCHIVE_MAX_BYTES` sınırıyla indirilir |
+| Yerel korumalar | Dosya yolu (traversal, mutlak yol, `\`, NUL, `.git/`), ref ve dal adı doğrulaması istek gönderilmeden yapılır; yalnızca `self-healing/*` dalı oluşturulabilir; merge/silme/force-push metodu yoktur |
+| Performans | Doğrulanmış SSL context'i tüm istemcilerde paylaşılır |
+
+Pipeline istemciye doğrudan değil `CIGateway` protokolüne (`domain/interfaces.py`) bağlıdır.
+
+### 10.3 Log arşivi işleme (`services/log_archive.py`)
+
+- Arşiv **diske açılmaz**; girdiler bellekte 64 KiB parçalar halinde okunur.
+- Tüm arşivi reddeden durumlar: geçersiz/bozuk ZIP, `..` içeren yol, mutlak yol veya sürücü harfi,
+  ters eğik çizgi, symlink, şifreli girdi, tekrarlanan girdi adı.
+- Limitler: arşiv boyutu, girdi sayısı, girdi başına ve toplam boyut. Boyut sınırları başlıktaki
+  beyana değil **gerçekten açılan bayta** uygulanır (yanlış beyanlı arşivlere karşı). 1 MiB üzeri
+  girdilerde sıkıştırma oranı sınırı (zip bomb).
+- Çıktı (`WorkflowLogs`): job → step yapısı; API job listesiyle normalize edilmiş ad üzerinden
+  eşleştirilerek başarısız job ve step'ler işaretlenir. Eşleşme yoksa tüm job'lar korunur ve
+  `matched_failed_jobs=false` ile işaretlenir (başarısızlığın sessizce kaybolmaması için).
+  İçerik UTF-8 (hatalı baytlar değiştirilir), satır sonları LF, secret'lar maskelenmiş.
+- Çıktı `ARTIFACTS_DIR/<run_id>/workflow_logs.json` olarak atomik yazılır.
+
+### 10.4 Pipeline durumları ve hata nedenleri
+
+| Durum | Neden kodu (`failure_reason` öneki) |
+|---|---|
+| `UNSUPPORTED` | `stale_event` (run yeniden çalıştırılmış, artık başarısız değil, farklı commit) |
+| `FAILED` | `github_*` (yukarıdaki hata tipleri), `log_archive_invalid`, `log_archive_unsafe`, `log_archive_limit_exceeded`, `queue_full`, `internal_error`, `analysis_unavailable` (FAZ 3'e kadar) |
+| `CANCELLED` | Kullanıcı iptali; pipeline bir sonraki geçişte durur ve iptal sonucunu ezmez |
+
+Neden metinleri secret maskelemesinden geçer ve 1000 karakterle sınırlıdır; ayrıntılı yığın izleri
+yalnızca uygulama loglarında tutulur.

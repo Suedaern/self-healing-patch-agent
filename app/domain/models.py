@@ -11,7 +11,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.domain.enums import AttemptOutcome, ErrorType, PatchFormat, RunStatus
+from app.domain.enums import AttemptOutcome, DeliveryOutcome, ErrorType, PatchFormat, RunStatus
 
 
 class _Domain(BaseModel):
@@ -128,3 +128,13 @@ class StatusTransition(_Domain):
     to_status: RunStatus
     reason: str | None
     created_at: datetime
+
+
+class WebhookDelivery(_Domain):
+    delivery_id: str
+    event: str
+    action: str | None
+    outcome: DeliveryOutcome
+    reason: str | None
+    run_id: str | None
+    received_at: datetime

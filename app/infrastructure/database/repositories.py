@@ -12,7 +12,7 @@ from datetime import datetime
 from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
-from app.domain.enums import AttemptOutcome, RunStatus
+from app.domain.enums import AttemptOutcome, DeliveryOutcome, RunStatus
 from app.domain.models import (
     Attempt,
     AttemptUpdate,
@@ -21,8 +21,14 @@ from app.domain.models import (
     Run,
     RunUpdate,
     StatusTransition,
+    WebhookDelivery,
 )
-from app.infrastructure.database.orm import AttemptRecord, RunRecord, StatusTransitionRecord
+from app.infrastructure.database.orm import (
+    AttemptRecord,
+    RunRecord,
+    StatusTransitionRecord,
+    WebhookDeliveryRecord,
+)
 
 
 class RunRepository:
@@ -220,3 +226,54 @@ class AttemptRepository:
             AttemptRecord.run_id == run_id, AttemptRecord.patch_sha256.is_not(None)
         )
         return {h for h in self._session.scalars(stmt) if h}
+
+
+class WebhookDeliveryRepository:
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def add(
+        self,
+        *,
+        delivery_id: str,
+        event: str,
+        action: str | None,
+        outcome: DeliveryOutcome,
+        reason: str | None,
+        now: datetime,
+        run_id: str | None = None,
+    ) -> WebhookDelivery:
+        """Insert a delivery; raises ``IntegrityError`` on flush if the id already exists."""
+        record = WebhookDeliveryRecord(
+            delivery_id=delivery_id,
+            event=event,
+            action=action,
+            outcome=outcome,
+            reason=reason,
+            run_id=run_id,
+            received_at=now,
+        )
+        self._session.add(record)
+        self._session.flush()
+        return WebhookDelivery.model_validate(record)
+
+    def get(self, delivery_id: str) -> WebhookDelivery | None:
+        record = self._session.get(WebhookDeliveryRecord, delivery_id)
+        return WebhookDelivery.model_validate(record) if record else None
+
+    def set_outcome(
+        self,
+        delivery_id: str,
+        *,
+        outcome: DeliveryOutcome,
+        reason: str | None = None,
+        run_id: str | None = None,
+    ) -> None:
+        record = self._session.get(WebhookDeliveryRecord, delivery_id)
+        if record is None:
+            return
+        record.outcome = outcome
+        record.reason = reason
+        if run_id is not None:
+            record.run_id = run_id
+        self._session.flush()

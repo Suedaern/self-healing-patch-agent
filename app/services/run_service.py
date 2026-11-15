@@ -11,6 +11,8 @@ import uuid
 from collections.abc import Callable
 from datetime import UTC, datetime
 
+from sqlalchemy.orm import Session
+
 from app.core.exceptions import ConcurrentModificationError, ConflictError, NotFoundError
 from app.domain import state_machine
 from app.domain.enums import AttemptOutcome, PatchFormat, RunStatus
@@ -56,14 +58,19 @@ class RunService:
 
     # ------------------------------------------------------------------ runs
     def register_run(self, new: NewRun) -> Run:
+        with self._db.session() as session:
+            return self.register_run_in_session(session, new)
+
+    def register_run_in_session(self, session: Session, new: NewRun) -> Run:
+        """Create a run inside a caller-owned transaction (e.g. together with the webhook
+        delivery record, so both are committed or rolled back atomically)."""
         now = self._clock()
         run_id = self._new_id()
-        with self._db.session() as session:
-            runs = RunRepository(session)
-            run = runs.add(new, run_id=run_id, now=now)
-            runs.add_transition(
-                run_id, from_status=None, to_status=RunStatus.RECEIVED, reason=None, now=now
-            )
+        runs = RunRepository(session)
+        run = runs.add(new, run_id=run_id, now=now)
+        runs.add_transition(
+            run_id, from_status=None, to_status=RunStatus.RECEIVED, reason=None, now=now
+        )
         logger.info(
             "run registered",
             extra={

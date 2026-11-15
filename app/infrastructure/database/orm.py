@@ -15,12 +15,19 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    text,
 )
 from sqlalchemy.engine import Dialect
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 from sqlalchemy.types import TypeDecorator
 
-from app.domain.enums import AttemptOutcome, ErrorType, PatchFormat, RunStatus
+from app.domain.enums import (
+    AttemptOutcome,
+    DeliveryOutcome,
+    ErrorType,
+    PatchFormat,
+    RunStatus,
+)
 
 
 class UTCDateTime(TypeDecorator[datetime]):
@@ -64,7 +71,17 @@ class Base(DeclarativeBase):
 class RunRecord(Base):
     __tablename__ = "runs"
     __table_args__ = (
-        Index("ix_runs_repo_workflow_run", "repository", "workflow_run_id", "workflow_run_attempt"),
+        # One original (non-retry) run per workflow run attempt: concurrent deliveries for the
+        # same failure cannot both create a run. Retries (retry_of set) are exempt.
+        Index(
+            "uq_runs_workflow_run_original",
+            "repository",
+            "workflow_run_id",
+            "workflow_run_attempt",
+            unique=True,
+            sqlite_where=text("retry_of IS NULL"),
+            postgresql_where=text("retry_of IS NULL"),
+        ),
         Index("ix_runs_status", "status"),
         Index("ix_runs_created_at", "created_at"),
     )
@@ -140,3 +157,18 @@ class StatusTransitionRecord(Base):
     to_status: Mapped[RunStatus] = mapped_column(_enum(RunStatus, "run_status"))
     reason: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime())
+
+
+class WebhookDeliveryRecord(Base):
+    """Every *authenticated* webhook delivery. The primary key makes delivery ids
+    idempotent: a replayed ``X-GitHub-Delivery`` cannot be processed twice."""
+
+    __tablename__ = "webhook_deliveries"
+
+    delivery_id: Mapped[str] = mapped_column(String(100), primary_key=True)
+    event: Mapped[str] = mapped_column(String(100))
+    action: Mapped[str | None] = mapped_column(String(100))
+    outcome: Mapped[DeliveryOutcome] = mapped_column(_enum(DeliveryOutcome, "delivery_outcome"))
+    reason: Mapped[str | None] = mapped_column(String(500))
+    run_id: Mapped[str | None] = mapped_column(ForeignKey("runs.id", ondelete="SET NULL"))
+    received_at: Mapped[datetime] = mapped_column(UTCDateTime())
