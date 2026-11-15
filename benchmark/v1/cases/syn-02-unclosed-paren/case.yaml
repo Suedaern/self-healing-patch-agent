@@ -1,0 +1,25 @@
+case_id: syn-02-unclosed-paren
+title: Unclosed parenthesis in an expression
+category: SYNTAX_ERROR
+supported: true
+difficulty: easy
+family: syntax.unclosed_bracket
+description: A call expression in the text statistics module is never closed.
+expected_behavior: word_count counts whitespace-separated words; longest_word returns the longest one.
+target_tests:
+- test_textstats.py::test_word_count
+- test_textstats.py::test_longest_word
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/unclosed-paren
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

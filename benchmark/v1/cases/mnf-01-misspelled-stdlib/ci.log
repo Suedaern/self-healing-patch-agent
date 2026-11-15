@@ -1,0 +1,20 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_spread.py _____________________
+ImportError while importing test module '/home/runner/work/misspelled-stdlib/misspelled-stdlib/tests/test_spread.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_spread.py:1: in <module>
+    from stats.spread import std_dev
+stats/spread.py:1: in <module>
+    import maths
+E   ModuleNotFoundError: No module named 'maths'
+=========================== short test summary info ============================
+ERROR tests/test_spread.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.08s
+##[error]Process completed with exit code 2.

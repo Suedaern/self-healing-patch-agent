@@ -1,0 +1,17 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________________ test_midpoint _________________________________
+
+    def test_midpoint():
+>       assert midpoint(2, 6) == 4
+E       assert 5.0 == 4
+E        +  where 5.0 = midpoint(2, 6)
+
+tests/test_mid.py:5: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mid.py::test_midpoint - assert 5.0 == 4
+1 failed in 0.01s
+##[error]Process completed with exit code 1.

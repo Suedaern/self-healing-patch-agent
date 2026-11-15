@@ -1,0 +1,24 @@
+case_id: mnf-05-removed-pipes
+title: Use of the 'pipes' module removed in Python 3.13
+category: MODULE_NOT_FOUND
+supported: true
+difficulty: medium
+family: module.removed_pipes
+description: Shell arguments are quoted with pipes.quote, removed in Python 3.13.
+expected_behavior: build_command joins arguments into a safely quoted shell command line.
+target_tests:
+- tests/test_build.py::test_quotes_spaces
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/removed-pipes
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

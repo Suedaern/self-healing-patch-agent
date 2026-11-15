@@ -1,0 +1,429 @@
+"""Benchmark executor: runs the experiment matrix through the REAL pipeline, resumably.
+
+Each trial is one ``run_scenario`` call (log ingestion -> analysis -> baseline -> repair loop)
+on a freshly created repository whose commit must equal the recorded snapshot commit. The agent
+receives exactly what a CI failure provides: the repository snapshot (``repo/``) and the CI log.
+Case metadata (description, expected behaviour, target tests, difficulty) and the reference fix
+are never passed to the model; only the ``oracle`` provider (harness validation, excluded from
+research results) replays the reference.
+
+Persistence: one SQLite database per experiment run (same schema as the service). Trial state
+is written before and after every trial, so an interrupted experiment resumes where it stopped;
+trials left RUNNING by a crash are executed again (``executions`` counts how often).
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import secrets
+import time
+import uuid
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from app.benchmark.config import ExperimentConfig, ModelSpec, PlannedTrial, expand
+from app.benchmark.dataset import Benchmark, BenchmarkCase, load_benchmark
+from app.benchmark.environment import (
+    capture_environment,
+    git_state,
+    gpu_reading,
+    ollama_loaded_memory,
+    ollama_models,
+)
+from app.benchmark.local_runner import LocalPytestRunner
+from app.domain.enums import ErrorType, PatchFormat, TrialStatus
+from app.domain.models import BenchmarkTrial, ExperimentRun
+from app.domain.testing import ProjectTestRunner
+from app.experiments.runner import run_scenario
+from app.experiments.scenarios import Scenario
+from app.infrastructure.database.engine import Database
+from app.infrastructure.database.migrator import upgrade_database
+from app.infrastructure.database.repositories import (
+    BenchmarkTrialRepository,
+    ExperimentRunRepository,
+)
+from app.infrastructure.docker.test_runner import DockerRunnerConfig, DockerTestRunner
+from app.llm.base import GenerationConfig, LLMProvider
+from app.llm.ollama_provider import OllamaProvider
+from app.services.patching.canonical import render_file_diff
+from app.services.patching.models import FileEdit
+
+logger = logging.getLogger(__name__)
+
+ProviderFactory = Callable[[ModelSpec, int | None], Callable[[], LLMProvider] | None]
+DB_NAME = "experiment.db"
+
+
+class ExperimentConfigMismatchError(RuntimeError):
+    """Resuming with a different configuration or benchmark than the original run."""
+
+
+# ------------------------------------------------------------------ scenarios
+def oracle_analysis(case: BenchmarkCase) -> dict[str, Any]:
+    """Behaves like a confident model: claims support whenever the category is supported.
+
+    The text is deliberately neutral (no case metadata), so nothing from ``case.yaml`` can flow
+    into later prompts even in oracle runs."""
+    supported = case.meta.category is not ErrorType.UNKNOWN
+    neutral = f"Oracle replay ({case.meta.category.value}); see the CI log."
+    return {
+        "error_category": case.meta.category.value
+        if case.meta.category is not ErrorType.UNKNOWN
+        else "UNKNOWN",
+        "root_cause": neutral,
+        "explanation": neutral,
+        "affected_files": sorted(case.reference_files) or sorted(case.repo_files)[:1],
+        "evidence": [line for line in (case.ci_log or "").splitlines() if line.startswith("E ")][:5]
+        or ["see CI log"],
+        "proposed_fix": "Fix the failure reported in the CI log.",
+        "confidence": 1.0,
+        "is_supported": supported,
+        "requires_human_review": False,
+        "limitations": [],
+    }
+
+
+def oracle_patch(case: BenchmarkCase, fmt: PatchFormat) -> dict[str, Any]:
+    category = case.meta.category.value
+    files = sorted(case.reference_files)
+    if not files:  # no reference fix exists (e.g. defect in the tests): decline explicitly
+        return {
+            "patch_format": fmt.value,
+            "target_files": [],
+            "changes": [],
+            "rationale": "No safe fix within the allowed files.",
+            "related_error_category": category,
+            "declined": True,
+            "decline_reason": "no reference fix within the patch policy",
+        }
+    if fmt is PatchFormat.UNIFIED_DIFF:
+        changes = [
+            {
+                "path": p,
+                "diff": render_file_diff(FileEdit(p, case.repo_files[p], case.reference_files[p])),
+            }
+            for p in files
+        ]
+    else:
+        changes = [
+            {"path": p, "old_block": case.repo_files[p], "new_block": case.reference_files[p]}
+            for p in files
+        ]
+    return {
+        "patch_format": fmt.value,
+        "target_files": files,
+        "changes": changes,
+        "rationale": "Oracle replay (harness validation).",
+        "related_error_category": category,
+    }
+
+
+def scenario_for(case: BenchmarkCase, fmt: PatchFormat) -> Scenario:
+    """Only ``repo/`` and ``ci.log`` reach the pipeline; analysis/patches are used solely by the
+    oracle provider."""
+    return Scenario(
+        name=case.case_id,
+        description=f"benchmark case {case.case_id}",
+        files=dict(case.repo_files),
+        ci_log=case.ci_log or "",
+        analysis=oracle_analysis(case),
+        patches=[oracle_patch(case, fmt)],
+        rules=[],
+        expected_outcome=None,  # type: ignore[arg-type]  # judged by real tests
+        expected_attempts=0,
+    )
+
+
+def default_provider_factory(base_url: str) -> ProviderFactory:
+    def factory(spec: ModelSpec, seed: int | None) -> Callable[[], LLMProvider] | None:
+        if spec.provider == "oracle":
+            return None  # run_scenario's scripted provider replays the scenario (reference)
+        config = GenerationConfig(
+            temperature=spec.temperature,
+            seed=seed,
+            max_output_tokens=spec.max_output_tokens,
+            timeout_seconds=spec.timeout_seconds,
+            num_ctx=spec.num_ctx,
+        )
+        return lambda: OllamaProvider(base_url=base_url, model=spec.model, config=config)
+
+    return factory
+
+
+# ------------------------------------------------------------------ executor
+@dataclass(slots=True)
+class ExecutionSummary:
+    experiment_run_id: str
+    directory: Path
+    planned: int
+    executed_now: int = 0
+    status_counts: dict[str, int] = field(default_factory=dict)
+    interrupted: bool = False
+
+
+class BenchmarkExecutor:
+    def __init__(
+        self,
+        config: ExperimentConfig,
+        *,
+        output_dir: Path | None = None,
+        project_root: Path | None = None,
+        runner_factory: Callable[[], ProjectTestRunner] | None = None,
+        provider_factory: ProviderFactory | None = None,
+        installed_models: Callable[[], dict[str, str]] | None = None,
+        resource_probe: Callable[[ModelSpec], tuple[int | None, int | None]] | None = None,
+        gpu_probe: Callable[[], tuple[int | None, str]] | None = None,
+        now: Callable[[], datetime] = lambda: datetime.now(UTC),
+    ) -> None:
+        self.config = config
+        self.output_dir = Path(output_dir or config.output_dir)
+        self.project_root = project_root or Path(__file__).resolve().parents[2]
+        self._runner_factory = runner_factory or self._default_runner
+        self._provider_factory = provider_factory or default_provider_factory(config.ollama_url)
+        self._installed = installed_models or (lambda: ollama_models(config.ollama_url))
+        self._resources = resource_probe or (
+            lambda spec: (
+                ollama_loaded_memory(config.ollama_url, spec.model)
+                if spec.provider == "ollama"
+                else (None, None)
+            )
+        )
+        self._gpu = gpu_probe or (
+            lambda: (r.used_bytes, r.status) if (r := gpu_reading()) else (None, "unavailable")
+        )
+        self._now = now
+
+    def _default_runner(self) -> ProjectTestRunner:
+        if self.config.runner == "local":
+            return LocalPytestRunner(timeout_seconds=self.config.test_timeout_seconds)
+        return DockerTestRunner(
+            DockerRunnerConfig(
+                image=self.config.docker_image,
+                test_timeout_seconds=self.config.test_timeout_seconds,
+            )
+        )
+
+    # ------------------------------------------------------------------ setup
+    def load(self) -> tuple[Benchmark, list[BenchmarkCase]]:
+        root = Path(self.config.benchmark)
+        if not root.is_absolute():
+            root = self.project_root / root
+        benchmark = load_benchmark(root)  # verifies hashes: modified cases are refused
+        return benchmark, self.config.cases.select(benchmark.cases)
+
+    def _database(self, directory: Path) -> Database:
+        directory.mkdir(parents=True, exist_ok=True)
+        database = Database(f"sqlite:///{(directory / DB_NAME).as_posix()}")
+        upgrade_database(database.engine)
+        return database
+
+    def _start(
+        self, database: Database, benchmark: Benchmark, run_id: str, *, resume: bool, planned: int
+    ) -> ExperimentRun:
+        with database.session() as session:
+            repo = ExperimentRunRepository(session)
+            existing = repo.get(run_id)
+            if existing is not None:
+                if not resume:
+                    raise ExperimentConfigMismatchError(f"experiment {run_id} exists; use --resume")
+                if existing.config_sha256 != self.config.sha256():
+                    raise ExperimentConfigMismatchError("configuration changed since the first run")
+                if existing.benchmark_sha256 != benchmark.sha256:
+                    raise ExperimentConfigMismatchError("benchmark changed since the first run")
+                resumes = list((existing.environment or {}).get("resumed_at", []))
+                env = dict(existing.environment or {})
+                env["resumed_at"] = [*resumes, self._now().isoformat()]
+                repo.update(run_id, status="running", environment=env, updated_at=self._now())
+                current = repo.get(run_id)
+                assert current is not None  # noqa: S101
+                return current
+            if resume:
+                raise ExperimentConfigMismatchError(f"no experiment {run_id} to resume")
+            commit, dirty = git_state(self.project_root)
+            now = self._now()
+            return repo.add(
+                ExperimentRun(
+                    id=run_id,
+                    name=self.config.name,
+                    config=self.config.identity(),
+                    config_sha256=self.config.sha256(),
+                    benchmark_name=benchmark.name,
+                    benchmark_version=benchmark.version,
+                    benchmark_sha256=benchmark.sha256,
+                    git_commit=commit,
+                    git_dirty=dirty,
+                    environment=capture_environment(
+                        root=self.project_root,
+                        runner=self.config.runner,
+                        image=self.config.docker_image,
+                        ollama_url=self.config.ollama_url
+                        if any(m.provider == "ollama" for m in self.config.models)
+                        else None,
+                        patch_prompt_version=self.config.patch_prompt_version,
+                    ),
+                    status="running",
+                    trials_planned=planned,
+                    created_at=now,
+                    updated_at=now,
+                )
+            )
+
+    def _record(self, trial: PlannedTrial, run_id: str, digests: dict[str, str]) -> BenchmarkTrial:
+        model = trial.model
+        installed = model.provider != "ollama" or model.model in digests
+        return BenchmarkTrial(
+            id=trial.trial_id,
+            experiment_run_id=run_id,
+            case_id=trial.case.case_id,
+            category=trial.case.meta.category.value,
+            supported=trial.case.meta.supported,
+            model_key=model.key,
+            provider=model.provider,
+            model=model.model,
+            model_digest=digests.get(model.model) or None,
+            feedback=trial.feedback,
+            max_attempts=trial.max_attempts,
+            patch_format=trial.patch_format,
+            repetition=trial.repetition,
+            seed=trial.seed,
+            temperature=model.temperature,
+            status=TrialStatus.PENDING if installed else TrialStatus.SKIPPED,
+            skip_reason=None if installed else "model_not_installed (never pulled automatically)",
+        )
+
+    # ------------------------------------------------------------------ run
+    def run(
+        self,
+        *,
+        experiment_run_id: str | None = None,
+        resume: bool = False,
+        max_trials: int | None = None,
+    ) -> ExecutionSummary:
+        benchmark, cases = self.load()
+        run_id = experiment_run_id or (
+            f"{self.config.name}-{self._now():%Y%m%dT%H%M%S}-{uuid.uuid4().hex[:6]}"
+        )
+        directory = self.output_dir / run_id
+        database = self._database(directory)
+        plan = expand(self.config, cases, run_id)
+        summary = ExecutionSummary(run_id, directory, planned=len(plan))
+        try:
+            self._start(database, benchmark, run_id, resume=resume, planned=len(plan))
+            (directory / "config.json").write_bytes(
+                json.dumps(self.config.model_dump(mode="json"), indent=2).encode()
+            )
+            needs_ollama = any(m.provider == "ollama" for m in self.config.models)
+            digests = self._installed() if needs_ollama else {}
+            with database.session() as session:
+                trials_repo = BenchmarkTrialRepository(session)
+                trials_repo.add_missing([self._record(t, run_id, digests) for t in plan])
+                # A model installed after a skipped first attempt becomes runnable on resume.
+                for t in plan:
+                    stored = trials_repo.get(t.trial_id)
+                    if stored and stored.status is TrialStatus.SKIPPED and t.model.model in digests:
+                        trials_repo.update(
+                            t.trial_id,
+                            status=TrialStatus.PENDING,
+                            skip_reason=None,
+                            model_digest=digests[t.model.model],
+                        )
+            for trial in plan:
+                if max_trials is not None and summary.executed_now >= max_trials:
+                    summary.interrupted = True
+                    break
+                with database.session() as session:
+                    stored = BenchmarkTrialRepository(session).get(trial.trial_id)
+                assert stored is not None  # noqa: S101
+                if stored.status not in (TrialStatus.PENDING, TrialStatus.RUNNING):
+                    continue
+                self._execute(database, directory, trial, stored, run_id)
+                summary.executed_now += 1
+        except KeyboardInterrupt:
+            summary.interrupted = True
+            raise
+        finally:
+            self._finish(database, run_id, summary)
+            database.dispose()
+        return summary
+
+    def _execute(
+        self,
+        database: Database,
+        directory: Path,
+        trial: PlannedTrial,
+        stored: BenchmarkTrial,
+        run_id: str,
+    ) -> None:
+        started = time.monotonic()
+        with database.session() as session:
+            BenchmarkTrialRepository(session).update(
+                trial.trial_id,
+                status=TrialStatus.RUNNING,
+                started_at=self._now(),
+                executions=stored.executions + 1,
+            )
+        values: dict[str, Any]
+        try:
+            result = run_scenario(
+                scenario_for(trial.case, trial.patch_format),
+                workdir=directory / "runs",
+                database=database,
+                test_runner=self._runner_factory(),
+                provider_factory=self._provider_factory(trial.model, trial.seed),
+                experiment_id=run_id,
+                max_attempts=trial.max_attempts,
+                patch_format=trial.patch_format,
+                repository=f"bench/{trial.case.case_id}",
+                workflow_run_id=secrets.randbelow(2**40) + 1,
+                expected_commit=trial.case.commit_sha,
+                patch_prompt_version=self.config.patch_prompt_version,
+            )
+            memory, vram = self._resources(trial.model)
+            gpu_used, gpu_status = self._gpu()
+            outcome = result.outcome
+            values = {
+                "status": TrialStatus.COMPLETED,
+                "run_id": result.run_id,
+                "run_status": result.status.value,
+                "outcome": outcome.outcome.value if outcome else None,
+                "failure_reason": (result.failure_reason or "")[:1000] or None,
+                "attempts_used": outcome.attempts_used if outcome else len(result.attempt_outcomes),
+                "llm_memory_bytes": memory,
+                "llm_vram_bytes": vram,
+                "gpu_memory_used_bytes": gpu_used,
+                "gpu_status": gpu_status,
+                "error": None,
+            }
+        except KeyboardInterrupt:
+            with database.session() as session:
+                BenchmarkTrialRepository(session).update(trial.trial_id, status=TrialStatus.PENDING)
+            raise
+        except Exception as exc:
+            logger.exception("benchmark trial failed", extra={"trial": trial.trial_id})
+            values = {"status": TrialStatus.ERROR, "error": f"{type(exc).__name__}: {exc}"[:1000]}
+        values.update(
+            finished_at=self._now(), duration_ms=round((time.monotonic() - started) * 1000)
+        )
+        with database.session() as session:
+            BenchmarkTrialRepository(session).update(trial.trial_id, **values)
+
+    def _finish(self, database: Database, run_id: str, summary: ExecutionSummary) -> None:
+        with database.session() as session:
+            trials = BenchmarkTrialRepository(session).list_for_experiment(run_id)
+            counts: dict[str, int] = {}
+            for t in trials:
+                counts[t.status.value] = counts.get(t.status.value, 0) + 1
+            summary.status_counts = counts
+            open_trials = counts.get("PENDING", 0) + counts.get("RUNNING", 0)
+            repo = ExperimentRunRepository(session)
+            if repo.get(run_id) is not None:
+                repo.update(
+                    run_id,
+                    status="completed" if open_trials == 0 else "interrupted",
+                    updated_at=self._now(),
+                    finished_at=self._now() if open_trials == 0 else None,
+                )

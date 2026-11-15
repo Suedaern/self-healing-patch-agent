@@ -1,0 +1,24 @@
+case_id: ast-05-integer-division
+title: Floor division truncates a percentage
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: logic.integer_division
+description: completion_rate uses '//' and loses the fractional part.
+expected_behavior: completion_rate returns done/total as a percentage with one decimal.
+target_tests:
+- test_progress.py::test_fractional_rate
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/integer-division
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

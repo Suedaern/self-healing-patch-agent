@@ -130,3 +130,13 @@ class PullRequestState(StrEnum):
     NEEDS_RECONCILIATION = "NEEDS_RECONCILIATION"  # outcome unknown / transient error
     FAILED = "FAILED"  # permanent failure (auth, permissions, conflicts, refused by policy)
     CANCELLED = "CANCELLED"  # run cancelled before the PR was confirmed
+
+
+class TrialStatus(StrEnum):
+    """Execution state of one benchmark trial (model x condition x case x repetition)."""
+
+    PENDING = "PENDING"
+    RUNNING = "RUNNING"  # started; still RUNNING after a crash -> re-executed on resume
+    COMPLETED = "COMPLETED"  # the pipeline finished (whatever the repair outcome)
+    ERROR = "ERROR"  # harness error (e.g. snapshot mismatch): counted, never dropped
+    SKIPPED = "SKIPPED"  # not executed (e.g. model not installed): reported separately

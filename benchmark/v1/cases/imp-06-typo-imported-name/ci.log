@@ -1,0 +1,20 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_scheduler.py ___________________
+ImportError while importing test module '/home/runner/work/typo-imported-name/typo-imported-name/tests/test_scheduler.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_scheduler.py:1: in <module>
+    from timeutils.scheduler import total_minutes
+timeutils/scheduler.py:1: in <module>
+    from timeutils.parse import parse_duraton
+E   ImportError: cannot import name 'parse_duraton' from 'timeutils.parse' (/home/runner/work/typo-imported-name/typo-imported-name/timeutils/parse.py)
+=========================== short test summary info ============================
+ERROR tests/test_scheduler.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.09s
+##[error]Process completed with exit code 2.

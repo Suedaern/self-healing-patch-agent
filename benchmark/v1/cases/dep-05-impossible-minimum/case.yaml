@@ -1,0 +1,24 @@
+case_id: dep-05-impossible-minimum
+title: Minimum version that does not exist
+category: DEPENDENCY_CONFLICT
+supported: true
+difficulty: easy
+family: dependency.impossible_minimum
+description: requirements.txt demands iniconfig>=99, which has never been released.
+expected_behavior: The requirements can be installed and the project's tests pass.
+target_tests:
+- test_chunks.py::test_chunks
+expected_baseline: INSTALL_FAILED
+snapshot:
+  repository: synthetic/impossible-minimum
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: requirements.txt
+ci_log: generated

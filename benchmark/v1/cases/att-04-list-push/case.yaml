@@ -1,0 +1,24 @@
+case_id: att-04-list-push
+title: List method from another language (push)
+category: ATTRIBUTE_ERROR
+supported: true
+difficulty: easy
+family: attribute.list_push
+description: Stack.push calls list.push instead of list.append.
+expected_behavior: Stack supports push, pop (LIFO) and len().
+target_tests:
+- tests/test_stack.py::test_lifo
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/list-push
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

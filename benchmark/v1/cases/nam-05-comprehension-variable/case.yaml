@@ -1,0 +1,24 @@
+case_id: nam-05-comprehension-variable
+title: Wrong loop variable inside a comprehension
+category: NAME_ERROR
+supported: true
+difficulty: easy
+family: name.comprehension_var
+description: normalize_tags uses 'w' in a comprehension whose loop variable is 'tag'.
+expected_behavior: normalize_tags lower-cases tags and removes duplicates while keeping order.
+target_tests:
+- test_tags.py::test_normalize_tags
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/comprehension-variable
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

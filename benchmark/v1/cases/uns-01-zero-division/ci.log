@@ -1,0 +1,24 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+__________________________________ test_empty __________________________________
+
+    def test_empty():
+>       assert average([]) == 0.0
+
+test_averages.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+values = []
+
+    def average(values):
+>       return sum(values) / len(values)
+E       ZeroDivisionError: division by zero
+
+averages.py:2: ZeroDivisionError
+=========================== short test summary info ============================
+FAILED test_averages.py::test_empty - ZeroDivisionError: division by zero
+1 failed, 1 passed in 0.01s
+##[error]Process completed with exit code 1.

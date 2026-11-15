@@ -1,0 +1,24 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________________ test_normalize_tags ______________________________
+
+    def test_normalize_tags():
+>       assert normalize_tags(["Python", "ci", "python"]) == ["python", "ci"]
+
+test_tags.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tags = ['Python', 'ci', 'python']
+
+    def normalize_tags(tags):
+>       lowered = [w.lower() for tag in tags]
+E       NameError: name 'w' is not defined
+
+tags.py:2: NameError
+=========================== short test summary info ============================
+FAILED test_tags.py::test_normalize_tags - NameError: name 'w' is not defined
+1 failed in 0.01s
+##[error]Process completed with exit code 1.

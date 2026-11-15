@@ -1,0 +1,25 @@
+case_id: syn-01-missing-colon
+title: Missing colon after a function signature
+category: SYNTAX_ERROR
+supported: true
+difficulty: easy
+family: syntax.missing_colon_def
+description: A function definition in the inventory module lacks its trailing colon.
+expected_behavior: total_units returns the sum of quantities; restock adds stock to an item.
+target_tests:
+- tests/test_stock.py::test_total_units
+- tests/test_stock.py::test_restock
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/missing-colon
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

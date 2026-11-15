@@ -1,0 +1,24 @@
+case_id: dep-07-marker-conflict
+title: Conflicting pins selected by environment markers
+category: DEPENDENCY_CONFLICT
+supported: true
+difficulty: medium
+family: dependency.marker_conflict
+description: Two requirements with python_version markers both apply and contradict each other.
+expected_behavior: The requirements can be installed and the project's tests pass.
+target_tests:
+- test_vowels.py::test_vowels
+expected_baseline: INSTALL_FAILED
+snapshot:
+  repository: synthetic/marker-conflict
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: requirements.txt
+ci_log: generated

@@ -1,0 +1,24 @@
+case_id: ast-04-reversed-sort
+title: Leaderboard sorted in the wrong order
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: logic.sort_order
+description: top_players sorts scores ascending, so the lowest scores come first.
+expected_behavior: top_players returns the n highest-scoring player names, best first.
+target_tests:
+- tests/test_leaderboard.py::test_top_players
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/reversed-sort
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

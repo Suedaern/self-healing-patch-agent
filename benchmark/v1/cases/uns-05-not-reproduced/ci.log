@@ -1,0 +1,22 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+__________________________________ test_slug ___________________________________
+
+    def test_slug():
+>       assert slug("Hello World") == "hello-world"
+
+test_slugger.py:5:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def slug(text):
+>       return text.lower().replace(" ", sep)
+E       NameError: name 'sep' is not defined
+
+slugger.py:2: NameError
+=========================== short test summary info ============================
+FAILED test_slugger.py::test_slug - NameError: name 'sep' is not defined
+1 failed, 1 passed in 0.02s
+##[error]Process completed with exit code 1.

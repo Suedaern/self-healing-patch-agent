@@ -1,0 +1,25 @@
+case_id: syn-05-assignment-in-condition
+title: Assignment used instead of comparison
+category: SYNTAX_ERROR
+supported: true
+difficulty: easy
+family: syntax.assign_vs_compare
+description: An if statement uses '=' where '==' is required.
+expected_behavior: to_kelvin converts Celsius or Fahrenheit readings to Kelvin.
+target_tests:
+- tests/test_convert.py::test_celsius
+- tests/test_convert.py::test_fahrenheit
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/assignment-in-condition
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

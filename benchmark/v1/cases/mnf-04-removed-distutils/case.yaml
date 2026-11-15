@@ -1,0 +1,26 @@
+case_id: mnf-04-removed-distutils
+title: Use of distutils removed in Python 3.12
+category: MODULE_NOT_FOUND
+supported: true
+difficulty: medium
+family: module.removed_distutils
+description: Feature flags are parsed with distutils.util.strtobool, which no longer exists.
+expected_behavior: parse_flag maps yes/no, true/false, on/off, 1/0 to booleans and rejects other values.
+target_tests:
+- test_flags.py::test_truthy
+- test_flags.py::test_falsy
+- test_flags.py::test_invalid
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/removed-distutils
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

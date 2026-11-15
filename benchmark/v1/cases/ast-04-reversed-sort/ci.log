@@ -1,0 +1,20 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_top_players _______________________________
+
+    def test_top_players():
+        scores = {"ann": 30, "bob": 90, "cy": 60, "di": 10}
+>       assert top_players(scores, 2) == ["bob", "cy"]
+E       AssertionError: assert ['di', 'ann'] == ['bob', 'cy']
+E         
+E         At index 0 diff: 'di' != 'bob'
+E         Use -v to get more diff
+
+tests/test_leaderboard.py:6: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_leaderboard.py::test_top_players - AssertionError: assert [...
+1 failed in 0.01s
+##[error]Process completed with exit code 1.

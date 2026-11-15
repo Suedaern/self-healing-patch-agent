@@ -1,0 +1,25 @@
+case_id: imp-01-renamed-function
+title: Import of a function that was renamed
+category: IMPORT_ERROR
+supported: true
+difficulty: medium
+family: import.renamed_symbol
+description: invoice.py imports apply_tax from billing.tax, but the function there is add_tax.
+expected_behavior: compute_total returns the taxed sum of line items (18% VAT).
+target_tests:
+- tests/test_invoice.py::test_total_includes_vat
+- tests/test_invoice.py::test_empty_invoice
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/renamed-function
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

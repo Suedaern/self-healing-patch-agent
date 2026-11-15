@@ -1,0 +1,21 @@
+# Small RQ2 slice (single vs. feedback loop) for a quick sanity run of one model.
+# 49 supported cases x 1 model x 2 feedback x 1 format x 1 repetition = 98 trials.
+name: feedback-ablation-small
+description: RQ2 slice with the 7B model, block replacement only, one repetition.
+benchmark: benchmark/v1
+cases:
+  include_unsupported: false
+models:
+  - key: qwen2.5-7b
+    provider: ollama
+    model: qwen2.5:7b-instruct-q4_K_M
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 900
+feedback: [single, feedback]
+patch_formats: [block_replacement]
+repetitions: 1
+runner: docker
+output_dir: data/benchmarks

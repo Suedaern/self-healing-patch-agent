@@ -1,0 +1,24 @@
+case_id: mnf-07-typo-submodule
+title: Typo in a standard-library submodule
+category: MODULE_NOT_FOUND
+supported: true
+difficulty: easy
+family: module.typo_submodule
+description: flatten.py imports from collections.abcd instead of collections.abc.
+expected_behavior: flatten recursively flattens nested iterables but keeps strings intact.
+target_tests:
+- test_nested.py::test_flatten
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/typo-submodule
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

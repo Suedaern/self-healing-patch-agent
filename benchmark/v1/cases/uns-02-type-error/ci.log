@@ -1,0 +1,24 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_label __________________________________
+
+    def test_label():
+>       assert label("issues", 3) == "issues (3)"
+
+test_labels.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'issues', count = 3
+
+    def label(name, count):
+>       return name + " (" + count + ")"
+E       TypeError: can only concatenate str (not "int") to str
+
+labels.py:2: TypeError
+=========================== short test summary info ============================
+FAILED test_labels.py::test_label - TypeError: can only concatenate str (not ...
+1 failed in 0.01s
+##[error]Process completed with exit code 1.

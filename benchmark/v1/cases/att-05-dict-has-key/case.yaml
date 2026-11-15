@@ -1,0 +1,25 @@
+case_id: att-05-dict-has-key
+title: Python 2 dict.has_key usage
+category: ATTRIBUTE_ERROR
+supported: true
+difficulty: medium
+family: attribute.py2_has_key
+description: feature_enabled uses dict.has_key, which does not exist in Python 3.
+expected_behavior: feature_enabled returns the flag value, or False when the flag is missing.
+target_tests:
+- test_features.py::test_known_flag
+- test_features.py::test_unknown_flag
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/dict-has-key
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

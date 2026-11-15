@@ -1,0 +1,25 @@
+case_id: att-02-instance-attribute-typo
+title: Misspelled instance attribute in a method
+category: ATTRIBUTE_ERROR
+supported: true
+difficulty: easy
+family: attribute.instance_typo
+description: BankAccount.withdraw reads self.balanse instead of self.balance.
+expected_behavior: withdraw subtracts the amount, refusing overdrafts with ValueError.
+target_tests:
+- test_bank.py::test_withdraw
+- test_bank.py::test_overdraft
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/instance-attribute-typo
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

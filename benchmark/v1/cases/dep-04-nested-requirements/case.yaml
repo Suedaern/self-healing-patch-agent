@@ -1,0 +1,24 @@
+case_id: dep-04-nested-requirements
+title: Broken requirement in an included file
+category: DEPENDENCY_CONFLICT
+supported: true
+difficulty: hard
+family: dependency.nested_include
+description: requirements.txt includes requirements-dev.txt, which misspells 'packaging'.
+expected_behavior: The requirements can be installed and the project's tests pass.
+target_tests:
+- test_semver.py::test_semver
+expected_baseline: INSTALL_FAILED
+snapshot:
+  repository: synthetic/nested-requirements
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: requirements.txt
+ci_log: generated

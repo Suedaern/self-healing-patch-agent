@@ -1,0 +1,24 @@
+case_id: nam-01-variable-typo
+title: Typo in a local variable name
+category: NAME_ERROR
+supported: true
+difficulty: easy
+family: name.local_typo
+description: cart_total returns 'totl' instead of 'total'.
+expected_behavior: cart_total sums price*quantity over the cart.
+target_tests:
+- test_cart.py::test_cart_total
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/variable-typo
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

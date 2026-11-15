@@ -1,0 +1,8 @@
+##[group]Run python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt
+##[endgroup]
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: pytest>=8 in /usr/local/lib/python3.13/site-packages (from -r /home/runner/work/impossible-minimum/impossible-minimum/requirements.txt (line 1)) (8.3.4)
+ERROR: Could not find a version that satisfies the requirement iniconfig>=99 (from versions: none)
+ERROR: No matching distribution found for iniconfig>=99
+##[error]Process completed with exit code 1.

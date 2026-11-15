@@ -1,0 +1,24 @@
+case_id: imp-06-typo-imported-name
+title: Typo in an imported function name
+category: IMPORT_ERROR
+supported: true
+difficulty: easy
+family: import.typo_symbol
+description: scheduler.py imports parse_duraton (typo) from timeutils.parse.
+expected_behavior: total_minutes sums durations such as '1h30m' and '45m'.
+target_tests:
+- tests/test_scheduler.py::test_total_minutes
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/typo-imported-name
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

@@ -1,0 +1,19 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_order_code ________________________________
+
+    def test_order_code():
+>       assert order_code(7) == "ORD-0007"
+E       AssertionError: assert 'ORD-   7' == 'ORD-0007'
+E         
+E         - ORD-0007
+E         + ORD-   7
+
+test_orders.py:5: AssertionError
+=========================== short test summary info ============================
+FAILED test_orders.py::test_order_code - AssertionError: assert 'ORD-   7' ==...
+1 failed in 0.01s
+##[error]Process completed with exit code 1.

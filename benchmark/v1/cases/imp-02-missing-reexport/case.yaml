@@ -1,0 +1,25 @@
+case_id: imp-02-missing-reexport
+title: Package __init__ does not re-export a class
+category: IMPORT_ERROR
+supported: true
+difficulty: medium
+family: import.missing_reexport
+description: Tests import Circle from the shapes package, but shapes/__init__.py only exports Square.
+expected_behavior: Circle(r).area() is pi*r^2; Square(s).area() is s^2.
+target_tests:
+- tests/test_shapes.py::test_square
+- tests/test_shapes.py::test_circle
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/missing-reexport
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

@@ -1,0 +1,24 @@
+case_id: mnf-06-wrong-package-path
+title: Import path points to a package layout that does not exist
+category: MODULE_NOT_FOUND
+supported: true
+difficulty: medium
+family: module.wrong_package_path
+description: checkout.py imports webshop.utils.text, but the module lives at webshop/text_utils.py.
+expected_behavior: receipt_line formats an item name in title case followed by the price.
+target_tests:
+- tests/test_checkout.py::test_receipt_line
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/wrong-package-path
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

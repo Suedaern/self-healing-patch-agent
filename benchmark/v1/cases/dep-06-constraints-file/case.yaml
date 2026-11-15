@@ -1,0 +1,24 @@
+case_id: dep-06-constraints-file
+title: Constraints file contradicts requirements
+category: DEPENDENCY_CONFLICT
+supported: true
+difficulty: hard
+family: dependency.constraints_conflict
+description: constraints.txt pins pytest==7.0.0 while requirements.txt needs pytest>=8.
+expected_behavior: The requirements can be installed and the project's tests pass.
+target_tests:
+- test_anagram.py::test_anagram
+expected_baseline: INSTALL_FAILED
+snapshot:
+  repository: synthetic/constraints-file
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: requirements.txt
+ci_log: generated

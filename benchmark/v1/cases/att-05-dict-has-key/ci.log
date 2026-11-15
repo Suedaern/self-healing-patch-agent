@@ -1,0 +1,40 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________________________ test_known_flag ________________________________
+
+    def test_known_flag():
+>       assert feature_enabled("dark_mode") is True
+
+test_features.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'dark_mode', flags = {'beta': False, 'dark_mode': True}
+
+    def feature_enabled(name, flags=FLAGS):
+>       if flags.has_key(name):
+E       AttributeError: 'dict' object has no attribute 'has_key'
+
+features.py:5: AttributeError
+______________________________ test_unknown_flag _______________________________
+
+    def test_unknown_flag():
+>       assert feature_enabled("nope") is False
+
+test_features.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'nope', flags = {'beta': False, 'dark_mode': True}
+
+    def feature_enabled(name, flags=FLAGS):
+>       if flags.has_key(name):
+E       AttributeError: 'dict' object has no attribute 'has_key'
+
+features.py:5: AttributeError
+=========================== short test summary info ============================
+FAILED test_features.py::test_known_flag - AttributeError: 'dict' object has ...
+FAILED test_features.py::test_unknown_flag - AttributeError: 'dict' object ha...
+2 failed in 0.02s
+##[error]Process completed with exit code 1.

@@ -1,0 +1,24 @@
+case_id: nam-06-renamed-helper
+title: Call to a helper under its old name
+category: NAME_ERROR
+supported: true
+difficulty: medium
+family: name.renamed_function
+description: score() calls normalise() after the helper was renamed to normalize().
+expected_behavior: score maps raw points onto 0..1 relative to the maximum.
+target_tests:
+- tests/test_rank.py::test_score
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/renamed-helper
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

@@ -30,6 +30,8 @@ experiments/results/
 *.log
 # CI log samples used by the test suite
 !tests/fixtures/**/*.log
+# Benchmark CI logs are part of the (hash-locked) dataset
+!benchmark/**/ci.log
 
 # IDE / OS
 .vscode/

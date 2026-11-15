@@ -1,0 +1,24 @@
+case_id: att-06-missing-return-none
+title: Missing return makes a helper return None
+category: ATTRIBUTE_ERROR
+supported: true
+difficulty: medium
+family: attribute.none_missing_return
+description: extract_name forgets to return its value, so callers get None.
+expected_behavior: clean_names returns stripped, non-empty names from records.
+target_tests:
+- tests/test_names.py::test_clean_names
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/missing-return-none
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

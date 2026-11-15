@@ -1,0 +1,24 @@
+case_id: nam-04-missing-self
+title: Instance attribute used without 'self.'
+category: NAME_ERROR
+supported: true
+difficulty: easy
+family: name.missing_self
+description: Playlist.duration refers to 'songs' instead of 'self.songs'.
+expected_behavior: Playlist.duration returns the summed length of all songs in seconds.
+target_tests:
+- tests/test_playlist.py::test_duration
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/missing-self
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

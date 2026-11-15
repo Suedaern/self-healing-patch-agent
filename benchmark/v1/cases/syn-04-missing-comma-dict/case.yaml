@@ -1,0 +1,25 @@
+case_id: syn-04-missing-comma-dict
+title: Missing comma between dictionary entries
+category: SYNTAX_ERROR
+supported: true
+difficulty: easy
+family: syntax.missing_comma
+description: The default settings dictionary lacks a comma between two entries.
+expected_behavior: merged_settings overlays user settings on the defaults.
+target_tests:
+- test_settings.py::test_defaults_are_kept
+- test_settings.py::test_override
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/missing-comma-dict
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

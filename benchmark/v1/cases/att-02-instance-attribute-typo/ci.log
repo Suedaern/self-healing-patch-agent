@@ -1,0 +1,42 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+________________________________ test_withdraw _________________________________
+
+    def test_withdraw():
+        account = BankAccount(100)
+>       account.withdraw(30)
+
+test_bank.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bank.BankAccount object at 0x7e6401d72cf0>, amount = 30
+
+    def withdraw(self, amount):
+>       if amount > self.balanse:
+E       AttributeError: 'BankAccount' object has no attribute 'balanse'. Did you mean: 'balance'?
+
+bank.py:9: AttributeError
+________________________________ test_overdraft ________________________________
+
+    def test_overdraft():
+        with pytest.raises(ValueError):
+>           BankAccount(10).withdraw(20)
+
+test_bank.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bank.BankAccount object at 0x7e6401d50910>, amount = 20
+
+    def withdraw(self, amount):
+>       if amount > self.balanse:
+E       AttributeError: 'BankAccount' object has no attribute 'balanse'. Did you mean: 'balance'?
+
+bank.py:9: AttributeError
+=========================== short test summary info ============================
+FAILED test_bank.py::test_withdraw - AttributeError: 'BankAccount' object has...
+FAILED test_bank.py::test_overdraft - AttributeError: 'BankAccount' object ha...
+2 failed, 1 passed in 0.02s
+##[error]Process completed with exit code 1.

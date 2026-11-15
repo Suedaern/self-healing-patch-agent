@@ -17,6 +17,7 @@ dependencies = [
     "sqlalchemy>=2.0.36,<2.1",
     "httpx>=0.27,<1.0",
     "alembic>=1.14,<2.0",
+    "PyYAML>=6.0",
 ]
 
 [project.optional-dependencies]
@@ -24,6 +25,7 @@ dependencies = [
 github-app = ["PyJWT[crypto]>=2.9"]
 dev = [
     "PyJWT[crypto]>=2.9",
+    "types-PyYAML>=6.0",
     "pytest>=8.3",
     "pytest-asyncio>=0.24",
     "pytest-cov>=6.0",
@@ -45,6 +47,9 @@ include = ["app*"]
 line-length = 100
 target-version = "py312"
 src = ["."]
+# Benchmark cases are immutable test DATA (some contain deliberate syntax errors); never lint
+# or auto-fix them, it would change their hashes (and could remove the bugs).
+extend-exclude = ["benchmark"]
 
 [tool.ruff.lint]
 select = [
@@ -71,7 +76,7 @@ known-first-party = ["app", "tests"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106", "S108"]
 # "token_source" (provider token counts) is not a credential.
-"app/{agents/analysis_agent,agents/structured,domain/models,llm/base,services/repair_controller}.py" = ["S105"]
+"app/{agents/analysis_agent,agents/structured,benchmark/metrics,domain/models,llm/base,services/repair_controller}.py" = ["S105"]
 # "/tmp" here is the size-limited tmpfs INSIDE the test container, not a host path.
 "app/infrastructure/docker/test_runner.py" = ["S108"]
 
@@ -97,10 +102,11 @@ warn_required_dynamic_aliases = true
 testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
-addopts = "-ra --strict-markers -m 'not live and not docker'"
+addopts = "-ra --strict-markers -m 'not live and not docker and not benchmark'"
 markers = [
     "live: requires real GitHub / LLM credentials (never run by default)",
     "docker: requires a running Docker daemon",
+    "benchmark: executes every benchmark case (slow; run with -m benchmark)",
 ]
 filterwarnings = ["error::DeprecationWarning:app.*"]
 

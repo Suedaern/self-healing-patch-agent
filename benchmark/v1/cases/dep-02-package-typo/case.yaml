@@ -1,0 +1,24 @@
+case_id: dep-02-package-typo
+title: Misspelled package name in requirements
+category: DEPENDENCY_CONFLICT
+supported: true
+difficulty: easy
+family: dependency.package_typo
+description: requirements.txt lists 'pytset' instead of 'pytest'.
+expected_behavior: The requirements can be installed and the project's tests pass.
+target_tests:
+- test_initials.py::test_initials
+expected_baseline: INSTALL_FAILED
+snapshot:
+  repository: synthetic/package-typo
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: requirements.txt
+ci_log: generated

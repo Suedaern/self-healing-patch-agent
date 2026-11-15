@@ -1,0 +1,24 @@
+case_id: ast-07-format-padding
+title: Space padding instead of zero padding in an identifier
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: logic.format_spec
+description: order_code formats the number with {n:4} (spaces) instead of {n:04} (zeros).
+expected_behavior: order_code(7) returns 'ORD-0007'.
+target_tests:
+- test_orders.py::test_order_code
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/format-padding
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

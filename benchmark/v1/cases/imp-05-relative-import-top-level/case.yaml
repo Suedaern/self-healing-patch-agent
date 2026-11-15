@@ -1,0 +1,24 @@
+case_id: imp-05-relative-import-top-level
+title: Relative import in a top-level module
+category: IMPORT_ERROR
+supported: true
+difficulty: medium
+family: import.relative_no_package
+description: calculator.py uses 'from .ops import ...' although it is a top-level module.
+expected_behavior: evaluate applies '+', '-', '*' to two operands.
+target_tests:
+- test_calculator.py::test_evaluate
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/relative-import-top-level
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

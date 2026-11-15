@@ -17,6 +17,8 @@ from app.domain.models import (
     AnalysisRecord,
     Attempt,
     AttemptUpdate,
+    BenchmarkTrial,
+    ExperimentRun,
     NewAttempt,
     NewRun,
     PatchRecord,
@@ -31,6 +33,8 @@ from app.domain.models import (
 from app.infrastructure.database.orm import (
     AnalysisRecordRow,
     AttemptRecord,
+    BenchmarkTrialRow,
+    ExperimentRunRow,
     PatchRecordRow,
     PullRequestOperationRow,
     RepairOutcomeRow,
@@ -467,3 +471,71 @@ class PullRequestOperationRepository:
         if experiment_id is not None:
             stmt = stmt.where(PullRequestOperationRow.experiment_id == experiment_id)
         return [PullRequestOperation.model_validate(r) for r in self._session.scalars(stmt)]
+
+
+class ExperimentRunRepository:
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def add(self, record: ExperimentRun) -> ExperimentRun:
+        row = ExperimentRunRow(**record.model_dump())
+        self._session.add(row)
+        self._session.flush()
+        return ExperimentRun.model_validate(row)
+
+    def get(self, experiment_run_id: str) -> ExperimentRun | None:
+        row = self._session.get(ExperimentRunRow, experiment_run_id)
+        return ExperimentRun.model_validate(row) if row else None
+
+    def update(self, experiment_run_id: str, **values: object) -> None:
+        self._session.execute(
+            update(ExperimentRunRow)
+            .where(ExperimentRunRow.id == experiment_run_id)
+            .values(**values)
+            .execution_options(synchronize_session=False)
+        )
+        self._session.expire_all()
+
+
+class BenchmarkTrialRepository:
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def add_missing(self, trials: list[BenchmarkTrial]) -> int:
+        """Insert planned trials that are not recorded yet; existing ones keep their state."""
+        existing = set(
+            self._session.scalars(
+                select(BenchmarkTrialRow.id).where(BenchmarkTrialRow.id.in_([t.id for t in trials]))
+            )
+        )
+        new = [BenchmarkTrialRow(**t.model_dump()) for t in trials if t.id not in existing]
+        self._session.add_all(new)
+        self._session.flush()
+        return len(new)
+
+    def get(self, trial_id: str) -> BenchmarkTrial | None:
+        row = self._session.get(BenchmarkTrialRow, trial_id)
+        return BenchmarkTrial.model_validate(row) if row else None
+
+    def update(self, trial_id: str, **values: object) -> None:
+        self._session.execute(
+            update(BenchmarkTrialRow)
+            .where(BenchmarkTrialRow.id == trial_id)
+            .values(**values)
+            .execution_options(synchronize_session=False)
+        )
+        self._session.expire_all()
+
+    def list_for_experiment(self, experiment_run_id: str) -> list[BenchmarkTrial]:
+        stmt = (
+            select(BenchmarkTrialRow)
+            .where(BenchmarkTrialRow.experiment_run_id == experiment_run_id)
+            .order_by(
+                BenchmarkTrialRow.model_key,
+                BenchmarkTrialRow.feedback,
+                BenchmarkTrialRow.patch_format,
+                BenchmarkTrialRow.repetition,
+                BenchmarkTrialRow.case_id,
+            )
+        )
+        return [BenchmarkTrial.model_validate(r) for r in self._session.scalars(stmt)]

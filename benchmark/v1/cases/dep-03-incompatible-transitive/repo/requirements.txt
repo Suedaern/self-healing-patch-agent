@@ -1,0 +1,2 @@
+pytest>=8
+pluggy<1.0

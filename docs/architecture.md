@@ -671,6 +671,7 @@ içeriği, 3. aşama çalışma alanının gerçek durumunu denetler.
 | `0004` | FAZ 4: `patch_records`; veri: `patch_format search_replace → block_replacement` |
 | `0005` | FAZ 5: `test_records`, `repair_outcomes`; `patch_records.attempt_number`, `feedback_chars` |
 | `0006` | FAZ 6: `pull_request_operations`; `runs.retry_root`, `retry_number`, `uq_runs_retry_of` |
+| `0007` | FAZ 7A: `experiment_runs`, `benchmark_trials` |
 
 - Migration'lar ORM'den türetilmez (açık `op.create_table`); testte `compare_metadata` ile
   migration şeması ve ORM modelleri arasında **sıfır fark** doğrulanır.
@@ -982,3 +983,24 @@ numarası, model ve prompt sürümleri, bilinen sınırlamalar.
 SQLite'ta `runs` tablosunu yeniden oluşturan batch modu **kullanılmaz**: `foreign_keys=ON`
 iken tablo yeniden oluşturma `attempts` ve tüm bağlı kayıtları cascade ile silerdi (testle
 yakalandı). Bunun yerine yerel `ADD COLUMN` / `DROP COLUMN` kullanılır.
+
+## 15. Uygulama notları — FAZ 7A (benchmark ve deney altyapısı)
+
+Ürün davranışı değiştirilmedi; değerlendirme altyapısı mevcut pipeline'ın üzerine kuruldu.
+
+| Modül (`app/benchmark/`) | Sorumluluk |
+|---|---|
+| `dataset.py` | vaka şeması (Pydantic, `extra=forbid`), yükleme, yapısal doğrulama, aile benzersizliği, yakın kopya taraması, vaka/benchmark hash'leri, manifest |
+| `local_runner.py` | yalnızca güvenilir kod (doğrulama, oracle) için ana makine pytest çalıştırıcısı; Docker runner ile aynı fazlar ve sonuç ayrıştırıcısı |
+| `validation.py` | yürütme kontrolleri (baseline hatayı üretir, referans tüm testleri geçirir), Docker'da gerçek çalıştırmadan CI logu üretimi, deterministik anlık görüntü commit'leri |
+| `config.py` | deney yapılandırması (YAML/JSON), matris açılımı, deneme kimlikleri, yapılandırma hash'i; `local` runner'ı gerçek modellerle reddeder |
+| `executor.py` | deneme başına `run_scenario` (gerçek pipeline), commit doğrulaması, model ön kontrolü (indirme yok), kaynak ölçümü, kalıcı deneme durumu ve devam ettirme |
+| `environment.py` | git commit/kirli bayrak, paket sürümleri, donanım, GPU (`nvidia-smi`), Ollama digest/sürüm/bellek, Docker imajı, prompt hash'leri, bağlam bütçesi |
+| `metrics.py`, `stats.py`, `report.py` | deneme satırları, grup metrikleri (Strict/E2E RSR ve patch oranları mevcut `summarize_*` ile), Wilson GA, kümeli bootstrap, kesin McNemar, Holm; CSV/JSONL/JSON raporları |
+
+- `create_local_repo` artık sabit git kimliği ve zaman damgası kullanır: aynı dosyalar aynı
+  commit SHA'sını üretir (benchmark anlık görüntü kimliği).
+- `run_scenario` benzersiz depo adı/workflow run kimliği ve beklenen commit kontrolü alır
+  (aynı veritabanında tekrar ve devam ettirme çakışmasız).
+- Deney veritabanı servisle aynı şemadır (Alembic `0007`): `experiment_runs`, `benchmark_trials`.
+

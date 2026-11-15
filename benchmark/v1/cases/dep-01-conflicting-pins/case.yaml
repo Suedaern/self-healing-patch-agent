@@ -1,0 +1,24 @@
+case_id: dep-01-conflicting-pins
+title: Two mutually exclusive version ranges
+category: DEPENDENCY_CONFLICT
+supported: true
+difficulty: easy
+family: dependency.conflicting_ranges
+description: requirements.txt requires both pytest>=8 and pytest<8.
+expected_behavior: The requirements can be installed and the project's tests pass.
+target_tests:
+- test_discounts.py::test_discounts
+expected_baseline: INSTALL_FAILED
+snapshot:
+  repository: synthetic/conflicting-pins
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: requirements.txt
+ci_log: generated

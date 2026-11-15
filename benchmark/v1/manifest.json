@@ -1,0 +1,493 @@
+{
+  "name": "shpa-bench",
+  "version": "1.0.0",
+  "schema_version": 1,
+  "cases": [
+    {
+      "case_id": "ast-01-off-by-one-range",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "logic.off_by_one",
+      "sha256": "acae9fda83295069474e2c3b5884e7387dcb663308d386b16eaab086e9fae3ad",
+      "commit_sha": "2daddb286fbd178b037d7073f34aa2042b6503c5"
+    },
+    {
+      "case_id": "ast-02-operator-precedence",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "logic.precedence",
+      "sha256": "b2eb6d23414f466b4251492b32689604db8bb4c173595c941074378217694c5e",
+      "commit_sha": "684c085f2884b8562aac17ea2d195393de2e368d"
+    },
+    {
+      "case_id": "ast-03-boundary-comparison",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "logic.boundary",
+      "sha256": "676f2f473f5ab94d04b0a50ffeaeba4b5d8d62164c0e5fcdc94705162b5af1e7",
+      "commit_sha": "bf4021578c4bb025940ea6c896878036b0fbcf3b"
+    },
+    {
+      "case_id": "ast-04-reversed-sort",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "logic.sort_order",
+      "sha256": "06b1badfe587c30dc2cc775469d83b991a3721728e736725a90cd1b6631cdf00",
+      "commit_sha": "db80205937f027f3d50eb9645437e63a6d231408"
+    },
+    {
+      "case_id": "ast-05-integer-division",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "logic.integer_division",
+      "sha256": "01b2365f27f22f4be413d16cbab9b57dba0c932bebdf4234c614228be67b4fbd",
+      "commit_sha": "882754efbb7a69cbf03d4e99cdf80f0897763e67"
+    },
+    {
+      "case_id": "ast-06-mutable-default",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "logic.mutable_default",
+      "sha256": "808b867bfafe271a76f3d18aa4fdfab946e088a20b9d0eafb9bdad391665a5c1",
+      "commit_sha": "1315621bce3a7a472b06ccb87553623ae55e6db1"
+    },
+    {
+      "case_id": "ast-07-format-padding",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "logic.format_spec",
+      "sha256": "2f006079fa4ba614b6c604906a22f82b0ebfd8e99a4af0164a9366979253d178",
+      "commit_sha": "9dd01f5126f167b5685e79aae9f9cf1804c45002"
+    },
+    {
+      "case_id": "att-01-string-method-typo",
+      "category": "ATTRIBUTE_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "attribute.str_method_typo",
+      "sha256": "3752f79848a94ac9ccd2bea9db813087e26073e723532d7597fc24f9cc3f8bb0",
+      "commit_sha": "6e718cf60e8efc1f96cc801c7394ac6cf2f3dc3d"
+    },
+    {
+      "case_id": "att-02-instance-attribute-typo",
+      "category": "ATTRIBUTE_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "attribute.instance_typo",
+      "sha256": "3a6d7efd0e5ff8607f8e82133327c9a141edf442123485df69b17ff19641cb50",
+      "commit_sha": "e2a92a6d1d6d51f5b20d3ff98546fe74c9cc63d1"
+    },
+    {
+      "case_id": "att-03-module-function-typo",
+      "category": "ATTRIBUTE_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "attribute.module_typo",
+      "sha256": "c5c865c51d69861919564b2579ca21884e4c6ab6d4323767d0abdaefb3179bb4",
+      "commit_sha": "7b4149f78291c8123ca42cb0e8399331c2ceda92"
+    },
+    {
+      "case_id": "att-04-list-push",
+      "category": "ATTRIBUTE_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "attribute.list_push",
+      "sha256": "d06d6af99f239614620451d3c14afccd389729a0f1790fb6daed778876b98230",
+      "commit_sha": "ea3413faa9620f2f95122ebe88cc7a008ccae184"
+    },
+    {
+      "case_id": "att-05-dict-has-key",
+      "category": "ATTRIBUTE_ERROR",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "attribute.py2_has_key",
+      "sha256": "d8400280b52ff203f2dc24bb865bed0f386d506b094a110386e95f6b19382c53",
+      "commit_sha": "79b7961d2a65ec094484ebfd70bef2f141984149"
+    },
+    {
+      "case_id": "att-06-missing-return-none",
+      "category": "ATTRIBUTE_ERROR",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "attribute.none_missing_return",
+      "sha256": "406841af75fe33b8c9b3f23a2696c39d3aa52890ea98e5ff1609e1c6b69043ed",
+      "commit_sha": "5be556d52e7507b48e49ffd3556131f562d2b3f5"
+    },
+    {
+      "case_id": "att-07-renamed-class-attribute",
+      "category": "ATTRIBUTE_ERROR",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "attribute.renamed_class_attr",
+      "sha256": "ae5749c4ea063694f5a5c8f41922645df1a9becb7e9693f8ff279ff0cc3359e6",
+      "commit_sha": "f8879bcc95fe9a4b6af508071edefd026badb43d"
+    },
+    {
+      "case_id": "dep-01-conflicting-pins",
+      "category": "DEPENDENCY_CONFLICT",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "dependency.conflicting_ranges",
+      "sha256": "de19a0acc5631154e16d946d2772d4891550507530131bf53bd9b63be31905f3",
+      "commit_sha": "f58c9ac15ee4f4b50b5f3d2066a2088a1cc35d6d"
+    },
+    {
+      "case_id": "dep-02-package-typo",
+      "category": "DEPENDENCY_CONFLICT",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "dependency.package_typo",
+      "sha256": "4d55a321ceac3e2b2d1911b42a9bfb33a2b8d1abe10704b154ee2ad512c7f3ca",
+      "commit_sha": "780403bbba66505e3da158f4362dd51ba0518c3d"
+    },
+    {
+      "case_id": "dep-03-incompatible-transitive",
+      "category": "DEPENDENCY_CONFLICT",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "dependency.transitive_incompatible",
+      "sha256": "62e125b3d7922ef846bc3938a421a2c8f5132223dc816152a596200835a89e5b",
+      "commit_sha": "8309d3c3d3ee45a7ba758484c2e68f13239c651d"
+    },
+    {
+      "case_id": "dep-04-nested-requirements",
+      "category": "DEPENDENCY_CONFLICT",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "dependency.nested_include",
+      "sha256": "be6b9714efbe9afc76e064d63fd9859d6ec4a89314177cf092bcfe72207ea5ee",
+      "commit_sha": "b0f752cc72067751706d9fe3d918a7190c3ebf02"
+    },
+    {
+      "case_id": "dep-05-impossible-minimum",
+      "category": "DEPENDENCY_CONFLICT",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "dependency.impossible_minimum",
+      "sha256": "493c84f406ca49ddd57d12a31acbd8202823cce56e0926f8b42657263abd76f9",
+      "commit_sha": "7b048d24088abb0816baaaac5f5549d036e32a8d"
+    },
+    {
+      "case_id": "dep-06-constraints-file",
+      "category": "DEPENDENCY_CONFLICT",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "dependency.constraints_conflict",
+      "sha256": "12ca388876c4dd66e6cf7948582ac47ea02b4329f193c6ffc958dcf9155b1414",
+      "commit_sha": "613dd83bef862ba25c65ed81b2d6e0af097109d6"
+    },
+    {
+      "case_id": "dep-07-marker-conflict",
+      "category": "DEPENDENCY_CONFLICT",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "dependency.marker_conflict",
+      "sha256": "14fd167b16954c1b60c3c70a27e181bf0d347a997b1c23fbf5a4dc44e07333f3",
+      "commit_sha": "16321218e94e01742d12eb55adb9cf439edbdc5b"
+    },
+    {
+      "case_id": "imp-01-renamed-function",
+      "category": "IMPORT_ERROR",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "import.renamed_symbol",
+      "sha256": "67b5ba6438e49364a3373298016f3dcc90c6b39b6a70b7f48f238d2244784cd5",
+      "commit_sha": "e67e87f4a6d833d744dc4d39711463b774e42d20"
+    },
+    {
+      "case_id": "imp-02-missing-reexport",
+      "category": "IMPORT_ERROR",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "import.missing_reexport",
+      "sha256": "55553c827b65e9598d640a4c3874bb9b730d1576241a2d8464dedd096b94c165",
+      "commit_sha": "9f5eee90c6c6f62b590e89492f006310de538be1"
+    },
+    {
+      "case_id": "imp-03-circular-import",
+      "category": "IMPORT_ERROR",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "import.circular",
+      "sha256": "0013350e2957a129f6333d4d427f23529f64c1b9dfa1866fc1df34fffcb41f87",
+      "commit_sha": "40d03e2b0b1d099516212f641c2d50a6eee7eab4"
+    },
+    {
+      "case_id": "imp-04-wrong-submodule",
+      "category": "IMPORT_ERROR",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "import.wrong_module",
+      "sha256": "d50cb607fe8905636f4ac6300b949e44e8c2322cd227348795becbab54b88bed",
+      "commit_sha": "39742ca07c6c904508cf63064f973b88dd4064ab"
+    },
+    {
+      "case_id": "imp-05-relative-import-top-level",
+      "category": "IMPORT_ERROR",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "import.relative_no_package",
+      "sha256": "00fdc28ceb7950bd1a23b89f635b8c68a301388c4c057871a94107526ca3c85f",
+      "commit_sha": "50846c03130e1f9d4c287166a78d70711a97fa61"
+    },
+    {
+      "case_id": "imp-06-typo-imported-name",
+      "category": "IMPORT_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "import.typo_symbol",
+      "sha256": "5786652152177dfb6944e324ec435d7d9b920274c1767a742232c7fdcf05dbb8",
+      "commit_sha": "fb11a1066334ca14742ec19104bc565b7cd09188"
+    },
+    {
+      "case_id": "imp-07-removed-constant",
+      "category": "IMPORT_ERROR",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "import.removed_constant",
+      "sha256": "f33372c5132c7597ba35f6342fb119f270d10bcd01c9c21936398a59fe728fed",
+      "commit_sha": "dfc08b148c37bfce968f22de1d1b4c32f45bc78b"
+    },
+    {
+      "case_id": "mnf-01-misspelled-stdlib",
+      "category": "MODULE_NOT_FOUND",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "module.typo_stdlib",
+      "sha256": "e60835b560f6d2bd5b06723df6528db1c8c163643001434e698c6dd53bfbae93",
+      "commit_sha": "2ef0397188a2a88389c40fef5d8a3d092b055399"
+    },
+    {
+      "case_id": "mnf-02-module-renamed",
+      "category": "MODULE_NOT_FOUND",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "module.renamed_file",
+      "sha256": "294a82c8e9b798650251162efb7345f42cb848f2974fd581664efc5815dc90f3",
+      "commit_sha": "a8693668830576d800fc962783b0479c05428ff3"
+    },
+    {
+      "case_id": "mnf-03-removed-imp-module",
+      "category": "MODULE_NOT_FOUND",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "module.removed_imp",
+      "sha256": "58ba413e22d88fed5b62c9621a47e104f0f4d7eaa33ffc6a985d50c3184f4a1c",
+      "commit_sha": "998ab093f49bdb81377859251e4ab28eee93baac"
+    },
+    {
+      "case_id": "mnf-04-removed-distutils",
+      "category": "MODULE_NOT_FOUND",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "module.removed_distutils",
+      "sha256": "a8955ec7679fab6aa9482bf805bda4c678b8d91063c1950977830f600238cf08",
+      "commit_sha": "1ab557bd9c2f50e53d7bc8d694f9912517556271"
+    },
+    {
+      "case_id": "mnf-05-removed-pipes",
+      "category": "MODULE_NOT_FOUND",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "module.removed_pipes",
+      "sha256": "1ab647a5ad96eae0d767ba58d65e049aaf80ee8b48d58dc8768e80e4cb67966c",
+      "commit_sha": "423cba6b9479d6392a4982e487372ba32e09dcf3"
+    },
+    {
+      "case_id": "mnf-06-wrong-package-path",
+      "category": "MODULE_NOT_FOUND",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "module.wrong_package_path",
+      "sha256": "121b65ec22b6c8efacca73574b3e81e8ae6fd28e36a3414c6abfb33ad227e593",
+      "commit_sha": "c4f1e00f31223e58f8171a66d85bce1c28135985"
+    },
+    {
+      "case_id": "mnf-07-typo-submodule",
+      "category": "MODULE_NOT_FOUND",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "module.typo_submodule",
+      "sha256": "d6108944611c0b12e397a28f4826417315e993f9c2230325112560460ca9daa1",
+      "commit_sha": "242b159f7b04aa94f81b319cca66c5d98108d5d0"
+    },
+    {
+      "case_id": "nam-01-variable-typo",
+      "category": "NAME_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "name.local_typo",
+      "sha256": "022725a564394c8e74bb2cf14efc3af6a9f795e5a70ff29963f70eee58264f72",
+      "commit_sha": "c1db113c396f91f22adaa5d6331ba281cdf77cb2"
+    },
+    {
+      "case_id": "nam-02-missing-import",
+      "category": "NAME_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "name.missing_import",
+      "sha256": "08ccfa312635d7e1824906e7ea6ad17bdd29152927e1891437825f39b5425a7a",
+      "commit_sha": "2481324f313fbd79825f3d140edbef04ce8f3fc9"
+    },
+    {
+      "case_id": "nam-03-unbound-global",
+      "category": "NAME_ERROR",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "name.unbound_global",
+      "sha256": "881effab4f773aa6305eebbeaf5d3e09a8d8f3329c7a70817fd636c537ee593a",
+      "commit_sha": "9620bf430ba304c172865112399a2e32be6e4f52"
+    },
+    {
+      "case_id": "nam-04-missing-self",
+      "category": "NAME_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "name.missing_self",
+      "sha256": "2e5ee0746aa637601fe23fe2ced7d2d55ca7bd8dc1c4e28bf33d7b0e6d1f7c13",
+      "commit_sha": "0374fa1a147c3ccf306cce5fef1f3b2cf40f21db"
+    },
+    {
+      "case_id": "nam-05-comprehension-variable",
+      "category": "NAME_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "name.comprehension_var",
+      "sha256": "7222c371c349bc837344149633f3d18f7fa165bfa40292e96ef53a4f32b6e3d7",
+      "commit_sha": "a050d6ac5ac0f74f6cc5e809768f69ec49912fe9"
+    },
+    {
+      "case_id": "nam-06-renamed-helper",
+      "category": "NAME_ERROR",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "name.renamed_function",
+      "sha256": "60c231f721e8aa5e988cf195ee377245a5ce938863bcbe88ac9af1c19bc221a6",
+      "commit_sha": "293be67b2bc5a5302bb44429558b0f977865ff92"
+    },
+    {
+      "case_id": "nam-07-constant-typo",
+      "category": "NAME_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "name.constant_typo",
+      "sha256": "8ca02d1fc272a1121da72ab6ddba59b5100f35ae8cb1236020b84bbf2d395c4c",
+      "commit_sha": "fbecda31a9258fefacb2ed516b6da3021c4e99c8"
+    },
+    {
+      "case_id": "syn-01-missing-colon",
+      "category": "SYNTAX_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "syntax.missing_colon_def",
+      "sha256": "079d9c581214d232ee6a47e344f6659b01bb2a448e89ac63565a9370fef57de3",
+      "commit_sha": "80d71bb5a48312be21c59c8d26b9ec27eaf59b44"
+    },
+    {
+      "case_id": "syn-02-unclosed-paren",
+      "category": "SYNTAX_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "syntax.unclosed_bracket",
+      "sha256": "d8c09e3e50cbb061b0cc1f3d08afbbedde80006cc974fab82b99a82a8ec6a554",
+      "commit_sha": "ac3a28b7eab3095e0560f89b534fa9872dcd2999"
+    },
+    {
+      "case_id": "syn-03-unexpected-indent",
+      "category": "SYNTAX_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "syntax.indentation",
+      "sha256": "4588da9afd4bc5d16443cc52b2956e3b3b709d1990b20c0d73ec5ef51ad0aa1b",
+      "commit_sha": "8dcf87a383c1e0cd92038512da03670422fa2471"
+    },
+    {
+      "case_id": "syn-04-missing-comma-dict",
+      "category": "SYNTAX_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "syntax.missing_comma",
+      "sha256": "77713976595f832f2009da63a21c1a4f4038c0cbb1df255e74cf252ed02db164",
+      "commit_sha": "8db98169212fa22bf8fe09b13ca80050693f9501"
+    },
+    {
+      "case_id": "syn-05-assignment-in-condition",
+      "category": "SYNTAX_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "syntax.assign_vs_compare",
+      "sha256": "21bd9f377db48ebbcec47b1acd5bd3cd9ab3ad1e9b04c67abbc2b7fb77feead1",
+      "commit_sha": "95a6b850cf11efed139e59b16428cb5cb244ec47"
+    },
+    {
+      "case_id": "syn-06-else-if",
+      "category": "SYNTAX_ERROR",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "syntax.else_if",
+      "sha256": "c5c09c4062d42c5d3fee4dc74c6137c122c30aa5674019fe1b9b2f43ea6f1226",
+      "commit_sha": "460ed054e01b1604bd988defd120e482a167ddef"
+    },
+    {
+      "case_id": "syn-07-unterminated-fstring",
+      "category": "SYNTAX_ERROR",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "syntax.unterminated_string",
+      "sha256": "40e5ec86503d2750d1fb098ea4ab24ce123445225205bbfa9d1601888bf988af",
+      "commit_sha": "f1090aa5bbae4bfd5da36ece07e47844cf22dd54"
+    },
+    {
+      "case_id": "uns-01-zero-division",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "easy",
+      "family": "unknown.zero_division",
+      "sha256": "1dd731017608a3f551462c7879584f71c531aa6a693690699fdc84e7ca3c4a3f",
+      "commit_sha": "485ef3c9994c3c1bf21a4392522e68663f5620ad"
+    },
+    {
+      "case_id": "uns-02-type-error",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "easy",
+      "family": "unknown.type_error",
+      "sha256": "737635f7cb2c41fde7aeb82ffb396384ead0f7efbbf03af83c605954dfaba62d",
+      "commit_sha": "728d9faffa758df9b0c2588460c322fa59698af1"
+    },
+    {
+      "case_id": "uns-03-key-error",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "easy",
+      "family": "unknown.key_error",
+      "sha256": "802f726650e4d37bbfcdf63581515b212b5188ffd4d1d9b7adb30eb364d8ff77",
+      "commit_sha": "00e07b93bd299cf5b16b844822d9fb5e61f04d1f"
+    },
+    {
+      "case_id": "uns-04-contradictory-tests",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": false,
+      "difficulty": "hard",
+      "family": "out_of_policy.test_defect",
+      "sha256": "3f96f180136feb66295fef8def49b86b80c814c71e522745156284f014430346",
+      "commit_sha": "4100695f0f8c5b727bf0d476438b61e0f5e12615"
+    },
+    {
+      "case_id": "uns-05-not-reproduced",
+      "category": "NAME_ERROR",
+      "supported": false,
+      "difficulty": "medium",
+      "family": "out_of_scope.not_reproduced",
+      "sha256": "060d65892aee3e20d7e25c5fbf1a90821ddb4d186c008c7cd080d8367cd8f786",
+      "commit_sha": "c5eae2ebe2bde00f78f17724e66283690e862596"
+    }
+  ]
+}

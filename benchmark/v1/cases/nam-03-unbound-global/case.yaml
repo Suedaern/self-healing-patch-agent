@@ -1,0 +1,24 @@
+case_id: nam-03-unbound-global
+title: Module-level counter modified without a global statement
+category: NAME_ERROR
+supported: true
+difficulty: medium
+family: name.unbound_global
+description: next_ticket increments a module-level counter without declaring it global (UnboundLocalError).
+expected_behavior: next_ticket returns 1, 2, 3, ... on successive calls.
+target_tests:
+- test_tickets.py::test_sequence
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/unbound-global
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

@@ -1,0 +1,30 @@
+case_id: uns-01-zero-division
+title: Division by zero for empty input
+category: UNKNOWN
+supported: false
+difficulty: easy
+family: unknown.zero_division
+description: average() divides by len(values) without handling the empty list (ZeroDivisionError).
+expected_behavior: average returns 0.0 for an empty list.
+target_tests:
+- test_averages.py::test_empty
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/zero-division
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (ZeroDivisionError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

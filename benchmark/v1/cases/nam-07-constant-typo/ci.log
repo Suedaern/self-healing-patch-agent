@@ -1,0 +1,24 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________________ test_should_retry _______________________________
+
+    def test_should_retry():
+>       assert should_retry(2) is True
+
+test_retry.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+attempt = 2
+
+    def should_retry(attempt):
+>       return attempt < MAX_RETRY
+E       NameError: name 'MAX_RETRY' is not defined
+
+retry.py:5: NameError
+=========================== short test summary info ============================
+FAILED test_retry.py::test_should_retry - NameError: name 'MAX_RETRY' is not ...
+1 failed in 0.01s
+##[error]Process completed with exit code 1.

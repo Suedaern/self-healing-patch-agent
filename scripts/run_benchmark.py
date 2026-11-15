@@ -1,0 +1,88 @@
+"""Run a benchmark experiment matrix (resumable) and write the reports.
+
+    python scripts/run_benchmark.py --config experiments/configs/pilot.yaml --dry-run
+    python scripts/run_benchmark.py --config experiments/configs/smoke-oracle.yaml
+    python scripts/run_benchmark.py --config experiments/configs/pilot.yaml \
+        --resume pilot-20261115T120000-abc123
+
+Models that are not installed in Ollama are never pulled: their trials are recorded as SKIPPED.
+Re-running with ``--resume`` continues an interrupted experiment (completed trials are kept).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from app.benchmark.config import load_config, matrix_size
+from app.benchmark.dataset import BenchmarkError
+from app.benchmark.executor import BenchmarkExecutor, ExperimentConfigMismatchError
+from app.benchmark.report import write_reports
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Run a benchmark experiment.")
+    parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, default=None)
+    parser.add_argument("--resume", default=None, metavar="EXPERIMENT_RUN_ID")
+    parser.add_argument("--experiment-run-id", default=None)
+    parser.add_argument("--max-trials", type=int, default=None, help="stop after N trials")
+    parser.add_argument("--dry-run", action="store_true", help="validate and print the matrix")
+    args = parser.parse_args(argv)
+
+    config = load_config(args.config)
+    executor = BenchmarkExecutor(config, output_dir=args.output_dir)
+    try:
+        benchmark, cases = executor.load()
+    except BenchmarkError as exc:
+        for problem in exc.problems:
+            print(f"ERROR {problem}", file=sys.stderr)
+        return 1
+    size = matrix_size(config, len(cases))
+    print(
+        json.dumps(
+            {
+                "experiment": config.name,
+                "config_sha256": config.sha256(),
+                "benchmark": f"{benchmark.name} {benchmark.version} ({benchmark.sha256[:12]})",
+                "cases": len(cases),
+                "models": [m.key for m in config.models],
+                "feedback": config.feedback,
+                "patch_formats": [f.value for f in config.patch_formats],
+                "repetitions": config.repetitions,
+                "trials": size,
+            },
+            indent=2,
+        )
+    )
+    if args.dry_run:
+        return 0
+    try:
+        summary = executor.run(
+            experiment_run_id=args.resume or args.experiment_run_id,
+            resume=args.resume is not None,
+            max_trials=args.max_trials,
+        )
+    except ExperimentConfigMismatchError as exc:
+        print(f"ERROR {exc}", file=sys.stderr)
+        return 2
+    report = write_reports(summary.directory, summary.experiment_run_id, benchmark)
+    print(
+        json.dumps(
+            {
+                "experiment_run_id": summary.experiment_run_id,
+                "directory": str(summary.directory),
+                "trial_status": report["trial_status"],
+                "overall_supported": report["overall_supported"],
+            },
+            indent=2,
+            default=str,
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,25 @@
+case_id: imp-03-circular-import
+title: Circular import between two modules
+category: IMPORT_ERROR
+supported: true
+difficulty: hard
+family: import.circular
+description: orders.py and customers.py import names from each other at module level.
+expected_behavior: order_summary describes an order with its customer's display name.
+target_tests:
+- tests/test_orders.py::test_summary
+- tests/test_customers.py::test_customer_orders
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/circular-import
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

@@ -1,0 +1,24 @@
+case_id: mnf-03-removed-imp-module
+title: Use of the 'imp' module removed in Python 3.12
+category: MODULE_NOT_FOUND
+supported: true
+difficulty: hard
+family: module.removed_imp
+description: The plugin loader relies on imp.load_source, which no longer exists.
+expected_behavior: load_value loads a Python file and returns a named attribute.
+target_tests:
+- tests/test_loader.py::test_load_value
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/removed-imp-module
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

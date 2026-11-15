@@ -1,0 +1,24 @@
+case_id: nam-02-missing-import
+title: Module used without being imported
+category: NAME_ERROR
+supported: true
+difficulty: easy
+family: name.missing_import
+description: circle_area uses math.pi but the module never imports math.
+expected_behavior: circle_area returns pi*r^2 rounded to two decimals.
+target_tests:
+- tests/test_circle.py::test_area
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/missing-import
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

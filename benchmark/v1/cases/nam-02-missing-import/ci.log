@@ -1,0 +1,24 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+__________________________________ test_area ___________________________________
+
+    def test_area():
+>       assert circle_area(2) == 12.57
+
+tests/test_circle.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+radius = 2
+
+    def circle_area(radius):
+>       return round(math.pi * radius**2, 2)
+E       NameError: name 'math' is not defined. Did you forget to import 'math'?
+
+geo/circle.py:2: NameError
+=========================== short test summary info ============================
+FAILED tests/test_circle.py::test_area - NameError: name 'math' is not define...
+1 failed, 1 passed in 0.02s
+##[error]Process completed with exit code 1.

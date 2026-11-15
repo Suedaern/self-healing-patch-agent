@@ -1,0 +1,24 @@
+case_id: imp-04-wrong-submodule
+title: Name imported from the wrong submodule
+category: IMPORT_ERROR
+supported: true
+difficulty: medium
+family: import.wrong_module
+description: slugify is imported from textkit.utils although it is defined in textkit.slug.
+expected_behavior: make_url builds '/posts/<slug>' from a title.
+target_tests:
+- tests/test_urls.py::test_make_url
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/wrong-submodule
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

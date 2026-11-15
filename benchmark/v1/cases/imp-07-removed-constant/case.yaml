@@ -1,0 +1,25 @@
+case_id: imp-07-removed-constant
+title: Import of a constant that no longer exists
+category: IMPORT_ERROR
+supported: true
+difficulty: hard
+family: import.removed_constant
+description: distance.py imports KM_PER_MILE, but the constants module only defines MILES_PER_KM.
+expected_behavior: miles_to_km(1) is about 1.609344; km_to_miles(1.609344) is about 1.
+target_tests:
+- tests/test_distance.py::test_miles_to_km
+- tests/test_distance.py::test_km_to_miles
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/removed-constant
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

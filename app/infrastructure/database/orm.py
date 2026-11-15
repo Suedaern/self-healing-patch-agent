@@ -33,6 +33,7 @@ from app.domain.enums import (
     PullRequestState,
     RepairOutcomeKind,
     RunStatus,
+    TrialStatus,
 )
 from app.domain.testing import RepairVerdict, TestKind, TestRunStatus
 
@@ -462,3 +463,65 @@ class PullRequestOperationRow(Base):
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime())
     branch_pushed_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
     pr_created_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+
+
+class ExperimentRunRow(Base):
+    __tablename__ = "experiment_runs"
+
+    id: Mapped[str] = mapped_column(String(100), primary_key=True)
+    name: Mapped[str] = mapped_column(String(100))
+    config: Mapped[dict[str, Any]] = mapped_column(JSON)
+    config_sha256: Mapped[str] = mapped_column(String(64))
+    benchmark_name: Mapped[str] = mapped_column(String(100))
+    benchmark_version: Mapped[str] = mapped_column(String(32))
+    benchmark_sha256: Mapped[str] = mapped_column(String(64))
+    git_commit: Mapped[str | None] = mapped_column(String(40))
+    git_dirty: Mapped[bool | None] = mapped_column(Boolean)
+    environment: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+    status: Mapped[str] = mapped_column(String(20))
+    trials_planned: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime())
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime())
+    finished_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+
+
+class BenchmarkTrialRow(Base):
+    __tablename__ = "benchmark_trials"
+    __table_args__ = (
+        Index("ix_trials_experiment", "experiment_run_id"),
+        Index("ix_trials_status", "status"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    experiment_run_id: Mapped[str] = mapped_column(
+        ForeignKey("experiment_runs.id", ondelete="CASCADE")
+    )
+    case_id: Mapped[str] = mapped_column(String(64))
+    category: Mapped[str] = mapped_column(String(32))
+    supported: Mapped[bool] = mapped_column(Boolean)
+    model_key: Mapped[str] = mapped_column(String(64))
+    provider: Mapped[str] = mapped_column(String(32))
+    model: Mapped[str] = mapped_column(String(200))
+    model_digest: Mapped[str | None] = mapped_column(String(100))
+    feedback: Mapped[str] = mapped_column(String(16))
+    max_attempts: Mapped[int] = mapped_column(Integer)
+    patch_format: Mapped[PatchFormat] = mapped_column(_enum(PatchFormat, "patch_format"))
+    repetition: Mapped[int] = mapped_column(Integer)
+    seed: Mapped[int | None] = mapped_column(Integer)
+    temperature: Mapped[float | None] = mapped_column(Float)
+    status: Mapped[TrialStatus] = mapped_column(_enum(TrialStatus, "trial_status"))
+    skip_reason: Mapped[str | None] = mapped_column(String(200))
+    error: Mapped[str | None] = mapped_column(Text)
+    run_id: Mapped[str | None] = mapped_column(String(32))
+    run_status: Mapped[str | None] = mapped_column(String(32))
+    outcome: Mapped[str | None] = mapped_column(String(40))
+    failure_reason: Mapped[str | None] = mapped_column(Text)
+    attempts_used: Mapped[int | None] = mapped_column(Integer)
+    executions: Mapped[int] = mapped_column(Integer, default=0)
+    started_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    finished_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    duration_ms: Mapped[int | None] = mapped_column(Integer)
+    llm_memory_bytes: Mapped[int | None] = mapped_column(Integer)
+    llm_vram_bytes: Mapped[int | None] = mapped_column(Integer)
+    gpu_memory_used_bytes: Mapped[int | None] = mapped_column(Integer)
+    gpu_status: Mapped[str | None] = mapped_column(String(32))

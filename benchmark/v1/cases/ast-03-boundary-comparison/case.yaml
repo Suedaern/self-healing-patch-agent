@@ -1,0 +1,24 @@
+case_id: ast-03-boundary-comparison
+title: Strict comparison at an inclusive boundary
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: easy
+family: logic.boundary
+description: can_vote uses age > 18 although 18-year-olds may vote.
+expected_behavior: can_vote is True for ages 18 and above.
+target_tests:
+- test_voting.py::test_boundary
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/boundary-comparison
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

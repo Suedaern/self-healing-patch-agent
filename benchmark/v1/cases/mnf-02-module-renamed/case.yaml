@@ -1,0 +1,24 @@
+case_id: mnf-02-module-renamed
+title: Import of a module under its old file name
+category: MODULE_NOT_FOUND
+supported: true
+difficulty: easy
+family: module.renamed_file
+description: audio.py imports from 'helpers' but the module file is helper.py.
+expected_behavior: set_volume clamps the volume to 0..100.
+target_tests:
+- test_audio.py::test_clamps
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/module-renamed
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

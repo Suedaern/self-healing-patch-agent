@@ -1,0 +1,26 @@
+case_id: syn-06-else-if
+title: '''else if'' used instead of ''elif'''
+category: SYNTAX_ERROR
+supported: true
+difficulty: medium
+family: syntax.else_if
+description: A conditional chain is written with 'else if', which is not valid Python.
+expected_behavior: grade maps a numeric score to a letter grade A-F.
+target_tests:
+- test_grading.py::test_top_grade
+- test_grading.py::test_middle_grades
+- test_grading.py::test_fail
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/else-if
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

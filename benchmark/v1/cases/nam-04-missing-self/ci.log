@@ -1,0 +1,27 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________________ test_duration _________________________________
+
+    def test_duration():
+        playlist = Playlist()
+        playlist.add("a", 120)
+        playlist.add("b", 95)
+>       assert playlist.duration() == 215
+
+tests/test_playlist.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <music.playlist.Playlist object at 0x73efccf72cf0>
+
+    def duration(self):
+>       return sum(seconds for _, seconds in songs)
+E       NameError: name 'songs' is not defined
+
+music/playlist.py:9: NameError
+=========================== short test summary info ============================
+FAILED tests/test_playlist.py::test_duration - NameError: name 'songs' is not...
+1 failed in 0.02s
+##[error]Process completed with exit code 1.

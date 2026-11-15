@@ -21,6 +21,7 @@ from app.domain.enums import (
     PullRequestState,
     RepairOutcomeKind,
     RunStatus,
+    TrialStatus,
 )
 from app.domain.testing import RepairVerdict, TestKind, TestRunStatus
 
@@ -407,3 +408,63 @@ class PullRequestOperation(BaseModel):
     updated_at: datetime
     branch_pushed_at: datetime | None = None
     pr_created_at: datetime | None = None
+
+
+class ExperimentRun(BaseModel):
+    """One execution of an experiment configuration (resumable)."""
+
+    model_config = ConfigDict(from_attributes=True, frozen=True)
+
+    id: str
+    name: str
+    config: dict[str, Any]
+    config_sha256: str
+    benchmark_name: str
+    benchmark_version: str
+    benchmark_sha256: str
+    git_commit: str | None = None
+    git_dirty: bool | None = None
+    environment: dict[str, Any] | None = None
+    status: str = "running"  # running / completed / interrupted
+    trials_planned: int = 0
+    created_at: datetime
+    updated_at: datetime
+    finished_at: datetime | None = None
+
+
+class BenchmarkTrial(BaseModel):
+    """One planned trial; links the experiment matrix to the pipeline run that executed it."""
+
+    model_config = ConfigDict(from_attributes=True, frozen=True)
+
+    id: str
+    experiment_run_id: str
+    case_id: str
+    category: str
+    supported: bool
+    model_key: str
+    provider: str
+    model: str
+    model_digest: str | None = None
+    feedback: str
+    max_attempts: int
+    patch_format: PatchFormat
+    repetition: int
+    seed: int | None = None
+    temperature: float | None = None
+    status: TrialStatus = TrialStatus.PENDING
+    skip_reason: str | None = None
+    error: str | None = None
+    run_id: str | None = None
+    run_status: str | None = None
+    outcome: str | None = None
+    failure_reason: str | None = None
+    attempts_used: int | None = None
+    executions: int = 0
+    started_at: datetime | None = None
+    finished_at: datetime | None = None
+    duration_ms: int | None = None
+    llm_memory_bytes: int | None = None
+    llm_vram_bytes: int | None = None
+    gpu_memory_used_bytes: int | None = None
+    gpu_status: str | None = None

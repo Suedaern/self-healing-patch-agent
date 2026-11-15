@@ -1,0 +1,25 @@
+case_id: syn-03-unexpected-indent
+title: Unexpected indentation inside a function
+category: SYNTAX_ERROR
+supported: true
+difficulty: easy
+family: syntax.indentation
+description: A return statement is indented deeper than its block (IndentationError).
+expected_behavior: rectangle_area multiplies width and height; perimeter returns 2*(w+h).
+target_tests:
+- tests/test_rect.py::test_area
+- tests/test_rect.py::test_perimeter
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/unexpected-indent
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

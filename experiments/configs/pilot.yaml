@@ -1,0 +1,36 @@
+# Default research protocol (RQ1-RQ5). NOT run automatically: requires explicit approval.
+# 54 cases x 2 models x 2 feedback conditions x 2 patch formats x 3 repetitions = 1296 trials.
+# Models must already be installed in Ollama (they are never pulled automatically).
+name: pilot
+description: Two sizes of one model family; single attempt vs. 3 attempts with test feedback;
+  block replacement vs. unified diff; three repetitions per cell.
+benchmark: benchmark/v1
+cases:
+  include_unsupported: true   # out-of-scope cases are reported separately (abstention)
+models:
+  - key: qwen2.5-3b
+    provider: ollama
+    model: qwen2.5:3b-instruct-q4_K_M
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 900
+  - key: qwen2.5-7b
+    provider: ollama
+    model: qwen2.5:7b-instruct-q4_K_M
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 900
+feedback: [single, feedback]
+patch_formats: [block_replacement, unified_diff]
+repetitions: 3
+seed_strategy: per_repetition     # seed + repetition index
+runner: docker
+docker_image: self-healing-test-runner:py3.13
+test_timeout_seconds: 120
+ollama_url: http://localhost:11434
+patch_prompt_version: patch-v2
+output_dir: data/benchmarks

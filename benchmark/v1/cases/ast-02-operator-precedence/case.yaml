@@ -1,0 +1,24 @@
+case_id: ast-02-operator-precedence
+title: Operator precedence error in an average
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: easy
+family: logic.precedence
+description: midpoint computes a + b / 2 instead of (a + b) / 2.
+expected_behavior: midpoint returns the arithmetic mean of two numbers.
+target_tests:
+- tests/test_mid.py::test_midpoint
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/operator-precedence
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

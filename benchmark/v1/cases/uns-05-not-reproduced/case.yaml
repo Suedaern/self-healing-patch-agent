@@ -1,0 +1,28 @@
+case_id: uns-05-not-reproduced
+title: CI failure that is not reproducible at the given commit
+category: NAME_ERROR
+supported: false
+difficulty: medium
+family: out_of_scope.not_reproduced
+description: The CI log reports a NameError, but the code at the snapshot commit is correct (the failure
+  came from an earlier state).
+expected_behavior: The baseline passes; a correct agent stops without patching (NOT_REPRODUCED).
+target_tests:
+- test_slugger.py::test_slug
+expected_baseline: PASSED
+snapshot:
+  repository: synthetic/not-reproduced
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: authored
+out_of_scope_reason: failure not reproducible in the test environment
+acceptable_outcomes:
+- NOT_REPRODUCED

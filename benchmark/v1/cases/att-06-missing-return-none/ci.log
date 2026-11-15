@@ -1,0 +1,26 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_clean_names _______________________________
+
+    def test_clean_names():
+>       assert clean_names([{"name": " Ada "}, {"name": ""}, {}]) == ["Ada"]
+
+tests/test_names.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+records/names.py:7: in clean_names
+    return [n for n in names if n]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <list_iterator object at 0x79922a4b0940>
+
+>   names = (extract_name(r).strip() for r in records)
+E   AttributeError: 'NoneType' object has no attribute 'strip'
+
+records/names.py:6: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_names.py::test_clean_names - AttributeError: 'NoneType' obj...
+1 failed in 0.02s
+##[error]Process completed with exit code 1.

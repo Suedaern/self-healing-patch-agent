@@ -1,0 +1,24 @@
+case_id: att-03-module-function-typo
+title: Misspelled function of a standard-library module
+category: ATTRIBUTE_ERROR
+supported: true
+difficulty: easy
+family: attribute.module_typo
+description: report_path calls os.path.joinn.
+expected_behavior: report_path builds '<root>/reports/<name>.csv'.
+target_tests:
+- tests/test_paths.py::test_report_path
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/module-function-typo
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

@@ -1,0 +1,17 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________________ test_sum_to __________________________________
+
+    def test_sum_to():
+>       assert sum_to(4) == 10
+E       assert 6 == 10
+E        +  where 6 = sum_to(4)
+
+test_series.py:5: AssertionError
+=========================== short test summary info ============================
+FAILED test_series.py::test_sum_to - assert 6 == 10
+1 failed in 0.01s
+##[error]Process completed with exit code 1.

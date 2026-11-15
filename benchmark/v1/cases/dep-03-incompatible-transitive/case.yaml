@@ -1,0 +1,24 @@
+case_id: dep-03-incompatible-transitive
+title: Pin incompatible with pytest's own dependency
+category: DEPENDENCY_CONFLICT
+supported: true
+difficulty: medium
+family: dependency.transitive_incompatible
+description: requirements.txt pins pluggy<1.0, which cannot satisfy pytest's requirement.
+expected_behavior: The requirements can be installed and the project's tests pass.
+target_tests:
+- test_palindrome.py::test_palindrome
+expected_baseline: INSTALL_FAILED
+snapshot:
+  repository: synthetic/incompatible-transitive
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: requirements.txt
+ci_log: generated

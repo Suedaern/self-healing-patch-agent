@@ -91,6 +91,22 @@ def scripted_provider(scenario: Scenario) -> MockLLMProvider:
     return MockLLMProvider(respond, model="scripted-mock")
 
 
+# Fixed identity and timestamps: the same files always produce the same commit SHA, so a
+# benchmark snapshot can be identified (and verified) by its commit.
+DETERMINISTIC_GIT_ENV = {
+    "GIT_AUTHOR_NAME": "benchmark",
+    "GIT_AUTHOR_EMAIL": "benchmark@localhost",
+    "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+    "GIT_COMMITTER_NAME": "benchmark",
+    "GIT_COMMITTER_EMAIL": "benchmark@localhost",
+    "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+}
+
+
+class SnapshotMismatchError(RuntimeError):
+    """The recreated repository does not match the recorded snapshot commit."""
+
+
 def create_local_repo(path: Path, files: dict[str, str], runner: GitRunner) -> str:
     path.mkdir(parents=True, exist_ok=True)
     runner.run(["init", "--quiet", "--template", str(runner.template_dir)], cwd=path)
@@ -100,18 +116,9 @@ def create_local_repo(path: Path, files: dict[str, str], runner: GitRunner) -> s
         target.write_bytes(content.encode("utf-8"))
     runner.run(["add", "-A"], cwd=path)
     runner.run(
-        [
-            "-c",
-            "user.name=experiment",
-            "-c",
-            "user.email=experiment@localhost",
-            "commit",
-            "--quiet",
-            "--no-verify",
-            "-m",
-            "scenario",
-        ],
+        ["commit", "--quiet", "--no-verify", "-m", "snapshot"],
         cwd=path,
+        env_extra=DETERMINISTIC_GIT_ENV,
     )
     return runner.run(["rev-parse", "HEAD"], cwd=path).text.strip()
 
@@ -146,6 +153,10 @@ def run_scenario(
     patch_format: PatchFormat = PatchFormat.BLOCK_REPLACEMENT,
     pull_requests: Literal["off", "fake", "git"] = "off",
     github_setup: Callable[[FakeGitHub], None] | None = None,
+    repository: str | None = None,
+    workflow_run_id: int | None = None,
+    expected_commit: str | None = None,
+    patch_prompt_version: str = "patch-v2",
 ) -> ScenarioResult:
     """``pull_requests``: ``fake`` = in-memory GitHub double; ``git`` = the same double backed
     by a local bare repository that receives a REAL ``git push`` (never a real GitHub)."""
@@ -155,6 +166,10 @@ def run_scenario(
     number = next(_RUN_IDS)
     repo = workdir / "repos" / f"{scenario.name}-{number}"
     sha = create_local_repo(repo, scenario.files, git)
+    if expected_commit is not None and sha != expected_commit:
+        raise SnapshotMismatchError(
+            f"{scenario.name}: snapshot commit {sha} != recorded {expected_commit}"
+        )
 
     db = database or Database(f"sqlite:///{(workdir / 'experiments.db').as_posix()}")
     upgrade_database(db.engine)
@@ -168,7 +183,7 @@ def run_scenario(
     scripted = scripted_provider(scenario)  # one instance: patch sequence spans attempts
     provider = provider_factory or (lambda: scripted)
     runner = test_runner or FakeTestRunner(scenario.rules)
-    repository = f"local/{scenario.name}"
+    repository = repository or f"local/{scenario.name}"
     github: FakeGitHub | None = None
     pr_stage: PullRequestStage | None = None
     if pull_requests != "off":
@@ -203,7 +218,9 @@ def run_scenario(
         workspace_provider=workspace,
         provider_factory=provider,
         settings=PatchSettings(
-            patch_format=patch_format, prompt_version="patch-v2", experiment_id=experiment_id
+            patch_format=patch_format,
+            prompt_version=patch_prompt_version,
+            experiment_id=experiment_id,
         ),
     )
     controller = RepairController(
@@ -225,7 +242,7 @@ def run_scenario(
         settings=AnalysisSettings(experiment_id=experiment_id, patch_format=patch_format),
         patch_stage=controller,
     )
-    workflow_run_id = 10_000 + number
+    workflow_run_id = workflow_run_id or 10_000 + number
     pipeline = RepairPipeline(
         run_service=runs,
         gateway_factory=lambda: LocalCIGateway(workflow_run_id, sha, scenario.ci_log),

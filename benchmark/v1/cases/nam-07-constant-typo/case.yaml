@@ -1,0 +1,24 @@
+case_id: nam-07-constant-typo
+title: Misspelled module-level constant
+category: NAME_ERROR
+supported: true
+difficulty: easy
+family: name.constant_typo
+description: should_retry compares against MAX_RETRY although the constant is MAX_RETRIES.
+expected_behavior: should_retry allows attempts below MAX_RETRIES (3).
+target_tests:
+- test_retry.py::test_should_retry
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/constant-typo
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

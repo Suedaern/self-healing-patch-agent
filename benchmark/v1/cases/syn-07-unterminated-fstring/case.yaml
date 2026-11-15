@@ -1,0 +1,25 @@
+case_id: syn-07-unterminated-fstring
+title: Unterminated f-string literal
+category: SYNTAX_ERROR
+supported: true
+difficulty: easy
+family: syntax.unterminated_string
+description: An f-string in the greeting module is missing its closing quote.
+expected_behavior: greet returns 'Hello, <name>!'; farewell returns 'Bye, <name>.'
+target_tests:
+- tests/test_messages.py::test_greet
+- tests/test_messages.py::test_farewell
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/unterminated-fstring
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

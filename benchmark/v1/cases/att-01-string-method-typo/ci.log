@@ -1,0 +1,24 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+________________________________ test_headline _________________________________
+
+    def test_headline():
+>       assert headline(" big news ") == "BIG NEWS!"
+
+tests/test_format.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+title = ' big news '
+
+    def headline(title):
+>       return title.strip().uppper() + "!"
+E       AttributeError: 'str' object has no attribute 'uppper'. Did you mean: 'upper'?
+
+news/format.py:2: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_format.py::test_headline - AttributeError: 'str' object has...
+1 failed, 1 passed in 0.02s
+##[error]Process completed with exit code 1.

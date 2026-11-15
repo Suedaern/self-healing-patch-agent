@@ -1,0 +1,24 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_score __________________________________
+
+    def test_score():
+>       assert score(50) == 0.5
+
+tests/test_rank.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+points = 50, maximum = 100
+
+    def score(points, maximum=100):
+>       return round(normalise(points, maximum), 3)
+E       NameError: name 'normalise' is not defined
+
+scoring/rank.py:6: NameError
+=========================== short test summary info ============================
+FAILED tests/test_rank.py::test_score - NameError: name 'normalise' is not de...
+1 failed in 0.02s
+##[error]Process completed with exit code 1.

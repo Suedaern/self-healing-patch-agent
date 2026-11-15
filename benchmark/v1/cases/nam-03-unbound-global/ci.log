@@ -1,0 +1,22 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________________ test_sequence _________________________________
+
+    def test_sequence():
+>       first = tickets.next_ticket()
+
+test_tickets.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def next_ticket():
+>       _last_ticket += 1
+E       UnboundLocalError: cannot access local variable '_last_ticket' where it is not associated with a value
+
+tickets.py:5: UnboundLocalError
+=========================== short test summary info ============================
+FAILED test_tickets.py::test_sequence - UnboundLocalError: cannot access loca...
+1 failed in 0.02s
+##[error]Process completed with exit code 1.

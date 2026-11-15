@@ -19,7 +19,8 @@ Ders projesi ve akademik araştırma prototipidir; mühendislik standartlarında
 | 4 | Güvenli patch üretimi, doğrulama, izole Git dalında uygulama, Alembic | ✅ |
 | 5 | Docker test runner, baseline karşılaştırması, onarım döngüsü, yerel deneyler | ✅ |
 | 6 | GitHub PR entegrasyonu, retry/cancel API, uçtan uca iş akışı | ✅ |
-| 7 | Dağıtım, CI, dokümantasyon | ⏳ |
+| 7A | Akademik deney protokolü, benchmark veri kümesi, tekrarlanabilir değerlendirme | ✅ |
+| 7B | Büyük ölçekli LLM deneyleri, dağıtım, CI | ⏳ |
 
 Mimari ayrıntılar: [docs/architecture.md](docs/architecture.md)
 
@@ -224,7 +225,9 @@ analiz → baseline testleri (patch'siz base) ──yeniden üretilmedi──→
 ```
 
 - **Önce bir kez imajı oluşturun:**
-  `docker build -f docker/test-runner.Dockerfile -t self-healing-test-runner:py3.13 .`
+  `docker build -f benchmark/v1/                   # shpa-bench vakaları + manifest (hash'lerle sabitlenmiş)
+experiments/configs/            # deney matrisleri (pilot, oracle, ablasyon)
+docker/test-runner.Dockerfile -t self-healing-test-runner:py3.13 .`
 - **Testler ağsız çalışır** (`--network none`), root olmayan kullanıcıyla (65534), `--cap-drop ALL`,
   `no-new-privileges`, salt okunur kök dosya sistemi, bellek/CPU/PID/dosya boyutu/açık dosya
   sınırları ve timeout ile. Docker soketi, host dizini, `.env`, token veya SSH anahtarı konteynere
@@ -327,6 +330,30 @@ Operasyonel metrikler (`operations` özeti): branch push süresi, PR oluşturma 
 başarısızlık nedenleri, retry ve iptal sayıları, uçtan uca sonuç dağılımı; model ve doğrulanmış
 commit kimlikleri `pr` tablosundadır.
 
+## Akademik değerlendirme (FAZ 7A)
+
+- **Araştırma soruları:** [docs/research-questions.md](docs/research-questions.md)
+- **Benchmark veri kümesi** (`shpa-bench` 1.0.0, 54 vaka: 7 kategori × 7 + 5 kapsam dışı):
+  [docs/benchmark-dataset.md](docs/benchmark-dataset.md)
+- **Metrik tanımları** (pay/payda/hariç tutulanlar): [docs/metrics-definition.md](docs/metrics-definition.md)
+- **Deney protokolü** (matris, tekrarlanabilirlik, istatistik, geçerlilik tehditleri):
+  [docs/experimental-protocol.md](docs/experimental-protocol.md)
+
+```bash
+python scripts/validate_benchmark.py --execute docker          # 54 vakanın doğrulanması
+python scripts/run_benchmark.py --config experiments/configs/pilot.yaml --dry-run   # 1296 deneme
+python scripts/run_benchmark.py --config experiments/configs/oracle-docker.yaml     # oracle tavanı
+python scripts/run_benchmark.py --config <cfg> --resume <experiment_run_id>          # devam
+python scripts/analyze_benchmark.py data/benchmarks/<experiment_run_id>
+```
+
+Her deneme gerçek pipeline'dan geçer (log → analiz → baseline → ≤ 3 deneme); ajan yalnızca
+hatalı depoyu ve CI logunu görür, referans düzeltme ve değerlendirme meta verisi prompt'a girmez.
+Vakalar hash'lerle sabitlenir, anlık görüntü commit'leri deterministiktir; her deney
+yapılandırma hash'i, benchmark hash'i, agent commit'i, model digest'leri, Docker imajı, ortam ve
+donanım bilgisiyle kaydedilir. Kurulu olmayan modeller **otomatik indirilmez** (`SKIPPED`).
+`oracle` koşulu referans düzeltmeyi oynatarak harness'i doğrular; araştırma sonucu değildir.
+
 ## Veritabanı ve migration'lar (Alembic)
 
 Şema Alembic migration'larıyla yönetilir ve uygulama açılışında otomatik olarak `head`'e yükseltilir.
@@ -385,7 +412,8 @@ ruff check . && ruff format --check .
 mypy
 ```
 
-Pytest işaretleri: `live` (gerçek GitHub/LLM kimlik bilgisi gerekir) ve `docker` (Docker daemon
+`benchmark` işareti tüm benchmark vakalarını çalıştırır (yavaş; `pytest -m benchmark`,
+Docker ile `pytest -m "benchmark and docker"`). Pytest işaretleri: `live` (gerçek GitHub/LLM kimlik bilgisi gerekir) ve `docker` (Docker daemon
 ve runner imajı gerekir) varsayılan olarak çalıştırılmaz: `pytest -m "docker and not live"`
 gerçek konteyner testlerini, `pytest -m live` gerçek Ollama + Docker uçtan uca testini çalıştırır
 (`OLLAMA_MODEL` ile model seçilir; kurulu değilse atlanır). Varsayılan test paketi Docker
@@ -422,6 +450,7 @@ app/
 │   ├── stage_support.py        # aşamalar için ortak durum geçişi / iptal yardımcıları
 │   ├── metrics_export.py       # ölçüm kayıtlarını CSV/JSONL'e aktarma
 │   └── metrics_summary.py      # PGR / PAR / Repair Success Rate özetleri
+├── benchmark/                  # benchmark şeması, doğrulama, deney matrisi, yürütücü, metrikler, istatistik
 ├── experiments/                # yerel deney senaryoları ve çalıştırıcı (GitHub'sız)
 ├── infrastructure/
 │   ├── database/               # engine, ORM, repository'ler, Alembic migration'ları, migrator

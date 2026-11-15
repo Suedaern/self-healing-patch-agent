@@ -1,0 +1,24 @@
+case_id: ast-01-off-by-one-range
+title: Off-by-one error in a range
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: easy
+family: logic.off_by_one
+description: sum_to(n) iterates range(n) and therefore omits n itself.
+expected_behavior: sum_to(n) returns 1 + 2 + ... + n.
+target_tests:
+- test_series.py::test_sum_to
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/off-by-one-range
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

@@ -1,0 +1,24 @@
+case_id: ast-06-mutable-default
+title: Mutable default argument leaks state between calls
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: logic.mutable_default
+description: add_item uses a list as default argument, so separate calls share one list.
+expected_behavior: add_item returns a new list containing only the added item when no list is passed.
+target_tests:
+- tests/test_items.py::test_independent_calls
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/mutable-default
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

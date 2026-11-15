@@ -1,0 +1,30 @@
+case_id: uns-03-key-error
+title: Missing dictionary key without default
+category: UNKNOWN
+supported: false
+difficulty: easy
+family: unknown.key_error
+description: region_of() indexes a mapping directly and raises KeyError for unknown countries.
+expected_behavior: region_of returns 'unknown' for countries that are not in the table.
+target_tests:
+- test_regions.py::test_unknown
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/key-error
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (KeyError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

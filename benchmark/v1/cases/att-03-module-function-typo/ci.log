@@ -1,0 +1,24 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_report_path _______________________________
+
+    def test_report_path():
+>       assert report_path("data", "q1") == os.path.join("data", "reports", "q1.csv")
+
+tests/test_paths.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = 'data', name = 'q1'
+
+    def report_path(root, name):
+>       return os.path.joinn(root, "reports", f"{name}.csv")
+E       AttributeError: module 'posixpath' has no attribute 'joinn'. Did you mean: 'join'?
+
+reports/paths.py:5: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_paths.py::test_report_path - AttributeError: module 'posixp...
+1 failed in 0.02s
+##[error]Process completed with exit code 1.

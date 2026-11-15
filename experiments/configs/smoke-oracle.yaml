@@ -1,0 +1,15 @@
+# Harness smoke test: replays the reference fixes (oracle) on the host runner.
+# No LLM, no Docker. Validates the benchmark + pipeline wiring in a few minutes.
+# Oracle results are an UPPER BOUND of the pipeline, never a model result.
+name: smoke-oracle
+description: Oracle replay of reference fixes on the trusted local runner.
+benchmark: benchmark/v1
+models:
+  - key: oracle
+    provider: oracle
+    model: reference-fix
+feedback: [single]
+patch_formats: [block_replacement, unified_diff]
+repetitions: 1
+runner: local          # allowed only for oracle models (trusted code)
+output_dir: data/benchmarks

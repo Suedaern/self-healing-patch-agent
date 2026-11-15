@@ -1,0 +1,30 @@
+case_id: uns-02-type-error
+title: String concatenated with an integer
+category: UNKNOWN
+supported: false
+difficulty: easy
+family: unknown.type_error
+description: label() concatenates a str and an int (TypeError).
+expected_behavior: label returns '<name> (<count>)'.
+target_tests:
+- test_labels.py::test_label
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/type-error
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (TypeError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

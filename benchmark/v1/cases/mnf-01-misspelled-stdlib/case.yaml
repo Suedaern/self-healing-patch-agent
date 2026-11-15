@@ -1,0 +1,24 @@
+case_id: mnf-01-misspelled-stdlib
+title: Misspelled standard-library module
+category: MODULE_NOT_FOUND
+supported: true
+difficulty: easy
+family: module.typo_stdlib
+description: The statistics helper imports 'maths' instead of 'math'.
+expected_behavior: std_dev returns the population standard deviation.
+target_tests:
+- tests/test_spread.py::test_std_dev
+expected_baseline: COLLECTION_ERROR
+snapshot:
+  repository: synthetic/misspelled-stdlib
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

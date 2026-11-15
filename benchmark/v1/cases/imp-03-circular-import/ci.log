@@ -1,0 +1,36 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_customers.py ___________________
+ImportError while importing test module '/home/runner/work/circular-import/circular-import/tests/test_customers.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_customers.py:1: in <module>
+    from crm.customers import customer_orders
+crm/customers.py:1: in <module>
+    from crm.orders import ORDER_PREFIX
+crm/orders.py:1: in <module>
+    from crm.customers import display_name
+E   ImportError: cannot import name 'display_name' from partially initialized module 'crm.customers' (most likely due to a circular import) (/home/runner/work/circular-import/circular-import/crm/customers.py)
+____________________ ERROR collecting tests/test_orders.py _____________________
+ImportError while importing test module '/home/runner/work/circular-import/circular-import/tests/test_orders.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_orders.py:1: in <module>
+    from crm.orders import order_summary
+crm/orders.py:1: in <module>
+    from crm.customers import display_name
+crm/customers.py:1: in <module>
+    from crm.orders import ORDER_PREFIX
+E   ImportError: cannot import name 'ORDER_PREFIX' from partially initialized module 'crm.orders' (most likely due to a circular import) (/home/runner/work/circular-import/circular-import/crm/orders.py)
+=========================== short test summary info ============================
+ERROR tests/test_customers.py
+ERROR tests/test_orders.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.08s
+##[error]Process completed with exit code 2.

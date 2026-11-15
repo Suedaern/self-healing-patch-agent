@@ -63,6 +63,8 @@ def detect_legacy_revision(engine: Engine) -> str | None:
                     revision = "0005"
                     if "pull_request_operations" in tables:
                         revision = "0006"
+                        if "benchmark_trials" in tables:
+                            revision = "0007"
     return revision
 
 

@@ -1,0 +1,24 @@
+case_id: att-01-string-method-typo
+title: Typo in a str method name
+category: ATTRIBUTE_ERROR
+supported: true
+difficulty: easy
+family: attribute.str_method_typo
+description: headline() calls .uppper() on a string.
+expected_behavior: headline upper-cases a title and appends an exclamation mark.
+target_tests:
+- tests/test_format.py::test_headline
+expected_baseline: FAILED
+snapshot:
+  repository: synthetic/string-method-typo
+source:
+  type: synthetic
+  author: self-healing-patch-agent benchmark authors
+  license: MIT
+  url: null
+  derived_from: null
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
