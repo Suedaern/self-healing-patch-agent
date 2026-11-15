@@ -413,3 +413,80 @@ def test_manager_caches_and_discards(tmp_path: Path, source: tuple[Path, str]) -
     manager.discard("run1")
     assert not first.path.exists()
     assert manager.get("run1") is None
+
+
+# ------------------------------------------------------------------ attempts: reset + archive
+def _archive_files(data: bytes) -> dict[str, str]:
+    import io
+    import tarfile
+
+    with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+        return {
+            m.name: tar.extractfile(m).read().decode()  # type: ignore[union-attr]
+            for m in tar.getmembers()
+            if m.isfile()
+        }
+
+
+def test_reset_to_base_discards_previous_attempt(
+    tmp_path: Path, runner: GitRunner, source: tuple[Path, str]
+) -> None:
+    ws = _create(tmp_path, runner, source)
+    assert ws.reset_to_base() is None  # nothing to discard yet
+    ws.apply_diff(FIX)
+    attempt_commit = ws.commit(
+        ["src/calc.py"], "attempt 1", author_name="bot", author_email="bot@localhost"
+    )
+    (ws.path / "untracked.txt").write_bytes(b"leftover")
+    (ws.path / "__pycache__").mkdir()
+    (ws.path / "__pycache__" / "x.pyc").write_bytes(b"\0")
+
+    discarded = ws.reset_to_base()
+    assert discarded == attempt_commit
+    assert ws.head_sha() == source[1]
+    assert ws.current_branch() == "self-healing/run1"
+    assert ws.status() == []
+    assert not (ws.path / "untracked.txt").exists()
+    assert not (ws.path / "__pycache__").exists()
+    assert (ws.path / "src/calc.py").read_bytes() == FILES["src/calc.py"].encode()
+    assert ws.tree_sha("HEAD") == ws.tree_sha(source[1])
+    # kept locally for traceability, never on a branch
+    kept = git(ws.path, "rev-parse", f"refs/self-healing/attempts/{attempt_commit[:12]}")
+    assert kept == attempt_commit
+    assert git(source[0], "rev-parse", "HEAD") == source[1]
+
+
+def test_reset_to_base_refuses_when_branch_switched(
+    tmp_path: Path, runner: GitRunner, source: tuple[Path, str]
+) -> None:
+    ws = _create(tmp_path, runner, source)
+    git(ws.path, "checkout", "--quiet", "main")
+    with pytest.raises(RefChangedError):
+        ws.reset_to_base()
+
+
+def test_archive_contains_committed_tree_only(
+    tmp_path: Path, runner: GitRunner, source: tuple[Path, str]
+) -> None:
+    ws = _create(tmp_path, runner, source)
+    ws.apply_diff(FIX)
+    commit = ws.commit(["src/calc.py"], "fix", author_name="bot", author_email="bot@localhost")
+    (ws.path / "untracked.py").write_bytes(b"secret = 1\n")
+    (ws.path / "README.md").write_bytes(b"uncommitted edit\n")
+
+    head = _archive_files(ws.archive())
+    assert set(head) == {"src/calc.py", "README.md"}
+    assert "return a + b" in head["src/calc.py"]
+    assert head["README.md"] == "demo\n"  # committed content, not the working tree
+    assert _archive_files(ws.archive(commit)) == head
+    base = _archive_files(ws.archive(source[1]))
+    assert "return a + c" in base["src/calc.py"]
+
+
+@pytest.mark.parametrize("ref", ["main", "HEAD~1", "--output=/tmp/x", "abc123"])
+def test_archive_rejects_symbolic_or_option_refs(
+    tmp_path: Path, runner: GitRunner, source: tuple[Path, str], ref: str
+) -> None:
+    ws = _create(tmp_path, runner, source)
+    with pytest.raises(WorkspacePathError):
+        ws.archive(ref)

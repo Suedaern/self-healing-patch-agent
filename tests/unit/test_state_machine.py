@@ -47,6 +47,19 @@ def test_repair_loop_is_allowed() -> None:
     _walk(REPAIR_LOOP)
 
 
+def test_test_verified_repair_loop_is_allowed() -> None:
+    # baseline runs during ANALYZING; a failed first attempt goes straight to REPAIRING
+    _walk([S.ANALYZING, S.REPAIRING, S.PATCH_GENERATED, S.PATCH_APPLIED, S.TESTING, S.VERIFIED])
+
+
+def test_verified_is_terminal_and_only_reached_from_testing() -> None:
+    assert sm.is_terminal(S.VERIFIED)
+    sources = {s for s, targets in sm.ALLOWED_TRANSITIONS.items() if S.VERIFIED in targets}
+    assert sources == {S.TESTING}
+    assert not sm.can_transition(S.PATCH_APPLIED, S.VERIFIED)  # applied is not verified
+    assert not sm.is_retryable(S.VERIFIED)
+
+
 def test_every_status_has_a_rule() -> None:
     assert set(sm.ALLOWED_TRANSITIONS) == set(S)
 

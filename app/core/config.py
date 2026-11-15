@@ -111,7 +111,7 @@ class Settings(BaseSettings):
     max_repair_attempts: int = Field(default=3, ge=1, le=10)
     patch_format: PatchFormat = PatchFormat.BLOCK_REPLACEMENT
     allow_test_modification: bool = False
-    patch_prompt_version: str = Field(default="patch-v1", pattern=r"^[a-z0-9][a-z0-9._-]{0,63}$")
+    patch_prompt_version: str = Field(default="patch-v2", pattern=r"^[a-z0-9][a-z0-9._-]{0,63}$")
     patch_max_files: int = Field(default=3, ge=1, le=20)
     patch_max_changed_lines: int = Field(default=200, ge=1, le=5_000)
     patch_max_bytes: int = Field(default=50_000, ge=500, le=1_000_000)
@@ -129,12 +129,35 @@ class Settings(BaseSettings):
     git_author_email: str = "self-healing-agent@localhost"
 
     # --- test runner ---------------------------------------------------------------------
+    test_runner: Literal["docker", "none"] = "docker"
     test_timeout_seconds: PositiveSeconds = 300
-    docker_image: str = "python:3.13-slim"
-    docker_memory_limit: str = "1g"
+    test_install_timeout_seconds: PositiveSeconds = 300
+    # "none" = offline check only. A Docker network NAME enables installs (explicit opt-in).
+    test_install_network: str = Field(default="none", pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$")
+    test_pip_index_url: str = ""
+    test_requirements_files: list[str] = Field(default_factory=lambda: ["requirements.txt"])
+    test_pytest_args: list[str] = Field(default_factory=list)
+    test_collect_stats: bool = True
+    run_baseline_tests: bool = True
+    feedback_max_chars: int = Field(default=8_000, ge=500, le=100_000)
+    docker_image: str = "self-healing-test-runner:py3.13"
+    docker_memory_limit: str = Field(default="1g", pattern=r"^\d+[kmgKMG]?$")
     docker_cpu_limit: float = Field(default=1.0, gt=0, le=16)
+    docker_pids_limit: int = Field(default=256, ge=16, le=10_000)
+    docker_tmpfs_size: str = Field(default="256m", pattern=r"^\d+[kmgKMG]?$")
+    docker_file_size_limit_bytes: int = Field(default=100 * 1024 * 1024, ge=1024 * 1024)
+    docker_nofile_limit: int = Field(default=1024, ge=64, le=65_536)
 
     # ----------------------------------------------------------------- validators
+    @field_validator("test_install_network")
+    @classmethod
+    def _no_host_network(cls, value: str) -> str:
+        if value.lower() == "host":
+            raise ValueError(
+                "TEST_INSTALL_NETWORK=host is not allowed (would share the host network)"
+            )
+        return value
+
     @field_validator("patch_format", mode="before")
     @classmethod
     def _legacy_patch_format(cls, value: object) -> object:

@@ -30,8 +30,10 @@ from app.domain.enums import (
     ErrorType,
     PatchFormat,
     PatchOutcome,
+    RepairOutcomeKind,
     RunStatus,
 )
+from app.domain.testing import RepairVerdict, TestKind, TestRunStatus
 
 
 class UTCDateTime(TypeDecorator[datetime]):
@@ -258,6 +260,8 @@ class PatchRecordRow(Base):
     created_at: Mapped[datetime] = mapped_column(UTCDateTime())
 
     patch_format: Mapped[PatchFormat] = mapped_column(_enum(PatchFormat, "patch_format"))
+    attempt_number: Mapped[int | None] = mapped_column(Integer)
+    feedback_chars: Mapped[int] = mapped_column(Integer, default=0)
     outcome: Mapped[PatchOutcome] = mapped_column(_enum(PatchOutcome, "patch_outcome"))
     rejection_code: Mapped[str | None] = mapped_column(String(100))
     rejection_detail: Mapped[str | None] = mapped_column(Text)
@@ -300,3 +304,107 @@ class PatchRecordRow(Base):
     patch_sha256: Mapped[str | None] = mapped_column(String(64))
 
     proposal: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+
+
+class TestRecordRow(Base):
+    """One test execution (baseline or patched attempt) with environment and comparison."""
+
+    __test__ = False
+    __tablename__ = "test_records"
+    __table_args__ = (
+        Index("ix_test_experiment", "experiment_id"),
+        Index("ix_test_created_at", "created_at"),
+    )
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("runs.id", ondelete="CASCADE"), index=True)
+    attempt_id: Mapped[str | None] = mapped_column(ForeignKey("attempts.id", ondelete="SET NULL"))
+    attempt_number: Mapped[int | None] = mapped_column(Integer)
+    patch_record_id: Mapped[str | None] = mapped_column(
+        ForeignKey("patch_records.id", ondelete="SET NULL")
+    )
+    baseline_record_id: Mapped[str | None] = mapped_column(String(32))
+    experiment_id: Mapped[str | None] = mapped_column(String(100))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime())
+
+    kind: Mapped[TestKind] = mapped_column(_enum(TestKind, "test_kind"))
+    status: Mapped[TestRunStatus] = mapped_column(_enum(TestRunStatus, "test_run_status"))
+    verdict: Mapped[RepairVerdict | None] = mapped_column(_enum(RepairVerdict, "repair_verdict"))
+    source_ref: Mapped[str | None] = mapped_column(String(64))
+
+    exit_code: Mapped[int | None] = mapped_column(Integer)
+    timed_out: Mapped[bool] = mapped_column(Boolean, default=False)
+    collected: Mapped[int] = mapped_column(Integer, default=0)
+    total: Mapped[int] = mapped_column(Integer, default=0)
+    passed: Mapped[int] = mapped_column(Integer, default=0)
+    failed: Mapped[int] = mapped_column(Integer, default=0)
+    errors: Mapped[int] = mapped_column(Integer, default=0)
+    skipped: Mapped[int] = mapped_column(Integer, default=0)
+    xfailed: Mapped[int] = mapped_column(Integer, default=0)
+    xpassed: Mapped[int] = mapped_column(Integer, default=0)
+    duration_ms: Mapped[int | None] = mapped_column(Integer)
+    install_status: Mapped[str | None] = mapped_column(String(20))
+    install_duration_ms: Mapped[int | None] = mapped_column(Integer)
+    install_exit_code: Mapped[int | None] = mapped_column(Integer)
+    infra_error_code: Mapped[str | None] = mapped_column(String(100))
+    infra_error_detail: Mapped[str | None] = mapped_column(Text)
+
+    runner: Mapped[str | None] = mapped_column(String(50))
+    image: Mapped[str | None] = mapped_column(String(300))
+    image_id: Mapped[str | None] = mapped_column(String(100))
+    image_digest: Mapped[str | None] = mapped_column(String(300))
+    python_version: Mapped[str | None] = mapped_column(String(50))
+    pytest_version: Mapped[str | None] = mapped_column(String(50))
+    install_network: Mapped[str | None] = mapped_column(String(100))
+    dependencies_sha256: Mapped[str | None] = mapped_column(String(64))
+    dependencies: Mapped[list[str] | None] = mapped_column(JSON)
+    limits: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+    peak_memory_bytes: Mapped[int | None] = mapped_column(Integer)
+    max_cpu_percent: Mapped[float | None] = mapped_column(Float)
+
+    failure_categories: Mapped[dict[str, int] | None] = mapped_column(JSON)
+    failed_tests: Mapped[list[dict[str, Any]] | None] = mapped_column(JSON)
+    comparison: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+    output_tail: Mapped[str | None] = mapped_column(Text)
+
+
+class RepairOutcomeRow(Base):
+    """Run-level repair summary (basis of the Repair Success Rate)."""
+
+    __tablename__ = "repair_outcomes"
+    __table_args__ = (Index("ix_repair_experiment", "experiment_id"),)
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("runs.id", ondelete="CASCADE"), unique=True)
+    experiment_id: Mapped[str | None] = mapped_column(String(100))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime())
+
+    outcome: Mapped[RepairOutcomeKind] = mapped_column(_enum(RepairOutcomeKind, "repair_outcome"))
+    error_category: Mapped[ErrorType | None] = mapped_column(_enum(ErrorType, "error_type"))
+    provider: Mapped[str | None] = mapped_column(String(50))
+    model: Mapped[str | None] = mapped_column(String(200))
+    patch_format: Mapped[PatchFormat | None] = mapped_column(_enum(PatchFormat, "patch_format"))
+    analysis_prompt_version: Mapped[str | None] = mapped_column(String(64))
+    patch_prompt_version: Mapped[str | None] = mapped_column(String(64))
+    patch_prompt_sha256: Mapped[str | None] = mapped_column(String(64))
+
+    max_attempts: Mapped[int] = mapped_column(Integer)
+    attempts_used: Mapped[int] = mapped_column(Integer, default=0)
+    attempts_to_success: Mapped[int | None] = mapped_column(Integer)
+    baseline_status: Mapped[str | None] = mapped_column(String(32))
+    baseline_reproduced: Mapped[bool | None] = mapped_column(Boolean)
+
+    total_repair_ms: Mapped[int | None] = mapped_column(Integer)
+    loop_ms: Mapped[int | None] = mapped_column(Integer)
+    total_test_ms: Mapped[int | None] = mapped_column(Integer)
+    total_llm_calls: Mapped[int] = mapped_column(Integer, default=0)
+    total_llm_latency_ms: Mapped[int | None] = mapped_column(Integer)
+    total_input_tokens: Mapped[int | None] = mapped_column(Integer)
+    total_output_tokens: Mapped[int | None] = mapped_column(Integer)
+    token_source: Mapped[str] = mapped_column(String(20), default="unavailable")
+
+    final_patch_sha256: Mapped[str | None] = mapped_column(String(64))
+    verified_commit_sha: Mapped[str | None] = mapped_column(String(40))
+    failure_reason: Mapped[str | None] = mapped_column(Text)
+    infra_error_code: Mapped[str | None] = mapped_column(String(100))
+    attempt_summaries: Mapped[list[dict[str, Any]] | None] = mapped_column(JSON)

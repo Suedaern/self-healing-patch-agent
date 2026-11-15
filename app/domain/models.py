@@ -18,8 +18,10 @@ from app.domain.enums import (
     ErrorType,
     PatchFormat,
     PatchOutcome,
+    RepairOutcomeKind,
     RunStatus,
 )
+from app.domain.testing import RepairVerdict, TestKind, TestRunStatus
 
 
 class _Domain(BaseModel):
@@ -216,6 +218,8 @@ class PatchRecord(BaseModel):
     created_at: datetime
 
     patch_format: PatchFormat
+    attempt_number: int | None = None
+    feedback_chars: int = 0
     outcome: PatchOutcome
     rejection_code: str | None = None
     rejection_detail: str | None = None
@@ -258,3 +262,100 @@ class PatchRecord(BaseModel):
     patch_sha256: str | None = None
 
     proposal: dict[str, Any] | None = None
+
+
+class TestRecord(BaseModel):
+    """Measurement record of one test execution (baseline or patched)."""
+
+    __test__ = False
+    model_config = ConfigDict(from_attributes=True, frozen=True)
+
+    id: str
+    run_id: str
+    attempt_id: str | None = None
+    attempt_number: int | None = None
+    patch_record_id: str | None = None
+    baseline_record_id: str | None = None
+    experiment_id: str | None = None
+    created_at: datetime
+
+    kind: TestKind
+    status: TestRunStatus
+    verdict: RepairVerdict | None = None
+    source_ref: str | None = None
+
+    exit_code: int | None = None
+    timed_out: bool = False
+    collected: int = 0
+    total: int = 0
+    passed: int = 0
+    failed: int = 0
+    errors: int = 0
+    skipped: int = 0
+    xfailed: int = 0
+    xpassed: int = 0
+    duration_ms: int | None = None
+    install_status: str | None = None
+    install_duration_ms: int | None = None
+    install_exit_code: int | None = None
+    infra_error_code: str | None = None
+    infra_error_detail: str | None = None
+
+    runner: str | None = None
+    image: str | None = None
+    image_id: str | None = None
+    image_digest: str | None = None
+    python_version: str | None = None
+    pytest_version: str | None = None
+    install_network: str | None = None
+    dependencies_sha256: str | None = None
+    dependencies: list[str] | None = None
+    limits: dict[str, Any] | None = None
+    peak_memory_bytes: int | None = None
+    max_cpu_percent: float | None = None
+
+    failure_categories: dict[str, int] | None = None
+    failed_tests: list[dict[str, Any]] | None = None
+    comparison: dict[str, Any] | None = None
+    output_tail: str | None = None
+
+
+class RepairOutcome(BaseModel):
+    """Run-level repair summary (one per run that entered the repair loop)."""
+
+    model_config = ConfigDict(from_attributes=True, frozen=True)
+
+    id: str
+    run_id: str
+    experiment_id: str | None = None
+    created_at: datetime
+
+    outcome: RepairOutcomeKind
+    error_category: ErrorType | None = None
+    provider: str | None = None
+    model: str | None = None
+    patch_format: PatchFormat | None = None
+    analysis_prompt_version: str | None = None
+    patch_prompt_version: str | None = None
+    patch_prompt_sha256: str | None = None
+
+    max_attempts: int
+    attempts_used: int = 0
+    attempts_to_success: int | None = None
+    baseline_status: str | None = None
+    baseline_reproduced: bool | None = None
+
+    total_repair_ms: int | None = None
+    loop_ms: int | None = None
+    total_test_ms: int | None = None
+    total_llm_calls: int = 0
+    total_llm_latency_ms: int | None = None
+    total_input_tokens: int | None = None
+    total_output_tokens: int | None = None
+    token_source: str = "unavailable"
+
+    final_patch_sha256: str | None = None
+    verified_commit_sha: str | None = None
+    failure_reason: str | None = None
+    infra_error_code: str | None = None
+    attempt_summaries: list[dict[str, Any]] | None = None

@@ -68,7 +68,9 @@ known-first-party = ["app", "tests"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106", "S108"]
 # "token_source" (provider token counts) is not a credential.
-"app/{agents/analysis_agent,agents/structured,domain/models,llm/base}.py" = ["S105"]
+"app/{agents/analysis_agent,agents/structured,domain/models,llm/base,services/repair_controller}.py" = ["S105"]
+# "/tmp" here is the size-limited tmpfs INSIDE the test container, not a host path.
+"app/infrastructure/docker/test_runner.py" = ["S108"]
 
 # ---------------------------------------------------------------- mypy
 [tool.mypy]

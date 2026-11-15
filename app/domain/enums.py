@@ -16,6 +16,7 @@ class RunStatus(StrEnum):
     PATCH_APPLIED = "PATCH_APPLIED"
     TESTING = "TESTING"
     REPAIRING = "REPAIRING"
+    VERIFIED = "VERIFIED"  # patch applied AND verified by tests (phase 5 end state)
     PR_CREATED = "PR_CREATED"
     FAILED = "FAILED"
     UNSUPPORTED = "UNSUPPORTED"
@@ -69,6 +70,19 @@ class AnalysisOutcome(StrEnum):
     UNSUPPORTED_BY_MODEL = "UNSUPPORTED_BY_MODEL"  # valid analysis with is_supported=false
     INVALID_OUTPUT = "INVALID_OUTPUT"  # model output could not be turned into a valid analysis
     PROVIDER_ERROR = "PROVIDER_ERROR"  # timeout, connection, auth, model missing, ...
+    CANCELLED = "CANCELLED"
+
+
+class RepairOutcomeKind(StrEnum):
+    """Final outcome of a run that entered the repair loop (one per run)."""
+
+    VERIFIED = "VERIFIED"  # tests confirm the repair (baseline reproduced, no regression)
+    PASSED_UNVERIFIED_BASELINE = "PASSED_UNVERIFIED_BASELINE"  # tests pass, baseline unknown
+    FAILED_MAX_ATTEMPTS = "FAILED_MAX_ATTEMPTS"  # attempt budget exhausted
+    MODEL_DECLINED = "MODEL_DECLINED"  # model declined to patch
+    NOT_REPRODUCED = "NOT_REPRODUCED"  # baseline tests pass / no tests: failure not reproducible
+    INFRA_ERROR = "INFRA_ERROR"  # docker / workspace / test infrastructure
+    PROVIDER_ERROR = "PROVIDER_ERROR"  # LLM provider failure
     CANCELLED = "CANCELLED"
 
 

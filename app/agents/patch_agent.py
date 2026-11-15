@@ -42,6 +42,9 @@ class PatchInput:
     files: Mapping[str, str]  # editable path -> verified base content (priority order)
     focus: Mapping[str, Sequence[tuple[int, int]]]  # path -> relevant 1-based line ranges
     base_commit: str
+    feedback: str | None = None  # rendered history of earlier attempts (repair loop)
+    attempt_number: int = 1
+    max_attempts: int = 1
 
 
 @dataclass(slots=True)
@@ -126,6 +129,29 @@ class PatchGenerationAgent:
             )
         return blocks, shown
 
+    @property
+    def supports_feedback(self) -> bool:
+        return (
+            "feedback" in self._prompts.extras
+            and "$feedback_section" in self._prompts.user.template
+        )
+
+    def _feedback_section(self, inp: PatchInput, boundary: str) -> str:
+        if not inp.feedback:
+            return ""
+        if not self.supports_feedback:
+            raise ValueError(
+                f"prompt version {self._prompts.version!r} has no feedback template; "
+                "use a version with feedback.md (e.g. patch-v2)"
+            )
+        return self._prompts.named("feedback").substitute(
+            attempt_number=inp.attempt_number,
+            max_attempts=inp.max_attempts,
+            remaining=max(0, inp.max_attempts - inp.attempt_number),
+            boundary=boundary,
+            feedback=neutralize_markers(inp.feedback),
+        )
+
     def render(self, inp: PatchInput) -> tuple[RenderedPrompt, list[str]]:
         result = inp.analysis.result
         analysis_text = json.dumps(
@@ -147,6 +173,7 @@ class PatchGenerationAgent:
                 "analysis": analysis_text,
                 "files": dict(inp.files),
                 "base": inp.base_commit,
+                "feedback": inp.feedback,
             },
             sort_keys=True,
         )
@@ -166,6 +193,7 @@ class PatchGenerationAgent:
             editable_files="\n".join(f"- {p}" for p in shown) or "(none)",
             base_commit=inp.base_commit,
             file_blocks="\n\n".join(blocks) or "(no files could be provided)",
+            feedback_section=self._feedback_section(inp, boundary),
         )
         digest = hashlib.sha256((system + "\0" + user).encode("utf-8")).hexdigest()
         prompt = RenderedPrompt(system=system, user=user, input_sha256=digest, boundary=boundary)

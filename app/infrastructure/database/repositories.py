@@ -20,17 +20,21 @@ from app.domain.models import (
     NewAttempt,
     NewRun,
     PatchRecord,
+    RepairOutcome,
     Run,
     RunUpdate,
     StatusTransition,
+    TestRecord,
     WebhookDelivery,
 )
 from app.infrastructure.database.orm import (
     AnalysisRecordRow,
     AttemptRecord,
     PatchRecordRow,
+    RepairOutcomeRow,
     RunRecord,
     StatusTransitionRecord,
+    TestRecordRow,
     WebhookDeliveryRecord,
 )
 
@@ -337,3 +341,49 @@ class PatchRecordRepository:
         if experiment_id is not None:
             stmt = stmt.where(PatchRecordRow.experiment_id == experiment_id)
         return [PatchRecord.model_validate(r) for r in self._session.scalars(stmt)]
+
+
+class TestRecordRepository:
+    __test__ = False
+
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def add(self, record: TestRecord) -> TestRecord:
+        row = TestRecordRow(**record.model_dump())
+        self._session.add(row)
+        self._session.flush()
+        return TestRecord.model_validate(row)
+
+    def list_records(
+        self, *, run_id: str | None = None, experiment_id: str | None = None
+    ) -> list[TestRecord]:
+        stmt = select(TestRecordRow).order_by(TestRecordRow.created_at, TestRecordRow.id)
+        if run_id is not None:
+            stmt = stmt.where(TestRecordRow.run_id == run_id)
+        if experiment_id is not None:
+            stmt = stmt.where(TestRecordRow.experiment_id == experiment_id)
+        return [TestRecord.model_validate(r) for r in self._session.scalars(stmt)]
+
+
+class RepairOutcomeRepository:
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def add(self, record: RepairOutcome) -> RepairOutcome:
+        row = RepairOutcomeRow(**record.model_dump())
+        self._session.add(row)
+        self._session.flush()
+        return RepairOutcome.model_validate(row)
+
+    def get_for_run(self, run_id: str) -> RepairOutcome | None:
+        row = self._session.scalar(
+            select(RepairOutcomeRow).where(RepairOutcomeRow.run_id == run_id)
+        )
+        return RepairOutcome.model_validate(row) if row else None
+
+    def list_records(self, *, experiment_id: str | None = None) -> list[RepairOutcome]:
+        stmt = select(RepairOutcomeRow).order_by(RepairOutcomeRow.created_at, RepairOutcomeRow.id)
+        if experiment_id is not None:
+            stmt = stmt.where(RepairOutcomeRow.experiment_id == experiment_id)
+        return [RepairOutcome.model_validate(r) for r in self._session.scalars(stmt)]

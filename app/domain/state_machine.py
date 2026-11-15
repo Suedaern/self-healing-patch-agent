@@ -13,8 +13,9 @@ from app.domain.enums import RunStatus
 
 S = RunStatus
 
+# VERIFIED is terminal while no PR stage exists (phase 5); phase 6 adds VERIFIED -> PR_CREATED.
 TERMINAL_STATUSES: frozenset[RunStatus] = frozenset(
-    {S.PR_CREATED, S.FAILED, S.UNSUPPORTED, S.CANCELLED}
+    {S.VERIFIED, S.PR_CREATED, S.FAILED, S.UNSUPPORTED, S.CANCELLED}
 )
 
 # Statuses from which the user may request a new run (``POST /runs/{id}/retry``).
@@ -26,11 +27,13 @@ _FORWARD_TRANSITIONS: Mapping[RunStatus, frozenset[RunStatus]] = {
     S.RECEIVED: frozenset({S.VALIDATING}),
     S.VALIDATING: frozenset({S.FETCHING_CONTEXT, S.UNSUPPORTED}),
     S.FETCHING_CONTEXT: frozenset({S.ANALYZING, S.UNSUPPORTED}),
-    S.ANALYZING: frozenset({S.PATCH_GENERATED, S.UNSUPPORTED}),
+    # REPAIRING: the first patch attempt produced no usable patch (invalid output) -> retry.
+    S.ANALYZING: frozenset({S.PATCH_GENERATED, S.UNSUPPORTED, S.REPAIRING}),
     # A generated patch that fails validation / git apply goes back to the agent.
     S.PATCH_GENERATED: frozenset({S.PATCH_APPLIED, S.REPAIRING}),
     S.PATCH_APPLIED: frozenset({S.TESTING}),
-    S.TESTING: frozenset({S.PR_CREATED, S.REPAIRING}),
+    # VERIFIED: tests confirm the repair. PR_CREATED stays reachable only via testing.
+    S.TESTING: frozenset({S.VERIFIED, S.PR_CREATED, S.REPAIRING}),
     # The agent may declare the failure unfixable after seeing test feedback.
     S.REPAIRING: frozenset({S.PATCH_GENERATED, S.UNSUPPORTED}),
 }

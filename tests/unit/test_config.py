@@ -115,3 +115,34 @@ def test_shipped_env_example_is_valid() -> None:
 
 def test_legacy_patch_format_name_accepted() -> None:
     assert _settings(patch_format="search_replace").patch_format is PatchFormat.BLOCK_REPLACEMENT
+
+
+def test_test_runner_defaults_are_safe() -> None:
+    s = _settings()
+    assert s.test_runner == "docker"
+    assert s.test_install_network == "none"
+    assert s.run_baseline_tests is True
+    assert s.patch_prompt_version == "patch-v2"
+    assert s.docker_image == "self-healing-test-runner:py3.13"
+
+
+@pytest.mark.parametrize("network", ["host", "HOST", "Host"])
+def test_host_network_for_install_rejected(network: str) -> None:
+    with pytest.raises(ValidationError, match="host"):
+        _settings(test_install_network=network)
+
+
+@pytest.mark.parametrize("network", ["--privileged", "a b", "container:abc", ""])
+def test_install_network_name_must_be_plain(network: str) -> None:
+    with pytest.raises(ValidationError):
+        _settings(test_install_network=network)
+
+
+def test_named_install_network_allowed() -> None:
+    assert _settings(test_install_network="shpa-egress").test_install_network == "shpa-egress"
+
+
+def test_test_runner_choice_validated() -> None:
+    assert _settings(test_runner="none").test_runner == "none"
+    with pytest.raises(ValidationError):
+        _settings(test_runner="podman")

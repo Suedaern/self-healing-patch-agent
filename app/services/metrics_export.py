@@ -15,7 +15,7 @@ from typing import Any, TextIO
 
 from pydantic import BaseModel
 
-from app.domain.models import AnalysisRecord, PatchRecord
+from app.domain.models import AnalysisRecord, PatchRecord, RepairOutcome, TestRecord
 
 _CONFIG_KEYS = (
     "temperature",
@@ -26,8 +26,13 @@ _CONFIG_KEYS = (
     "num_ctx",
 )
 # Structured columns are flattened (config) or exported as JSON only on request.
-_STRUCTURED = {"model_config_json", "result", "proposal", "warnings"}
-_RESULT_FIELD = {AnalysisRecord: "result", PatchRecord: "proposal"}
+_STRUCTURED = {"model_config_json", "result", "proposal", "warnings", "dependencies", "output_tail"}
+_RESULT_FIELD: dict[type[BaseModel], str] = {
+    AnalysisRecord: "result",
+    PatchRecord: "proposal",
+    TestRecord: "comparison",
+    RepairOutcome: "attempt_summaries",
+}
 
 
 def csv_columns(model: type[BaseModel]) -> list[str]:
@@ -40,6 +45,8 @@ def csv_columns(model: type[BaseModel]) -> list[str]:
 
 CSV_COLUMNS: list[str] = csv_columns(AnalysisRecord)
 PATCH_CSV_COLUMNS: list[str] = csv_columns(PatchRecord)
+TEST_CSV_COLUMNS: list[str] = csv_columns(TestRecord)
+REPAIR_CSV_COLUMNS: list[str] = csv_columns(RepairOutcome)
 
 
 def _cell(value: Any) -> Any:
@@ -49,6 +56,8 @@ def _cell(value: Any) -> Any:
         return value.value
     if isinstance(value, bool):
         return "true" if value else "false"
+    if isinstance(value, dict | list):
+        return json.dumps(value, ensure_ascii=False, default=str, sort_keys=True)
     if hasattr(value, "isoformat"):
         return value.isoformat()
     return value

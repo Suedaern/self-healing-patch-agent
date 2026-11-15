@@ -6,6 +6,7 @@ import logging
 from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI
 from starlette.concurrency import run_in_threadpool
@@ -19,8 +20,10 @@ from app.core.logging import configure_logging
 from app.core.security import register_secrets
 from app.domain.models import Run
 from app.domain.source import SourceProvider
+from app.domain.testing import ProjectTestRunner
 from app.infrastructure.database.engine import Database
 from app.infrastructure.database.migrator import upgrade_database
+from app.infrastructure.docker.test_runner import DockerRunnerConfig, DockerTestRunner
 from app.infrastructure.git.runner import GitRunner
 from app.infrastructure.git.workspace import GitWorkspace, WorkspaceManager, github_clone_source
 from app.infrastructure.github.factory import build_github_client
@@ -28,11 +31,13 @@ from app.infrastructure.source.providers import GitHubContentSource, LocalReposi
 from app.infrastructure.storage.artifacts import ArtifactStore
 from app.llm.factory import LLMProviderFactory, build_llm_provider
 from app.services.analysis_service import AnalysisSettings, AnalysisStage, SourceFactory
+from app.services.analysis_service import PatchStage as PatchStageCallable
 from app.services.context_builder import ContextBudget, ContextBuilder
 from app.services.log_analyzer import LogAnalyzer
 from app.services.log_archive import ArchiveLimits
 from app.services.patch_service import PatchSettings, PatchStage
 from app.services.patching.validator import PatchPolicy
+from app.services.repair_controller import RepairController, RepairSettings
 from app.services.repair_pipeline import CIGatewayFactory, RepairPipeline, make_job_handler
 from app.services.run_service import RunService
 from app.services.webhook_service import WebhookService
@@ -129,6 +134,57 @@ def build_patch_stage(
     )
 
 
+def build_test_runner(settings: Settings) -> DockerTestRunner | None:
+    if settings.test_runner == "none":
+        return None
+    return DockerTestRunner(
+        DockerRunnerConfig(
+            image=settings.docker_image,
+            memory=settings.docker_memory_limit,
+            cpus=settings.docker_cpu_limit,
+            pids_limit=settings.docker_pids_limit,
+            tmpfs_size=settings.docker_tmpfs_size,
+            file_size_limit_bytes=settings.docker_file_size_limit_bytes,
+            nofile_limit=settings.docker_nofile_limit,
+            test_timeout_seconds=settings.test_timeout_seconds,
+            install_timeout_seconds=settings.test_install_timeout_seconds,
+            install_network=settings.test_install_network,
+            pip_index_url=settings.test_pip_index_url,
+            requirements_files=tuple(settings.test_requirements_files),
+            pytest_args=tuple(settings.test_pytest_args),
+            collect_stats=settings.test_collect_stats,
+        )
+    )
+
+
+def build_repair_stage(
+    settings: Settings,
+    *,
+    run_service: RunService,
+    database: Database,
+    artifacts: ArtifactStore,
+    manager: WorkspaceManager,
+    patch_stage: PatchStage,
+    test_runner: ProjectTestRunner | None,
+) -> PatchStageCallable:
+    """With a test runner: the iterative repair loop; without: single-shot patching."""
+    if test_runner is None:
+        return patch_stage
+    return RepairController(
+        run_service=run_service,
+        database=database,
+        artifacts=artifacts,
+        patch_stage=patch_stage,
+        test_runner=test_runner,
+        workspace_provider=lambda run: prepare_workspace(manager, run),
+        settings=RepairSettings(
+            run_baseline=settings.run_baseline_tests,
+            feedback_max_chars=settings.feedback_max_chars,
+            experiment_id=settings.experiment_id,
+        ),
+    )
+
+
 def build_analysis_stage(
     settings: Settings,
     *,
@@ -137,7 +193,7 @@ def build_analysis_stage(
     artifacts: ArtifactStore,
     source_factory: SourceFactory,
     llm_provider_factory: LLMProviderFactory | None = None,
-    patch_stage: PatchStage | None = None,
+    patch_stage: PatchStageCallable | None = None,
 ) -> AnalysisStage:
     return AnalysisStage(
         run_service=run_service,
@@ -176,9 +232,10 @@ def create_app(
     llm_provider_factory: LLMProviderFactory | None = None,
     source_factory: SourceFactory | None = None,
     workspace_manager: WorkspaceManager | None = None,
+    test_runner: ProjectTestRunner | Literal["default"] | None = "default",
 ) -> FastAPI:
-    """Build the application. Tests inject settings, queue, CI gateway, LLM, sources and
-    the workspace manager."""
+    """Build the application. Tests inject settings, queue, CI gateway, LLM, sources,
+    the workspace manager and the test runner (``None`` = single-shot patching)."""
     settings = settings or get_settings()
     configure_logging(settings.log_level, settings.log_format.value)
     register_secrets(settings.secret_values())
@@ -196,6 +253,18 @@ def create_app(
         manager=manager,
         llm_provider_factory=llm_provider_factory,
     )
+    runner: ProjectTestRunner | None = (
+        build_test_runner(settings) if test_runner == "default" else test_runner
+    )
+    repair_stage = build_repair_stage(
+        settings,
+        run_service=run_service,
+        database=database,
+        artifacts=artifacts,
+        manager=manager,
+        patch_stage=patch_stage,
+        test_runner=runner,
+    )
     analysis_stage = build_analysis_stage(
         settings,
         run_service=run_service,
@@ -203,7 +272,7 @@ def create_app(
         artifacts=artifacts,
         source_factory=source_factory or workspace_source_factory(manager, settings),
         llm_provider_factory=llm_provider_factory,
-        patch_stage=patch_stage,
+        patch_stage=repair_stage,
     )
     pipeline = RepairPipeline(
         run_service=run_service,
@@ -226,6 +295,9 @@ def create_app(
         # Alembic migrations (never drops data; legacy create_all databases are stamped).
         await run_in_threadpool(upgrade_database, database.engine)
         recovered = await run_in_threadpool(run_service.recover_interrupted_runs)
+        if isinstance(runner, DockerTestRunner):
+            # Containers/volumes of runs interrupted by a crash are removed (best effort).
+            await run_in_threadpool(runner.cleanup_orphans)
         await queue.start()
         logger.info(
             "service started",
@@ -256,6 +328,8 @@ def create_app(
     app.state.pipeline = pipeline
     app.state.webhook_service = webhook_service
     app.state.workspace_manager = manager
+    app.state.test_runner = runner
+    app.state.repair_stage = repair_stage
 
     install_request_id_middleware(app)
     install_error_handlers(app)

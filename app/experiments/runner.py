@@ -1,0 +1,218 @@
+"""Run a scenario end to end through the real pipeline, without GitHub.
+
+A local CI gateway serves the scenario's workflow run, failed job and log archive, so the run
+goes through exactly the production stages (log ingestion -> analysis -> repair loop with
+baseline, patches and tests). The model is either the scenario's scripted mock or a real
+provider; the test runner is the scenario oracle (fake) or Docker.
+"""
+
+from __future__ import annotations
+
+import io
+import itertools
+import zipfile
+from collections.abc import Callable
+from contextlib import nullcontext
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from app.domain.ci import WorkflowJob, WorkflowRunInfo
+from app.domain.enums import AttemptOutcome, PatchFormat, RepairOutcomeKind, RunStatus
+from app.domain.models import NewRun, RepairOutcome, Run
+from app.domain.testing import ProjectTestRunner
+from app.experiments.scenarios import Scenario
+from app.infrastructure.database.engine import Database
+from app.infrastructure.database.migrator import upgrade_database
+from app.infrastructure.database.repositories import RepairOutcomeRepository
+from app.infrastructure.git.runner import GitRunner
+from app.infrastructure.git.workspace import CloneSource, GitWorkspace, WorkspaceManager
+from app.infrastructure.source.providers import LocalRepositorySource
+from app.infrastructure.storage.artifacts import ArtifactStore
+from app.llm.base import LLMProvider, LLMRequest
+from app.llm.mock_provider import MockLLMProvider
+from app.services.analysis_service import AnalysisSettings, AnalysisStage
+from app.services.patch_service import PatchSettings, PatchStage
+from app.services.repair_controller import RepairController, RepairSettings
+from app.services.repair_pipeline import RepairPipeline
+from app.services.run_service import RunService
+from app.services.testing.fake_runner import FakeTestRunner
+
+_RUN_IDS = itertools.count(1)
+
+
+class LocalCIGateway:
+    """Serves one failed workflow run whose only job log is the scenario's CI log."""
+
+    def __init__(self, run_id: int, head_sha: str, log: str) -> None:
+        self._run_id = run_id
+        self._sha = head_sha
+        self._log = log
+
+    def get_workflow_run(self, run_id: int) -> WorkflowRunInfo:
+        return WorkflowRunInfo(
+            id=self._run_id,
+            name="CI",
+            head_branch="main",
+            head_sha=self._sha,
+            status="completed",
+            conclusion="failure",
+        )
+
+    def list_run_jobs(self, run_id: int) -> list[WorkflowJob]:
+        return [WorkflowJob(id=1, name="test", conclusion="failure")]
+
+    def download_run_logs(self, run_id: int) -> bytes:
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            archive.writestr("0_test.txt", self._log)
+        return buffer.getvalue()
+
+    def close(self) -> None:
+        return None
+
+
+def scripted_provider(scenario: Scenario) -> MockLLMProvider:
+    """Analysis JSON for the analysis prompt; the scenario's patches in order afterwards."""
+    patches = itertools.count()
+
+    def respond(request: LLMRequest) -> str:
+        if "patch-generation component" in request.messages[0].content:
+            return scenario.patch_json(next(patches))
+        return scenario.analysis_json()
+
+    return MockLLMProvider(respond, model="scripted-mock")
+
+
+def create_local_repo(path: Path, files: dict[str, str], runner: GitRunner) -> str:
+    path.mkdir(parents=True, exist_ok=True)
+    runner.run(["init", "--quiet", "--template", str(runner.template_dir)], cwd=path)
+    for rel, content in files.items():
+        target = path / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content.encode("utf-8"))
+    runner.run(["add", "-A"], cwd=path)
+    runner.run(
+        [
+            "-c",
+            "user.name=experiment",
+            "-c",
+            "user.email=experiment@localhost",
+            "commit",
+            "--quiet",
+            "--no-verify",
+            "-m",
+            "scenario",
+        ],
+        cwd=path,
+    )
+    return runner.run(["rev-parse", "HEAD"], cwd=path).text.strip()
+
+
+@dataclass(slots=True)
+class ScenarioResult:
+    scenario: str
+    run_id: str
+    status: RunStatus
+    failure_reason: str | None
+    outcome: RepairOutcome | None
+    attempt_outcomes: list[AttemptOutcome] = field(default_factory=list)
+
+    @property
+    def outcome_kind(self) -> RepairOutcomeKind | None:
+        return self.outcome.outcome if self.outcome else None
+
+
+def run_scenario(
+    scenario: Scenario,
+    *,
+    workdir: Path,
+    database: Database | None = None,
+    test_runner: ProjectTestRunner | None = None,
+    provider_factory: Callable[[], LLMProvider] | None = None,
+    experiment_id: str | None = None,
+    max_attempts: int = 3,
+    patch_format: PatchFormat = PatchFormat.BLOCK_REPLACEMENT,
+) -> ScenarioResult:
+    workdir = workdir.resolve()  # git clone sources must not depend on the cwd
+    workdir.mkdir(parents=True, exist_ok=True)
+    git = GitRunner(sandbox_dir=workdir / ".sandbox", timeout_seconds=120)
+    number = next(_RUN_IDS)
+    repo = workdir / "repos" / f"{scenario.name}-{number}"
+    sha = create_local_repo(repo, scenario.files, git)
+
+    db = database or Database(f"sqlite:///{(workdir / 'experiments.db').as_posix()}")
+    upgrade_database(db.engine)
+    runs = RunService(db)
+    artifacts = ArtifactStore(workdir / "artifacts")
+    manager = WorkspaceManager(
+        root=workdir / "workspaces",
+        runner_factory=lambda: git,
+        source_for=lambda _repo: CloneSource(url=str(repo)),
+    )
+    scripted = scripted_provider(scenario)  # one instance: patch sequence spans attempts
+    provider = provider_factory or (lambda: scripted)
+    runner = test_runner or FakeTestRunner(scenario.rules)
+
+    def workspace(run_obj: Run) -> GitWorkspace:
+        return manager.prepare(run_obj.id, run_obj.head_sha or "", run_obj.repository)
+
+    patch_stage = PatchStage(
+        run_service=runs,
+        database=db,
+        artifacts=artifacts,
+        workspace_provider=workspace,
+        provider_factory=provider,
+        settings=PatchSettings(
+            patch_format=patch_format, prompt_version="patch-v2", experiment_id=experiment_id
+        ),
+    )
+    controller = RepairController(
+        run_service=runs,
+        database=db,
+        artifacts=artifacts,
+        patch_stage=patch_stage,
+        test_runner=runner,
+        workspace_provider=workspace,
+        settings=RepairSettings(experiment_id=experiment_id),
+    )
+    analysis = AnalysisStage(
+        run_service=runs,
+        database=db,
+        artifacts=artifacts,
+        source_factory=lambda run_obj: nullcontext(LocalRepositorySource(workspace(run_obj).path)),
+        provider_factory=provider,
+        settings=AnalysisSettings(experiment_id=experiment_id, patch_format=patch_format),
+        patch_stage=controller,
+    )
+    workflow_run_id = 10_000 + number
+    pipeline = RepairPipeline(
+        run_service=runs,
+        gateway_factory=lambda: LocalCIGateway(workflow_run_id, sha, scenario.ci_log),
+        artifacts=artifacts,
+        analysis_stage=analysis,
+    )
+    run = runs.register_run(
+        NewRun(
+            repository=f"local/{scenario.name}",
+            workflow_run_id=workflow_run_id,
+            head_sha=sha,
+            max_attempts=max_attempts,
+            llm_provider="experiment",
+        )
+    )
+    pipeline.run(run.id)
+
+    final = runs.get_run(run.id)
+    with db.session() as session:
+        outcome = RepairOutcomeRepository(session).get_for_run(run.id)
+    result = ScenarioResult(
+        scenario=scenario.name,
+        run_id=run.id,
+        status=final.status,
+        failure_reason=final.failure_reason,
+        outcome=outcome,
+        attempt_outcomes=[a.outcome for a in runs.list_attempts(run.id)],
+    )
+    if database is None:
+        db.dispose()
+    return result

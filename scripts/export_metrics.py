@@ -5,7 +5,9 @@ Examples::
     python scripts/export_metrics.py --output results/analysis.csv
     python scripts/export_metrics.py --table patch --output results/patches.csv
     python scripts/export_metrics.py --table patch --experiment-id qwen-7b --format jsonl
-    python scripts/export_metrics.py --summary                 # PGR / PAR per model and format
+    python scripts/export_metrics.py --table test --output results/tests.csv
+    python scripts/export_metrics.py --table repair --output results/repairs.csv
+    python scripts/export_metrics.py --summary   # PGR / PAR / Repair Success Rate per model+format
 """
 
 from __future__ import annotations
@@ -19,21 +21,25 @@ from typing import TextIO
 from pydantic import BaseModel
 
 from app.core.config import get_settings
-from app.domain.models import AnalysisRecord, PatchRecord
+from app.domain.models import AnalysisRecord, PatchRecord, RepairOutcome, TestRecord
 from app.infrastructure.database.engine import Database
 from app.infrastructure.database.migrator import upgrade_database
 from app.infrastructure.database.repositories import (
     AnalysisRecordRepository,
     PatchRecordRepository,
+    RepairOutcomeRepository,
+    TestRecordRepository,
 )
 from app.services.metrics_export import write_csv, write_jsonl
-from app.services.metrics_summary import summarize_analyses, summarize_patches
+from app.services.metrics_summary import summarize_analyses, summarize_patches, summarize_repairs
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Export measurement records.")
     parser.add_argument("--database-url", default=None, help="defaults to DATABASE_URL")
-    parser.add_argument("--table", choices=("analysis", "patch"), default="analysis")
+    parser.add_argument(
+        "--table", choices=("analysis", "patch", "test", "repair"), default="analysis"
+    )
     parser.add_argument("--experiment-id", default=None)
     parser.add_argument("--run-id", default=None)
     parser.add_argument("--format", choices=("csv", "jsonl"), default="csv")
@@ -52,6 +58,16 @@ def main(argv: list[str] | None = None) -> int:
             patches = PatchRecordRepository(session).list_records(
                 run_id=args.run_id, experiment_id=args.experiment_id
             )
+            tests = TestRecordRepository(session).list_records(
+                run_id=args.run_id, experiment_id=args.experiment_id
+            )
+            repairs = [
+                r
+                for r in RepairOutcomeRepository(session).list_records(
+                    experiment_id=args.experiment_id
+                )
+                if args.run_id is None or r.run_id == args.run_id
+            ]
     finally:
         database.dispose()
 
@@ -64,15 +80,24 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.summary:
             json.dump(
-                {"analysis": summarize_analyses(analyses), "patch": summarize_patches(patches)},
+                {
+                    "analysis": summarize_analyses(analyses),
+                    "patch": summarize_patches(patches),
+                    "repair": summarize_repairs(repairs, analyses),
+                },
                 handle,
                 indent=2,
             )
             handle.write("\n")
-            count = len(analyses) + len(patches)
+            count = len(analyses) + len(patches) + len(repairs)
         else:
-            records: list[BaseModel] = list(analyses if args.table == "analysis" else patches)
-            model = AnalysisRecord if args.table == "analysis" else PatchRecord
+            tables: dict[str, tuple[list[BaseModel], type[BaseModel]]] = {
+                "analysis": (list(analyses), AnalysisRecord),
+                "patch": (list(patches), PatchRecord),
+                "test": (list(tests), TestRecord),
+                "repair": (list(repairs), RepairOutcome),
+            }
+            records, model = tables[args.table]
             if args.format == "csv":
                 count = write_csv(records, handle, include_result=args.include_result, model=model)
             else:

@@ -400,6 +400,41 @@ class GitWorkspace:
         self._git(["reset", "--hard", "--quiet", "HEAD"])
         self._git(["clean", "-fdxq"])
 
+    def reset_to_base(self) -> str | None:
+        """Clean start for the next attempt: the repair branch is moved back to the verified
+        base commit and the working tree is cleaned. The previous attempt's commit is kept
+        under ``refs/self-healing/attempts/`` (local only) for traceability.
+
+        Returns the discarded commit SHA, if the branch had moved."""
+        if self.current_branch() != self.branch:
+            raise RefChangedError(f"workspace is not on {self.branch}")
+        head = self.head_sha()
+        previous: str | None = None
+        if head != self.base_sha:
+            previous = head
+            self._git(["update-ref", f"refs/self-healing/attempts/{head[:12]}", head])
+        self._git(["reset", "--hard", "--quiet", self.base_sha])
+        self._git(["clean", "-fdxq"])
+        if self.head_sha() != self.base_sha:
+            raise RefChangedError("reset to base failed")
+        if self.tree_sha("HEAD") != self.tree_sha(self.base_sha):
+            raise RefChangedError("tree differs from base after reset")
+        self.ensure_clean()
+        self.verify_refs()
+        return previous
+
+    def tree_sha(self, ref: str) -> str:
+        return self._git(["rev-parse", f"{ref}^{{tree}}"]).strip()
+
+    def archive(self, ref: str = "HEAD") -> bytes:
+        """``git archive`` of a commit: exactly the committed tree, without ``.git`` and
+        without untracked files. Used as the test source (never the live working tree)."""
+        if ref != "HEAD" and not _SHA_RE.fullmatch(ref):
+            raise WorkspacePathError(f"archive ref must be HEAD or a full SHA: {ref!r}")
+        return self.runner.run(
+            ["archive", "--format=tar", ref], cwd=self.path, env_extra=self.env
+        ).stdout
+
     def verify_refs(self) -> None:
         """The default branch must still point where it did at clone time."""
         if self.default_branch is None:

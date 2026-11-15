@@ -66,6 +66,8 @@ def settings(database_url: str, tmp_path: Path) -> Settings:
         # Safety net: a test that reaches the clone step without configuring a local source
         # fails immediately instead of contacting github.com.
         git_clone_url=str(tmp_path / "no-clone-source-configured"),
+        # The default suite never needs Docker; tests inject a fake runner when required.
+        test_runner="none",
     )
 
 

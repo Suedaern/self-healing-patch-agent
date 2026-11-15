@@ -17,7 +17,7 @@ Ders projesi ve akademik araştırma prototipidir; mühendislik standartlarında
 | 2 | GitHub entegrasyonu: webhook, HMAC, REST istemcisi, log indirme | ✅ |
 | 3 | Hata sınıflandırma, context builder, LLM katmanı, ölçüm altyapısı | ✅ |
 | 4 | Güvenli patch üretimi, doğrulama, izole Git dalında uygulama, Alembic | ✅ |
-| 5 | Docker test runner ve onarım döngüsü | ⏳ |
+| 5 | Docker test runner, baseline karşılaştırması, onarım döngüsü, yerel deneyler | ✅ |
 | 6 | Pull Request ve uçtan uca entegrasyon | ⏳ |
 | 7 | Dağıtım, CI, dokümantasyon | ⏳ |
 
@@ -75,8 +75,12 @@ için [.env.example](.env.example) dosyasına bakın. `.env` içinde boş bırak
   `GITHUB_REPOSITORY` ve `LLM_MODEL` zorunludur; eksikse uygulama açılışta anlaşılır bir hatayla durur.
 - `LLM_PROVIDER=openai_compatible` için `LLM_API_BASE_URL` zorunludur.
 - `MAX_REPAIR_ATTEMPTS` varsayılan 3'tür (1–10).
-- `PATCH_FORMAT`: `search_replace` (varsayılan; LLM eski/yeni blok verir, diff'i sistem üretir) veya
-  `unified_diff` (LLM diff'i kendisi yazar). İkisi de aynı güvenlik doğrulamasından geçer (FAZ 4).
+- `PATCH_FORMAT`: `block_replacement` (varsayılan; LLM eski/yeni blok verir, diff'i sistem üretir;
+  eski ad `search_replace` takma ad olarak kabul edilir) veya `unified_diff` (LLM diff'i kendisi
+  yazar). İkisi de aynı güvenlik doğrulamasından geçer (FAZ 4).
+- `TEST_RUNNER=docker` (varsayılan) onarım döngüsünü açar; `none` tek seferlik patch moduna döner.
+  `PATCH_PROMPT_VERSION=patch-v2` geri bildirimli prompt'tur. `TEST_INSTALL_NETWORK` varsayılan
+  `none`'dır (ağsız); `host` reddedilir. Docker sınırları `DOCKER_*` ayarlarıyla belirlenir.
 - `ADMIN_API_KEY` boşsa yönetim API'si kapalı kalır (fail-closed).
 - Geçersiz `PROMPT_VERSION` uygulamanın açılışında hata verir.
 
@@ -180,9 +184,10 @@ ValidatedAnalysis → PatchGenerationAgent → şema doğrulaması → PatchVali
   dosya hash'leri yeniden kontrol edilir (eşzamanlı değişiklik → `base_changed`); `git apply` ya hep
   ya hiç çalışır; çalışma ağacı değiştikten sonraki her hata `reset --hard` + `clean` ile geri alınır.
   Commit yalnızca gerçek `git diff` doğrulamadan geçerse atılır.
-- **Sonuç:** başarılı bir uygulama deneme sonucunu `READY_FOR_TESTING` yapar; testler FAZ 5'te
-  çalışacağı için run `FAILED (test_stage_unavailable)` ile kapanır. **Uygulanmış patch, onarılmış
-  hata demek değildir.** Hiçbir push, merge veya varsayılan dala yazma işlemi yoktur.
+- **Sonuç:** uygulanmış patch test aşamasına geçer (aşağıya bakın). **Uygulanmış patch, onarılmış
+  hata demek değildir**; onarım yalnızca testler doğrularsa `VERIFIED` olur. `TEST_RUNNER=none`
+  ile tek seferlik mod korunur (deneme `READY_FOR_TESTING`, run `FAILED (test_stage_unavailable)`).
+  Hiçbir push, merge veya varsayılan dala yazma işlemi yoktur.
 
 Örnek red nedenleri (`patch_rejected: <kod>`): `block_not_found`, `block_ambiguous`,
 `diff_context_mismatch`, `diff_malformed`, `path_unsafe`, `sensitive_file`, `workflow_file`,
@@ -195,12 +200,89 @@ ValidatedAnalysis → PatchGenerationAgent → şema doğrulaması → PatchVali
 |---|---|---|
 | Patch Generation Rate | geçerli formatta (ve reddedilmemiş) patch / model çağrılan patch adımları | FAZ 4 |
 | Patch Application Rate | güvenlik kontrollerinden geçip uygulanan patch / model çağrılan patch adımları | FAZ 4 |
-| Repair Success Rate | testlerle doğrulanmış onarım | FAZ 5 (şimdilik `None`) |
+| Repair Success Rate | run düzeyinde, açık paydalı (aşağıya bakın) | FAZ 5 |
 
 ```bash
 python scripts/export_metrics.py --table patch --output results/patches.csv
 python scripts/export_metrics.py --summary      # model ve format bazında oranlar (JSON)
 ```
+
+## Docker test runner ve onarım döngüsü
+
+```text
+analiz → baseline testleri (patch'siz base) ──yeniden üretilmedi──→ UNSUPPORTED (failure_not_reproduced)
+      → deneme 1..MAX_REPAIR_ATTEMPTS: temiz çalışma alanı → patch (+ önceki denemelerin geri bildirimi)
+      → git archive (commit) → Docker testleri → baseline ile karşılaştırma
+      → VERIFIED  |  REPAIRING → sonraki deneme  |  FAILED (repair_failed: max_attempts_exceeded)
+```
+
+- **Önce bir kez imajı oluşturun:**
+  `docker build -f docker/test-runner.Dockerfile -t self-healing-test-runner:py3.13 .`
+- **Testler ağsız çalışır** (`--network none`), root olmayan kullanıcıyla (65534), `--cap-drop ALL`,
+  `no-new-privileges`, salt okunur kök dosya sistemi, bellek/CPU/PID/dosya boyutu/açık dosya
+  sınırları ve timeout ile. Docker soketi, host dizini, `.env`, token veya SSH anahtarı konteynere
+  girmez. Test edilen içerik commit'in `git archive` çıktısıdır (canlı çalışma ağacı değil).
+- **Bağımlılık kurulumu ayrı bir fazdır** ve varsayılan olarak **ağsızdır**
+  (`TEST_INSTALL_NETWORK=none`): gereksinimlerin imajda zaten bulunduğu kontrol edilir. Ağ yalnızca
+  açıkça bir Docker ağı adı verilirse kullanılır (ör. egress proxy'li ağ); `host` reddedilir.
+  Kurulum hatası `INSTALL_FAILED` olarak ayrı raporlanır.
+- **Karar:** pytest çıkış kodu belirleyicidir (rapor güvenilmez veridir). 0 test başarı sayılmaz.
+  `VERIFIED` = baseline başarısızlığı yeniden üretti + patch'li testler geçti + yeni başarısızlık,
+  kaybolan veya yeni atlanan test yok. Test silmek/atlamak `REGRESSION` olarak yakalanır.
+  Altyapı hataları (daemon/imaj yok, konteyner hatası) patch'e yüklenmez.
+- **Her deneme temiz base'den başlar**; önceki patch'ler modele yalnızca yapılandırılmış geri
+  bildirim olarak gider (`patch-v2` prompt'u: diff, test sonucu, başarısız testler, regresyonlar;
+  güvenilmeyen veri olarak işaretli, boyut sınırlı, maskeli). Aynı patch tekrar edilirse
+  `duplicate_patch` ile reddedilir ve bütçeden düşer.
+- İptal çalışan konteyneri `docker kill` ile durdurur; tüm konteyner/volume'ler her yolda silinir,
+  açılışta önceki çökmelerden kalanlar temizlenir.
+
+> Docker güçlü bir izolasyon sınırı değildir (paylaşılan çekirdek). Güvenilmeyen depolar için
+> üretimde ayrı, tek kullanımlık bir worker VM önerilir. Ayrıntılar: [docs/architecture.md §13](docs/architecture.md).
+
+### Repair Success Rate (açık payda)
+
+- **Payda:** onarım döngüsüne girip modelin onarım yeteneğini ölçen run'lar: `VERIFIED`,
+  `PASSED_UNVERIFIED_BASELINE`, `FAILED_MAX_ATTEMPTS`, `MODEL_DECLINED`.
+- **Paydadan hariç, ayrıca raporlanır:** `NOT_REPRODUCED`, `INFRA_ERROR`, `PROVIDER_ERROR`,
+  `CANCELLED` ve döngüye hiç girmeyen (analizde biten) run'lar.
+- **RSR (katı)** = `VERIFIED` / payda · **esnek** = (`VERIFIED` + `PASSED_UNVERIFIED_BASELINE`) / payda ·
+  **ilk deneme başarı oranı** ayrıca. Hata kategorisine göre kırılım vardır.
+
+```bash
+python scripts/export_metrics.py --table test --output results/tests.csv
+python scripts/export_metrics.py --table repair --output results/repairs.csv
+python scripts/export_metrics.py --summary
+```
+
+### Yerel deneyler (GitHub gerekmez)
+
+```bash
+python scripts/run_experiment.py --list
+python scripts/run_experiment.py                                   # 10 senaryo, mock LLM, oracle runner
+python scripts/run_experiment.py --runner docker                   # gerçek Docker testleri
+python scripts/run_experiment.py --llm ollama --model qwen2.5:7b-instruct-q4_K_M --runner docker \
+    --scenario name_error --scenario syntax_error --repetitions 3 --experiment-id qwen7b
+```
+
+Senaryolar gerçek üretim aşamalarından geçer (log alma → analiz → baseline → onarım döngüsü).
+Sonuçlar `data/experiments/<id>/` altına yazılır (SQLite, `analysis/patch/test/repair.csv`,
+`summary.json`). Gerçek modelle betikli patch'ler kullanılmaz; sonuç modelin başardığıdır.
+
+**Örnek gerçek çalıştırma** (qwen2.5:7b-instruct-q4_K_M, Ollama, CPU; Docker runner; tek tekrar;
+istatistiksel genelleme için yeterli değildir):
+
+| Senaryo | Sonuç | Denemeler |
+|---|---|---|
+| syntax_error | VERIFIED | 1 |
+| module_not_found | VERIFIED | 1 |
+| assertion_failure | VERIFIED | 1 |
+| name_error | FAILED_MAX_ATTEMPTS | 3 (test başarısız, `duplicate_patch`, test başarısız) |
+| not_reproduced | NOT_REPRODUCED (paydadan hariç) | 0 |
+
+Katı RSR = 3/4 = 0.75. `name_error`'da model `c` değişkenini düzeltmek yerine imzaya `c` parametresi
+ekledi (`def add(a, b, c)`, sonra `c=0`); geri bildirim davranışı değiştirdi ama doğru düzeltmeye
+ulaşamadı.
 
 ## Veritabanı ve migration'lar (Alembic)
 
@@ -260,7 +342,10 @@ mypy
 ```
 
 Pytest işaretleri: `live` (gerçek GitHub/LLM kimlik bilgisi gerekir) ve `docker` (Docker daemon
-gerekir) varsayılan olarak çalıştırılmaz; ör. `pytest -m docker`. Git çalışma alanı testleri `git`
+ve runner imajı gerekir) varsayılan olarak çalıştırılmaz: `pytest -m "docker and not live"`
+gerçek konteyner testlerini, `pytest -m live` gerçek Ollama + Docker uçtan uca testini çalıştırır
+(`OLLAMA_MODEL` ile model seçilir; kurulu değilse atlanır). Varsayılan test paketi Docker
+gerektirmez: Docker CLI sahte bir istemciyle, testler deterministik bir oracle ile simüle edilir. Git çalışma alanı testleri `git`
 gerektirir (yoksa atlanır). Symlink testleri, symlink oluşturma yetkisi olmayan Windows ortamlarında
 atlanır (Linux CI'da çalışır); Windows junction testleri yalnızca Windows'ta çalışır. Patch parser
 ve yol politikası Hypothesis ile property-based olarak da test edilir.
@@ -285,16 +370,23 @@ app/
 │   ├── analysis_service.py     # analiz aşaması (kayıt, artifact, durum geçişleri)
 │   ├── patch_service.py        # patch aşaması (üretim, doğrulama, atomik uygulama, kayıt)
 │   ├── patching/               # şemalar, blok değiştirme, katı diff parser, kanonik diff, PatchValidator
+│   ├── repair_controller.py    # onarım döngüsü: baseline, denemeler, test kararı, sonuç kaydı
+│   ├── repair_feedback.py      # sonraki deneme için sınırlı, maskeli geri bildirim
+│   ├── testing/                # pytest sonuç ayrıştırma, baseline karşılaştırma, oracle runner
 │   ├── stage_support.py        # aşamalar için ortak durum geçişi / iptal yardımcıları
 │   ├── metrics_export.py       # ölçüm kayıtlarını CSV/JSONL'e aktarma
-│   └── metrics_summary.py      # Patch Generation / Application Rate özetleri
+│   └── metrics_summary.py      # PGR / PAR / Repair Success Rate özetleri
+├── experiments/                # yerel deney senaryoları ve çalıştırıcı (GitHub'sız)
 ├── infrastructure/
 │   ├── database/               # engine, ORM, repository'ler, Alembic migration'ları, migrator
+│   ├── docker/                 # Docker CLI, test runner, pytest rapor eklentisi, kurulum yardımcısı
 │   ├── git/                    # sertleştirilmiş git runner, izole çalışma alanı
 │   ├── github/                 # REST istemcisi, hata tipleri, fabrika
 │   ├── source/providers.py     # yerel / GitHub Contents kaynak okuyucuları
 │   └── storage/artifacts.py    # run başına artifact dosyaları
 └── workers/queue.py            # arka plan iş kuyruğu (JobQueue protokolü + in-process)
+docker/test-runner.Dockerfile   # test runner imajı (python:3.13-slim + pytest, USER 65534)
+scripts/run_experiment.py       # yerel deneyler (mock/Ollama × oracle/Docker)
 scripts/export_metrics.py       # ölçüm kayıtlarını dışa aktarma / oran özetleri
 scripts/migrate.py              # şema yönetimi (upgrade / current / downgrade)
 tests/
@@ -341,6 +433,13 @@ docs/architecture.md
   ortam değişkeniyle iletilir.
 - Çalışma alanı run başına ayrı bir klondur; varsayılan dal ve kaynak depo değiştirilmez, mevcut
   dallar yeniden kullanılmaz; push/merge/force işlemi kod tabanında yoktur.
+- Depo testleri güvenilmeyen koddur ve yalnızca kısıtlı Docker konteynerlerinde çalışır: ağ yok,
+  root yok, capability yok, salt okunur kök dosya sistemi, kaynak sınırları, timeout; host dizini,
+  Docker soketi veya kimlik bilgisi bağlanmaz; ortam değişkenleri açıkça verilir. Bağımlılık
+  kurulumu hiçbir zaman kendiliğinden ağ erişimine dönüşmez.
+- Test raporu güvenilmez veridir; karar pytest çıkış kodu ve baseline karşılaştırmasıyla verilir.
+  Test silen, atlayan veya zayıflatan patch'ler politika (test dosyaları) ve regresyon kontrolüyle
+  engellenir.
 
 ## Bilinen sınırlılıklar
 
@@ -352,11 +451,18 @@ docs/architecture.md
 - Kuyruk doluyken gelen olay `FAILED (queue_full)` olarak kaydedilir ve 503 döner; GitHub'ın
   aynı delivery'yi yeniden göndermesi `duplicate` sayılır. Yeniden deneme retry endpoint'iyle
   yapılacaktır (FAZ 6).
-- FAZ 4 sonunda pipeline patch uygulandıktan sonra durur (`test_stage_unavailable`); Docker
-  testleri ve test sonucuna göre yeniden deneme döngüsü FAZ 5'te. Patch reddi şimdilik run'ı
-  sonlandırır (yeniden deneme yok).
-- Çalışma alanları `WORKSPACES_DIR` altında run başına tutulur ve otomatik temizlenmez (FAZ 5
-  testleri ve inceleme için); disk kullanımı izlenmelidir.
+- `VERIFIED` şimdilik terminaldir; Pull Request oluşturma FAZ 6'dadır.
+- Docker güçlü bir izolasyon sınırı değildir; güvenilmeyen depolar için ayrı worker VM önerilir.
+  Docker Desktop (Windows) altında ek VM katmanı ve ~1–1.5 s konteyner başlatma maliyeti vardır.
+- Varsayılan çevrimdışı kurulum yalnızca imajda bulunan bağımlılıklarla çalışır; başka paketler
+  gerektiren depolar için açıkça bir kurulum ağı (tercihen egress proxy'li) ve/veya özel imaj gerekir.
+- Test runner yalnızca pytest destekler.
+- Tepe bellek / maks CPU `docker stats` örneklemesiyle (~1 s) ölçülür; çok kısa testlerde değer
+  `None` olabilir.
+- Oracle test runner (varsayılan testler ve mock deneyler) gerçek kodu çalıştırmaz; gerçek davranış
+  `--runner docker` ve `pytest -m docker` ile doğrulanır.
+- Çalışma alanları `WORKSPACES_DIR` altında run başına tutulur ve otomatik temizlenmez (inceleme ve
+  FAZ 6 için); disk kullanımı izlenmelidir.
 - UNIFIED_DIFF modunda eklenen satırlar dosyanın satır sonu stilini alır; yalnızca satır sonu
   değiştiren (CRLF→LF) bir değişiklik ifade edilemez (Hypothesis ile bulundu, belgelendi).
 - Büyük dosyalar modele alıntı (excerpt) olarak gösterilir; alıntı da bütçeye sığmazsa dosya

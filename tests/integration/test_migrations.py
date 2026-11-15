@@ -28,6 +28,8 @@ APP_TABLES = {
     "webhook_deliveries",
     "analysis_records",
     "patch_records",
+    "test_records",
+    "repair_outcomes",
 }
 T0 = "2026-01-01 00:00:00.000000"
 
@@ -85,21 +87,21 @@ def _insert_run(db: Database, run_id: str, *, error_type: str | None = None) -> 
 # ------------------------------------------------------------------ fresh database
 def test_empty_database_upgrades_to_head_matching_models(db: Database) -> None:
     assert detect_legacy_revision(db.engine) is None
-    assert upgrade_database(db.engine) == head_revision() == "0004"
+    assert upgrade_database(db.engine) == head_revision() == "0005"
     assert _tables(db) >= APP_TABLES
     assert _schema_diff(db) == []  # migrations and ORM models describe the same schema
 
 
 def test_upgrade_is_idempotent(db: Database) -> None:
     upgrade_database(db.engine)
-    assert upgrade_database(db.engine) == "0004"
+    assert upgrade_database(db.engine) == "0005"
 
 
 def test_downgrade_to_base_and_back(db: Database) -> None:
     upgrade_database(db.engine)
     assert downgrade_database(db.engine, "base") is None
     assert not (APP_TABLES & _tables(db))
-    assert upgrade_database(db.engine) == "0004"
+    assert upgrade_database(db.engine) == "0005"
     assert _schema_diff(db) == []
 
 
@@ -130,7 +132,7 @@ def test_phase1_legacy_database_upgraded_without_data_loss(db: Database) -> None
     _insert_run(db, "legacy-run", error_type="TEST_FAILURE")
     assert detect_legacy_revision(db.engine) == "0001"
 
-    assert upgrade_database(db.engine) == "0004"
+    assert upgrade_database(db.engine) == "0005"
 
     with db.engine.connect() as connection:
         row = connection.execute(sa.text("SELECT id, error_type FROM runs")).one()
@@ -169,15 +171,15 @@ def test_phase3_legacy_database_detected(db: Database) -> None:
     _make_legacy(db, "0003")
     assert detect_legacy_revision(db.engine) == "0003"
     upgrade_database(db.engine)
-    assert current_revision(db.engine) == "0004"
+    assert current_revision(db.engine) == "0005"
     assert "patch_records" in _tables(db)
 
 
 def test_create_all_database_matches_head(db: Database) -> None:
     """A database created by today's models (as the test fixtures do) is schema-identical."""
     Base.metadata.create_all(db.engine)
-    upgrade_database(db.engine)  # stamped as 0004 (all tables present), nothing to do
-    assert current_revision(db.engine) == "0004"
+    upgrade_database(db.engine)  # stamped as 0005 (all tables present), nothing to do
+    assert current_revision(db.engine) == "0005"
     assert _schema_diff(db) == []
 
 
@@ -196,7 +198,7 @@ def test_app_startup_migrates_legacy_database_and_keeps_rows(
         run = app.state.run_service.get_run("keep-me")
     assert run.id == "keep-me"
     check = Database(db_url)
-    assert current_revision(check.engine) == "0004"
+    assert current_revision(check.engine) == "0005"
     check.dispose()
 
 
@@ -209,6 +211,6 @@ def test_migrate_script(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> N
     assert main(["current", "--database-url", url]) == 0
     assert main(["downgrade", "0003", "--database-url", url]) == 0
     out = capsys.readouterr().out.split()
-    assert out == ["0004", "0004", "0004", "0003"]
+    assert out == ["0005", "0005", "0005", "0003"]
     with pytest.raises(SystemExit):
         main(["downgrade", "--database-url", url])

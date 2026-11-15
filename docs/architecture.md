@@ -46,13 +46,16 @@ stateDiagram-v2
     FETCHING_CONTEXT --> UNSUPPORTED
     ANALYZING --> PATCH_GENERATED
     ANALYZING --> UNSUPPORTED: is_fixable=false
+    ANALYZING --> REPAIRING: ilk deneme test öncesi başarısız
     PATCH_GENERATED --> PATCH_APPLIED
     PATCH_GENERATED --> REPAIRING: yama doğrulanamadı / uygulanamadı
     PATCH_APPLIED --> TESTING
-    TESTING --> PR_CREATED: testler geçti
+    TESTING --> VERIFIED: testler doğruladı (FAZ 5)
+    TESTING --> PR_CREATED: testler geçti (FAZ 6)
     TESTING --> REPAIRING: testler başarısız
     REPAIRING --> PATCH_GENERATED
     REPAIRING --> UNSUPPORTED
+    VERIFIED --> [*]
     PR_CREATED --> [*]
     FAILED --> [*]
     UNSUPPORTED --> [*]
@@ -657,7 +660,7 @@ içeriği, 3. aşama çalışma alanının gerçek durumunu denetler.
 - **Patch Generation Rate** = şema geçerli ve vazgeçilmemiş patch'ler / payda.
 - **Patch Application Rate** = tüm güvenlik kontrollerinden geçip uygulanan patch'ler / payda
   (`conditional_application_rate` = uygulanan / üretilen).
-- **Repair Success Rate** = testlerle doğrulanmış onarım; FAZ 4'te ölçülemez, `None` raporlanır.
+- **Repair Success Rate** run düzeyinde ölçülür (FAZ 5, §13.5); patch özeti bu alan için `None` ve açıklama döndürür.
 
 ### 12.7 Alembic migration altyapısı
 
@@ -667,6 +670,7 @@ içeriği, 3. aşama çalışma alanının gerçek durumunu denetler.
 | `0002` | FAZ 2: `webhook_deliveries`; `ix_runs_repo_workflow_run` → kısmi benzersiz `uq_runs_workflow_run_original` |
 | `0003` | FAZ 3: `analysis_records`; veri: `error_type TEST_FAILURE → PYTEST_ASSERTION_FAILURE` |
 | `0004` | FAZ 4: `patch_records`; veri: `patch_format search_replace → block_replacement` |
+| `0005` | FAZ 5: `test_records`, `repair_outcomes`; `patch_records.attempt_number`, `feedback_chars` |
 
 - Migration'lar ORM'den türetilmez (açık `op.create_table`); testte `compare_metadata` ile
   migration şeması ve ORM modelleri arasında **sıfır fark** doğrulanır.
@@ -683,3 +687,182 @@ içeriği, 3. aşama çalışma alanının gerçek durumunu denetler.
 - **Geriye dönük uyumsuzluklar:** `PATCH_FORMAT=search_replace` hâlâ kabul edilir (takma ad);
   `ErrorType.TEST_FAILURE` artık yoktur (veritabanında dönüştürülür); downgrade `0004 → 0003`
   `patch_records` tablosunu siler ve `patch_format` değerlerini eski adlara çevirir.
+
+## 13. Uygulama notları — FAZ 5 (Docker test runner ve onarım döngüsü)
+
+### 13.1 Akış
+
+```mermaid
+flowchart TD
+    H[AnalysisHandoff] --> W[İzole çalışma alanı @ base]
+    W --> BL[Baseline: git archive base → Docker testleri]
+    BL -->|PASSED / NO_TESTS| NR[UNSUPPORTED failure_not_reproduced<br/>patch üretilmez]
+    BL -->|FAILED / COLLECTION_ERROR / INSTALL_FAILED| L
+    BL -->|INFRA / TIMEOUT| L2[döngü sürer; başarı en fazla<br/>PASSED_UNVERIFIED_BASELINE]
+    L2 --> L
+    L[Deneme n ≤ MAX_REPAIR_ATTEMPTS] --> R{n > 1?}
+    R -->|evet| RS[reset_to_base: temiz çalışma alanı]
+    R -->|hayır| P
+    RS --> P[PatchStage.attempt + geri bildirim prompt'u patch-v2]
+    P -->|declined| D[UNSUPPORTED model_declined_patch]
+    P -->|sağlayıcı / workspace hatası| E[FAILED · PROVIDER_ERROR / INFRA_ERROR]
+    P -->|red / şema / tekrar| F[geri bildirim kaydı]
+    P -->|APPLIED| T[TESTING: git archive HEAD → Docker]
+    T -->|INFRA_ERROR| E2[FAILED test_infra_error · patch suçlanmaz]
+    T -->|VERIFIED / PASSED_UNVERIFIED_BASELINE| V((VERIFIED))
+    T -->|TESTS_FAILED / REGRESSION / NO_TESTS / TIMEOUT / INSTALL_FAILED| F
+    F -->|bütçe kaldı| RP[REPAIRING] --> L
+    F -->|bütçe bitti| X[FAILED repair_failed: max_attempts_exceeded]
+```
+
+- **Yeni durum:** `VERIFIED` (terminal, şimdilik). Yalnızca `TESTING`'den ulaşılır. `PATCH_APPLIED`
+  doğrulanmış onarım demek değildir. FAZ 6'da `VERIFIED → PR_CREATED` kenarı eklenecektir.
+- **Yeni kenarlar:** `ANALYZING → REPAIRING` (ilk deneme test öncesinde başarısız olursa;
+  baseline `ANALYZING` sırasında çalışır) ve `TESTING → VERIFIED`.
+- **Deneme tanımı değişmedi:** her LLM patch önerisi bütçeden düşer: şema hatası, güvenlik reddi,
+  tekrar eden patch, uygulama hatası ve başarısız testler dahil. Bütçe `Run.max_attempts`'tır
+  (varsayılan 3).
+- **Çalışma alanı stratejisi: her denemede temiz başlangıç.** `reset_to_base()` dalı doğrulanmış
+  base commit'e geri alır (`reset --hard` + `clean -fdx`). HEAD, ağaç hash'i, temizlik ve
+  varsayılan dal referansını doğrular. Önceki denemenin commit'i yalnızca yerel
+  `refs/self-healing/attempts/<sha12>` altında izlenebilirlik için tutulur. Önceki denemeler
+  modele yalnızca yapılandırılmış geri bildirim olarak ulaşır. `RepairSettings.workspace_strategy`
+  ileride birikimli strateji denemek için bir kancadır; şu an yalnızca `clean` desteklenir.
+- **Tekrar eden patch:** kanonik diff hash'i aynı run'da daha önce denenmişse patch `duplicate_patch`
+  ile reddedilir, test edilmez ve deneme `DUPLICATE_PATCH` sonucunu alır.
+- İptal; baseline ve her test sırasında (konteyner `docker kill` ile durdurulur), LLM çağrısından
+  önce ve sonra ve commit öncesinde kontrol edilir. Sonuç `CANCELLED`, deneme `INCOMPLETE` olur.
+
+### 13.2 Docker güvenlik mimarisi (`infrastructure/docker/`)
+
+Her test çalıştırması üç kısa ömürlü konteyner ve iki adlandırılmış volume kullanır. Hepsi
+`io.self-healing-agent=1` etiketiyle işaretlenir; her yolda (başarı, hata, timeout, iptal,
+istisna) `finally` ile silinir. Uygulama açılışında önceki çökmelerden kalan etiketli kaynaklar
+temizlenir (`cleanup_orphans`).
+
+| Konteyner | Ağ | Kullanıcı | Amaç |
+|---|---|---|---|
+| prepare | `none` | root, yalnızca `CHOWN`/`FOWNER` | `git archive` tar'ı `docker cp` ile volume'e kopyalanır ve 65534'e `chown` edilir. Depo kodu çalıştırılmaz |
+| install | varsayılan `none` | 65534 | `TEST_INSTALL_NETWORK=none`: bağımlılıkların imajda zaten bulunduğunun çevrimdışı kontrolü (`pip install --no-index --dry-run`). Ağ yalnızca operatör açıkça bir Docker ağı adı verirse (ör. egress proxy'li ağ) kullanılır; `host` reddedilir. Kaynak volume salt okunurdur |
+| test | **her zaman `none`** | 65534 | `python -m pytest -p shpa_report`; bağımlılık volume'ü salt okunurdur |
+
+Her konteyner için ortak sınırlar: `--cap-drop ALL`, `--security-opt no-new-privileges`,
+`--read-only` kök dosya sistemi, `/tmp` için `nosuid,nodev` ve boyut sınırlı tmpfs. Kaynaklar:
+`--memory` = `--memory-swap` (ek swap yok), `--cpus`, `--pids-limit`, `ulimit fsize` ve `nofile`.
+Ayrıca log sürücüsü sınırı (1 MB), `--init`, timeout (`docker kill`), ortam değişkenleri yalnızca
+açıkça verilir (`HOME`, `PYTHONPATH`, `SHPA_*` vb.) ve host bind mount yoktur (yalnızca
+adlandırılmış volume). Docker soketi, SSH anahtarı, git kimlik bilgisi, `.env` ve API anahtarı
+konteynere hiçbir yoldan girmez. Docker CLI süreci de yalnızca izinli değişkenleri alır
+(`PATH`, `DOCKER_HOST` …; token/API anahtarı yok).
+
+- **Kaynak:** test edilen içerik canlı çalışma ağacı değil, commit'in `git archive` çıktısıdır.
+  `.git`, izlenmeyen dosyalar ve commit edilmemiş değişiklikler girmez. Host çalışma alanı hiçbir
+  zaman konteynere bağlanmaz.
+- **Rapor eklentisi** (`pytest_report_plugin.py`) yalnızca standart kütüphaneyle yazılmıştır ve
+  `.shpa/` altına eklenir. Depo aynı yolda dosya taşıyorsa bu dosya atılır (gölgeleme engellenir).
+- **Rapor güvenilmez veridir:** test kodu raporu değiştirebilir. Bu yüzden **pytest çıkış kodu
+  belirleyicidir**: çıkış ≠ 0 iken rapor "başarılı" diyorsa sonuç `FAILED` olur. 0 test hiçbir
+  zaman başarı sayılmaz.
+- **İmaj:** `docker/test-runner.Dockerfile` (python:3.13-slim + sabit `pytest==8.3.4`, `USER 65534`).
+  İmaj kimliği ve digest'i her test kaydına yazılır.
+- **Docker güçlü bir izolasyon sınırı değildir.** Konteynerler host çekirdeğini paylaşır; çekirdek
+  veya runtime açıkları kaçışa izin verebilir. Bu prototip güvenilmeyen depoların testlerini
+  çalıştırır. Üretimde testlerin **ayrı, tek kullanımlık bir worker VM'de** (veya gVisor/Kata gibi
+  sandbox runtime'larında), hassas veri ve kimlik bilgisi olmayan bir makinede çalıştırılması
+  önerilir. Docker Desktop (Windows/macOS) ayrıca bir Linux VM katmanı ekler.
+
+### 13.3 Test sonuçları ve karar (`services/testing/results.py`)
+
+| `TestRunStatus` | Anlamı |
+|---|---|
+| `PASSED` | çıkış 0, ≥1 test çalıştı, başarısız yok |
+| `FAILED` | test hatası/başarısızlığı (rapor yoksa ama çıkış ≠ 0 ise de, ör. OOM) |
+| `COLLECTION_ERROR` | toplama hatası (ör. SyntaxError, ImportError) |
+| `NO_TESTS` | çıkış 5 veya hiç test çalışmadı (yalnızca skip) |
+| `TIMEOUT` / `INSTALL_FAILED` / `CANCELLED` | ilgili faz durumu |
+| `INFRA_ERROR` | daemon yok, imaj yok, konteyner hatası, pytest yok, rapor yok (çıkış 0), kullanım hatası (4) |
+
+**Baseline karşılaştırması** (`compare`): hedef testler = baseline'da başarısız olanlar.
+Hesaplananlar: düzelenler, hâlâ başarısız olanlar, yeni başarısızlıklar (önce geçen, şimdi
+başarısız), kaybolan testler, yeni atlananlar ve test sayıları. **Karar** (`decide`):
+
+- `VERIFIED`: baseline başarısızlığı yeniden üretti, patch'li çalıştırma `PASSED`, hedefler düzeldi,
+  yeni başarısızlık / kaybolan / yeni atlanan test yok.
+- `PASSED_UNVERIFIED_BASELINE`: testler geçti ama baseline çalıştırılamadı (altyapı/timeout).
+- `REGRESSION`: önce geçen test başarısız, test silinmiş veya yeni atlanmış. Testler yeşil olsa
+  bile bu karar verilir (testi silerek "onarma" yakalanır).
+- `TESTS_FAILED`, `NO_TESTS`, `TIMEOUT`, `INSTALL_FAILED`, `INFRA_ERROR`.
+
+Altyapı hataları patch'e yüklenmez: deneme `ERROR`, run `FAILED (test_infra_error: <kod>)` olur
+ve RSR paydasına girmez.
+
+### 13.4 Geri bildirim prompt'u (`patch-v2`, `services/repair_feedback.py`)
+
+`patch-v2` = `patch-v1` + `$feedback_section` + `feedback.md`. Bölümde şunlar yer alır: deneme
+numarası, kalan deneme, önceki patch'in diff'i ("atıldı, yukarıdaki dosyalarda yok"), test
+sonucu ve kararı, hâlâ başarısız hedefler, regresyonlar, kaybolan/atlanan testler, başarısız
+testlerin mesajı ve kırpılmış traceback'i. Reddedilen denemeler için red kodu verilir.
+
+- Son deneme ayrıntılı gösterilir; bütçe (`FEEDBACK_MAX_CHARS`) aşılırsa eski denemeler tek
+  satıra özetlenir, gerekirse sert kırpılır. Metin secret maskelemesinden geçer.
+- Test çıktısı güvenilmeyen veridir: içerikten türetilen sınır işaretli
+  `UNTRUSTED_TEST_FEEDBACK` bloğuna konur, içerideki işaret benzeri diziler etkisizleştirilir.
+- Talimatlar: aynı patch'i tekrar etme; testleri silme, atlama veya zayıflatma, istisna yutma,
+  test girdisine özel durum yazma; güvenli değilse `declined=true`.
+- Geri bildirim desteklemeyen bir prompt sürümüyle (`patch-v1`) geri bildirim verilirse açık
+  hata alınır. Geri bildirim boyutu `patch_records.feedback_chars` alanına yazılır.
+
+### 13.5 Ölçümler (`test_records`, `repair_outcomes`)
+
+- `test_records`: her baseline ve patch'li çalıştırma için bir satır. Alanlar: tür, durum,
+  karar, sayılar, süreler (test + kurulum), çıkış kodu, timeout, altyapı kodu, imaj id/digest,
+  Python/pytest sürümü, kurulum ağı, bağımlılık listesi + hash, sınırlar, tepe bellek / maks CPU,
+  hata kategorileri, başarısız testler, karşılaştırma ve kırpılmış çıktı.
+- `repair_outcomes`: döngüye giren her run için **tam olarak bir** satır. Alanlar: sonuç türü,
+  hata kategorisi, model, format, prompt sürümü/hash, kullanılan ve başarıya kadar geçen deneme,
+  baseline durumu, toplam süreler, LLM çağrı/token toplamları, son patch hash'i, doğrulanmış
+  commit ve deneme özetleri.
+
+**Repair Success Rate (açık payda):**
+
+| Küme | Sonuçlar |
+|---|---|
+| Payda (uygun run'lar) | `VERIFIED`, `PASSED_UNVERIFIED_BASELINE`, `FAILED_MAX_ATTEMPTS`, `MODEL_DECLINED` |
+| Paydadan hariç (ayrı raporlanır) | `NOT_REPRODUCED`, `INFRA_ERROR`, `PROVIDER_ERROR`, `CANCELLED` |
+| Döngü öncesi biten (ayrı raporlanır) | analiz `UNSUPPORTED_*`, `INVALID_OUTPUT`, `PROVIDER_ERROR` |
+
+- **RSR (katı)** = `VERIFIED` / payda. **RSR (esnek)** = (`VERIFIED` + `PASSED_UNVERIFIED_BASELINE`)
+  / payda. **İlk deneme başarı oranı** = 1. denemede `VERIFIED` / payda. Payda 0 ise `None`
+  döner (0 değil). Hata kategorisine göre kırılım ve deneme sayısı istatistikleri de verilir.
+- Altyapı ve sağlayıcı hataları modelin onarım yeteneğini ölçmediği için paydaya girmez. Bu
+  hataların sayısı her özette ayrıca yayımlanır (seçici raporlamayı önlemek için).
+
+**Ölçüm yöntemi ve sınırları:** süreler `perf_counter`/monotonik saatle ölçülür. Test süresi
+konteyner başlangıcından bitişine kadardır (imaj başlatma dahil, ~1–1.5 s sabit maliyet). Tepe
+bellek ve maks CPU `docker stats --no-stream` ile ~1 s aralıklarla örneklenir. Bu en iyi çaba
+ölçümüdür: 1–2 saniyeden kısa testlerde örnek alınamayabilir (`None`). Durmuş konteynerin
+raporladığı `0B` ölçüm sayılmaz. CPU yüzdesi Docker'ın hesapladığı anlık değerdir. Docker Desktop
+altında VM ek yükü ölçüme dahildir.
+
+### 13.6 Yerel deney modu (`app/experiments/`, `scripts/run_experiment.py`)
+
+GitHub olmadan, gerçek üretim aşamalarıyla (log alma → analiz → baseline → onarım döngüsü)
+çalışır. Senaryo deposu geçici bir git deposunda oluşturulur. Yerel bir CI ağ geçidi senaryonun
+log arşivini sunar.
+
+- **Model:** senaryonun betikli mock yanıtları (varsayılan) veya gerçek Ollama (`--llm ollama`).
+  Gerçek modelde betikli patch'ler yok sayılır; sonuç modelin başardığıdır.
+- **Test runner:** deterministik oracle (`FakeTestRunner`, depo kodunu çalıştırmaz; varsayılan
+  test paketinde kullanılır) veya gerçek Docker (`--runner docker`).
+- **Senaryolar (10):** `syntax_error`, `name_error`, `module_not_found`, `assertion_failure`,
+  `second_attempt_success`, `three_failures`, `security_rejected` (test dosyası değiştiren patch
+  reddedilir), `docker_timeout` (sonsuz döngü → timeout, sonra düzeltme),
+  `dependency_install_failure`, `not_reproduced`.
+- Çıktılar: `data/experiments/<id>/` altında SQLite DB, `analysis/patch/test/repair.csv`,
+  `summary.json`.
+
+### 13.7 Alembic `0005`
+
+`patch_records.attempt_number`, `feedback_chars`; yeni `test_records` ve `repair_outcomes`
+(`run_id` benzersiz) tabloları ve indeksleri. Sürümsüz eski veritabanı algılaması `0005`'i tanır.
+Downgrade yalnızca açık komutla yapılır ve bu tabloları siler.
