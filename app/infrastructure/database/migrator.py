@@ -70,6 +70,12 @@ def detect_legacy_revision(engine: Engine) -> str | None:
                             }
                             if "llm_metrics" in trial_columns:
                                 revision = "0008"
+                                if (
+                                    "patch_attempt_diagnostics" in tables
+                                    and "trial_executions" in tables
+                                    and "planned_position" in trial_columns
+                                ):
+                                    revision = "0009"
     return revision
 
 

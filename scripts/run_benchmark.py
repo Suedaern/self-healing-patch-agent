@@ -16,7 +16,7 @@ import json
 import sys
 from pathlib import Path
 
-from app.benchmark.config import load_config, matrix_size
+from app.benchmark.config import expand, load_config, matrix_size, order_balance
 from app.benchmark.dataset import BenchmarkError
 from app.benchmark.environment import ollama_models
 from app.benchmark.executor import BenchmarkExecutor, ExperimentConfigMismatchError
@@ -55,9 +55,17 @@ def main(argv: list[str] | None = None) -> int:
         "trials": size,
         "warmup": config.warmup,
         "runner": config.runner,
+        "order": config.order,
+        "ollama_url": config.ollama_url,
+        "llm_connection": config.llm_connection,
     }
     if args.dry_run:
         plan["case_ids"] = [c.case_id for c in cases]
+        planned = expand(config, cases, "dry-run")
+        plan["order_balance"] = order_balance(planned)
+        plan["first_trials"] = [
+            f"{t.position}:{t.feedback}/r{t.repetition}/{t.case.case_id}" for t in planned[:6]
+        ]
         if any(m.provider == "ollama" for m in config.models):
             # Read-only check (GET /api/tags); missing models are reported, never pulled.
             installed = ollama_models(config.ollama_url)

@@ -45,6 +45,9 @@ class PatchInput:
     feedback: str | None = None  # rendered history of earlier attempts (repair loop)
     attempt_number: int = 1
     max_attempts: int = 1
+    # Pre-rendered neutral notice (retry_no_feedback); trusted system text, never test output.
+    # Mutually exclusive with ``feedback``.
+    retry_notice: str | None = None
 
 
 @dataclass(slots=True)
@@ -137,6 +140,10 @@ class PatchGenerationAgent:
         )
 
     def _feedback_section(self, inp: PatchInput, boundary: str) -> str:
+        if inp.feedback and inp.retry_notice:
+            raise ValueError("feedback and retry_notice are mutually exclusive")
+        if inp.retry_notice:
+            return inp.retry_notice
         if not inp.feedback:
             return ""
         if not self.supports_feedback:

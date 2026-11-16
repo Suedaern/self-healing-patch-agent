@@ -13,8 +13,11 @@ Values that a provider does not report are stored as ``None``, never estimated.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import time
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from typing import Any
 
 from app.llm.base import (
@@ -38,6 +41,21 @@ class CallRecord:
     input_tokens: int | None = None
     output_tokens: int | None = None
     error_code: str | None = None
+    # FAZ 7C-0: when the call started (UTC ISO), the full request identity (messages, schema,
+    # generation parameters) and the response text hash -> "same input, different output" can
+    # be measured across trials. Hashes only: no prompt or output text is stored here.
+    started_at: str | None = None
+    input_sha256: str | None = None
+    output_sha256: str | None = None
+
+    @property
+    def client_overhead_ms(self) -> int | None:
+        """Client-measured latency minus the provider-reported total (connection set-up,
+        HTTP, JSON); ``None`` unless both are known."""
+        total = (self.timings_ms or {}).get("total")
+        if self.latency_ms is None or total is None:
+            return None
+        return self.latency_ms - total
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -46,7 +64,23 @@ class CallRecord:
             "input_tokens": self.input_tokens,
             "output_tokens": self.output_tokens,
             "error_code": self.error_code,
+            "started_at": self.started_at,
+            "input_sha256": self.input_sha256,
+            "output_sha256": self.output_sha256,
+            "client_overhead_ms": self.client_overhead_ms,
         }
+
+
+def request_sha256(request: LLMRequest, config: GenerationConfig, model: str) -> str:
+    """Identity of everything that determines the model's output for one call."""
+    payload = {
+        "model": model,
+        "messages": [m.model_dump() for m in request.messages],
+        "json_schema": request.json_schema,
+        "config": config.model_dump(mode="json", exclude={"timeout_seconds"}),
+    }
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
 @dataclass(slots=True)
@@ -78,11 +112,19 @@ class CallLog:
             "prompt_eval_ms": total("prompt_eval"),
             "eval_ms": total("eval"),
             "provider_total_ms": total("total"),
+            "client_overhead_ms": _sum_known([c.client_overhead_ms for c in ok]),
             "max_load_ms": max(
                 ((c.timings_ms or {}).get("load", 0) for c in ok if c.timings_ms), default=None
             ),
             "per_call": [c.as_dict() for c in self.calls],
         }
+
+
+def _sum_known(values: list[int | None]) -> int | None:
+    """Sum, or ``None`` if there are no values or any is unknown (no partial sums)."""
+    if not values or any(v is None for v in values):
+        return None
+    return sum(v for v in values if v is not None)
 
 
 class RecordingProvider:
@@ -105,13 +147,18 @@ class RecordingProvider:
         return self._inner.config
 
     def generate(self, request: LLMRequest) -> LLMResponse:
+        started_at = datetime.now(UTC).isoformat()
+        input_sha = request_sha256(request, self._inner.config, self._inner.model)
         started = time.monotonic()
         try:
             response = self._inner.generate(request)
         except LLMError as exc:
             self._log.calls.append(
                 CallRecord(
-                    latency_ms=round((time.monotonic() - started) * 1000), error_code=exc.code
+                    latency_ms=round((time.monotonic() - started) * 1000),
+                    error_code=exc.code,
+                    started_at=started_at,
+                    input_sha256=input_sha,
                 )
             )
             raise
@@ -121,6 +168,9 @@ class RecordingProvider:
                 timings_ms=response.provider_timings_ms,
                 input_tokens=response.input_tokens,
                 output_tokens=response.output_tokens,
+                started_at=started_at,
+                input_sha256=input_sha,
+                output_sha256=hashlib.sha256(response.text.encode("utf-8")).hexdigest(),
             )
         )
         return response
@@ -148,5 +198,6 @@ def warm_up(provider: LLMProvider, *, now_iso: str) -> dict[str, Any]:
         "latency_ms": call.latency_ms,
         "load_ms": (call.timings_ms or {}).get("load"),
         "provider_total_ms": (call.timings_ms or {}).get("total"),
+        "client_overhead_ms": call.client_overhead_ms,
         "error_code": call.error_code,
     }

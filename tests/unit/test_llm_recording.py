@@ -137,6 +137,7 @@ def test_warm_up_records_cold_load_and_closes() -> None:
         "latency_ms": record["latency_ms"],
         "load_ms": 3100,
         "provider_total_ms": 3500,
+        "client_overhead_ms": record["latency_ms"] - 3500,
         "error_code": None,
     }
     assert _Provider.closed

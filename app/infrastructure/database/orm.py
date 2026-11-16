@@ -374,6 +374,8 @@ class TestRecordRow(Base):
     limits: Mapped[dict[str, Any] | None] = mapped_column(JSON)
     peak_memory_bytes: Mapped[int | None] = mapped_column(Integer)
     max_cpu_percent: Mapped[float | None] = mapped_column(Float)
+    cgroup_memory_peak_bytes: Mapped[int | None] = mapped_column(Integer)
+    cgroup_cpu_usage_usec: Mapped[int | None] = mapped_column(Integer)
 
     failure_categories: Mapped[dict[str, int] | None] = mapped_column(JSON)
     failed_tests: Mapped[list[dict[str, Any]] | None] = mapped_column(JSON)
@@ -503,7 +505,7 @@ class BenchmarkTrialRow(Base):
     provider: Mapped[str] = mapped_column(String(32))
     model: Mapped[str] = mapped_column(String(200))
     model_digest: Mapped[str | None] = mapped_column(String(100))
-    feedback: Mapped[str] = mapped_column(String(16))
+    feedback: Mapped[str] = mapped_column(String(32))
     max_attempts: Mapped[int] = mapped_column(Integer)
     patch_format: Mapped[PatchFormat] = mapped_column(_enum(PatchFormat, "patch_format"))
     repetition: Mapped[int] = mapped_column(Integer)
@@ -526,3 +528,61 @@ class BenchmarkTrialRow(Base):
     gpu_memory_used_bytes: Mapped[int | None] = mapped_column(Integer)
     gpu_status: Mapped[str | None] = mapped_column(String(32))
     llm_metrics: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+    planned_position: Mapped[int | None] = mapped_column(Integer)
+
+
+class PatchAttemptDiagnosticRow(Base):
+    """Diagnostic copy of one patch attempt (raw output, parsed proposal, feedback shown)."""
+
+    __tablename__ = "patch_attempt_diagnostics"
+    __table_args__ = (
+        Index("ix_patch_diag_run", "run_id"),
+        Index("ix_patch_diag_experiment", "experiment_id"),
+        Index("ix_patch_diag_record", "patch_record_id"),
+    )
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    patch_record_id: Mapped[str] = mapped_column(ForeignKey("patch_records.id", ondelete="CASCADE"))
+    run_id: Mapped[str] = mapped_column(ForeignKey("runs.id", ondelete="CASCADE"))
+    experiment_id: Mapped[str | None] = mapped_column(String(100))
+    attempt_number: Mapped[int | None] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime())
+    diagnostics_version: Mapped[str] = mapped_column(String(32))
+    outcome: Mapped[str] = mapped_column(String(32))
+    rejection_code: Mapped[str | None] = mapped_column(String(100))
+    raw_output: Mapped[str | None] = mapped_column(Text)
+    raw_output_sha256: Mapped[str | None] = mapped_column(String(64))
+    raw_output_chars: Mapped[int | None] = mapped_column(Integer)
+    raw_output_truncated: Mapped[bool] = mapped_column(Boolean, default=False)
+    raw_outputs_count: Mapped[int] = mapped_column(Integer, default=0)
+    parsed_output: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+    parsed_output_sha256: Mapped[str | None] = mapped_column(String(64))
+    parsed_output_truncated: Mapped[bool] = mapped_column(Boolean, default=False)
+    patch_sha256: Mapped[str | None] = mapped_column(String(64))
+    base_file_sha256: Mapped[dict[str, str] | None] = mapped_column(JSON)
+    model_feedback_kind: Mapped[str] = mapped_column(String(32))
+    model_feedback_version: Mapped[str | None] = mapped_column(String(64))
+    model_feedback_text: Mapped[str | None] = mapped_column(Text)
+    model_feedback_sha256: Mapped[str | None] = mapped_column(String(64))
+    model_feedback_chars: Mapped[int] = mapped_column(Integer, default=0)
+    secrets_redacted: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class TrialExecutionRow(Base):
+    """One execution of a benchmark trial (actual order; re-executions after a crash too)."""
+
+    __tablename__ = "trial_executions"
+    __table_args__ = (Index("ix_trial_exec_experiment", "experiment_run_id"),)
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    experiment_run_id: Mapped[str] = mapped_column(
+        ForeignKey("experiment_runs.id", ondelete="CASCADE")
+    )
+    trial_id: Mapped[str] = mapped_column(String(64))
+    sequence: Mapped[int] = mapped_column(Integer)
+    planned_position: Mapped[int | None] = mapped_column(Integer)
+    session: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(20))
+    run_id: Mapped[str | None] = mapped_column(String(32))
+    started_at: Mapped[datetime] = mapped_column(UTCDateTime())
+    finished_at: Mapped[datetime | None] = mapped_column(UTCDateTime())

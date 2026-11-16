@@ -24,14 +24,24 @@ from app.benchmark.metrics import (
     rows_as_dicts,
     trial_rows,
 )
-from app.domain.models import AnalysisRecord, PatchRecord, RepairOutcome, TestRecord
+from app.benchmark.strategy_analysis import STRATEGY_ALIASES, STRATEGY_ORDER, analyse_strategies
+from app.domain.models import (
+    AnalysisRecord,
+    PatchAttemptDiagnostic,
+    PatchRecord,
+    RepairOutcome,
+    TestRecord,
+    TrialExecution,
+)
 from app.infrastructure.database.engine import Database
 from app.infrastructure.database.repositories import (
     AnalysisRecordRepository,
     ExperimentRunRepository,
+    PatchAttemptDiagnosticRepository,
     PatchRecordRepository,
     RepairOutcomeRepository,
     TestRecordRepository,
+    TrialExecutionRepository,
 )
 from app.services.metrics_export import write_csv
 
@@ -99,6 +109,28 @@ def _flat_metrics(groups: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return flat
 
 
+def _write_executions(directory: Path, executions: list[TrialExecution]) -> None:
+    """Actual execution order (one row per execution, re-executions included)."""
+    if not executions:
+        return
+    names = list(TrialExecution.model_fields)
+    with (directory / "executions.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=names)
+        writer.writeheader()
+        for item in executions:
+            data = item.model_dump(mode="json")
+            writer.writerow({k: "" if data[k] is None else data[k] for k in names})
+
+
+def _write_diagnostics(directory: Path, diagnostics: list[PatchAttemptDiagnostic]) -> None:
+    """Patch-attempt diagnostics (already redacted and size-limited when recorded)."""
+    if not diagnostics:
+        return
+    with (directory / "patch_diagnostics.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
+        for item in diagnostics:
+            fh.write(json.dumps(item.model_dump(mode="json"), ensure_ascii=False) + "\n")
+
+
 def write_reports(directory: Path, experiment_run_id: str, benchmark: Benchmark) -> dict[str, Any]:
     database = Database(f"sqlite:///{(directory / DB_NAME).as_posix()}")
     try:
@@ -123,6 +155,10 @@ def write_reports(directory: Path, experiment_run_id: str, benchmark: Benchmark)
                     RepairOutcome,
                 ),
             }
+            executions = TrialExecutionRepository(session).list_for_experiment(experiment_run_id)
+            diagnostics = PatchAttemptDiagnosticRepository(session).list_records(
+                experiment_id=experiment_run_id
+            )
     finally:
         database.dispose()
     if run is None:
@@ -140,6 +176,12 @@ def write_reports(directory: Path, experiment_run_id: str, benchmark: Benchmark)
             writer.writeheader()
             writer.writerows([{k: "" if v is None else v for k, v in r.items()} for r in flat])
     _write_json(directory / "comparisons.json", comparisons)
+    strategies = {STRATEGY_ALIASES.get(r.feedback, r.feedback) for r in rows}
+    if len(strategies & set(STRATEGY_ORDER)) >= 2:
+        per_call = {t.id: list((t.llm_metrics or {}).get("per_call") or []) for t in records.trials}
+        _write_json(directory / "strategy_analysis.json", analyse_strategies(rows, per_call))
+    _write_executions(directory, executions)
+    _write_diagnostics(directory, diagnostics)
     for table, (items, model) in tables.items():
         with (directory / f"{table}.csv").open("w", encoding="utf-8", newline="") as handle:
             write_csv(items, handle, model=model)

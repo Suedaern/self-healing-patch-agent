@@ -11,6 +11,10 @@ from dataclasses import dataclass, field
 from app.core.security import redact_secrets
 from app.domain.testing import TestCaseResult, TestComparison, TestRunResult
 
+# Label of this renderer in diagnostics records (the rendering itself is unchanged since
+# FAZ 6; bump the label if the text produced here ever changes).
+FEEDBACK_RENDER_VERSION = "attempt-feedback-v1"
+
 _MAX_DIFF = 1500
 _MAX_TRACE = 700
 _MAX_FAILING = 5

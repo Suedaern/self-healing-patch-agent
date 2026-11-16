@@ -102,6 +102,33 @@ def pytest_runtest_logreport(report: Any) -> None:
             entry["traceback"] = _text(report.longrepr)
 
 
+def _cgroup_counters(root: str = "/sys/fs/cgroup") -> dict[str, int | None]:
+    """cgroup v2 counters of this container: peak memory and CPU time so far.
+
+    Read at the end of the session, so they cover the whole test phase even though the
+    container lives only for a second or two (``docker stats`` sampling cannot see that).
+    Missing files (cgroup v1, other platforms) give ``None``; values are never estimated.
+    Diagnostic only: the code under test runs in this process and could alter them.
+    """
+    peak: int | None = None
+    cpu: int | None = None
+    try:
+        with open(os.path.join(root, "memory.peak"), encoding="ascii") as handle:
+            peak = int(handle.read().strip())
+    except (OSError, ValueError):
+        peak = None
+    try:
+        with open(os.path.join(root, "cpu.stat"), encoding="ascii") as handle:
+            for line in handle:
+                key, _, value = line.partition(" ")
+                if key == "usage_usec":
+                    cpu = int(value.strip())
+                    break
+    except (OSError, ValueError):
+        cpu = None
+    return {"memory_peak_bytes": peak, "cpu_usage_usec": cpu}
+
+
 def pytest_sessionfinish(session: Any, exitstatus: int) -> None:
     path = os.environ.get("SHPA_REPORT_PATH")
     if not path:
@@ -126,6 +153,7 @@ def pytest_sessionfinish(session: Any, exitstatus: int) -> None:
         "summary": summary,
         "tests": tests,
         "collection_errors": _state["collection_errors"],
+        "cgroup": _cgroup_counters(),
     }
     with open(path, "w", encoding="utf-8") as handle:
         json.dump(report, handle)

@@ -33,6 +33,8 @@ APP_TABLES = {
     "pull_request_operations",
     "experiment_runs",
     "benchmark_trials",
+    "patch_attempt_diagnostics",
+    "trial_executions",
 }
 T0 = "2026-01-01 00:00:00.000000"
 
@@ -90,21 +92,21 @@ def _insert_run(db: Database, run_id: str, *, error_type: str | None = None) -> 
 # ------------------------------------------------------------------ fresh database
 def test_empty_database_upgrades_to_head_matching_models(db: Database) -> None:
     assert detect_legacy_revision(db.engine) is None
-    assert upgrade_database(db.engine) == head_revision() == "0008"
+    assert upgrade_database(db.engine) == head_revision() == "0009"
     assert _tables(db) >= APP_TABLES
     assert _schema_diff(db) == []  # migrations and ORM models describe the same schema
 
 
 def test_upgrade_is_idempotent(db: Database) -> None:
     upgrade_database(db.engine)
-    assert upgrade_database(db.engine) == "0008"
+    assert upgrade_database(db.engine) == "0009"
 
 
 def test_downgrade_to_base_and_back(db: Database) -> None:
     upgrade_database(db.engine)
     assert downgrade_database(db.engine, "base") is None
     assert not (APP_TABLES & _tables(db))
-    assert upgrade_database(db.engine) == "0008"
+    assert upgrade_database(db.engine) == "0009"
     assert _schema_diff(db) == []
 
 
@@ -135,7 +137,7 @@ def test_phase1_legacy_database_upgraded_without_data_loss(db: Database) -> None
     _insert_run(db, "legacy-run", error_type="TEST_FAILURE")
     assert detect_legacy_revision(db.engine) == "0001"
 
-    assert upgrade_database(db.engine) == "0008"
+    assert upgrade_database(db.engine) == "0009"
 
     with db.engine.connect() as connection:
         row = connection.execute(sa.text("SELECT id, error_type FROM runs")).one()
@@ -174,15 +176,15 @@ def test_phase3_legacy_database_detected(db: Database) -> None:
     _make_legacy(db, "0003")
     assert detect_legacy_revision(db.engine) == "0003"
     upgrade_database(db.engine)
-    assert current_revision(db.engine) == "0008"
+    assert current_revision(db.engine) == "0009"
     assert "patch_records" in _tables(db)
 
 
 def test_create_all_database_matches_head(db: Database) -> None:
     """A database created by today's models (as the test fixtures do) is schema-identical."""
     Base.metadata.create_all(db.engine)
-    upgrade_database(db.engine)  # stamped as 0008 (all tables present), nothing to do
-    assert current_revision(db.engine) == "0008"
+    upgrade_database(db.engine)  # stamped as 0009 (all tables present), nothing to do
+    assert current_revision(db.engine) == "0009"
     assert _schema_diff(db) == []
 
 
@@ -201,7 +203,7 @@ def test_app_startup_migrates_legacy_database_and_keeps_rows(
         run = app.state.run_service.get_run("keep-me")
     assert run.id == "keep-me"
     check = Database(db_url)
-    assert current_revision(check.engine) == "0008"
+    assert current_revision(check.engine) == "0009"
     check.dispose()
 
 
@@ -214,7 +216,7 @@ def test_migrate_script(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> N
     assert main(["current", "--database-url", url]) == 0
     assert main(["downgrade", "0003", "--database-url", url]) == 0
     out = capsys.readouterr().out.split()
-    assert out == ["0008", "0008", "0008", "0003"]
+    assert out == ["0009", "0009", "0009", "0003"]
     with pytest.raises(SystemExit):
         main(["downgrade", "--database-url", url])
 
@@ -268,7 +270,7 @@ def test_0008_adds_llm_metrics_without_touching_existing_trials(db: Database) ->
                 " 'COMPLETED', 1, 'VERIFIED')"
             )
         )
-    assert upgrade_database(db.engine) == "0008"
+    assert upgrade_database(db.engine) == "0009"
     columns = {c["name"] for c in sa.inspect(db.engine).get_columns("benchmark_trials")}
     assert "llm_metrics" in columns
     with db.engine.connect() as connection:
@@ -279,3 +281,49 @@ def test_0008_adds_llm_metrics_without_touching_existing_trials(db: Database) ->
     assert downgrade_database(db.engine, "0007") == "0007"
     with db.engine.connect() as connection:
         assert connection.execute(sa.text("SELECT count(*) FROM benchmark_trials")).scalar() == 1
+
+
+def test_0009_keeps_trials_widens_strategy_and_adds_diagnostics(db: Database) -> None:
+    """Batch rebuild of benchmark_trials keeps rows; new tables/columns appear and go away."""
+    upgrade_database(db.engine, "0008")
+    with db.engine.begin() as connection:
+        connection.execute(
+            sa.text(
+                "INSERT INTO experiment_runs (id, name, config, config_sha256, benchmark_name,"
+                " benchmark_version, benchmark_sha256, status, trials_planned, created_at,"
+                " updated_at) VALUES ('e1', 'n', '{}', 'c', 'b', '1', 'h', 'completed', 1,"
+                " '2026-01-01 00:00:00', '2026-01-01 00:00:00')"
+            )
+        )
+        connection.execute(
+            sa.text(
+                "INSERT INTO benchmark_trials (id, experiment_run_id, case_id, category,"
+                " supported, model_key, provider, model, feedback, max_attempts, patch_format,"
+                " repetition, status, executions, outcome, llm_metrics) VALUES ('t1', 'e1',"
+                " 'c1', 'NAME_ERROR', 1, 'm', 'ollama', 'm', 'feedback', 3,"
+                " 'block_replacement', 0, 'COMPLETED', 1, 'VERIFIED', '{\"calls\": 2}')"
+            )
+        )
+    assert upgrade_database(db.engine) == "0009"
+    assert {"patch_attempt_diagnostics", "trial_executions"} <= _tables(db)
+    trial_columns = {c["name"]: c for c in sa.inspect(db.engine).get_columns("benchmark_trials")}
+    assert "planned_position" in trial_columns
+    assert getattr(trial_columns["feedback"]["type"], "length", None) == 32
+    test_columns = {c["name"] for c in sa.inspect(db.engine).get_columns("test_records")}
+    assert {"cgroup_memory_peak_bytes", "cgroup_cpu_usage_usec"} <= test_columns
+    assert {"ix_trials_experiment", "ix_trials_status"} <= _indexes(db, "benchmark_trials")
+    with db.engine.connect() as connection:
+        row = connection.execute(
+            sa.text("SELECT feedback, outcome, llm_metrics, planned_position FROM benchmark_trials")
+        ).one()
+    assert tuple(row) == ("feedback", "VERIFIED", '{"calls": 2}', None)
+    assert _schema_diff(db) == []
+    assert downgrade_database(db.engine, "0008") == "0008"
+    assert not ({"patch_attempt_diagnostics", "trial_executions"} & _tables(db))
+    with db.engine.connect() as connection:
+        assert connection.execute(sa.text("SELECT count(*) FROM benchmark_trials")).scalar() == 1
+
+
+def test_legacy_0009_schema_is_detected(db: Database) -> None:
+    _make_legacy(db, "0009")
+    assert detect_legacy_revision(db.engine) == "0009"

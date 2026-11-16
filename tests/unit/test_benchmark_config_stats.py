@@ -210,6 +210,7 @@ def test_system_version() -> None:
         "context_builder": "v2",
         "classifier": "v1",
         "patch_prompt": "patch-v2",
+        "patch_diagnostics": "patch-diag-v1",
     }
 
 

@@ -26,6 +26,23 @@ from app.llm.base import (
 logger = logging.getLogger(__name__)
 
 
+def build_http_client(
+    base_url: str,
+    timeout_seconds: float,
+    *,
+    headers: dict[str, str] | None = None,
+    transport: httpx.BaseTransport | None = None,
+) -> httpx.Client:
+    """The HTTP client every provider uses (also for a shared, persistent connection)."""
+    return httpx.Client(
+        base_url=base_url.rstrip("/"),
+        headers={"User-Agent": "self-healing-patch-agent", **(headers or {})},
+        timeout=httpx.Timeout(timeout_seconds, connect=min(timeout_seconds, 10.0)),
+        transport=transport,
+        verify=shared_ssl_context(),
+    )
+
+
 class HttpProviderBase:
     provider_name = "http"
 
@@ -40,20 +57,18 @@ class HttpProviderBase:
         transport: httpx.BaseTransport | None = None,
         sleep: Callable[[float], None] = time.sleep,
         clock: Callable[[], float] = time.perf_counter,
+        client: httpx.Client | None = None,
     ) -> None:
+        """``client``: a caller-owned client (persistent connection reused across providers);
+        ``close()`` then leaves it open. Otherwise every provider opens its own connection."""
         self._model = model
         self._config = config
         self._max_retries = max_retries
         self._sleep = sleep
         self._clock = clock
-        self._client = httpx.Client(
-            base_url=base_url.rstrip("/"),
-            headers={"User-Agent": "self-healing-patch-agent", **(headers or {})},
-            timeout=httpx.Timeout(
-                config.timeout_seconds, connect=min(config.timeout_seconds, 10.0)
-            ),
-            transport=transport,
-            verify=shared_ssl_context(),
+        self._owns_client = client is None
+        self._client = client or build_http_client(
+            base_url, config.timeout_seconds, headers=headers, transport=transport
         )
 
     @property
@@ -69,7 +84,8 @@ class HttpProviderBase:
         return self._config
 
     def close(self) -> None:
-        self._client.close()
+        if self._owns_client:
+            self._client.close()
 
     def _post_json(self, path: str, payload: dict[str, Any]) -> tuple[Any, int]:
         """POST with retries for connection errors, 429 and 5xx. Timeouts are NOT retried:

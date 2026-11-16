@@ -25,7 +25,17 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from app.benchmark.config import ExperimentConfig, ModelSpec, PlannedTrial, expand
+import httpx
+
+from app.benchmark.config import (
+    ORDER_ALGORITHM,
+    ExperimentConfig,
+    ModelSpec,
+    PlannedTrial,
+    expand,
+    schedule,
+)
+from app.benchmark.connection_probe import probe_connection
 from app.benchmark.dataset import Benchmark, BenchmarkCase, load_benchmark
 from app.benchmark.environment import (
     capture_environment,
@@ -37,7 +47,7 @@ from app.benchmark.environment import (
 from app.benchmark.llm_recording import CallLog, RecordingProvider, warm_up
 from app.benchmark.local_runner import LocalPytestRunner
 from app.domain.enums import ErrorType, PatchFormat, TrialStatus
-from app.domain.models import BenchmarkTrial, ExperimentRun
+from app.domain.models import BenchmarkTrial, ExperimentRun, TrialExecution
 from app.domain.testing import ProjectTestRunner
 from app.experiments.runner import run_scenario
 from app.experiments.scenarios import Scenario
@@ -46,9 +56,11 @@ from app.infrastructure.database.migrator import upgrade_database
 from app.infrastructure.database.repositories import (
     BenchmarkTrialRepository,
     ExperimentRunRepository,
+    TrialExecutionRepository,
 )
 from app.infrastructure.docker.test_runner import DockerRunnerConfig, DockerTestRunner
 from app.llm.base import GenerationConfig, LLMProvider
+from app.llm.http_provider import build_http_client
 from app.llm.ollama_provider import OllamaProvider
 from app.services.patching.canonical import render_file_diff
 from app.services.patching.models import FileEdit
@@ -139,7 +151,17 @@ def scenario_for(case: BenchmarkCase, fmt: PatchFormat) -> Scenario:
     )
 
 
-def default_provider_factory(base_url: str) -> ProviderFactory:
+def default_provider_factory(
+    base_url: str,
+    *,
+    connection: str = "per_request",
+    clients: dict[str, httpx.Client] | None = None,
+) -> ProviderFactory:
+    """``connection='persistent'``: providers of one model share one HTTP client from
+    ``clients`` (created on first use, closed by the caller), so the TCP connection is set up
+    once per execution session instead of once per LLM call."""
+    shared = clients if clients is not None else {}
+
     def factory(spec: ModelSpec, seed: int | None) -> Callable[[], LLMProvider] | None:
         if spec.provider == "oracle":
             return None  # run_scenario's scripted provider replays the scenario (reference)
@@ -150,6 +172,13 @@ def default_provider_factory(base_url: str) -> ProviderFactory:
             timeout_seconds=spec.timeout_seconds,
             num_ctx=spec.num_ctx,
         )
+        if connection == "persistent":
+            if spec.key not in shared:
+                shared[spec.key] = build_http_client(base_url, spec.timeout_seconds)
+            client = shared[spec.key]
+            return lambda: OllamaProvider(
+                base_url=base_url, model=spec.model, config=config, client=client
+            )
         return lambda: OllamaProvider(base_url=base_url, model=spec.model, config=config)
 
     return factory
@@ -178,13 +207,19 @@ class BenchmarkExecutor:
         installed_models: Callable[[], dict[str, str]] | None = None,
         resource_probe: Callable[[ModelSpec], tuple[int | None, int | None]] | None = None,
         gpu_probe: Callable[[], tuple[int | None, str]] | None = None,
+        connection_probe: Callable[[str], dict[str, Any]] | None = None,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         self.config = config
         self.output_dir = Path(output_dir or config.output_dir)
         self.project_root = project_root or Path(__file__).resolve().parents[2]
         self._runner_factory = runner_factory or self._default_runner
-        self._provider_factory = provider_factory or default_provider_factory(config.ollama_url)
+        self._http_clients: dict[str, httpx.Client] = {}
+        self._provider_factory = provider_factory or default_provider_factory(
+            config.ollama_url, connection=config.llm_connection, clients=self._http_clients
+        )
+        self._probe = connection_probe or (lambda url: probe_connection(url))
+        self._session = 1
         self._installed = installed_models or (lambda: ollama_models(config.ollama_url))
         self._resources = resource_probe or (
             lambda spec: (
@@ -238,6 +273,7 @@ class BenchmarkExecutor:
                 resumes = list((existing.environment or {}).get("resumed_at", []))
                 env = dict(existing.environment or {})
                 env["resumed_at"] = [*resumes, self._now().isoformat()]
+                self._session = len(resumes) + 2  # session 1 = the first execution
                 repo.update(run_id, status="running", environment=env, updated_at=self._now())
                 current = repo.get(run_id)
                 assert current is not None  # noqa: S101
@@ -295,6 +331,7 @@ class BenchmarkExecutor:
             temperature=model.temperature,
             status=TrialStatus.PENDING if installed else TrialStatus.SKIPPED,
             skip_reason=None if installed else "model_not_installed (never pulled automatically)",
+            planned_position=trial.position,
         )
 
     # ------------------------------------------------------------------ run
@@ -318,7 +355,23 @@ class BenchmarkExecutor:
             (directory / "config.json").write_bytes(
                 json.dumps(self.config.model_dump(mode="json"), indent=2).encode()
             )
+            # Planned order (identical on every resume: the plan is deterministic).
+            (directory / "schedule.json").write_bytes(
+                json.dumps(
+                    {
+                        "order": self.config.order,
+                        "algorithm": ORDER_ALGORITHM
+                        if self.config.order == "counterbalanced"
+                        else "blocked",
+                        "order_seed": self.config.order_seed,
+                        "trials": schedule(plan),
+                    },
+                    indent=2,
+                ).encode()
+            )
             needs_ollama = any(m.provider == "ollama" for m in self.config.models)
+            if needs_ollama and self.config.connection_probe:
+                self._record_probe(database, run_id)
             digests = self._installed() if needs_ollama else {}
             with database.session() as session:
                 trials_repo = BenchmarkTrialRepository(session)
@@ -354,7 +407,30 @@ class BenchmarkExecutor:
         finally:
             self._finish(database, run_id, summary)
             database.dispose()
+            for client in self._http_clients.values():
+                client.close()
+            self._http_clients.clear()
         return summary
+
+    def _record_probe(self, database: Database, run_id: str) -> None:
+        """Connection set-up measurement for this session (no generation request)."""
+        try:
+            result: dict[str, Any] = self._probe(self.config.ollama_url)
+        except Exception as exc:  # a failed probe must never stop the experiment
+            result = {"error": f"{type(exc).__name__}: {exc}"[:300]}
+        result = {
+            "at": self._now().isoformat(),
+            "session": self._session,
+            "llm_connection": self.config.llm_connection,
+            **result,
+        }
+        with database.session() as session:
+            repo = ExperimentRunRepository(session)
+            current = repo.get(run_id)
+            assert current is not None  # noqa: S101
+            env = dict(current.environment or {})
+            env["connection_probe"] = [*env.get("connection_probe", []), result]
+            repo.update(run_id, environment=env, updated_at=self._now())
 
     def _warm_up(self, database: Database, run_id: str, model: ModelSpec) -> None:
         """Cold-load the model once per execution session; recorded in the run environment."""
@@ -383,12 +459,27 @@ class BenchmarkExecutor:
         run_id: str,
     ) -> None:
         started = time.monotonic()
+        started_at = self._now()
+        execution_id = uuid.uuid4().hex
         with database.session() as session:
             BenchmarkTrialRepository(session).update(
                 trial.trial_id,
                 status=TrialStatus.RUNNING,
-                started_at=self._now(),
+                started_at=started_at,
                 executions=stored.executions + 1,
+            )
+            executions = TrialExecutionRepository(session)
+            executions.add(
+                TrialExecution(
+                    id=execution_id,
+                    experiment_run_id=run_id,
+                    trial_id=trial.trial_id,
+                    sequence=executions.next_sequence(run_id),
+                    planned_position=trial.position,
+                    session=self._session,
+                    status="RUNNING",
+                    started_at=started_at,
+                )
             )
         values: dict[str, Any]
         factory = self._provider_factory(trial.model, trial.seed)
@@ -415,6 +506,8 @@ class BenchmarkExecutor:
                 expected_commit=trial.case.commit_sha,
                 patch_prompt_version=self.config.patch_prompt_version,
                 context_builder_version=self.config.context_builder,
+                retry_feedback=trial.retry_feedback,
+                retry_notice_version=self.config.retry_notice,
             )
             memory, vram = self._resources(trial.model)
             gpu_used, gpu_status = self._gpu()
@@ -435,6 +528,9 @@ class BenchmarkExecutor:
         except KeyboardInterrupt:
             with database.session() as session:
                 BenchmarkTrialRepository(session).update(trial.trial_id, status=TrialStatus.PENDING)
+                TrialExecutionRepository(session).finish(
+                    execution_id, status="INTERRUPTED", finished_at=self._now()
+                )
             raise
         except Exception as exc:
             logger.exception("benchmark trial failed", extra={"trial": trial.trial_id})
@@ -446,6 +542,12 @@ class BenchmarkExecutor:
         )
         with database.session() as session:
             BenchmarkTrialRepository(session).update(trial.trial_id, **values)
+            TrialExecutionRepository(session).finish(
+                execution_id,
+                status=values["status"].value,
+                finished_at=values["finished_at"],
+                run_id=values.get("run_id"),
+            )
 
     def _finish(self, database: Database, run_id: str, summary: ExecutionSummary) -> None:
         with database.session() as session:

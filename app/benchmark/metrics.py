@@ -41,6 +41,7 @@ from app.infrastructure.database.repositories import (
     RepairOutcomeRepository,
     TestRecordRepository,
 )
+from app.benchmark.taxonomy import attempt_codes, family, trial_code
 from app.services.metrics_summary import ELIGIBLE, summarize_patches, summarize_repairs
 
 K = RepairOutcomeKind
@@ -113,6 +114,15 @@ class TrialRow:
     install_timeouts: int = 0
     test_timeouts: int = 0
     infra_error_codes: str | None = None
+    # Added for FAZ 7C-0 (outcome-taxonomy-v1, ordering, connection and cgroup measurements).
+    outcome_code: str | None = None
+    outcome_family: str | None = None
+    attempt_codes: str | None = None  # comma-separated, in attempt order
+    strict_eligible: bool = False
+    planned_position: int | None = None
+    llm_client_overhead_ms: int | None = None
+    cgroup_memory_peak_bytes: int | None = None
+    cgroup_cpu_usage_usec: int | None = None
 
 
 @dataclass(slots=True)
@@ -195,6 +205,10 @@ def trial_rows(records: ExperimentRecords) -> list[TrialRow]:
         infra_codes = sorted({t.infra_error_code for t in tests if t.infra_error_code})
         memories = [t.peak_memory_bytes for t in tests if t.peak_memory_bytes]
         cpus = [t.max_cpu_percent for t in tests if t.max_cpu_percent is not None]
+        cgroup_peaks = [t.cgroup_memory_peak_bytes for t in tests if t.cgroup_memory_peak_bytes]
+        cgroup_cpu = [t.cgroup_cpu_usage_usec for t in tests if t.cgroup_cpu_usage_usec]
+        codes = attempt_codes(patches, tests)
+        code = trial_code(trial, outcome, analyses, codes, llm)
         rows.append(
             TrialRow(
                 trial_id=trial.id,
@@ -252,6 +266,16 @@ def trial_rows(records: ExperimentRecords) -> list[TrialRow]:
                 install_timeouts=install_timeouts,
                 test_timeouts=test_timeouts,
                 infra_error_codes=",".join(infra_codes) or None,
+                outcome_code=code,
+                outcome_family=family(code),
+                attempt_codes=",".join(codes) or None,
+                strict_eligible=cls in {k.value for k in ELIGIBLE},
+                planned_position=trial.planned_position,
+                llm_client_overhead_ms=llm.get("client_overhead_ms"),
+                # Sums over the trial's test runs (baseline + patched): total container
+                # CPU time; peak = the largest single run.
+                cgroup_memory_peak_bytes=max(cgroup_peaks) if cgroup_peaks else None,
+                cgroup_cpu_usage_usec=sum(cgroup_cpu) if cgroup_cpu else None,
             )
         )
     return rows

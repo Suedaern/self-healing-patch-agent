@@ -118,6 +118,9 @@ class TestRunResult(BaseModel):
     infra_error_detail: str | None = None
     peak_memory_bytes: int | None = None
     max_cpu_percent: float | None = None
+    # cgroup v2 counters of the test container (read in-container at session end).
+    cgroup_memory_peak_bytes: int | None = None
+    cgroup_cpu_usage_usec: int | None = None
 
     @property
     def failing(self) -> list[TestCaseResult]:

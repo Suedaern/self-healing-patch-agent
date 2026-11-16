@@ -25,8 +25,9 @@ import uuid
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, Literal
 
+from app.agents.retry_notice import DEFAULT_RETRY_NOTICE, load_retry_notice
 from app.core.security import redact_secrets
 from app.domain.enums import AttemptOutcome, PatchOutcome, RepairOutcomeKind, RunStatus
 from app.domain.models import (
@@ -59,7 +60,11 @@ from app.infrastructure.git.workspace import GitWorkspace
 from app.infrastructure.storage.artifacts import ArtifactStore
 from app.services.analysis_service import AnalysisHandoff
 from app.services.patch_service import PatchAttemptResult, PatchStage
-from app.services.repair_feedback import AttemptFeedback, render_feedback
+from app.services.repair_feedback import (
+    FEEDBACK_RENDER_VERSION,
+    AttemptFeedback,
+    render_feedback,
+)
 from app.services.run_service import RunService
 from app.services.stage_support import RunNoLongerActive, advance, ensure_active, finish
 from app.services.testing.results import baseline_reproduced, compare, decide, failure_categories
@@ -69,6 +74,9 @@ logger = logging.getLogger(__name__)
 WorkspaceProvider = Callable[[Run], GitWorkspace]
 
 
+RetryFeedback = Literal["test_feedback", "neutral_notice", "none"]
+
+
 @dataclass(frozen=True, slots=True)
 class RepairSettings:
     run_baseline: bool = True
@@ -76,6 +84,12 @@ class RepairSettings:
     experiment_id: str | None = None
     # Only "clean" is implemented; the hook exists so a cumulative strategy can be studied later.
     workspace_strategy: str = "clean"
+    # What the model receives about earlier attempts (attempt >= 2):
+    # test_feedback  - rendered history (patch, rejection, test results); default, FAZ 6 behaviour
+    # neutral_notice - the fixed retry notice only (retry_no_feedback strategy)
+    # none           - nothing (the prompt is the same as in attempt 1)
+    retry_feedback: RetryFeedback = "test_feedback"
+    retry_notice_version: str = DEFAULT_RETRY_NOTICE
 
 
 @dataclass(slots=True)
@@ -107,6 +121,8 @@ class RepairController:
     ) -> None:
         if (settings or RepairSettings()).workspace_strategy != "clean":
             raise ValueError("only the 'clean' attempt workspace strategy is implemented")
+        if (settings or RepairSettings()).retry_feedback == "neutral_notice":
+            load_retry_notice((settings or RepairSettings()).retry_notice_version)  # fail fast
         self._runs = run_service
         self._db = database
         self._artifacts = artifacts
@@ -154,9 +170,13 @@ class RepairController:
                     "clean workspace for next attempt",
                     extra={"run_id": run.id, "attempt": attempt.number, "discarded": discarded},
                 )
-            feedback = render_feedback(history, max_chars=self._settings.feedback_max_chars) or None
+            feedback, notice, version = self._model_feedback(
+                history, attempt.number, run.max_attempts
+            )
             current = replace(handoff, run=self._runs.get_run(run.id), attempt=attempt)
-            result = self._patch.attempt(current, attempt, feedback=feedback)
+            result = self._patch.attempt(
+                current, attempt, feedback=feedback, retry_notice=notice, feedback_version=version
+            )
             self._summarise_patch(state, attempt, result)
 
             if result.declined:
@@ -210,6 +230,27 @@ class RepairController:
             if self._runs.get_run(run.id).status is not RunStatus.REPAIRING:
                 advance(self._runs, run.id, RunStatus.REPAIRING)
             attempt = self._runs.start_attempt(run.id, patch_format=attempt.patch_format)
+
+    def _model_feedback(
+        self, history: list[AttemptFeedback], number: int, max_attempts: int
+    ) -> tuple[str | None, str | None, str | None]:
+        """(test feedback, retry notice, version label) for the next patch prompt.
+
+        The history is always collected (it also yields the final failure reason); the retry
+        strategy only decides what of it reaches the model.
+        """
+        mode = self._settings.retry_feedback
+        if mode == "test_feedback":
+            text = render_feedback(history, max_chars=self._settings.feedback_max_chars) or None
+            return text, None, FEEDBACK_RENDER_VERSION if text else None
+        if mode == "neutral_notice" and number > 1:
+            notice = load_retry_notice(self._settings.retry_notice_version)
+            return (
+                None,
+                notice.render(attempt_number=number, max_attempts=max_attempts),
+                notice.version,
+            )
+        return None, None, None
 
     # ------------------------------------------------------------------ baseline
     def _baseline(
@@ -437,6 +478,8 @@ class RepairController:
             limits=env.limits if env else None,
             peak_memory_bytes=result.peak_memory_bytes,
             max_cpu_percent=result.max_cpu_percent,
+            cgroup_memory_peak_bytes=result.cgroup_memory_peak_bytes,
+            cgroup_cpu_usage_usec=result.cgroup_cpu_usage_usec,
             failure_categories=failure_categories(result),
             failed_tests=[
                 {

@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
 
+from app.agents.retry_notice import DEFAULT_RETRY_NOTICE
 from app.domain.ci import WorkflowJob, WorkflowRunInfo
 from app.domain.enums import AttemptOutcome, PatchFormat, RepairOutcomeKind, RunStatus
 from app.domain.interfaces import BranchPublisher
@@ -41,7 +42,7 @@ from app.services.analysis_service import AnalysisSettings, AnalysisStage
 from app.services.context_builder import ContextBuilder, ContextBuilderVersion
 from app.services.patch_service import PatchSettings, PatchStage
 from app.services.pull_requests.stage import PullRequestSettings, PullRequestStage
-from app.services.repair_controller import RepairController, RepairSettings
+from app.services.repair_controller import RepairController, RepairSettings, RetryFeedback
 from app.services.repair_pipeline import RepairPipeline
 from app.services.run_service import RunService
 from app.services.testing.fake_runner import FakeTestRunner
@@ -159,6 +160,8 @@ def run_scenario(
     expected_commit: str | None = None,
     patch_prompt_version: str = "patch-v2",
     context_builder_version: ContextBuilderVersion = "v1",
+    retry_feedback: RetryFeedback = "test_feedback",
+    retry_notice_version: str = DEFAULT_RETRY_NOTICE,
 ) -> ScenarioResult:
     """``pull_requests``: ``fake`` = in-memory GitHub double; ``git`` = the same double backed
     by a local bare repository that receives a REAL ``git push`` (never a real GitHub)."""
@@ -232,7 +235,11 @@ def run_scenario(
         patch_stage=patch_stage,
         test_runner=runner,
         workspace_provider=workspace,
-        settings=RepairSettings(experiment_id=experiment_id),
+        settings=RepairSettings(
+            experiment_id=experiment_id,
+            retry_feedback=retry_feedback,
+            retry_notice_version=retry_notice_version,
+        ),
         on_verified=pr_stage,
     )
     analysis = AnalysisStage(

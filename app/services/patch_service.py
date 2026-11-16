@@ -31,12 +31,16 @@ from app.core.security import redact_secrets
 from app.domain.enums import AttemptOutcome, PatchFormat, PatchOutcome, RunStatus
 from app.domain.models import Attempt, AttemptUpdate, PatchRecord, Run, RunUpdate
 from app.infrastructure.database.engine import Database
-from app.infrastructure.database.repositories import PatchRecordRepository
+from app.infrastructure.database.repositories import (
+    PatchAttemptDiagnosticRepository,
+    PatchRecordRepository,
+)
 from app.infrastructure.git.runner import GitError
 from app.infrastructure.git.workspace import GitWorkspace, sha256_bytes
 from app.infrastructure.storage.artifacts import ArtifactStore
 from app.llm.base import LLMError, LLMProvider
 from app.services.analysis_service import AnalysisHandoff
+from app.services.patch_diagnostics import AttemptDiagnostics, build_record
 from app.services.patching.builder import build_edits
 from app.services.patching.canonical import diff_stats, render_unified_diff
 from app.services.patching.models import (
@@ -77,6 +81,8 @@ class PatchSettings:
     author_name: str = "self-healing-agent"
     author_email: str = "self-healing-agent@localhost"
     experiment_id: str | None = None
+    # Diagnostic copy of each attempt (raw output, parsed proposal, feedback shown).
+    record_diagnostics: bool = True
 
 
 @dataclass(frozen=True, slots=True)
@@ -215,13 +221,21 @@ class PatchStage:
         attempt: Attempt,
         *,
         feedback: str | None = None,
+        retry_notice: str | None = None,
+        feedback_version: str | None = None,
     ) -> PatchAttemptResult:
         """Generate, validate and apply ONE patch for ``attempt``.
 
         Moves the run to ``PATCH_GENERATED`` / ``PATCH_APPLIED`` and records the attempt's
         outcome for failures; never moves the run to a terminal status (the caller decides).
         Raises ``RunNoLongerActive`` if the run was cancelled.
+
+        ``feedback`` (test feedback of earlier attempts) and ``retry_notice`` (neutral notice of
+        the ``retry_no_feedback`` strategy) fill the same prompt slot and are mutually
+        exclusive; ``feedback_version`` labels whichever is given in the diagnostics.
         """
+        if feedback and retry_notice:
+            raise ValueError("feedback and retry_notice are mutually exclusive")
         run = handoff.run
         started = self._clock()
         rec: dict[str, Any] = {
@@ -235,6 +249,14 @@ class PatchStage:
             "prompt_sha256": self._prompts.sha256,
             "base_commit_sha": run.head_sha,
             "feedback_chars": len(feedback) if feedback else 0,
+            # Private (underscore) entries are not PatchRecord fields; see _record.
+            "_diag": AttemptDiagnostics(
+                feedback_kind="test_feedback"
+                if feedback
+                else ("neutral_notice" if retry_notice else "none"),
+                feedback_version=feedback_version if (feedback or retry_notice) else None,
+                feedback_text=feedback or retry_notice,
+            ),
         }
         ensure_active(self._runs, run.id)
 
@@ -276,7 +298,7 @@ class PatchStage:
         ensure_active(self._runs, run.id)
         generation_started = self._clock()
         outcome, failure = self._generate(
-            rec, attempt, handoff, bases, focus, workspace, started, feedback
+            rec, attempt, handoff, bases, focus, workspace, started, feedback, retry_notice
         )
         rec["generation_ms"] = _ms(generation_started, self._clock())
         if failure is not None:
@@ -300,7 +322,7 @@ class PatchStage:
         validation_started = self._clock()
         try:
             proposal, stats, edits = self._validate(
-                output, outcome.shown_files, bases, handoff, workspace
+                output, outcome.shown_files, bases, handoff, workspace, rec["_diag"]
             )
         except PatchRejected as exc:
             rec["validation_ms"] = _ms(validation_started, self._clock())
@@ -433,6 +455,7 @@ class PatchStage:
         workspace: GitWorkspace,
         started: float,
         feedback: str | None = None,
+        retry_notice: str | None = None,
     ) -> tuple[PatchAgentOutcome, PatchAttemptResult | None]:
         try:
             provider = self._provider_factory()
@@ -475,10 +498,19 @@ class PatchStage:
                     feedback=feedback,
                     attempt_number=attempt.number,
                     max_attempts=handoff.run.max_attempts,
+                    retry_notice=retry_notice,
                 )
             )
         finally:
             provider.close()
+        diag: AttemptDiagnostics = rec["_diag"]
+        diag.raw_outputs = list(outcome.raw_outputs)
+        diag.parsed_output = (
+            outcome.output.model_dump(mode="json") if outcome.output is not None else None
+        )
+        diag.base_file_sha256 = {
+            p: sha256_bytes(bases[p].encode("utf-8")) for p in outcome.shown_files if p in bases
+        }
         rec.update(
             {
                 "input_sha256": outcome.prompt.input_sha256,
@@ -506,6 +538,7 @@ class PatchStage:
             "raw_outputs": outcome.raw_outputs,
             "attempt_number": attempt.number,
             "feedback_included": bool(feedback),
+            "retry_notice_included": bool(retry_notice),
         }
         self._artifacts.write_json(handoff.run.id, PATCH_PROMPT_ARTIFACT, prompt_record)
         self._artifacts.write_json(
@@ -543,6 +576,7 @@ class PatchStage:
         bases: dict[str, str],
         handoff: AnalysisHandoff,
         workspace: GitWorkspace,
+        diag: AttemptDiagnostics | None = None,
     ) -> tuple[PatchProposal, PatchStats, list[FileEdit]]:
         # Only files whose verified content the model actually saw are editable.
         changed = self._validator.check_declared(output, shown_files)
@@ -552,6 +586,8 @@ class PatchStage:
         edits = build_edits(output, visible)
         diff = render_unified_diff(edits)
         stats = diff_stats(diff, files_changed=len(edits))
+        if diag is not None:
+            diag.patch_sha256 = stats.patch_sha256  # also for rejected (e.g. duplicate) patches
         self._validator.check_edits(edits, stats)
         if stats.patch_sha256 in self._runs.tried_patch_hashes(handoff.run.id):
             raise PatchRejected(
@@ -678,16 +714,30 @@ class PatchStage:
         code: str | None = None,
         detail: str | None = None,
     ) -> str:
+        diag = rec.get("_diag")
         record = PatchRecord(
             id=uuid.uuid4().hex,
             created_at=self._now(),
             outcome=outcome,
             rejection_code=code,
             rejection_detail=redact_secrets(detail)[:2000] if detail else None,
-            **rec,
+            **{k: v for k, v in rec.items() if not k.startswith("_")},
         )
         with self._db.session() as session:
             PatchRecordRepository(session).add(record)
+            if self._settings.record_diagnostics and isinstance(diag, AttemptDiagnostics):
+                PatchAttemptDiagnosticRepository(session).add(
+                    build_record(
+                        diag,
+                        patch_record_id=record.id,
+                        run_id=record.run_id,
+                        experiment_id=record.experiment_id,
+                        attempt_number=record.attempt_number,
+                        outcome=outcome.value,
+                        rejection_code=code,
+                        now=record.created_at,
+                    )
+                )
         logger.info(
             "patch recorded",
             extra={"run_id": rec["run_id"], "outcome": outcome.value, "code": code},

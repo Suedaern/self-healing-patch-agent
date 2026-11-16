@@ -21,6 +21,7 @@ from app.domain.models import (
     ExperimentRun,
     NewAttempt,
     NewRun,
+    PatchAttemptDiagnostic,
     PatchRecord,
     PullRequestOperation,
     RepairOutcome,
@@ -28,6 +29,7 @@ from app.domain.models import (
     RunUpdate,
     StatusTransition,
     TestRecord,
+    TrialExecution,
     WebhookDelivery,
 )
 from app.infrastructure.database.orm import (
@@ -35,12 +37,14 @@ from app.infrastructure.database.orm import (
     AttemptRecord,
     BenchmarkTrialRow,
     ExperimentRunRow,
+    PatchAttemptDiagnosticRow,
     PatchRecordRow,
     PullRequestOperationRow,
     RepairOutcomeRow,
     RunRecord,
     StatusTransitionRecord,
     TestRecordRow,
+    TrialExecutionRow,
     WebhookDeliveryRecord,
 )
 
@@ -539,3 +543,62 @@ class BenchmarkTrialRepository:
             )
         )
         return [BenchmarkTrial.model_validate(r) for r in self._session.scalars(stmt)]
+
+
+class PatchAttemptDiagnosticRepository:
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def add(self, record: PatchAttemptDiagnostic) -> PatchAttemptDiagnostic:
+        row = PatchAttemptDiagnosticRow(**record.model_dump())
+        self._session.add(row)
+        self._session.flush()
+        return PatchAttemptDiagnostic.model_validate(row)
+
+    def list_records(
+        self, *, experiment_id: str | None = None, run_id: str | None = None
+    ) -> list[PatchAttemptDiagnostic]:
+        stmt = select(PatchAttemptDiagnosticRow).order_by(
+            PatchAttemptDiagnosticRow.created_at, PatchAttemptDiagnosticRow.id
+        )
+        if experiment_id is not None:
+            stmt = stmt.where(PatchAttemptDiagnosticRow.experiment_id == experiment_id)
+        if run_id is not None:
+            stmt = stmt.where(PatchAttemptDiagnosticRow.run_id == run_id)
+        return [PatchAttemptDiagnostic.model_validate(r) for r in self._session.scalars(stmt)]
+
+
+class TrialExecutionRepository:
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def add(self, record: TrialExecution) -> TrialExecution:
+        row = TrialExecutionRow(**record.model_dump())
+        self._session.add(row)
+        self._session.flush()
+        return TrialExecution.model_validate(row)
+
+    def next_sequence(self, experiment_run_id: str) -> int:
+        current = self._session.scalar(
+            select(func.max(TrialExecutionRow.sequence)).where(
+                TrialExecutionRow.experiment_run_id == experiment_run_id
+            )
+        )
+        return int(current or 0) + 1
+
+    def finish(self, execution_id: str, **values: object) -> None:
+        self._session.execute(
+            update(TrialExecutionRow)
+            .where(TrialExecutionRow.id == execution_id)
+            .values(**values)
+            .execution_options(synchronize_session=False)
+        )
+        self._session.expire_all()
+
+    def list_for_experiment(self, experiment_run_id: str) -> list[TrialExecution]:
+        stmt = (
+            select(TrialExecutionRow)
+            .where(TrialExecutionRow.experiment_run_id == experiment_run_id)
+            .order_by(TrialExecutionRow.sequence)
+        )
+        return [TrialExecution.model_validate(r) for r in self._session.scalars(stmt)]

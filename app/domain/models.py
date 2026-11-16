@@ -319,6 +319,9 @@ class TestRecord(BaseModel):
     limits: dict[str, Any] | None = None
     peak_memory_bytes: int | None = None
     max_cpu_percent: float | None = None
+    # cgroup v2 counters read inside the test container at the end of the pytest session.
+    cgroup_memory_peak_bytes: int | None = None
+    cgroup_cpu_usage_usec: int | None = None
 
     failure_categories: dict[str, int] | None = None
     failed_tests: list[dict[str, Any]] | None = None
@@ -470,3 +473,58 @@ class BenchmarkTrial(BaseModel):
     gpu_status: str | None = None
     # Per-call LLM measurements of the trial (llm_recording.CallLog.summary); None for oracle.
     llm_metrics: dict[str, Any] | None = None
+    # 0-based position in the planned execution order (None for experiments before FAZ 7C-0).
+    planned_position: int | None = None
+
+
+class PatchAttemptDiagnostic(BaseModel):
+    """Diagnostic copy of one patch attempt. Observability only: never fed back to the model.
+
+    Texts are redacted (``redact_secrets``) and size-limited before they are stored; hashes are
+    computed over the original texts so identical outputs stay recognisable.
+    """
+
+    model_config = ConfigDict(from_attributes=True, frozen=True)
+
+    id: str
+    patch_record_id: str
+    run_id: str
+    experiment_id: str | None = None
+    attempt_number: int | None = None
+    created_at: datetime
+    diagnostics_version: str
+    outcome: str
+    rejection_code: str | None = None
+    raw_output: str | None = None
+    raw_output_sha256: str | None = None
+    raw_output_chars: int | None = None
+    raw_output_truncated: bool = False
+    raw_outputs_count: int = 0
+    parsed_output: dict[str, Any] | None = None
+    parsed_output_sha256: str | None = None
+    parsed_output_truncated: bool = False
+    patch_sha256: str | None = None
+    base_file_sha256: dict[str, str] | None = None
+    model_feedback_kind: str = "none"  # none / test_feedback / neutral_notice
+    model_feedback_version: str | None = None
+    model_feedback_text: str | None = None
+    model_feedback_sha256: str | None = None
+    model_feedback_chars: int = 0
+    secrets_redacted: bool = False
+
+
+class TrialExecution(BaseModel):
+    """One execution of a benchmark trial: the actual order next to the planned position."""
+
+    model_config = ConfigDict(from_attributes=True, frozen=True)
+
+    id: str
+    experiment_run_id: str
+    trial_id: str
+    sequence: int
+    planned_position: int | None = None
+    session: int
+    status: str
+    run_id: str | None = None
+    started_at: datetime
+    finished_at: datetime | None = None

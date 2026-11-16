@@ -88,6 +88,41 @@ def mcnemar_exact(b: int, c: int) -> float:
     return min(1.0, 2 * tail)
 
 
+def sign_flip_test(
+    differences: Sequence[float],
+    *,
+    exact_limit: int = 20,
+    iterations: int = 100_000,
+    seed: int = 20260101,
+) -> tuple[float, str]:
+    """Two-sided paired permutation (sign-flip) test of mean difference = 0.
+
+    One value per case (e.g. the case's mean success difference over its repetitions), so
+    repetitions are never treated as independent. Under H0 every case's difference is equally
+    likely to have either sign. Exact enumeration up to ``exact_limit`` non-zero cases, Monte
+    Carlo with a fixed seed above (returned method says which). With one repetition and binary
+    outcomes this is the exact McNemar / sign test.
+    """
+    values = [d for d in differences if d != 0]
+    n = len(values)
+    if n == 0:
+        return 1.0, "exact"
+    observed = abs(sum(values))
+    tolerance = 1e-12
+    if n <= exact_limit:
+        hits = 0
+        for mask in range(2**n):
+            total = sum(-v if (mask >> i) & 1 else v for i, v in enumerate(values))
+            hits += abs(total) >= observed - tolerance
+        return min(1.0, hits / 2**n), "exact"
+    rng = random.Random(seed)  # noqa: S311 - statistics, not security
+    hits = 0
+    for _ in range(iterations):
+        total = sum(v if rng.random() < 0.5 else -v for v in values)
+        hits += abs(total) >= observed - tolerance
+    return min(1.0, (hits + 1) / (iterations + 1)), "monte_carlo"
+
+
 def holm(pvalues: Mapping[str, float]) -> dict[str, float]:
     """Holm-Bonferroni adjusted p-values (monotone, capped at 1)."""
     ordered = sorted(pvalues.items(), key=lambda kv: kv[1])

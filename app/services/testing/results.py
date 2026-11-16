@@ -66,6 +66,21 @@ def _cases(report: dict[str, Any]) -> list[TestCaseResult]:
     return cases
 
 
+def _cgroup(report: dict[str, Any]) -> dict[str, int | None]:
+    """cgroup counters from the report; anything that is not a non-negative int is dropped."""
+    raw = report.get("cgroup")
+    raw = raw if isinstance(raw, dict) else {}
+
+    def value(key: str) -> int | None:
+        item = raw.get(key)
+        return item if isinstance(item, int) and not isinstance(item, bool) and item >= 0 else None
+
+    return {
+        "cgroup_memory_peak_bytes": value("memory_peak_bytes"),
+        "cgroup_cpu_usage_usec": value("cpu_usage_usec"),
+    }
+
+
 def parse_test_run(
     *,
     source_ref: str,
@@ -137,6 +152,7 @@ def parse_test_run(
         # Crash before the report was written (e.g. conftest import error, OOM kill).
         return TestRunResult(status=TestRunStatus.FAILED, **common)
 
+    common.update(_cgroup(report))
     cases = _cases(report)
     counts = Counter(c.outcome for c in cases)
     stats: dict[str, Any] = {
