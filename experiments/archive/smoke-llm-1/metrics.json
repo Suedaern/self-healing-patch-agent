@@ -1,0 +1,360 @@
+{
+  "groups": [
+    {
+      "trials_planned": 7,
+      "trials_executed": 7,
+      "trials_skipped": 0,
+      "trials_not_run": 0,
+      "outcomes": {
+        "FAILED_MAX_ATTEMPTS": 5,
+        "VERIFIED": 2
+      },
+      "strict_rsr": {
+        "numerator": 2,
+        "denominator": 7,
+        "rate": 0.2857,
+        "ci95": [
+          0.0822,
+          0.6411
+        ]
+      },
+      "strict_rsr_check": 0.2857,
+      "e2e_rsr": {
+        "numerator": 2,
+        "denominator": 7,
+        "rate": 0.2857,
+        "ci95": [
+          0.0822,
+          0.6411
+        ]
+      },
+      "e2e_rsr_case_level": {
+        "trials": 7,
+        "cases": 7,
+        "e2e_rsr": 0.2857,
+        "cluster_bootstrap_ci95": [
+          0.0,
+          0.5714
+        ],
+        "median_case_success": 0.0
+      },
+      "first_attempt_sr": {
+        "numerator": 2,
+        "denominator": 7,
+        "rate": 0.2857,
+        "ci95": [
+          0.0822,
+          0.6411
+        ]
+      },
+      "patch_generation_rate": 1.0,
+      "patch_application_rate": 0.2941,
+      "schema_validation_rate": {
+        "numerator": 17,
+        "denominator": 17,
+        "rate": 1.0,
+        "ci95": [
+          0.8157,
+          1.0
+        ]
+      },
+      "regression_rate": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4345
+        ]
+      },
+      "attempts_to_success": {
+        "n": 2,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0
+      },
+      "repair_latency_ms": {
+        "n": 7,
+        "mean": 46351.57,
+        "median": 50247.0,
+        "p90": 59851.8
+      },
+      "trial_latency_ms": {
+        "n": 7,
+        "mean": 48972.0,
+        "median": 52875.0,
+        "p90": 62454.40000000001
+      },
+      "llm_latency_per_call_ms": 11399.7,
+      "input_tokens_per_trial": {
+        "n": 7,
+        "mean": 6435.29,
+        "median": 7419.0,
+        "p90": 7933.6
+      },
+      "output_tokens_per_trial": {
+        "n": 7,
+        "mean": 819.86,
+        "median": 810.0,
+        "p90": 1079.8
+      },
+      "token_coverage": {
+        "numerator": 7,
+        "denominator": 7,
+        "rate": 1.0,
+        "ci95": [
+          0.6457,
+          1.0
+        ]
+      },
+      "container_peak_memory_bytes": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "container_max_cpu_percent": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "llm_memory_bytes": {
+        "n": 7,
+        "mean": 2318758051.0,
+        "median": 2318758051.0,
+        "p90": 2318758051.0
+      },
+      "llm_vram_bytes": {
+        "n": 7,
+        "mean": 2318758051.0,
+        "median": 2318758051.0,
+        "p90": 2318758051.0
+      },
+      "llm_load_ms_per_trial": {
+        "n": 7,
+        "mean": 38.29,
+        "median": 39.0,
+        "p90": 44.2
+      },
+      "llm_provider_total_ms_per_trial": {
+        "n": 7,
+        "mean": 32074.86,
+        "median": 33186.0,
+        "p90": 44594.4
+      },
+      "timeouts": {
+        "llm_calls": 0,
+        "llm_trials": 0,
+        "llm_measured_trials": 7,
+        "dependency_install_runs": 0,
+        "test_runs": 0
+      },
+      "failure_codes": {
+        "failed_max_attempts": 5
+      },
+      "failure_taxonomy": {
+        "repaired": 2,
+        "repair_failed": 5,
+        "model_declined": 0,
+        "invalid_output": 0,
+        "not_attempted": 0,
+        "infrastructure": 0,
+        "unverified_pass": 0
+      },
+      "unsupported_cases": {
+        "trials": 1,
+        "acceptable_outcome": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.2065,
+            1.0
+          ]
+        },
+        "false_repairs": 0
+      },
+      "model_key": "qwen2.5-3b",
+      "feedback": "feedback",
+      "patch_format": "block_replacement"
+    }
+  ],
+  "by_category": [
+    {
+      "model_key": "qwen2.5-3b",
+      "feedback": "feedback",
+      "patch_format": "block_replacement",
+      "category": "ATTRIBUTE_ERROR",
+      "e2e_rsr": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "mean_attempts_to_success": null
+    },
+    {
+      "model_key": "qwen2.5-3b",
+      "feedback": "feedback",
+      "patch_format": "block_replacement",
+      "category": "DEPENDENCY_CONFLICT",
+      "e2e_rsr": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    },
+    {
+      "model_key": "qwen2.5-3b",
+      "feedback": "feedback",
+      "patch_format": "block_replacement",
+      "category": "IMPORT_ERROR",
+      "e2e_rsr": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "mean_attempts_to_success": null
+    },
+    {
+      "model_key": "qwen2.5-3b",
+      "feedback": "feedback",
+      "patch_format": "block_replacement",
+      "category": "MODULE_NOT_FOUND",
+      "e2e_rsr": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "mean_attempts_to_success": null
+    },
+    {
+      "model_key": "qwen2.5-3b",
+      "feedback": "feedback",
+      "patch_format": "block_replacement",
+      "category": "NAME_ERROR",
+      "e2e_rsr": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    },
+    {
+      "model_key": "qwen2.5-3b",
+      "feedback": "feedback",
+      "patch_format": "block_replacement",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "e2e_rsr": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "mean_attempts_to_success": null
+    },
+    {
+      "model_key": "qwen2.5-3b",
+      "feedback": "feedback",
+      "patch_format": "block_replacement",
+      "category": "SYNTAX_ERROR",
+      "e2e_rsr": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "mean_attempts_to_success": null
+    }
+  ]
+}

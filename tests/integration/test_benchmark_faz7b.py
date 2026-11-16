@@ -291,6 +291,7 @@ ARCHIVE = ROOT / "experiments" / "archive"
         "oracle-docker-v1-confirm",
         "oracle-docker-v2",
         "comparison-v1-confirm-vs-v2",
+        "smoke-llm-1",
     ],
 )
 def test_archived_results_are_unchanged(name: str) -> None:
@@ -318,3 +319,18 @@ def test_archived_oracle_ceilings() -> None:
             compare_experiments.provenance(ARCHIVE / name)["system_version"]["context_builder"]
             == version
         )
+
+
+def test_archived_smoke_llm_provenance() -> None:
+    directory = ARCHIVE / "smoke-llm-1"
+    summary = json.loads((directory / "summary.json").read_bytes())
+    assert summary["benchmark"]["sha256"].startswith("7b50d1f3")
+    assert summary["config_sha256"].startswith("1d9c1c63")
+    assert summary["git_dirty"] is False
+    assert summary["trial_status"] == {"COMPLETED": 8}
+    rows = compare_experiments.load_rows(directory)
+    assert len(rows) == 8
+    assert {r.context_builder for r in rows} == {"v2"}
+    assert {r.model_digest for r in rows} == {
+        "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+    }

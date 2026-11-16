@@ -1,0 +1,158 @@
+{
+  "experiment_run_id": "smoke-llm-1",
+  "name": "smoke-llm",
+  "status": "completed",
+  "config_sha256": "1d9c1c6315f5260d6848de390b85c17e7c6648a687bbbd039b8df30efeed2a37",
+  "benchmark": {
+    "name": "shpa-bench",
+    "version": "1.0.0",
+    "sha256": "7b50d1f3cb044193403291d85b38fc0a6cc4657476576d3f864144552bbd2241"
+  },
+  "git_commit": "19b98760cc919575076d13ccf71a5aa1bece54ff",
+  "git_dirty": false,
+  "created_at": "2026-11-16 08:57:32.355731+00:00",
+  "finished_at": "2026-11-16 09:03:31.454213+00:00",
+  "wall_clock_seconds": 359.1,
+  "system_version": {
+    "context_builder": "v2",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2"
+  },
+  "warmup": {
+    "qwen2.5-3b": [
+      {
+        "at": "2026-11-16T08:57:37.908751+00:00",
+        "status": "ok",
+        "latency_ms": 8120,
+        "load_ms": 5608,
+        "provider_total_ms": 6087,
+        "error_code": null
+      }
+    ]
+  },
+  "trials_planned": 8,
+  "trial_status": {
+    "COMPLETED": 8
+  },
+  "overall_supported": {
+    "trials": 7,
+    "cases": 7,
+    "e2e_rsr": 0.2857,
+    "cluster_bootstrap_ci95": [
+      0.0,
+      0.5714
+    ],
+    "median_case_success": 0.0
+  },
+  "groups": [
+    {
+      "model_key": "qwen2.5-3b",
+      "feedback": "feedback",
+      "patch_format": "block_replacement",
+      "trials_executed": 7,
+      "trials_skipped": 0,
+      "strict_rsr": 0.2857,
+      "strict_rsr_ci_low": 0.0822,
+      "strict_rsr_ci_high": 0.6411,
+      "e2e_rsr": 0.2857,
+      "e2e_rsr_ci_low": 0.0822,
+      "e2e_rsr_ci_high": 0.6411,
+      "first_attempt_sr": 0.2857,
+      "patch_generation_rate": 1.0,
+      "patch_application_rate": 0.2941,
+      "schema_validation_rate": 1.0,
+      "regression_rate": 0.0,
+      "mean_attempts_to_success": 1.0,
+      "median_repair_ms": 50247.0,
+      "p90_repair_ms": 59851.8,
+      "llm_latency_per_call_ms": 11399.7,
+      "mean_input_tokens": 6435.29,
+      "mean_output_tokens": 819.86,
+      "median_container_memory_bytes": null,
+      "median_llm_memory_bytes": 2318758051.0,
+      "median_llm_vram_bytes": 2318758051.0,
+      "unsupported_acceptable_rate": 1.0,
+      "e2e_rsr_case_level": 0.2857,
+      "e2e_rsr_case_ci_low": 0.0,
+      "e2e_rsr_case_ci_high": 0.5714,
+      "median_llm_load_ms": 39.0,
+      "llm_timeout_calls": 0,
+      "install_timeout_runs": 0,
+      "test_timeout_runs": 0
+    }
+  ],
+  "environment": {
+    "python": "3.13.3",
+    "implementation": "CPython",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "fastapi": "0.162.7",
+      "pydantic": "2.14.3",
+      "sqlalchemy": "2.0.57",
+      "httpx": "0.28.1",
+      "alembic": "1.20.1",
+      "pytest": "9.2.0",
+      "PyYAML": "6.0.3"
+    },
+    "hardware": {
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+      "cpu_count": 8,
+      "memory_bytes": 17041248256,
+      "gpu": {
+        "status": "available",
+        "used_bytes": 9437184,
+        "total_bytes": 4294967296,
+        "name": "NVIDIA GeForce GTX 1650"
+      }
+    },
+    "test_runner": "docker",
+    "docker": {
+      "image": "self-healing-test-runner:py3.13",
+      "available": true,
+      "image_id": "sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45",
+      "repo_digests": "[\"self-healing-test-runner@sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45\"]",
+      "server_version": "29.9.2"
+    },
+    "ollama_version": "0.40.15",
+    "prompts": {
+      "analysis-v1": "0c99ba148c3ef5e2e3cb31f2d7aec7963176b7dc16ec112f6a18a736b2ac9bad",
+      "patch-v2": "785cf041e7a9a4002de45fe94903aa19e5fbdbbb66087536e36658f11ea19f6a"
+    },
+    "context_budget": {
+      "window_lines": 20,
+      "max_file_bytes": 200000,
+      "max_snippet_chars": 8000,
+      "max_files": 8,
+      "max_tokens": 6000,
+      "patch_max_context_chars": 30000
+    },
+    "system_version": {
+      "context_builder": "v2",
+      "classifier": "v1",
+      "patch_prompt": "patch-v2"
+    },
+    "measurement_notes": {
+      "container_cpu_memory": "docker stats of the test container (peak); null if not sampled",
+      "llm_memory_vram": "Ollama /api/ps after the trial (size, size_vram); null if unavailable",
+      "gpu_memory": "nvidia-smi used memory after the trial; 'unavailable' without nvidia-smi",
+      "llm_process_cpu": "not measured (no portable probe); reported as unavailable",
+      "llm_timings": "Ollama load/prompt_eval/eval/total durations per call; null if not reported"
+    },
+    "determinism_note": "A fixed seed and temperature 0 make Ollama outputs repeatable on the same machine, model file and Ollama version in most cases, but not guaranteed across hardware, drivers, thread counts, batching or library versions (floating-point non-associativity). Results are therefore reported over repetitions, not assumed deterministic.",
+    "warmup": {
+      "qwen2.5-3b": [
+        {
+          "at": "2026-11-16T08:57:37.908751+00:00",
+          "status": "ok",
+          "latency_ms": 8120,
+          "load_ms": 5608,
+          "provider_total_ms": 6087,
+          "error_code": null
+        }
+      ]
+    }
+  },
+  "determinism_note": "A fixed seed and temperature 0 make Ollama outputs repeatable on the same machine, model file and Ollama version in most cases, but not guaranteed across hardware, drivers, thread counts, batching or library versions (floating-point non-associativity). Results are therefore reported over repetitions, not assumed deterministic.",
+  "oracle_note": "Oracle trials replay the reference fix to validate the harness; they are an upper bound, not a model result."
+}

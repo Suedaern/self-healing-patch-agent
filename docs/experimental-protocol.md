@@ -5,10 +5,10 @@ prosedür, tekrarlanabilirlik kayıtları, istatistiksel analiz planı ve geçer
 Araştırma soruları: [research-questions.md](research-questions.md); veri kümesi:
 [benchmark-dataset.md](benchmark-dataset.md); metrikler: [metrics-definition.md](metrics-definition.md).
 
-> **Durum (FAZ 7B hazırlığı, Onay A):** altyapı, veri kümesi ve bağlam oluşturucu v2 hazırdır.
-> Gerçek LLM deneyleri **çalıştırılmamıştır**: 8 denemelik smoke testi (Onay B) ve 98 denemelik
-> geri bildirim ablasyonu (Onay C) ayrı onay gerektirir. Bu belgedeki tüm ölçümler oracle
-> ölçümleridir (v1 orijinal, v1 doğrulama, v2).
+> **Durum (FAZ 7B, Onay B):** altyapı, veri kümesi ve bağlam oluşturucu v2 hazırdır. Oracle
+> ölçümleri (v1 orijinal, v1 doğrulama, v2) ve 8 denemelik gerçek LLM **altyapı smoke testi**
+> (`smoke-llm-1`, §11.1) tamamlanmıştır. 98 denemelik geri bildirim ablasyonu (Onay C) ayrı onay
+> gerektirir ve çalıştırılmamıştır.
 
 ## 1. Sistem ve test ortamı
 
@@ -300,7 +300,7 @@ boyutuyla, yalnızca Python/pytest üzerinde ve tek bir donanımda elde edilir. 
 ailelerine, gerçek projelere, başka dillere veya donanımlara genellenemez. Ayrıntılı liste:
 [research-questions.md](research-questions.md) → "Genellenebilirlik sınırları".
 
-## 11. Gerçek LLM smoke testi ve ablasyon planı (onay bekliyor)
+## 11. Gerçek LLM smoke testi ve ablasyon planı
 
 **Smoke testi (Onay B)** — `smoke-llm.yaml`: `qwen2.5:3b-instruct-q4_K_M`, `feedback` (≤ 3
 deneme), `block_replacement`, 1 tekrar, context v2, ısınma açık, Docker test ortamı. Vakalar:
@@ -318,8 +318,26 @@ bağlantısı, JSON çıktısı, Docker testleri, zaman aşımı ve kaynak kayı
   bu durumda deney durdurulup `--resume` ile devam ettirilebilir.
 
 **Geri bildirim ablasyonu (Onay C)** — `feedback-ablation-v2.yaml`: aynı model, `single` ve
-`feedback`, 49 desteklenen vaka, 98 deneme. Tahmini süre **≈ 1,5–4 saat**; smoke testinde
-ölçülen çağrı başına gecikme ve yükleme süresiyle yeniden hesaplanacaktır. Tek tekrar olduğu
+`feedback`, 49 desteklenen vaka, 98 deneme. İlk tahmin ≈ 1,5–4 saatti; smoke testinde ölçülen
+sürelerle **≈ 45–80 dakika** (nokta tahmini ≈ 65 dakika) olarak güncellendi (§11.1). Tek tekrar olduğu
 için vaka düzeyi işaret testi = vakalar üzerinde kesin McNemar; sonuç RQ2 için ön (pilot)
 bulgudur. 7B model VRAM'e sığmadığından (≈ 4,7 GB > 4 GB) ablasyonda kullanılmaz; gecikmesi
 zaman aşımlarıyla karışabilir.
+
+### 11.1 Smoke testi sonucu (`smoke-llm-1`, altyapı testi — ana deney değildir)
+
+Arşiv ve tam kayıt: `experiments/archive/smoke-llm-1/` (`PROVENANCE.md`, `SHA256SUMS`). Commit
+`19b9876`, temiz çalışma ağacı, benchmark `7b50d1f3…`, yapılandırma `1d9c1c63…`, model digest
+`357c53fb…`. 8 vaka **istatistiksel genelleme için yetersizdir**.
+
+- **Kabul ölçütleri karşılandı:** 8/8 `COMPLETED`, harness hatası yok, ısınma kaydı dolu (yükleme
+  5,6 s), `llm_metrics` tüm LLM denemelerinde dolu; ölçülemeyen değerler `null`.
+- **Sonuç:** 2/7 desteklenen vaka onarıldı (`dep-01`, `nam-06`; ikisi de ilk denemede); kapsam
+  dışı vaka doğru reddedildi. Patch Generation Rate 17/17, Patch Application Rate 5/17.
+- **Baskın başarısızlık:** reddedilen patch'ler (12/17); `block_not_found` 6, `no_op_change` 3,
+  `duplicate_patch` 2, `test_file_forbidden` 1. Zaman aşımı ve altyapı hatası yok.
+- **Süre:** duvar saati 359 s; desteklenen deneme medyanı 52,9 s (P90 62,5 s); LLM çağrısı
+  medyanı 11,4 s (P90 13,9 s); Docker test koşusu ≈ 1,4 s.
+- **Ablasyon süresi:** 49 `feedback` denemesi × ≈ 49 s (smoke ortalaması) + 49 `single`
+  denemesi × ≈ 30 s (smoke'taki tek denemelik vakaların ortalaması) ≈ 3 850 s ≈ 65 dakika;
+  başarı oranı ve vaka uzunluklarına göre ≈ 45–80 dakika.

@@ -1,0 +1,48 @@
+{
+  "name": "smoke-llm",
+  "description": "Real-LLM smoke test, qwen2.5 3B, feedback loop, context builder v2.",
+  "benchmark": "benchmark/v1",
+  "cases": {
+    "ids": [
+      "syn-01-missing-colon",
+      "imp-01-renamed-function",
+      "mnf-02-module-renamed",
+      "att-02-instance-attribute-typo",
+      "nam-06-renamed-helper",
+      "ast-05-integer-division",
+      "dep-01-conflicting-pins",
+      "uns-02-type-error"
+    ],
+    "categories": null,
+    "include_unsupported": true,
+    "limit": null
+  },
+  "models": [
+    {
+      "key": "qwen2.5-3b",
+      "provider": "ollama",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "temperature": 0.0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "max_output_tokens": 2048,
+      "timeout_seconds": 600.0
+    }
+  ],
+  "feedback": [
+    "feedback"
+  ],
+  "patch_formats": [
+    "block_replacement"
+  ],
+  "repetitions": 1,
+  "seed_strategy": "per_repetition",
+  "runner": "docker",
+  "docker_image": "self-healing-test-runner:py3.13",
+  "test_timeout_seconds": 120,
+  "ollama_url": "http://localhost:11434",
+  "patch_prompt_version": "patch-v2",
+  "output_dir": "data/benchmarks",
+  "context_builder": "v2",
+  "warmup": true
+}
