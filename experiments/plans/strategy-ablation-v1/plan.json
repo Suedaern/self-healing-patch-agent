@@ -1,0 +1,46 @@
+{
+  "experiment": "strategy-ablation-v1",
+  "experiment_run_id": "strategy-ablation-v1-1",
+  "config_sha256": "1f0defde86d5bb5762706a219392183c9dc3c6d83682fbce823f36008e9513c1",
+  "benchmark": "shpa-bench 1.0.0 (7b50d1f3cb04)",
+  "system_version": {
+    "context_builder": "v2",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "attempt_feedback": "attempt-feedback-v1",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1"
+  },
+  "trials": 441,
+  "schedule_sha256": "28e611b739dd47986f92919ac33b18436c54a89d5098b75ae106639553e5cc64",
+  "plan_check": {
+    "planned": 441,
+    "expected": 441,
+    "unique_combinations": 441,
+    "unique_trial_ids": 441,
+    "positions_contiguous": true,
+    "min_case_gap": 3,
+    "adjacent_same_case": 0
+  },
+  "position_balance": {
+    "retry_no_feedback/block_replacement": {
+      "early": 49,
+      "middle": 49,
+      "late": 49
+    },
+    "retry_with_feedback/block_replacement": {
+      "early": 49,
+      "middle": 49,
+      "late": 49
+    },
+    "single/block_replacement": {
+      "early": 49,
+      "middle": 49,
+      "late": 49
+    }
+  },
+  "order_algorithm": "interleaved-v1",
+  "analysis_version": "strategy-analysis-v2",
+  "taxonomy_version": "outcome-taxonomy-v1"
+}
