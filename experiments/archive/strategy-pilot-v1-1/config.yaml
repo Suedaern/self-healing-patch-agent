@@ -1,0 +1,52 @@
+# FAZ 7C pilot (NOT run; requires separate approval). Infrastructure and feasibility check of
+# the three-strategy design; NOT an effect estimate and never pooled with the main experiment.
+# 14 cases x 3 strategies x 1 repetition = 42 trials (~25 min estimated).
+# Cases: 2 per category, drawn with random.Random(20261116).sample from the 49 supported cases
+# (sorted ids) - not selected by earlier outcomes.
+name: strategy-pilot-v1
+description: >-
+  Pilot of the three-strategy design (14 cases, 1 repetition, counterbalanced order):
+  checks wiring, retry_no_feedback duplicate rate, diagnostics records and timing.
+benchmark: benchmark/v1
+cases:
+  include_unsupported: false
+  ids:
+    - ast-01-off-by-one-range
+    - ast-05-integer-division
+    - att-02-instance-attribute-typo
+    - att-07-renamed-class-attribute
+    - dep-04-nested-requirements
+    - dep-06-constraints-file
+    - imp-03-circular-import
+    - imp-07-removed-constant
+    - mnf-05-removed-pipes
+    - mnf-06-wrong-package-path
+    - nam-03-unbound-global
+    - nam-05-comprehension-variable
+    - syn-02-unclosed-paren
+    - syn-06-else-if
+models:
+  - key: qwen2.5-3b
+    provider: ollama
+    model: qwen2.5:3b-instruct-q4_K_M
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 600
+feedback: [single, retry_no_feedback, retry_with_feedback]
+patch_formats: [block_replacement]
+repetitions: 1
+seed_strategy: per_repetition
+runner: docker
+docker_image: self-healing-test-runner:py3.13
+test_timeout_seconds: 120
+ollama_url: http://127.0.0.1:11434
+context_builder: v2
+warmup: true
+order: counterbalanced
+order_seed: 20261116
+retry_notice: retry-neutral-v1
+llm_connection: per_request
+connection_probe: true
+output_dir: data/benchmarks

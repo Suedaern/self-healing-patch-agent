@@ -1,0 +1,300 @@
+{
+ "issues": [],
+ "same_first_patch_input_cases": 2,
+ "cases": 14,
+ "first_patch_output_differs": [
+  "syn-02-unclosed-paren",
+  "imp-07-removed-constant",
+  "att-02-instance-attribute-typo",
+  "ast-05-integer-division",
+  "nam-05-comprehension-variable",
+  "dep-04-nested-requirements",
+  "mnf-06-wrong-package-path",
+  "mnf-05-removed-pipes",
+  "dep-06-constraints-file",
+  "imp-03-circular-import",
+  "syn-06-else-if",
+  "att-07-renamed-class-attribute"
+ ],
+ "first_attempt_outcome_differs": {
+  "syn-02-unclosed-paren": {
+   "single": "patch_apply_failed",
+   "retry_no_feedback": "verified",
+   "retry_with_feedback": "verified"
+  },
+  "imp-07-removed-constant": {
+   "single": "patch_apply_failed",
+   "retry_with_feedback": "test_failure",
+   "retry_no_feedback": "test_failure"
+  },
+  "ast-05-integer-division": {
+   "retry_no_feedback": "test_failure",
+   "single": "invalid_patch",
+   "retry_with_feedback": "invalid_patch"
+  },
+  "imp-03-circular-import": {
+   "retry_with_feedback": "invalid_patch",
+   "single": "patch_apply_failed",
+   "retry_no_feedback": "patch_apply_failed"
+  },
+  "att-07-renamed-class-attribute": {
+   "single": "verified",
+   "retry_no_feedback": "patch_apply_failed",
+   "retry_with_feedback": "patch_apply_failed"
+  }
+ },
+ "analysis_input_same_cases": 14,
+ "analysis_output_differs": [
+  "syn-02-unclosed-paren",
+  "imp-07-removed-constant",
+  "att-02-instance-attribute-typo",
+  "ast-05-integer-division",
+  "nam-05-comprehension-variable",
+  "dep-04-nested-requirements",
+  "mnf-06-wrong-package-path",
+  "mnf-05-removed-pipes",
+  "dep-06-constraints-file",
+  "imp-03-circular-import",
+  "syn-06-else-if",
+  "att-07-renamed-class-attribute"
+ ],
+ "duplicates": {
+  "retry_with_feedback": 3,
+  "retry_no_feedback": 7
+ },
+ "duplicate_detail": [
+  {
+   "case": "imp-07-removed-constant",
+   "strategy": "retry_with_feedback",
+   "codes": [
+    "APPLIED",
+    "block_not_found",
+    "duplicate_patch"
+   ],
+   "patch_hashes": [
+    "26e376b7",
+    null,
+    "26e376b7"
+   ],
+   "raw_hashes": [
+    "d5559d97",
+    "1c20a36b",
+    "9a4e8a2e"
+   ]
+  },
+  {
+   "case": "imp-07-removed-constant",
+   "strategy": "retry_no_feedback",
+   "codes": [
+    "APPLIED",
+    "duplicate_patch",
+    "APPLIED"
+   ],
+   "patch_hashes": [
+    "c4c946f5",
+    "c4c946f5",
+    "5fb4aec6"
+   ],
+   "raw_hashes": [
+    "b0ad387f",
+    "b0ad387f",
+    "37b4d453"
+   ]
+  },
+  {
+   "case": "ast-05-integer-division",
+   "strategy": "retry_no_feedback",
+   "codes": [
+    "APPLIED",
+    "APPLIED",
+    "duplicate_patch"
+   ],
+   "patch_hashes": [
+    "d6fcccaf",
+    "423dfa41",
+    "423dfa41"
+   ],
+   "raw_hashes": [
+    "df4c7b91",
+    "82074644",
+    "82074644"
+   ]
+  },
+  {
+   "case": "nam-05-comprehension-variable",
+   "strategy": "retry_with_feedback",
+   "codes": [
+    "APPLIED",
+    "duplicate_patch",
+    "duplicate_patch"
+   ],
+   "patch_hashes": [
+    "7119029f",
+    "7119029f",
+    "7119029f"
+   ],
+   "raw_hashes": [
+    "16a141f5",
+    "9a701fc7",
+    "9a701fc7"
+   ]
+  },
+  {
+   "case": "ast-01-off-by-one-range",
+   "strategy": "retry_no_feedback",
+   "codes": [
+    "APPLIED",
+    "APPLIED",
+    "duplicate_patch"
+   ],
+   "patch_hashes": [
+    "6cde0217",
+    "e18e2526",
+    "e18e2526"
+   ],
+   "raw_hashes": [
+    "88076a37",
+    "bcca8cab",
+    "bcca8cab"
+   ]
+  },
+  {
+   "case": "dep-04-nested-requirements",
+   "strategy": "retry_no_feedback",
+   "codes": [
+    "APPLIED",
+    "duplicate_patch",
+    "duplicate_patch"
+   ],
+   "patch_hashes": [
+    "d191af2b",
+    "d191af2b",
+    "d191af2b"
+   ],
+   "raw_hashes": [
+    "a1f6554f",
+    "f5e03d49",
+    "f5e03d49"
+   ]
+  },
+  {
+   "case": "mnf-06-wrong-package-path",
+   "strategy": "retry_no_feedback",
+   "codes": [
+    "APPLIED",
+    "duplicate_patch",
+    "APPLIED"
+   ],
+   "patch_hashes": [
+    "4d7a229e",
+    "4d7a229e",
+    "0b0baa5c"
+   ],
+   "raw_hashes": [
+    "bf503289",
+    "6692da86",
+    "c4709265"
+   ]
+  },
+  {
+   "case": "dep-06-constraints-file",
+   "strategy": "retry_no_feedback",
+   "codes": [
+    "APPLIED",
+    "APPLIED",
+    "duplicate_patch"
+   ],
+   "patch_hashes": [
+    "13562bd3",
+    "88f94bd0",
+    "88f94bd0"
+   ],
+   "raw_hashes": [
+    "5bef495b",
+    "e9e3616e",
+    "e9e3616e"
+   ]
+  }
+ ],
+ "secret_hits": 0,
+ "sizes": {
+  "raw_max": 1501,
+  "parsed_max": 1460,
+  "fb_max": 1587,
+  "truncated_raw": 0,
+  "redacted": 0,
+  "count": 93,
+  "with_raw": 93,
+  "with_parsed": 93,
+  "with_base_hashes": 93,
+  "with_patch_hash": 41
+ },
+ "cgroup": {
+  "n": 73,
+  "m": 60,
+  "c": 60,
+  "ds": 0
+ },
+ "warmup": {
+  "qwen2.5-3b": [
+   {
+    "at": "2026-11-16T13:21:16.712258+00:00",
+    "status": "ok",
+    "latency_ms": 6080,
+    "load_ms": 5615,
+    "provider_total_ms": 6079,
+    "client_overhead_ms": 1,
+    "error_code": null
+   }
+  ]
+ },
+ "probe": [
+  {
+   "at": "2026-11-16T13:21:16.376070+00:00",
+   "session": 1,
+   "llm_connection": "per_request",
+   "url": "http://127.0.0.1:11434",
+   "endpoint": "/api/version",
+   "resolved_addresses": [
+    "127.0.0.1"
+   ],
+   "fresh_connection_ms": {
+    "n": 5,
+    "min": 1.5,
+    "median": 18.2,
+    "max": 23.5
+   },
+   "reused_first_request_ms": 29.8,
+   "reused_connection_ms": {
+    "n": 5,
+    "min": 1.9,
+    "median": 2.6,
+    "max": 2.9
+   },
+   "errors": []
+  }
+ ],
+ "created": "2026-11-16 13:21:15.187098",
+ "finished": "2026-11-16 13:42:46.330604",
+ "git": "a376f0e4a3e95fcf6e23e36c72f4e0482b13110d",
+ "dirty": 0,
+ "config": "bf44d5b6972a30c3fdecc73113475994286ca61b0126210c56f7c4eaaffd0f10",
+ "bench": "7b50d1f3cb044193403291d85b38fc0a6cc4657476576d3f864144552bbd2241",
+ "system_version": {
+  "context_builder": "v2",
+  "classifier": "v1",
+  "patch_prompt": "patch-v2",
+  "attempt_feedback": "attempt-feedback-v1",
+  "retry_notice": "retry-neutral-v1",
+  "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+  "patch_diagnostics": "patch-diag-v1"
+ },
+ "docker": {
+  "image": "self-healing-test-runner:py3.13",
+  "available": true,
+  "image_id": "sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45",
+  "repo_digests": "[\"self-healing-test-runner@sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45\"]",
+  "server_version": "29.9.2"
+ },
+ "ollama": null
+}

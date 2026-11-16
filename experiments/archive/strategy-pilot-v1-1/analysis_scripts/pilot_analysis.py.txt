@@ -1,0 +1,131 @@
+"""Read-only analysis of strategy-pilot-v1-1 (DB opened read-only, artifacts only read)."""
+import hashlib, json, re, sqlite3, sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+sys.path.insert(0, ".")
+from app.agents.retry_notice import load_retry_notice
+
+D = Path("data/benchmarks/strategy-pilot-v1-1")
+OUT = Path(sys.argv[1])
+db = sqlite3.connect(f"file:{(D/'experiment.db').as_posix()}?mode=ro", uri=True)
+db.row_factory = sqlite3.Row
+q = lambda s, *a: [dict(r) for r in db.execute(s, a)]
+
+trials = q("select * from benchmark_trials order by planned_position")
+execs = {e["trial_id"]: e for e in q("select * from trial_executions")}
+patches = defaultdict(list)
+for p in q("select * from patch_records order by attempt_number, created_at"):
+    patches[p["run_id"]].append(p)
+diags = defaultdict(list)
+for d in q("select * from patch_attempt_diagnostics order by attempt_number, created_at"):
+    diags[d["run_id"]].append(d)
+tests = defaultdict(list)
+for t in q("select * from test_records order by created_at"):
+    tests[t["run_id"]].append(t)
+analyses = {a["run_id"]: a for a in q("select * from analysis_records")}
+rows = {r["trial_id"]: r for r in map(json.loads, (D / "trials.jsonl").read_text("utf-8").splitlines())}
+run = q("select * from experiment_runs")[0]
+env = json.loads(run["environment"])
+notice = load_retry_notice()
+
+def prompt(run_id, n):
+    p = D / "runs" / "artifacts" / run_id / f"attempt-{n}-patch_prompt.json"
+    return json.loads(p.read_text("utf-8")) if p.exists() else None
+
+table, issues = [], []
+first_inputs = defaultdict(dict); first_outputs = defaultdict(dict); analysis_in = defaultdict(dict); analysis_out = defaultdict(dict)
+dup = Counter(); dup_detail = []
+for t in trials:
+    rid, s, case = t["run_id"], t["feedback"], t["case_id"]
+    r = rows[t["id"]]; ps = patches[rid]; ds = diags[rid]; ts = tests[rid]
+    llm = json.loads(t["llm_metrics"] or "{}")
+    patched = [x for x in ts if x["kind"] == "PATCHED"]
+    if s == "single" and len(ps) > 1: issues.append(f"single >1 attempt {case}")
+    if len(ps) > 3: issues.append(f">3 attempts {case} {s}")
+    # isolation checks
+    for d in ds:
+        n = d["attempt_number"]; pr = prompt(rid, n); user = pr["user"] if pr else ""
+        if n == 1 and d["model_feedback_kind"] != "none": issues.append(f"attempt1 feedback {case} {s}")
+        if s == "retry_no_feedback" and n > 1:
+            exp = notice.render(attempt_number=n, max_attempts=3)
+            if d["model_feedback_text"] != exp or d["model_feedback_kind"] != "neutral_notice": issues.append(f"B notice mismatch {case} {n}")
+            if d["model_feedback_sha256"] != hashlib.sha256(exp.encode()).hexdigest(): issues.append(f"B notice hash {case} {n}")
+            if exp not in user: issues.append(f"B notice not in prompt {case} {n}")
+            for leak in ("PREVIOUS ATTEMPTS", "UNTRUSTED_TEST_FEEDBACK", "Rejected before testing", "Test result:", "Patch (discarded"):
+                if leak in user: issues.append(f"B leak {leak} {case} {n}")
+            for prev in ps[: n - 1]:
+                code = prev["rejection_code"]
+                if code and code in user: issues.append(f"B leak code {code} {case} {n}")
+                prop = json.loads(prev["proposal"]) if prev["proposal"] else None
+                for ch in (prop or {}).get("changes", []):
+                    nb = ch.get("new_block", "")
+                    if len(nb) > 30 and nb not in pr.get("system", "") and nb in user and nb not in (prompt(rid,1) or {}).get("user",""):
+                        issues.append(f"B leak patch {case} {n}")
+        if s == "retry_with_feedback" and n > 1:
+            if d["model_feedback_kind"] != "test_feedback" or not d["model_feedback_text"]: issues.append(f"C no feedback {case} {n}")
+            elif d["model_feedback_text"] not in user and d["model_feedback_text"].replace("<<<", "<\u200b<<") not in user:
+                # prompt neutralizes markers; compare loosely
+                if d["model_feedback_text"][:200] not in user: issues.append(f"C feedback not matching prompt {case} {n}")
+            pr_rec = ps[n - 1]
+            if pr_rec["feedback_chars"] != d["model_feedback_chars"]: issues.append(f"C chars mismatch {case} {n}")
+    if ds:
+        first_inputs[case][s] = ps[0]["input_sha256"]; first_outputs[case][s] = ds[0]["raw_output_sha256"]
+    a = analyses.get(rid)
+    if a: analysis_in[case][s] = a["input_sha256"]; analysis_out[case][s] = hashlib.sha256((a["result"] or "").encode()).hexdigest()
+    hashes = [d["patch_sha256"] for d in ds]
+    for d in ds:
+        if d["rejection_code"] == "duplicate_patch":
+            dup[s] += 1
+    if any(d["rejection_code"] == "duplicate_patch" for d in ds):
+        dup_detail.append({"case": case, "strategy": s, "codes": [d["rejection_code"] or d["outcome"] for d in ds],
+                           "patch_hashes": [h[:8] if h else None for h in hashes],
+                           "raw_hashes": [x["raw_output_sha256"][:8] if x["raw_output_sha256"] else None for x in ds]})
+    table.append({
+        "pos": t["planned_position"], "seq": execs[t["id"]]["sequence"], "case": case, "category": t["category"], "strategy": s,
+        "status": t["outcome"], "attempts": len(ps), "first": (r["attempt_codes"] or "").split(",")[0],
+        "attempt_codes": r["attempt_codes"], "outcome_code": r["outcome_code"],
+        "schema_valid": sum(bool(p["schema_valid"]) for p in ps), "applied": sum(bool(p["applied"]) for p in ps),
+        "tests": [f'{x["status"]}/{x["verdict"]}' for x in patched],
+        "llm_calls": llm.get("calls"), "failed_calls": llm.get("failed_calls"), "in_tok": r["input_tokens"], "out_tok": r["output_tokens"],
+        "trial_s": round(t["duration_ms"] / 1000, 1), "provider_s": round((llm.get("provider_total_ms") or 0) / 1000, 1),
+        "overhead_ms": llm.get("client_overhead_ms"),
+        "cg_peak_mb": round(max([x["cgroup_memory_peak_bytes"] or 0 for x in ts] or [0]) / 2**20, 1),
+        "cg_cpu_ms": round(sum(x["cgroup_cpu_usage_usec"] or 0 for x in ts) / 1000),
+        "cg_filled": f'{sum(1 for x in ts if x["cgroup_memory_peak_bytes"])}/{len(ts)}',
+        "vram_mb": round((t["llm_vram_bytes"] or 0) / 2**20), "gpu_mb": round((t["gpu_memory_used_bytes"] or 0) / 2**20),
+        "diags": len(ds), "rejections": [d["rejection_code"] for d in ds if d["rejection_code"]],
+    })
+
+same_first_input = sum(1 for c in first_inputs if len(set(first_inputs[c].values())) == 1 and len(first_inputs[c]) == 3)
+diff_first_output = [c for c in first_outputs if len(set(first_outputs[c].values())) > 1]
+same_an_in = sum(1 for c in analysis_in if len(set(analysis_in[c].values())) == 1)
+diff_an_out = [c for c in analysis_out if len(set(analysis_out[c].values())) > 1]
+# first-attempt outcome per case
+first_by_case = defaultdict(dict)
+for r in table: first_by_case[r["case"]][r["strategy"]] = r["first"]
+first_diff = {c: v for c, v in first_by_case.items() if len(set(v.values())) > 1}
+
+# secret / size checks over all diagnostics
+alld = q("select * from patch_attempt_diagnostics")
+pat = re.compile(r"ghp_[A-Za-z0-9]{20,}|github_pat_|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|C:\\\\Users|sueda", re.I)
+secret_hits = sum(1 for d in alld for f in ("raw_output", "model_feedback_text", "parsed_output") if d[f] and pat.search(d[f]))
+sizes = {"raw_max": max(len(d["raw_output"] or "") for d in alld), "parsed_max": max(len(d["parsed_output"] or "") for d in alld),
+         "fb_max": max(len(d["model_feedback_text"] or "") for d in alld), "truncated_raw": sum(d["raw_output_truncated"] for d in alld),
+         "redacted": sum(d["secrets_redacted"] for d in alld), "count": len(alld),
+         "with_raw": sum(1 for d in alld if d["raw_output"]), "with_parsed": sum(1 for d in alld if d["parsed_output"]),
+         "with_base_hashes": sum(1 for d in alld if d["base_file_sha256"] and d["base_file_sha256"] != "{}"),
+         "with_patch_hash": sum(1 for d in alld if d["patch_sha256"])}
+tr = q("select count(*) n, sum(cgroup_memory_peak_bytes is not null) m, sum(cgroup_cpu_usage_usec is not null) c, sum(peak_memory_bytes is not null) ds from test_records")[0]
+
+summary = {"issues": issues, "same_first_patch_input_cases": same_first_input, "cases": len(first_inputs),
+           "first_patch_output_differs": diff_first_output, "first_attempt_outcome_differs": first_diff,
+           "analysis_input_same_cases": same_an_in, "analysis_output_differs": diff_an_out,
+           "duplicates": dict(dup), "duplicate_detail": dup_detail, "secret_hits": secret_hits, "sizes": sizes, "cgroup": tr,
+           "warmup": env.get("warmup"), "probe": env.get("connection_probe"), "created": run["created_at"], "finished": run["finished_at"],
+           "git": run["git_commit"], "dirty": run["git_dirty"], "config": run["config_sha256"], "bench": run["benchmark_sha256"],
+           "system_version": env.get("system_version"), "docker": env.get("docker"), "ollama": env.get("ollama")}
+OUT.mkdir(parents=True, exist_ok=True)
+(OUT / "table.json").write_text(json.dumps(table, indent=1), "utf-8")
+(OUT / "summary.json").write_text(json.dumps(summary, indent=1, default=str), "utf-8")
+print(json.dumps(summary, indent=1, default=str)[:9000])

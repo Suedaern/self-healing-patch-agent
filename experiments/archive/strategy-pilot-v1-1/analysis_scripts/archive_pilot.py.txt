@@ -1,0 +1,28 @@
+"""Archive strategy-pilot-v1-1 (copies byte-for-byte; never modifies the source)."""
+import csv, hashlib, json, shutil, sys
+from pathlib import Path
+
+SRC = Path("data/benchmarks/strategy-pilot-v1-1")
+DST = Path("experiments/archive/strategy-pilot-v1-1")
+SCRATCH = Path(sys.argv[1])
+if DST.exists():
+    raise SystemExit("archive exists; refusing to overwrite")
+DST.mkdir(parents=True)
+for name in ["analysis.csv", "comparisons.json", "config.json", "executions.csv", "experiment.db",
+             "metrics.csv", "metrics.json", "patch.csv", "patch_diagnostics.jsonl", "repair.csv",
+             "schedule.json", "strategy_analysis.json", "summary.json", "test.csv", "trials.csv", "trials.jsonl"]:
+    shutil.copyfile(SRC / name, DST / name)
+shutil.copyfile("experiments/configs/strategy-pilot-v1.yaml", DST / "config.yaml")
+table = json.loads((SCRATCH / "table.json").read_text("utf-8"))
+order = ["single", "retry_no_feedback", "retry_with_feedback"]
+table.sort(key=lambda r: (r["case"], order.index(r["strategy"])))
+with (DST / "pilot_cases.csv").open("w", encoding="utf-8", newline="") as fh:
+    w = csv.DictWriter(fh, fieldnames=list(table[0]))
+    w.writeheader()
+    for r in table:
+        w.writerow({k: (";".join(map(str, v)) if isinstance(v, list) else v) for k, v in r.items()})
+shutil.copyfile(SCRATCH / "summary.json", DST / "pilot_checks.json")
+(DST / "analysis_scripts").mkdir()
+for s in ["pilot_analysis.py", "archive_pilot.py"]:
+    shutil.copyfile(SCRATCH.parent / s, DST / "analysis_scripts" / f"{s}.txt")
+print("copied", len(list(DST.rglob("*"))))

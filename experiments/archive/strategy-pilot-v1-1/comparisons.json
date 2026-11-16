@@ -1,0 +1,103 @@
+[
+  {
+    "factor": "feedback",
+    "a": {
+      "model_key": "qwen2.5-3b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement"
+    },
+    "b": {
+      "model_key": "qwen2.5-3b",
+      "feedback": "retry_with_feedback",
+      "patch_format": "block_replacement"
+    },
+    "unit": "case",
+    "cases": 14,
+    "pairs": 14,
+    "repetitions_per_case": 1.0,
+    "success_a": 0.1429,
+    "success_b": 0.0714,
+    "difference": 0.0714,
+    "difference_ci95": [
+      0.0,
+      0.2143
+    ],
+    "cases_a_better": [
+      "att-07-renamed-class-attribute"
+    ],
+    "cases_b_better": [],
+    "sign_test_p": 1.0,
+    "trial_discordant_a_only": 1,
+    "trial_discordant_b_only": 0,
+    "trial_level_mcnemar_p": 1.0,
+    "sign_test_p_holm": 1.0
+  },
+  {
+    "factor": "feedback",
+    "a": {
+      "model_key": "qwen2.5-3b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement"
+    },
+    "b": {
+      "model_key": "qwen2.5-3b",
+      "feedback": "single",
+      "patch_format": "block_replacement"
+    },
+    "unit": "case",
+    "cases": 14,
+    "pairs": 14,
+    "repetitions_per_case": 1.0,
+    "success_a": 0.1429,
+    "success_b": 0.0714,
+    "difference": 0.0714,
+    "difference_ci95": [
+      0.0,
+      0.2143
+    ],
+    "cases_a_better": [
+      "syn-02-unclosed-paren"
+    ],
+    "cases_b_better": [],
+    "sign_test_p": 1.0,
+    "trial_discordant_a_only": 1,
+    "trial_discordant_b_only": 0,
+    "trial_level_mcnemar_p": 1.0,
+    "sign_test_p_holm": 1.0
+  },
+  {
+    "factor": "feedback",
+    "a": {
+      "model_key": "qwen2.5-3b",
+      "feedback": "retry_with_feedback",
+      "patch_format": "block_replacement"
+    },
+    "b": {
+      "model_key": "qwen2.5-3b",
+      "feedback": "single",
+      "patch_format": "block_replacement"
+    },
+    "unit": "case",
+    "cases": 14,
+    "pairs": 14,
+    "repetitions_per_case": 1.0,
+    "success_a": 0.0714,
+    "success_b": 0.0714,
+    "difference": 0.0,
+    "difference_ci95": [
+      -0.2143,
+      0.2143
+    ],
+    "cases_a_better": [
+      "syn-02-unclosed-paren"
+    ],
+    "cases_b_better": [
+      "att-07-renamed-class-attribute"
+    ],
+    "sign_test_p": 1.0,
+    "trial_discordant_a_only": 1,
+    "trial_discordant_b_only": 1,
+    "trial_level_mcnemar_p": 1.0,
+    "sign_test_p_holm": 1.0
+  }
+]

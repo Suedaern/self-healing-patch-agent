@@ -5,11 +5,13 @@ prosedür, tekrarlanabilirlik kayıtları, istatistiksel analiz planı ve geçer
 Araştırma soruları: [research-questions.md](research-questions.md); veri kümesi:
 [benchmark-dataset.md](benchmark-dataset.md); metrikler: [metrics-definition.md](metrics-definition.md).
 
-> **Durum (FAZ 7C-0):** oracle ölçümleri (v1 orijinal, v1 doğrulama, v2), 8 denemelik gerçek LLM
-> **altyapı smoke testi** (`smoke-llm-1`, §11.1) ve 98 denemelik tek tekrarlı geri bildirim
-> ablasyonu (`feedback-ablation-v2-1`, §11.2) tamamlanmıştır. Üç koşullu, tekrarlı deney
-> tasarımı ve altyapısı hazırlanmıştır (§12); bu tasarımla **henüz hiçbir gerçek LLM deneyi
-> çalıştırılmamıştır**. Pilot ve ana deney ayrı onay gerektirir.
+> **Durum (FAZ 7C-1):** tamamlanan çalışmalar:
+> - oracle ölçümleri (v1 orijinal, v1 doğrulama, v2);
+> - 8 denemelik gerçek LLM **altyapı smoke testi** (`smoke-llm-1`, §11.1);
+> - 98 denemelik tek tekrarlı geri bildirim ablasyonu (`feedback-ablation-v2-1`, §11.2);
+> - üç koşullu deney altyapısı (§12) ve 42 denemelik pilot (`strategy-pilot-v1-1`, §12.11).
+>
+> 441 denemelik ana deney **çalıştırılmamıştır** ve ayrı onay gerektirir.
 
 ## 1. Sistem ve test ortamı
 
@@ -666,3 +668,62 @@ hesaplandı (`experiments/measurements/cost-estimate-441-2026-11-16.json`).
 - Kesilen (`llm_output_truncated`) çıktıların ham metni saklanmıyor.
 - Ana deney ve pilot aynı 49 geliştirme vakasını kullanır. Genelleme için bağımsız doğrulama
   kümesi gerekir: [validation-set-plan.md](validation-set-plan.md).
+
+### 12.11 Pilot sonucu (`strategy-pilot-v1-1`, FAZ 7C-1; betimsel, etki tahmini değildir)
+
+**Kayıt:**
+- Arşiv: `experiments/archive/strategy-pilot-v1-1/` (`PROVENANCE.md`, `pilot_cases.csv`,
+  `pilot_checks.json`, `SHA256SUMS`).
+- Commit `a376f0e`, temiz ağaç; 42/42 `COMPLETED`, kesinti yok.
+- Süre 21,5 dakika (tahmin ≈ 25).
+
+**Başarı:**
+
+| Strateji | Başarılı vaka | Başarının geldiği deneme |
+|---|---|---|
+| A | 1/14 (`att-07`) | 1. deneme |
+| B | 2/14 | `syn-02` 1. denemede, `att-07` 2. denemede |
+| C | 1/14 (`syn-02`) | 1. deneme |
+
+- Ek denemeyle kazanılan tek vaka B'de `att-07`'dir.
+
+**Yinelenen patch:**
+- B: 13 çok denemeli denemenin 6'sında toplam 7 `duplicate_patch`. Bunların 5'inde ham model
+  çıktısı önceki denemeninkiyle bayt düzeyinde aynıdır.
+- C: 2 denemede toplam 3.
+
+**İzolasyon:**
+- B'nin 2. ve 3. deneme prompt'larında yalnızca beklenen nötr bildirim vardır (metin ve hash
+  eşleşti). Ret kodu, önceki patch veya test çıktısı yoktur.
+- C'nin tanı kaydındaki geri bildirim, prompt'taki metinle ve `feedback_chars` değeriyle eşleşir.
+- A'da hiçbir deneme birden fazla patch denemesi yapmadı.
+
+**Prompt önbelleği bulgusu (tasarımı etkiler):**
+- Analiz girdisi 14/14 vakada üç stratejide aynıdır. Buna karşın 12 vakada bloğun ilk çağrısı
+  farklı, 2. ve 3. çağrı birbirine eş analiz çıktısı üretmiştir ("ABB").
+- İlk çağrı istemi tam değerlendirir (`prompt_eval` 2–9,5 s). Sonraki iki çağrı Ollama'nın prompt
+  önbelleğinden yararlanır (≈ 20 ms; token sayısı değişmez).
+- Bu yüzden ilk patch prompt'u stratejiler arasında yalnızca aynı analiz çıktısını alan çiftlerde
+  (18/42 çift) aynıdır. Bu çiftlerin 4'ünde aynı prompt'a farklı patch çıktısı gelmiştir.
+- §12.1'deki "1. deneme prompt'u aynıdır" önermesi yalnızca analiz çıktısı aynı olduğunda
+  geçerlidir. Analiz çıktısı ise sıcaklık 0'da önbellek durumuna bağlıdır.
+- Dengeli sıra bu etkiyi stratejiler arasında dağıtır ama ortadan kaldırmaz.
+- Ana deneyden önce ayrı bir karar gerekir. Seçenekler:
+  - aynı vakanın koşullarını art arda çalıştırmamak (blokları araya karıştırmak);
+  - önbelleği her çağrıda geçersiz kılmak;
+  - etkiyi bir kovaryat olarak kaydedip analiz etmek.
+
+**Belirlenimsizlik:** birden çok kez görülen 28 LLM girdisinin 16'sı farklı çıktı vermiştir.
+
+**Ölçümler:**
+- **İstemci ek süresi:** çağrı başına ≈ 5 ms (FAZ 7B'de 2 041 ms).
+- **cgroup:** 73 test kaydının 60'ında dolu. Eksik 13 kayıt bağımlılık kurulumu başarısız olan
+  koşulardır.
+- **Tanı kayıtları:** 93 kaydın tamamında ham çıktı, ayrıştırılmış öneri ve dosya hash'leri var.
+  Secret eşleşmesi ve boyut kırpması yok.
+
+**441 deneme için güncellenmiş tahmin:**
+- Pilot süreleriyle (A 21,1 s, B 30,5 s, C 40,1 s / deneme) ≈ 3,7 saat.
+- FAZ 7B verisinden bağlantı düzeltmeli tahmin 4,1–4,3 saattir. Pilot vakaları daha zordur
+  (başarı oranı düşük) ve analiz çağrılarının üçte ikisi önbellekten yararlanmıştır.
+- Bu nedenle beklenen aralık **≈ 3,7–4,3 saat**.

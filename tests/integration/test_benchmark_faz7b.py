@@ -6,6 +6,7 @@ provider. No real model, Docker daemon or network is needed.
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import shutil
@@ -293,6 +294,7 @@ ARCHIVE = ROOT / "experiments" / "archive"
         "comparison-v1-confirm-vs-v2",
         "smoke-llm-1",
         "feedback-ablation-v2-1",
+        "strategy-pilot-v1-1",
     ],
 )
 def test_archived_results_are_unchanged(name: str) -> None:
@@ -356,3 +358,28 @@ def test_archived_feedback_ablation_is_complete_and_paired() -> None:
     analysis = json.loads((directory / "paired_analysis.json").read_bytes())
     assert (analysis["success_single"], analysis["success_feedback"]) == (14, 17)
     assert analysis["only_single"] == []
+
+
+def test_archived_strategy_pilot_is_complete_and_isolated() -> None:
+    directory = ARCHIVE / "strategy-pilot-v1-1"
+    summary = json.loads((directory / "summary.json").read_bytes())
+    assert summary["benchmark"]["sha256"].startswith("7b50d1f3")
+    assert summary["config_sha256"].startswith("bf44d5b6")
+    assert summary["git_dirty"] is False
+    assert summary["trial_status"] == {"COMPLETED": 42}
+    rows = compare_experiments.load_rows(directory)
+    assert len(rows) == 42
+    by_strategy: dict[str, set[str]] = {}
+    for row in rows:
+        by_strategy.setdefault(row.feedback, set()).add(row.case_id)
+    assert set(by_strategy) == {"single", "retry_no_feedback", "retry_with_feedback"}
+    assert len({frozenset(v) for v in by_strategy.values()}) == 1
+    assert all(r.attempts_used == 1 for r in rows if r.feedback == "single")
+    assert all((r.attempts_used or 0) <= 3 for r in rows)
+    checks = json.loads((directory / "pilot_checks.json").read_bytes())
+    assert checks["issues"] == []  # isolation / notice / feedback-record checks
+    assert checks["secret_hits"] == 0
+    schedule = json.loads((directory / "schedule.json").read_bytes())
+    with (directory / "executions.csv").open(encoding="utf-8", newline="") as handle:
+        executed = [r["trial_id"] for r in csv.DictReader(handle)]
+    assert executed == [t["trial_id"] for t in schedule["trials"]]
