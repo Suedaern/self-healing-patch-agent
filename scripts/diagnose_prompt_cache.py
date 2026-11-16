@@ -48,6 +48,23 @@ def load_plan(path: Path) -> dict[str, Any]:
     return plan
 
 
+def build_request(prompt: dict[str, Any]) -> LLMRequest:
+    """Analysis prompt (system + user, analysis schema) or a raw message list (e.g. the
+    executor's warm-up prompt: ``{"messages": [...], "schema": null}``)."""
+    if "messages" in prompt:
+        return LLMRequest(
+            messages=[ChatMessage(**m) for m in prompt["messages"]],
+            json_schema=analysis_json_schema() if prompt.get("schema") == "analysis" else None,
+        )
+    return LLMRequest(
+        messages=[
+            ChatMessage(role="system", content=prompt["system"]),
+            ChatMessage(role="user", content=prompt["user"]),
+        ],
+        json_schema=analysis_json_schema(),
+    )
+
+
 def loaded_state(client: httpx.Client, model: str) -> dict[str, Any]:
     try:
         models = client.get("/api/ps").json().get("models") or []
@@ -104,13 +121,7 @@ def run(plan_path: Path, output: Path, max_calls: int) -> dict[str, Any]:
             continue
         calls += 1
         prompt = prompts[step["prompt"]]
-        request = LLMRequest(
-            messages=[
-                ChatMessage(role="system", content=prompt["system"]),
-                ChatMessage(role="user", content=prompt["user"]),
-            ],
-            json_schema=analysis_json_schema(),
-        )
+        request = build_request(prompt)
         state = loaded_state(client, model)
         log = CallLog()
         provider = RecordingProvider(
@@ -132,9 +143,9 @@ def run(plan_path: Path, output: Path, max_calls: int) -> dict[str, Any]:
                 "call": calls,
                 "at": at,
                 "prompt": step["prompt"],
-                "case_id": prompt["case_id"],
+                "case_id": prompt.get("case_id"),
                 "input_sha256": call.input_sha256,
-                "matches_pilot_input": call.input_sha256 == prompt["pilot_input_sha256"],
+                "matches_pilot_input": call.input_sha256 == prompt.get("pilot_input_sha256"),
                 "same_input_as_previous_call": call.input_sha256 == previous_input,
                 "output_sha256": call.output_sha256,
                 "model": model,

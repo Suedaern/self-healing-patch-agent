@@ -1,0 +1,12 @@
+{
+  "id": "W",
+  "case_id": null,
+  "source": "executor warm-up prompt (app/benchmark/llm_recording.py WARMUP_PROMPT)",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Return exactly this JSON object and nothing else: {\"status\": \"ready\"}"
+    }
+  ],
+  "schema": null
+}
