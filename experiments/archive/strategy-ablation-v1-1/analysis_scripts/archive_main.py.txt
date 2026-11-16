@@ -1,0 +1,30 @@
+"""Archive strategy-ablation-v1-1 (copies byte-for-byte; never modifies the source)."""
+import csv, json, shutil, sys
+from pathlib import Path
+
+SRC = Path("data/benchmarks/strategy-ablation-v1-1")
+DST = Path("experiments/archive/strategy-ablation-v1-1")
+SCRATCH = Path(sys.argv[1])
+if DST.exists():
+    raise SystemExit("archive exists; refusing to overwrite")
+DST.mkdir(parents=True)
+for name in ["analysis.csv", "comparisons.json", "config.json", "executions.csv", "experiment.db",
+             "metrics.csv", "metrics.json", "patch.csv", "patch_diagnostics.jsonl", "repair.csv",
+             "schedule.json", "strategy_analysis.json", "summary.json", "test.csv", "trials.csv", "trials.jsonl"]:
+    shutil.copyfile(SRC / name, DST / name)
+shutil.copyfile("experiments/configs/strategy-ablation-v1.yaml", DST / "config.yaml")
+(DST / "frozen_plan").mkdir()
+for name in ["plan.json", "schedule.json", "README.md"]:
+    shutil.copyfile(Path("experiments/plans/strategy-ablation-v1") / name, DST / "frozen_plan" / name)
+sup = json.loads((SCRATCH / "main-out" / "supplementary_analysis.json").read_text("utf-8"))
+table = sup.pop("case_table")
+with (DST / "case_outcomes.csv").open("w", encoding="utf-8", newline="") as fh:
+    w = csv.DictWriter(fh, fieldnames=list(table[0]))
+    w.writeheader()
+    w.writerows(table)
+(DST / "supplementary_analysis.json").write_text(json.dumps(sup, indent=1, default=str) + "\n", "utf-8")
+shutil.copyfile(SCRATCH / "integrity.json", DST / "integrity_checks.json")
+(DST / "analysis_scripts").mkdir()
+for s in ["main_analysis.py", "integrity.py", "archive_main.py"]:
+    shutil.copyfile(SCRATCH / s, DST / "analysis_scripts" / f"{s}.txt")
+print("copied", len(list(DST.rglob("*"))))

@@ -822,3 +822,46 @@ yapılandırmanın oracle modeli ve yerel çalıştırıcıyla birebir kopyasıd
   - **Etki:** hata yalnızca devam ettirilen deneyleri etkiler. Önceki gerçek deneylerin hiçbiri
     devam ettirilmediği için sonuçları etkilenmedi.
 - **Sonuç:** doğrulama sıfırdan tekrarlandı (§12.12 rapor sonuçları).
+
+### 12.13 Ana deney sonucu (`strategy-ablation-v1-1`, FAZ 7C-2)
+
+**Kayıt:** `experiments/archive/strategy-ablation-v1-1/` (`PROVENANCE.md`, `SHA256SUMS`).
+- **Plan ve sıra:** deney, dondurulmuş planla (`schedule_sha256` `28e611b7…`, `llm_reset: none`)
+  tek oturumda kesintisiz çalıştı (13 554 s). 441/441 deneme `COMPLETED`; planlanan ve gerçek
+  sıra birebir aynı; resume yok.
+- **Başarısız çağrılar:** 6 başarısız LLM çağrısının hiçbiri altyapı hatası değildir.
+  - 4'ü modelin tekrar döngüsüne girmesiyle oluşan Ollama HTTP 500 hatasıdır ("token repeat
+    limit reached").
+  - 2'si 2048 token sınırında kesilmiş çıktıdır.
+  - Bu denemeler model sonucu olarak sayılır ve yeniden çalıştırılmadı.
+
+**Başarı (vaka birimi; 3 tekrar ortalaması, 49 vaka):**
+
+| Strateji | E2E RSR | Strict RSR | Ortalama süre / deneme |
+|---|---|---|---|
+| A `single` | 0,299 (44/147) | 0,306 (44/144) | 23,3 s |
+| B `retry_no_feedback` | 0,374 (55/147) | 0,382 (55/144) | 31,1 s |
+| C `retry_with_feedback` | 0,327 (48/147) | 0,329 (48/146) | 37,7 s |
+
+**Önceden kayıtlı karşılaştırmalar (E2E; vaka kümesi bootstrap %95 GA; işaret çevirme testi;
+Holm iki birincil karşılaştırma üzerinde):**
+- **B − A:** +0,075, GA [0,020; 0,136], p = 0,027, Holm p = 0,055.
+  - B, 8 vakada daha iyi; A, 1 vakada daha iyi.
+  - Strict RSR (ek analiz): +0,095, Holm p = 0,047.
+- **C − B:** −0,048, GA [−0,116; 0,014], p = 0,221 (Holm aynı).
+- **C − A (ikincil):** +0,027, p = 0,629.
+- **Sonradan eklenen 4 vaka hariç (45 vaka):** yön değişmiyor. B − A +0,074 (p = 0,047, Holm
+  0,094); C − B −0,044 (p = 0,305).
+
+**Belirlenimsizlik (sıcaklık 0, sabit seed):**
+- Aynı girdiyle birden çok kez görülen 293 LLM girdisinin 105'i (%36) farklı çıktı verdi.
+- Analiz girdisi 147 birimin tamamında stratejiler arasında aynıydı; analiz çıktısı 50 birimde
+  farklıydı.
+- Aynı ilk patch girdili 340 çiftin 103'ünde çıktı farklıydı.
+- Tam önek önbelleği çıkarımı yapılan analiz çağrısı yoktur (0/441). Yani `interleaved`
+  sıralama tam isabeti amaçlandığı gibi engelledi; çıktı farkları buna rağmen sürdü.
+
+**Yorum sınırı:** B − A farkının önceden belirlenen düzeltilmiş eşiği (0,05) geçip geçmediği E2E
+için sınırdadır (0,055). Fark, ek deneme bütçesinin ve nötr tekrar protokolünün birlikte
+etkisidir. Ayrıntılı geri bildirimin (C) nötr tekrara (B) üstünlüğü gözlenmedi. Bu sonuç tek bir
+3B model, tek bir benchmark ve tek bir makine için geçerlidir. Ayrıntılar FAZ 7C-2 raporundadır.

@@ -1,0 +1,48 @@
+{
+  "name": "strategy-ablation-v1",
+  "description": "RQ2 three-strategy comparison, qwen2.5 3B, block replacement, context builder v2, 3 repetitions, interleaved order, IPv4 loopback for Ollama.",
+  "benchmark": "benchmark/v1",
+  "cases": {
+    "ids": null,
+    "categories": null,
+    "include_unsupported": false,
+    "limit": null
+  },
+  "models": [
+    {
+      "key": "qwen2.5-3b",
+      "provider": "ollama",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "temperature": 0.0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "max_output_tokens": 2048,
+      "timeout_seconds": 600.0
+    }
+  ],
+  "feedback": [
+    "single",
+    "retry_no_feedback",
+    "retry_with_feedback"
+  ],
+  "patch_formats": [
+    "block_replacement"
+  ],
+  "repetitions": 3,
+  "seed_strategy": "per_repetition",
+  "runner": "docker",
+  "docker_image": "self-healing-test-runner:py3.13",
+  "test_timeout_seconds": 120,
+  "ollama_url": "http://127.0.0.1:11434",
+  "patch_prompt_version": "patch-v2",
+  "output_dir": "data/benchmarks",
+  "context_builder": "v2",
+  "warmup": true,
+  "order": "interleaved",
+  "order_seed": 20261116,
+  "min_case_gap": 3,
+  "retry_notice": "retry-neutral-v1",
+  "llm_connection": "per_request",
+  "connection_probe": true,
+  "llm_reset": "none"
+}

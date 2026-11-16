@@ -1,0 +1,76 @@
+{
+ "schedule_sha256": "28e611b739dd47986f92919ac33b18436c54a89d5098b75ae106639553e5cc64",
+ "algorithm": "interleaved-v1",
+ "plan_check": {
+  "planned": 441,
+  "expected": 441,
+  "unique_combinations": 441,
+  "unique_trial_ids": 441,
+  "positions_contiguous": true,
+  "min_case_gap": 3,
+  "adjacent_same_case": 0
+ },
+ "trial_status": {
+  "COMPLETED": 441
+ },
+ "trials": 441,
+ "unique_combinations": 441,
+ "duplicates": [],
+ "executions": 441,
+ "executions_per_trial": {
+  "1": 441
+ },
+ "sessions": {
+  "1": 441
+ },
+ "execution_status": {
+  "COMPLETED": 441
+ },
+ "planned_equals_actual_order": true,
+ "first_mismatch": null,
+ "planned_position_matches": true,
+ "failed_llm_calls_total": 6,
+ "trials_with_failed_calls": [
+  [
+   "imp-07-removed-constant",
+   "retry_no_feedback",
+   1,
+   1
+  ],
+  [
+   "nam-02-missing-import",
+   "retry_no_feedback",
+   1,
+   1
+  ],
+  [
+   "imp-07-removed-constant",
+   "retry_no_feedback",
+   2,
+   1
+  ],
+  [
+   "mnf-03-removed-imp-module",
+   "retry_with_feedback",
+   1,
+   1
+  ],
+  [
+   "mnf-03-removed-imp-module",
+   "single",
+   0,
+   1
+  ],
+  [
+   "mnf-03-removed-imp-module",
+   "single",
+   2,
+   1
+  ]
+ ],
+ "infra_or_harness_outcomes": {},
+ "model_digests": [
+  "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+ ],
+ "system_versions": 1
+}

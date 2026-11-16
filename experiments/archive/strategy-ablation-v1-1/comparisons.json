@@ -1,0 +1,132 @@
+[
+  {
+    "factor": "feedback",
+    "a": {
+      "model_key": "qwen2.5-3b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement"
+    },
+    "b": {
+      "model_key": "qwen2.5-3b",
+      "feedback": "retry_with_feedback",
+      "patch_format": "block_replacement"
+    },
+    "unit": "case",
+    "cases": 49,
+    "pairs": 147,
+    "repetitions_per_case": 3.0,
+    "success_a": 0.3741,
+    "success_b": 0.3265,
+    "difference": 0.0476,
+    "difference_ci95": [
+      -0.0136,
+      0.1156
+    ],
+    "cases_a_better": [
+      "ast-04-reversed-sort",
+      "att-02-instance-attribute-typo",
+      "dep-05-impossible-minimum",
+      "imp-05-relative-import-top-level",
+      "imp-07-removed-constant",
+      "nam-05-comprehension-variable",
+      "nam-06-renamed-helper",
+      "syn-07-unterminated-fstring"
+    ],
+    "cases_b_better": [
+      "ast-05-integer-division",
+      "nam-02-missing-import",
+      "syn-01-missing-colon",
+      "syn-03-unexpected-indent"
+    ],
+    "sign_test_p": 0.387695,
+    "trial_discordant_a_only": 13,
+    "trial_discordant_b_only": 6,
+    "trial_level_mcnemar_p": 0.167068,
+    "sign_test_p_holm": 0.77539
+  },
+  {
+    "factor": "feedback",
+    "a": {
+      "model_key": "qwen2.5-3b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement"
+    },
+    "b": {
+      "model_key": "qwen2.5-3b",
+      "feedback": "single",
+      "patch_format": "block_replacement"
+    },
+    "unit": "case",
+    "cases": 49,
+    "pairs": 147,
+    "repetitions_per_case": 3.0,
+    "success_a": 0.3741,
+    "success_b": 0.2993,
+    "difference": 0.0748,
+    "difference_ci95": [
+      0.0204,
+      0.1361
+    ],
+    "cases_a_better": [
+      "ast-04-reversed-sort",
+      "att-01-string-method-typo",
+      "att-07-renamed-class-attribute",
+      "dep-05-impossible-minimum",
+      "imp-05-relative-import-top-level",
+      "imp-07-removed-constant",
+      "nam-02-missing-import",
+      "nam-05-comprehension-variable"
+    ],
+    "cases_b_better": [
+      "syn-04-missing-comma-dict"
+    ],
+    "sign_test_p": 0.039062,
+    "trial_discordant_a_only": 13,
+    "trial_discordant_b_only": 2,
+    "trial_level_mcnemar_p": 0.007385,
+    "sign_test_p_holm": 0.117186
+  },
+  {
+    "factor": "feedback",
+    "a": {
+      "model_key": "qwen2.5-3b",
+      "feedback": "retry_with_feedback",
+      "patch_format": "block_replacement"
+    },
+    "b": {
+      "model_key": "qwen2.5-3b",
+      "feedback": "single",
+      "patch_format": "block_replacement"
+    },
+    "unit": "case",
+    "cases": 49,
+    "pairs": 147,
+    "repetitions_per_case": 3.0,
+    "success_a": 0.3265,
+    "success_b": 0.2993,
+    "difference": 0.0272,
+    "difference_ci95": [
+      -0.0476,
+      0.102
+    ],
+    "cases_a_better": [
+      "ast-05-integer-division",
+      "att-01-string-method-typo",
+      "att-07-renamed-class-attribute",
+      "nam-02-missing-import",
+      "syn-01-missing-colon",
+      "syn-03-unexpected-indent"
+    ],
+    "cases_b_better": [
+      "att-02-instance-attribute-typo",
+      "nam-06-renamed-helper",
+      "syn-04-missing-comma-dict",
+      "syn-07-unterminated-fstring"
+    ],
+    "sign_test_p": 0.753906,
+    "trial_discordant_a_only": 11,
+    "trial_discordant_b_only": 7,
+    "trial_level_mcnemar_p": 0.480682,
+    "sign_test_p_holm": 0.77539
+  }
+]

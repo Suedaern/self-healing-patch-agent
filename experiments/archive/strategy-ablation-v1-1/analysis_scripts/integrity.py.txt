@@ -1,0 +1,36 @@
+﻿"""Read-only integrity checks for a finished benchmark experiment."""
+import json, sqlite3, sys
+from collections import Counter
+from pathlib import Path
+
+D = Path(sys.argv[1])
+db = sqlite3.connect(f"file:{(D/'experiment.db').as_posix()}?mode=ro", uri=True)
+db.row_factory = sqlite3.Row
+q = lambda s, *a: [dict(r) for r in db.execute(s, a)]
+sched = json.loads((D / "schedule.json").read_text("utf-8"))
+out = {"schedule_sha256": sched.get("schedule_sha256"), "algorithm": sched.get("algorithm"), "plan_check": sched.get("plan_check")}
+trials = q("select * from benchmark_trials")
+out["trial_status"] = dict(Counter(t["status"] for t in trials))
+out["trials"] = len(trials)
+keys = Counter((t["case_id"], t["feedback"], t["repetition"]) for t in trials)
+out["unique_combinations"] = len(keys)
+out["duplicates"] = [k for k, n in keys.items() if n > 1]
+ex = q("select * from trial_executions order by sequence")
+out["executions"] = len(ex)
+out["executions_per_trial"] = dict(Counter(Counter(e["trial_id"] for e in ex).values()))
+out["sessions"] = dict(Counter(e.get("session") for e in ex))
+out["execution_status"] = dict(Counter(e.get("status") for e in ex))
+planned = [t["trial_id"] for t in sorted(sched["trials"], key=lambda t: t["position"])]
+actual = [e["trial_id"] for e in ex]
+out["planned_equals_actual_order"] = planned == actual
+out["first_mismatch"] = next((i for i, (a, b) in enumerate(zip(planned, actual)) if a != b), None)
+pp = {t["id"]: t.get("planned_position") for t in trials}
+out["planned_position_matches"] = all(pp.get(tid) == i for i, tid in enumerate(planned)) or all(pp.get(tid) == i + 1 for i, tid in enumerate(planned))
+rows = [json.loads(l) for l in (D / "trials.jsonl").read_text("utf-8").splitlines()]
+out["failed_llm_calls_total"] = sum(r.get("llm_failed_calls") or 0 for r in rows)
+out["trials_with_failed_calls"] = [(r["case_id"], r["feedback"], r["repetition"], r.get("llm_failed_calls")) for r in rows if r.get("llm_failed_calls")]
+out["infra_or_harness_outcomes"] = dict(Counter(r.get("outcome_code") for r in rows if r.get("status") != "COMPLETED" or (r.get("outcome_code") or "").startswith(("infra", "harness"))))
+out["model_digests"] = sorted({r.get("model_digest") for r in rows if r.get("model_digest")})
+out["system_versions"] = len({json.dumps(r.get("system_version"), sort_keys=True) for r in rows})
+print(json.dumps(out, indent=1, default=str))
+

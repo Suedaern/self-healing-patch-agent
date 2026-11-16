@@ -1,0 +1,171 @@
+"""Read-only supplementary analysis of strategy-ablation-v1-1 (FAZ 7C-2 report)."""
+import json, sqlite3, sys
+from collections import Counter, defaultdict
+from pathlib import Path
+from statistics import mean, median
+
+sys.path.insert(0, ".")
+from app.benchmark.dataset import load_benchmark
+from app.benchmark.metrics import TrialRow
+from app.benchmark.stats import percentile, wilson
+from app.benchmark.strategy_analysis import analyse_strategies
+
+D = Path(sys.argv[1])
+OUT = Path(sys.argv[2])
+POST_HOC = {"ast-04-reversed-sort", "ast-06-mutable-default", "ast-07-format-padding", "dep-06-constraints-file"}
+S = ["single", "retry_no_feedback", "retry_with_feedback"]
+rows = [TrialRow(**json.loads(l)) for l in (D / "trials.jsonl").read_text("utf-8").splitlines()]
+db = sqlite3.connect(f"file:{(D/'experiment.db').as_posix()}?mode=ro", uri=True)
+db.row_factory = sqlite3.Row
+q = lambda s, *a: [dict(r) for r in db.execute(s, a)]
+trial_run = {r["id"]: r for r in q("select * from benchmark_trials")}
+patches = defaultdict(list)
+for p in q("select * from patch_records order by attempt_number, created_at"):
+    patches[p["run_id"]].append(p)
+tests = defaultdict(list)
+for t in q("select * from test_records order by created_at"):
+    tests[t["run_id"]].append(t)
+schedule = json.loads((D / "schedule.json").read_text("utf-8"))
+seg = {t["trial_id"]: t["segment"] for t in schedule["trials"]}
+out: dict = {}
+def med(v):
+    v = list(v)
+    return round(median(v), 1) if v else None
+
+# ---------------- cost / process metrics per strategy
+cost = {}
+for s in S:
+    rs = [r for r in rows if r.feedback == s]
+    ps = [p for r in rs for p in patches[r.run_id]]
+    patched = [t for r in rs for t in tests[r.run_id] if t["kind"] == "PATCHED" and t["verdict"] and t["verdict"] != "INFRA_ERROR"]
+    succ = sum(r.success for r in rs)
+    trial_s = [r.trial_ms / 1000 for r in rs if r.trial_ms]
+    repair_s = [r.total_repair_ms / 1000 for r in rs if r.total_repair_ms]
+    tok_in = sum(r.input_tokens or 0 for r in rs); tok_out = sum(r.output_tokens or 0 for r in rs)
+    calls = sum(r.llm_calls for r in rs)
+    prov = sum(r.llm_provider_total_ms or 0 for r in rs) / 1000
+    ovh = sum(r.llm_client_overhead_ms or 0 for r in rs) / 1000
+    attempts = Counter(len(patches[r.run_id]) for r in rs)
+    cost[s] = {
+        "trials": len(rs), "successes": succ,
+        "trial_s": {"mean": round(mean(trial_s), 1), "median": round(median(trial_s), 1), "p90": round(percentile(trial_s, 90), 1), "total_h": round(sum(trial_s) / 3600, 2)},
+        "repair_s": {"mean": round(mean(repair_s), 1), "median": round(median(repair_s), 1), "p90": round(percentile(repair_s, 90), 1)},
+        "llm_calls": calls, "failed_calls": sum(r.llm_failed_calls or 0 for r in rs),
+        "input_tokens": tok_in, "output_tokens": tok_out,
+        "ollama_model_s": round(prov, 1), "client_overhead_s": round(ovh, 2),
+        "per_success": {"trial_s": round(sum(trial_s) / succ, 1) if succ else None, "tokens": round((tok_in + tok_out) / succ) if succ else None, "llm_calls": round(calls / succ, 1) if succ else None, "model_s": round(prov / succ, 1) if succ else None},
+        "patch_attempts": len(ps),
+        "patch_application_rate": [sum(bool(p["applied"]) for p in ps), len(ps)],
+        "duplicate_rate": [sum(p["rejection_code"] == "duplicate_patch" for p in ps), len(ps)],
+        "test_failure_rate": [sum(t["verdict"] != "VERIFIED" and t["verdict"] != "PASSED_UNVERIFIED_BASELINE" for t in patched), len(patched)],
+        "regression_rate": [sum(t["verdict"] == "REGRESSION" for t in patched), len(patched)],
+        "attempts_used_distribution": dict(sorted(attempts.items())),
+        "budget_use": [len(ps), (3 if s != "single" else 1) * len(rs)],
+        "rejection_codes": dict(Counter(p["rejection_code"] or p["outcome"] for p in ps).most_common()),
+        "success_attempt": dict(Counter(r.attempts_to_success for r in rs if r.success)),
+        "trials_with_duplicate": sum(1 for r in rs if any(p["rejection_code"] == "duplicate_patch" for p in patches[r.run_id])),
+        "cgroup_peak_mb": {"filled": sum(1 for r in rs for t in tests[r.run_id] if t["cgroup_memory_peak_bytes"]), "test_runs": sum(len(tests[r.run_id]) for r in rs),
+                           "median": med(t["cgroup_memory_peak_bytes"] / 2**20 for r in rs for t in tests[r.run_id] if t["cgroup_memory_peak_bytes"])},
+        "cgroup_cpu_ms_per_test_run": med(t["cgroup_cpu_usage_usec"] / 1000 for r in rs for t in tests[r.run_id] if t["cgroup_cpu_usage_usec"]),
+        "vram_mb": sorted({round((r.llm_vram_bytes or 0) / 2**20) for r in rs}),
+        "gpu_used_mb": {"min": min(round((r.gpu_memory_used_bytes or 0) / 2**20) for r in rs), "max": max(round((r.gpu_memory_used_bytes or 0) / 2**20) for r in rs)},
+        "outcome_codes": dict(Counter(r.outcome_code for r in rs).most_common()),
+    }
+out["cost"] = cost
+
+# ---------------- slice effects & strategy × segment success
+sl = defaultdict(lambda: defaultdict(list))
+for r in rows:
+    sl[r.feedback][seg[r.trial_id]].append(r.success)
+out["segment_success"] = {s: {k: [sum(v), len(v)] for k, v in sl[s].items()} for s in S}
+
+# ---------------- prompt-eval vs differentiation
+units = defaultdict(dict)
+for r in rows:
+    units[(r.case_id, r.repetition)][r.feedback] = r
+def state(r):
+    pe = r.analysis_prompt_eval_ms
+    if pe is None: return "unknown"
+    if (r.analysis_load_ms or 0) > 1000: return "after_load"
+    return "full_cached" if pe < 500 else "recomputed"
+st = Counter(state(r) for r in rows)
+# analysis output agreement with the majority of its unit, per state
+agree = defaultdict(lambda: [0, 0])
+for u, d in units.items():
+    outs = Counter(r.analysis_output_sha256 for r in d.values())
+    major, n = outs.most_common(1)[0]
+    for r in d.values():
+        a = agree[state(r)]; a[1] += 1; a[0] += (r.analysis_output_sha256 == major and n > 1)
+out["analysis_state_counts"] = dict(st)
+out["analysis_agrees_with_unit_majority_by_state"] = {k: v for k, v in agree.items()}
+pe_by_diff = defaultdict(list)
+for u, d in units.items():
+    if len(d) < 3: continue
+    differ = len({r.analysis_output_sha256 for r in d.values()}) > 1
+    for r in d.values():
+        if r.analysis_prompt_eval_ms is not None:
+            pe_by_diff["unit_differs" if differ else "unit_identical"].append(r.analysis_prompt_eval_ms)
+out["analysis_prompt_eval_ms_by_unit_agreement"] = {k: {"n": len(v), "median": median(v), "p10": percentile(v, 10), "p90": percentile(v, 90)} for k, v in pe_by_diff.items()}
+
+# same prompt text across repetitions (seed differs): analysis outputs
+rep_var = {}
+for s in S:
+    by_case = defaultdict(list)
+    for r in rows:
+        if r.feedback == s: by_case[r.case_id].append(r)
+    rep_var[s] = {"analysis_outputs_all_equal": sum(1 for v in by_case.values() if len({r.analysis_output_sha256 for r in v}) == 1),
+                  "outcome_constant": sum(1 for v in by_case.values() if len({r.success for r in v}) == 1),
+                  "cases": len(by_case),
+                  "success_pattern": dict(Counter(sum(r.success for r in v) for v in by_case.values()))}
+out["repetition_variation_detail"] = rep_var
+
+# ---------------- post-hoc exclusion sensitivity
+filtered = [r for r in rows if r.case_id not in POST_HOC]
+ex = analyse_strategies(filtered)
+out["posthoc_excluded"] = {"cases": len({r.case_id for r in filtered}),
+                           "primary": [{"contrast": c["contrast"], **{k: c["success"][k] for k in ("difference", "ci95", "p_value", "p_value_holm", "mean_a", "mean_b")}} for c in ex["primary"]],
+                           "secondary": [{"contrast": c["contrast"], **{k: c["success"][k] for k in ("difference", "ci95", "p_value", "mean_a", "mean_b")}} for c in ex["secondary"]]}
+# ---------------- strict RSR & first-attempt paired contrasts, effect sizes (supplementary)
+from statistics import stdev
+from app.benchmark.strategy_analysis import _difference, _index
+from app.benchmark.stats import holm
+idx = _index(rows)
+def paired(a, b, pred):
+    pairs = defaultdict(list)
+    for u in sorted(set(idx[a]) & set(idx[b])):
+        ra, rb = idx[a][u], idx[b][u]
+        v = pred(ra, rb)
+        if v is not None:
+            pairs[u[0]].append(v)
+    return pairs
+def dz(pairs):
+    d = [mean(y - x for x, y in v) for v in pairs.values() if v]
+    return round(mean(d) / stdev(d), 3) if len(d) > 1 and stdev(d) > 0 else None
+contr = [("single", "retry_no_feedback"), ("retry_no_feedback", "retry_with_feedback"), ("single", "retry_with_feedback")]
+sup = {}
+for a, b in contr:
+    strict = paired(a, b, lambda x, y: (float(x.success), float(y.success)) if x.strict_eligible and y.strict_eligible else None)
+    first = paired(a, b, lambda x, y: (float(x.attempts_to_success == 1), float(y.attempts_to_success == 1)))
+    e2e = paired(a, b, lambda x, y: (float(x.success), float(y.success)))
+    sup[f"{b} - {a}"] = {"strict_success": _difference(strict), "first_attempt_success": _difference(first),
+                         "cohen_dz_e2e": dz(e2e), "cohen_dz_strict": dz(strict),
+                         "unit_discordance": dict(Counter((int(idx[a][u].success), int(idx[b][u].success)) for u in set(idx[a]) & set(idx[b])).items()) }
+adj = holm({f"{b} - {a}": sup[f"{b} - {a}"]["strict_success"]["p_value"] for a, b in contr[:2]})
+for k, p in adj.items():
+    sup[k]["strict_success"]["p_value_holm"] = round(p, 6)
+out["supplementary_contrasts"] = {k: {**v, "unit_discordance": {f"{x}{y}": n for (x, y), n in v["unit_discordance"].items()}} for k, v in sup.items()}
+
+# ---------------- category, case-level table
+bench = {c.case_id: c for c in load_benchmark("benchmark/v1").cases}
+case_table = []
+for case in sorted({r.case_id for r in rows}):
+    rec = {"case": case, "category": next(r.category for r in rows if r.case_id == case)}
+    for s in S:
+        rr = sorted((r for r in rows if r.case_id == case and r.feedback == s), key=lambda r: r.repetition)
+        rec[s] = "".join("V" if r.success else ("E" if r.status != "COMPLETED" else "-") for r in rr)
+    case_table.append(rec)
+out["case_table"] = case_table
+# Wilson per strategy (descriptive only; trials not independent)
+OUT.mkdir(parents=True, exist_ok=True)
+(OUT / "supplementary_analysis.json").write_text(json.dumps(out, indent=1, default=str), "utf-8")
+print(json.dumps({k: v for k, v in out.items() if k != "case_table"}, indent=1, default=str)[:12000])

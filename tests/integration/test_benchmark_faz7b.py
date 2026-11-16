@@ -297,6 +297,7 @@ ARCHIVE = ROOT / "experiments" / "archive"
         "strategy-pilot-v1-1",
         "prompt-cache-v1-1",
         "oracle-validation-441-r2",
+        "strategy-ablation-v1-1",
     ],
 )
 def test_archived_results_are_unchanged(name: str) -> None:
@@ -385,3 +386,42 @@ def test_archived_strategy_pilot_is_complete_and_isolated() -> None:
     with (directory / "executions.csv").open(encoding="utf-8", newline="") as handle:
         executed = [r["trial_id"] for r in csv.DictReader(handle)]
     assert executed == [t["trial_id"] for t in schedule["trials"]]
+
+
+def test_archived_strategy_ablation_is_complete_and_follows_the_frozen_plan() -> None:
+    directory = ARCHIVE / "strategy-ablation-v1-1"
+    summary = json.loads((directory / "summary.json").read_bytes())
+    assert summary["benchmark"]["sha256"].startswith("7b50d1f3")
+    assert summary["config_sha256"].startswith("1f0defde")
+    assert summary["git_dirty"] is False
+    assert summary["trial_status"] == {"COMPLETED": 441}
+    rows = compare_experiments.load_rows(directory)
+    assert len(rows) == 441
+    units = {(r.case_id, r.feedback, r.repetition) for r in rows}
+    assert len(units) == 441
+    assert {r.feedback for r in rows} == {"single", "retry_no_feedback", "retry_with_feedback"}
+    assert len({r.case_id for r in rows}) == 49
+    assert {r.repetition for r in rows} == {0, 1, 2}
+    assert all((r.attempts_used or 0) <= 1 for r in rows if r.feedback == "single")
+    assert all((r.attempts_used or 0) <= 3 for r in rows)
+    assert {r.model_digest for r in rows} == {
+        "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+    }
+    schedule = json.loads((directory / "schedule.json").read_bytes())
+    frozen = json.loads((directory / "frozen_plan" / "schedule.json").read_bytes())
+    assert schedule["schedule_sha256"].startswith("28e611b7")
+    assert schedule["trials"] == frozen
+    with (directory / "executions.csv").open(encoding="utf-8", newline="") as handle:
+        executions = list(csv.DictReader(handle))
+    assert [r["trial_id"] for r in executions] == [t["trial_id"] for t in frozen]
+    assert {r["session"] for r in executions} == {"1"}
+    integrity = json.loads((directory / "integrity_checks.json").read_bytes())
+    assert integrity["planned_equals_actual_order"] is True
+    assert integrity["executions_per_trial"] == {"1": 441}
+    analysis = json.loads((directory / "strategy_analysis.json").read_bytes())
+    assert analysis["analysis_version"] == "strategy-analysis-v2"
+    assert [c["contrast"] for c in analysis["primary"]] == [
+        "retry_no_feedback - single",
+        "retry_with_feedback - retry_no_feedback",
+    ]
+    assert analysis["not_executed"] == []
