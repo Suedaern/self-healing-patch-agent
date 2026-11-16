@@ -5,10 +5,10 @@ prosedür, tekrarlanabilirlik kayıtları, istatistiksel analiz planı ve geçer
 Araştırma soruları: [research-questions.md](research-questions.md); veri kümesi:
 [benchmark-dataset.md](benchmark-dataset.md); metrikler: [metrics-definition.md](metrics-definition.md).
 
-> **Durum (FAZ 7B, Onay B):** altyapı, veri kümesi ve bağlam oluşturucu v2 hazırdır. Oracle
-> ölçümleri (v1 orijinal, v1 doğrulama, v2) ve 8 denemelik gerçek LLM **altyapı smoke testi**
-> (`smoke-llm-1`, §11.1) tamamlanmıştır. 98 denemelik geri bildirim ablasyonu (Onay C) ayrı onay
-> gerektirir ve çalıştırılmamıştır.
+> **Durum (FAZ 7B, Onay C):** oracle ölçümleri (v1 orijinal, v1 doğrulama, v2), 8 denemelik
+> gerçek LLM **altyapı smoke testi** (`smoke-llm-1`, §11.1) ve 98 denemelik tek tekrarlı geri
+> bildirim ablasyonu (`feedback-ablation-v2-1`, §11.2) tamamlanmıştır. Daha büyük deney matrisleri
+> ayrı onay gerektirir.
 
 ## 1. Sistem ve test ortamı
 
@@ -341,3 +341,22 @@ Arşiv ve tam kayıt: `experiments/archive/smoke-llm-1/` (`PROVENANCE.md`, `SHA2
 - **Ablasyon süresi:** 49 `feedback` denemesi × ≈ 49 s (smoke ortalaması) + 49 `single`
   denemesi × ≈ 30 s (smoke'taki tek denemelik vakaların ortalaması) ≈ 3 850 s ≈ 65 dakika;
   başarı oranı ve vaka uzunluklarına göre ≈ 45–80 dakika.
+
+### 11.2 Geri bildirim ablasyonu sonucu (`feedback-ablation-v2-1`, tek tekrar, pilot)
+
+Arşiv: `experiments/archive/feedback-ablation-v2-1/` (`PROVENANCE.md`, `paired_cases.csv`,
+`paired_analysis.json`, `SHA256SUMS`). Commit `aa46a74`, temiz ağaç; 98/98 `COMPLETED`, kesinti
+yok. Süre 61,7 dakika (tahmin ≈ 65).
+
+- **Başarı (E2E, 49 vaka):** `single` 14/49 = %28,6; `feedback` 17/49 = %34,7. Fark +6,1 yp,
+  vaka bootstrap %95 GA [0,0; 14,3] yp; uyumsuz vakalar 3 : 0, kesin McNemar p = 0,25. Üç
+  uyumsuz çiftle ulaşılabilecek en küçük p değeri zaten 0,25'tir.
+- **Yorum sınırı:** `feedback` koşulu iki ek deneme hakkına sahiptir; fark geri bildirimin
+  bağımsız etkisi değildir. Üç kazanımdan biri (`ast-06`) ilk denemede, koşullar arası
+  belirlenimsizlik nedeniyle gelmiştir; ek denemeyle gelen kazanım 2/49'dur.
+- **Belirlenimsizlik:** aynı girdiye rağmen 5 analiz ve 3 ilk patch çıktısı koşullar arasında
+  farklıdır; `att-02` smoke testinde başarısız, ablasyonda iki koşulda da başarılıdır.
+- **Baskın başarısızlık:** `block_not_found` (`single` 13, `feedback` 39 deneme) ve `no_op_change`
+  (4 / 16). Başarısız `feedback` denemelerinin 12/32'sinde üç denemede de aynı ret kodu tekrarlandı.
+- **Gecikme ölçüm notu:** istemci süresi Ollama süresinden çağrı başına ≈ 2,04 s fazladır; tanı
+  ölçümü `localhost` → `::1` (IPv6) bağlantı denemesini işaret eder (bkz. arşiv `PROVENANCE.md`).

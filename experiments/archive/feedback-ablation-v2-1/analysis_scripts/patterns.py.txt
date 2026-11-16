@@ -1,0 +1,26 @@
+"""Read-only: per-trial attempt code sequences in the feedback condition."""
+
+import json
+import sqlite3
+import sys
+from collections import Counter
+
+con = sqlite3.connect(f"file:{sys.argv[1]}?mode=ro", uri=True)
+seqs = Counter()
+same_code_all = 0
+rows = con.execute(
+    "select t.case_id, t.outcome, r.attempt_summaries from benchmark_trials t "
+    "join repair_outcomes r on r.run_id=t.run_id where t.feedback='feedback'"
+).fetchall()
+for case, outcome, summ in rows:
+    steps = json.loads(summ or "[]")
+    seq = tuple((s.get("code") or s.get("verdict") or s.get("patch_outcome")) for s in steps)
+    if outcome != "VERIFIED":
+        seqs[seq] += 1
+        if len(seq) == 3 and len(set(seq)) == 1:
+            same_code_all += 1
+    print(case, outcome, seq)
+print("== failed sequences")
+for seq, n in seqs.most_common():
+    print(n, seq)
+print("failed trials with the same code in all 3 attempts:", same_code_all)

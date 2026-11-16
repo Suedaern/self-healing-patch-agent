@@ -1,0 +1,25 @@
+"""Diagnostic only: time a trivial Ollama request via 'localhost' vs '127.0.0.1' with httpx.
+
+No model call: GET /api/version. Also shows what 'localhost' resolves to.
+"""
+
+import socket
+import time
+
+import httpx
+
+print("getaddrinfo(localhost):", [a[4][0] for a in socket.getaddrinfo("localhost", 11434, type=socket.SOCK_STREAM)])
+for host in ("localhost", "127.0.0.1"):
+    times = []
+    for _ in range(5):
+        with httpx.Client(timeout=30) as client:  # fresh connection each time, like a new client
+            t0 = time.perf_counter()
+            r = client.get(f"http://{host}:11434/api/version")
+            times.append(round((time.perf_counter() - t0) * 1000))
+            r.raise_for_status()
+    print(host, "ms per fresh-connection request:", times)
+with httpx.Client(timeout=30) as client:
+    client.get("http://localhost:11434/api/version")
+    t0 = time.perf_counter()
+    client.get("http://localhost:11434/api/version")
+    print("localhost, reused connection:", round((time.perf_counter() - t0) * 1000), "ms")

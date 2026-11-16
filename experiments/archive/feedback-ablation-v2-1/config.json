@@ -1,0 +1,40 @@
+{
+  "name": "feedback-ablation-v2",
+  "description": "RQ2 slice, qwen2.5 3B, block replacement, one repetition, context builder v2.",
+  "benchmark": "benchmark/v1",
+  "cases": {
+    "ids": null,
+    "categories": null,
+    "include_unsupported": false,
+    "limit": null
+  },
+  "models": [
+    {
+      "key": "qwen2.5-3b",
+      "provider": "ollama",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "temperature": 0.0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "max_output_tokens": 2048,
+      "timeout_seconds": 600.0
+    }
+  ],
+  "feedback": [
+    "single",
+    "feedback"
+  ],
+  "patch_formats": [
+    "block_replacement"
+  ],
+  "repetitions": 1,
+  "seed_strategy": "per_repetition",
+  "runner": "docker",
+  "docker_image": "self-healing-test-runner:py3.13",
+  "test_timeout_seconds": 120,
+  "ollama_url": "http://localhost:11434",
+  "patch_prompt_version": "patch-v2",
+  "output_dir": "data/benchmarks",
+  "context_builder": "v2",
+  "warmup": true
+}

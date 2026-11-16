@@ -1,0 +1,71 @@
+"""Read-only details: official group metrics, provider errors, discordant cases."""
+
+import json
+import sqlite3
+import sys
+from pathlib import Path
+
+d = Path(sys.argv[1])
+m = json.loads((d / "metrics.json").read_text(encoding="utf-8"))
+for g in m.get("groups", []):
+    keys = ("feedback", "strict_rsr", "e2e_rsr", "first_attempt_sr", "patch_generation_rate",
+            "patch_application_rate", "schema_validation_rate", "regression_rate",
+            "mean_attempts_to_success", "median_repair_ms", "p90_repair_ms",
+            "llm_latency_per_call_ms", "unsupported_acceptable_rate", "e2e_rsr_case_level",
+            "e2e_rsr_case_ci_low", "e2e_rsr_case_ci_high", "strict_rsr_ci_low",
+            "strict_rsr_ci_high", "trials_executed", "trials_skipped", "timeouts",
+            "failure_codes", "llm_load_ms_per_trial")
+    print({k: g.get(k) for k in keys})
+print("comparisons:", json.dumps(json.loads((d / "comparisons.json").read_text()), indent=1)[:2500])
+s = json.loads((d / "summary.json").read_text(encoding="utf-8"))
+print("warmup:", s.get("warmup"), "wall:", s.get("wall_clock_seconds"), s.get("created_at"),
+      s.get("finished_at"), "git:", s.get("git_commit"), s.get("git_dirty"))
+
+con = sqlite3.connect(f"file:{d / 'experiment.db'}?mode=ro", uri=True)
+print("pr ops:", con.execute("select count(*) from pull_request_operations").fetchone())
+print("== non-standard outcomes")
+for row in con.execute(
+    "select case_id, feedback, outcome, failure_reason, attempts_used, error from benchmark_trials "
+    "where outcome not in ('VERIFIED','FAILED_MAX_ATTEMPTS') order by case_id, feedback"
+):
+    print(row)
+print("== provider-error patch records")
+for row in con.execute(
+    "select t.case_id, t.feedback, p.attempt_number, p.outcome, p.rejection_code, "
+    "substr(p.rejection_detail,1,300), p.output_tokens from patch_records p join benchmark_trials t "
+    "on t.run_id=p.run_id where p.outcome not in ('APPLIED','REJECTED') order by 1,2,3"
+):
+    print(row)
+print("== analysis records not SUCCESS")
+for row in con.execute(
+    "select t.case_id, t.feedback, a.outcome, a.error_code, substr(a.error_detail,1,300), "
+    "a.is_supported, a.requires_human_review, a.output_tokens from analysis_records a "
+    "join benchmark_trials t on t.run_id=a.run_id where a.outcome!='SUCCESS'"
+):
+    print(row)
+print("== feedback trials: attempt summaries for discordant + duplicate cases")
+for case in sys.argv[2:]:
+    for fb, summ, out in con.execute(
+        "select t.feedback, r.attempt_summaries, t.outcome from benchmark_trials t "
+        "left join repair_outcomes r on r.run_id=t.run_id where t.case_id=? order by t.feedback",
+        (case,),
+    ):
+        print(case, fb, out)
+        for a in json.loads(summ or "[]"):
+            print("   ", {k: a.get(k) for k in ("attempt", "patch_outcome", "code", "test_status", "verdict")})
+print("== duplicate_patch cases")
+for row in con.execute(
+    "select distinct t.case_id, t.feedback from patch_records p join benchmark_trials t on "
+    "t.run_id=p.run_id where p.rejection_code='duplicate_patch'"
+):
+    print(row)
+print("== feedback chars on attempts >=2 (min/max/zero count)")
+print(con.execute(
+    "select min(feedback_chars), max(feedback_chars), sum(feedback_chars=0), count(*) "
+    "from patch_records where attempt_number>=2"
+).fetchone())
+print("== max attempts used per condition")
+print(con.execute("select feedback, max(attempts_used) from benchmark_trials group by feedback").fetchall())
+print("== trial order")
+for row in con.execute("select feedback, min(started_at), max(finished_at) from benchmark_trials group by feedback"):
+    print(row)

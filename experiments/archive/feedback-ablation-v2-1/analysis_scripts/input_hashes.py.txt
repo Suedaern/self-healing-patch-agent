@@ -1,0 +1,33 @@
+"""Read-only: are analysis/first-patch inputs identical across single and feedback?"""
+
+import sqlite3
+import sys
+from collections import defaultdict
+
+con = sqlite3.connect(f"file:{sys.argv[1]}?mode=ro", uri=True)
+an = defaultdict(dict)
+for case, fb, inp, res in con.execute(
+    "select t.case_id, t.feedback, a.input_sha256, a.result from analysis_records a "
+    "join benchmark_trials t on t.run_id=a.run_id"
+):
+    an[case][fb] = (inp, res)
+pa = defaultdict(dict)
+for case, fb, inp, psha, prompt_sha, code in con.execute(
+    "select t.case_id, t.feedback, p.input_sha256, p.patch_sha256, p.prompt_sha256, p.rejection_code "
+    "from patch_records p join benchmark_trials t on t.run_id=p.run_id where p.attempt_number=1"
+):
+    pa[case][fb] = (inp, psha, prompt_sha, code)
+same_an_in = sum(1 for c in an if an[c]["single"][0] == an[c]["feedback"][0])
+same_an_out = sum(1 for c in an if an[c]["single"][1] == an[c]["feedback"][1])
+print("analysis: cases", len(an), "same input", same_an_in, "same output", same_an_out)
+for c in sorted(an):
+    if an[c]["single"][1] != an[c]["feedback"][1]:
+        print("  analysis output differs:", c, "input same:", an[c]["single"][0] == an[c]["feedback"][0])
+both = [c for c in pa if "single" in pa[c] and "feedback" in pa[c]]
+same_in = [c for c in both if pa[c]["single"][0] == pa[c]["feedback"][0]]
+same_prompt = [c for c in both if pa[c]["single"][2] == pa[c]["feedback"][2]]
+print("first patch: cases", len(both), "same input", len(same_in), "same prompt template", len(same_prompt))
+for c in sorted(both):
+    s, f = pa[c]["single"], pa[c]["feedback"]
+    if (s[1], s[3]) != (f[1], f[3]):
+        print("  first patch differs:", c, "input same:", s[0] == f[0], s[3], f[3])

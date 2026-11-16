@@ -1,0 +1,227 @@
+"""Read-only paired analysis of the feedback ablation (single vs feedback).
+
+Usage: analyze_ablation.py EXPERIMENT_DIR OUTPUT_DIR
+Writes paired_cases.csv and paired_analysis.json into OUTPUT_DIR; prints a summary.
+Uses the project's own statistics (app.benchmark.stats) so results match the report code.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import sqlite3
+import statistics
+import sys
+from collections import Counter, defaultdict
+from datetime import datetime
+from pathlib import Path
+
+from app.benchmark.stats import cluster_bootstrap_difference, mcnemar_exact, percentile, wilson
+
+src, out = Path(sys.argv[1]), Path(sys.argv[2])
+out.mkdir(parents=True, exist_ok=True)
+trials = [json.loads(x) for x in (src / "trials.jsonl").read_text(encoding="utf-8").splitlines()]
+con = sqlite3.connect(f"file:{src / 'experiment.db'}?mode=ro", uri=True)
+con.row_factory = sqlite3.Row
+
+by = {(t["case_id"], t["feedback"]): t for t in trials}
+cases = sorted({t["case_id"] for t in trials})
+conds = ["single", "feedback"]
+
+
+def q(sql: str, *args: object) -> list[sqlite3.Row]:
+    return con.execute(sql, args).fetchall()
+
+
+patches: dict[str, list[sqlite3.Row]] = defaultdict(list)
+for r in q("select * from patch_records order by run_id, attempt_number"):
+    patches[r["run_id"]].append(r)
+tests: dict[str, list[sqlite3.Row]] = defaultdict(list)
+for r in q("select * from test_records order by run_id, created_at"):
+    tests[r["run_id"]].append(r)
+analyses = {r["run_id"]: r for r in q("select * from analysis_records")}
+repairs = {r["run_id"]: r for r in q("select * from repair_outcomes")}
+metrics = {r["id"]: json.loads(r["llm_metrics"]) if r["llm_metrics"] else None
+           for r in q("select id, llm_metrics from benchmark_trials")}
+
+
+def first_patch(t: dict) -> dict:
+    rows = patches.get(t["run_id"] or "", [])
+    if not rows:
+        return {"outcome": None, "code": None, "sha": None, "verdict": None}
+    p = rows[0]
+    verdict = None
+    for tr in tests.get(t["run_id"], []):
+        if tr["kind"] == "PATCHED" and tr["attempt_number"] == 1:
+            verdict = tr["verdict"]
+    return {"outcome": p["outcome"], "code": p["rejection_code"] or None,
+            "sha": p["patch_sha256"] or None, "verdict": verdict}
+
+
+# ------------------------------------------------------------------ paired table
+table = []
+for c in cases:
+    s, f = by[(c, "single")], by[(c, "feedback")]
+    fs, ff = first_patch(s), first_patch(f)
+    same_first = (fs["outcome"], fs["code"], fs["sha"]) == (ff["outcome"], ff["code"], ff["sha"])
+    table.append({
+        "case_id": c, "category": s["category"],
+        "single_status": s["outcome_class"], "feedback_status": f["outcome_class"],
+        "single_success": s["success"], "feedback_success": f["success"],
+        "single_latency_s": round(s["trial_ms"] / 1000, 1) if s["trial_ms"] else None,
+        "feedback_latency_s": round(f["trial_ms"] / 1000, 1) if f["trial_ms"] else None,
+        "feedback_attempts": f["attempts_used"],
+        "feedback_attempts_to_success": f["attempts_to_success"],
+        "single_failure_code": s["failure_code"], "feedback_failure_code": f["failure_code"],
+        "single_first_patch": fs["outcome"], "single_first_code": fs["code"],
+        "feedback_first_patch": ff["outcome"], "feedback_first_code": ff["code"],
+        "first_patch_identical": same_first,
+        "single_first_sha": fs["sha"], "feedback_first_sha": ff["sha"],
+        "single_status_trial": s["status"], "feedback_status_trial": f["status"],
+    })
+with (out / "paired_cases.csv").open("w", newline="", encoding="utf-8") as fh:
+    w = csv.DictWriter(fh, fieldnames=list(table[0]), lineterminator="\n")
+    w.writeheader()
+    w.writerows(table)
+
+both = [r["case_id"] for r in table if r["single_success"] and r["feedback_success"]]
+only_s = [r["case_id"] for r in table if r["single_success"] and not r["feedback_success"]]
+only_f = [r["case_id"] for r in table if r["feedback_success"] and not r["single_success"]]
+neither = [r["case_id"] for r in table if not r["single_success"] and not r["feedback_success"]]
+pairs = {r["case_id"]: [(float(r["feedback_success"]), float(r["single_success"]))] for r in table}
+ci = cluster_bootstrap_difference(pairs)
+n = len(table)
+ks, kf = sum(r["single_success"] for r in table), sum(r["feedback_success"] for r in table)
+first_diff = [r for r in table if not r["first_patch_identical"]]
+fb_first_success = sum(1 for c in cases if by[(c, "feedback")]["first_attempt_success"])
+
+
+# ------------------------------------------------------------------ per condition
+def dist(values: list[float]) -> dict:
+    v = [x for x in values if x is not None]
+    return {"n": len(v), "median": percentile(v, 50), "p90": percentile(v, 90),
+            "mean": round(statistics.mean(v), 1) if v else None, "sum": sum(v) if v else None}
+
+
+def ts(x: str) -> datetime:
+    return datetime.fromisoformat(x)
+
+
+cond_stats = {}
+for cond in conds:
+    rows = [by[(c, cond)] for c in cases]
+    runs = [t["run_id"] for t in rows if t["run_id"]]
+    prs = [p for r in runs for p in patches.get(r, [])]
+    trs = [x for r in runs for x in tests.get(r, [])]
+    codes = Counter(p["rejection_code"] for p in prs if p["rejection_code"])
+    patched = [x for x in trs if x["kind"] == "PATCHED"]
+    verdicts = Counter(x["verdict"] for x in patched)
+    per_call_lat, provider_tot = [], []
+    for t in rows:
+        m = metrics.get(t["trial_id"])
+        for call in (m or {}).get("per_call", []):
+            if call.get("latency_ms") is not None:
+                per_call_lat.append(call["latency_ms"])
+            tm = call.get("timings_ms") or {}
+            if call.get("latency_ms") is not None and tm.get("total") is not None:
+                provider_tot.append((call["latency_ms"], tm["total"]))
+    an_lat = [analyses[r]["llm_latency_ms"] for r in runs if r in analyses and analyses[r]["llm_latency_ms"]]
+    pa_lat = [p["llm_latency_ms"] for p in prs if p["llm_latency_ms"] is not None]
+    test_ms = [x["duration_ms"] or 0 for x in trs]
+    install_ms = [x["install_duration_ms"] or 0 for x in trs]
+    start = min(ts(t["started_at"]) for t in rows)
+    end = max(ts(t["finished_at"]) for t in rows)
+    cond_stats[cond] = {
+        "trials": len(rows),
+        "status": dict(Counter(t["status"] for t in rows)),
+        "outcomes": dict(Counter(t["outcome_class"] for t in rows)),
+        "failure_codes": dict(Counter(t["failure_code"] for t in rows if t["failure_code"])),
+        "success": sum(t["success"] for t in rows),
+        "strict_success": sum(1 for t in rows if t["outcome_class"] == "VERIFIED"),
+        "success_wilson": wilson(sum(t["success"] for t in rows), len(rows)),
+        "first_attempt_success": sum(t["first_attempt_success"] for t in rows),
+        "attempts": dist([t["attempts_used"] for t in rows]),
+        "patch_steps": sum(t["patch_steps"] for t in rows),
+        "schema_valid_steps": sum(t["schema_valid_steps"] for t in rows),
+        "applied_steps": sum(t["applied_steps"] for t in rows),
+        "patched_test_runs": sum(t["patched_test_runs"] for t in rows),
+        "regressions": sum(t["regressions"] or 0 for t in rows),
+        "trials_with_regression": sum(1 for t in rows if (t["regressions"] or 0) > 0),
+        "declined_patches": sum(1 for p in prs if p["declined"]),
+        "schema_invalid_patches": sum(1 for p in prs if not p["schema_valid"]),
+        "rejection_codes": dict(codes),
+        "patched_test_verdicts": dict(verdicts),
+        "repair_ms": dist([t["total_repair_ms"] for t in rows]),
+        "trial_ms": dist([t["trial_ms"] for t in rows]),
+        "llm_call_ms": dist(per_call_lat),
+        "analysis_call_ms": dist(an_lat),
+        "patch_call_ms": dist(pa_lat),
+        "llm_calls": sum(t["llm_calls"] or 0 for t in rows),
+        "llm_failed_calls": sum(t["llm_failed_calls"] or 0 for t in rows),
+        "llm_timeouts": sum(t["llm_timeouts"] or 0 for t in rows),
+        "install_timeouts": sum(t["install_timeouts"] or 0 for t in rows),
+        "test_timeouts": sum(t["test_timeouts"] or 0 for t in rows),
+        "infra_errors": [t["infra_error_codes"] for t in rows if t["infra_error_codes"]],
+        "input_tokens": sum(t["input_tokens"] or 0 for t in rows),
+        "output_tokens": sum(t["output_tokens"] or 0 for t in rows),
+        "token_missing_trials": sum(1 for t in rows if t["llm_calls"] and t["input_tokens"] is None),
+        "llm_client_ms_sum": sum(per_call_lat),
+        "llm_client_vs_provider": {
+            "calls_with_both": len(provider_tot),
+            "client_sum_ms": sum(a for a, _ in provider_tot),
+            "provider_total_sum_ms": sum(b for _, b in provider_tot),
+            "gap_sum_ms": sum(a - b for a, b in provider_tot),
+            "gap_per_call": dist([a - b for a, b in provider_tot]),
+        },
+        "prompt_eval_ms": sum(t["llm_prompt_eval_ms"] or 0 for t in rows),
+        "eval_ms": sum(t["llm_eval_ms"] or 0 for t in rows),
+        "load_ms": dist([t["llm_load_ms"] for t in rows]),
+        "docker_test_ms_sum": sum(test_ms),
+        "docker_install_ms_sum": sum(install_ms),
+        "docker_runs": len(trs),
+        "wall_clock_s": round((end - start).total_seconds(), 1),
+        "started_at": start.isoformat(), "finished_at": end.isoformat(),
+        "llm_vram_bytes": dist([t["llm_vram_bytes"] for t in rows]),
+        "llm_memory_bytes": dist([t["llm_memory_bytes"] for t in rows]),
+        "gpu_memory_used_bytes": dist([t["gpu_memory_used_bytes"] for t in rows]),
+        "container_peak_memory": dist([t["peak_container_memory_bytes"] for t in rows]),
+        "container_cpu": dist([t["max_container_cpu_percent"] for t in rows]),
+    }
+
+# per category
+cat = defaultdict(lambda: {"cases": 0, "single": 0, "feedback": 0})
+for r in table:
+    cat[r["category"]]["cases"] += 1
+    cat[r["category"]]["single"] += int(r["single_success"])
+    cat[r["category"]]["feedback"] += int(r["feedback_success"])
+
+# feedback-attempt success distribution
+fb_success_at = Counter(by[(c, "feedback")]["attempts_to_success"] for c in cases
+                        if by[(c, "feedback")]["success"])
+
+result = {
+    "unit": "case", "cases": n, "repetitions": 1,
+    "success_single": ks, "success_feedback": kf,
+    "rate_single": round(ks / n, 4), "rate_feedback": round(kf / n, 4),
+    "difference_feedback_minus_single_pp": round(100 * (kf - ks) / n, 2),
+    "difference_ci95_pp": [round(100 * ci[0], 2), round(100 * ci[1], 2)] if ci[0] is not None else None,
+    "exact_mcnemar_p": round(mcnemar_exact(len(only_s), len(only_f)), 6),
+    "both_success": both, "only_single": only_s, "only_feedback": only_f, "neither": neither,
+    "first_attempt_success_single": cond_stats["single"]["first_attempt_success"],
+    "first_attempt_success_feedback": fb_first_success,
+    "first_patch_differs": [
+        {k: r[k] for k in ("case_id", "single_first_patch", "single_first_code",
+                           "feedback_first_patch", "feedback_first_code",
+                           "single_success", "feedback_success")}
+        for r in first_diff
+    ],
+    "feedback_success_by_attempt": dict(fb_success_at),
+    "per_category": dict(cat),
+    "conditions": cond_stats,
+}
+(out / "paired_analysis.json").write_text(json.dumps(result, indent=1, default=str) + "\n",
+                                          encoding="utf-8", newline="\n")
+print(json.dumps({k: v for k, v in result.items() if k != "conditions"}, indent=1, default=str))
+for cond in conds:
+    print("=====", cond)
+    print(json.dumps(cond_stats[cond], indent=1, default=str))

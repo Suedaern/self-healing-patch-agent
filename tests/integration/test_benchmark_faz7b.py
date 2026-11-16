@@ -292,6 +292,7 @@ ARCHIVE = ROOT / "experiments" / "archive"
         "oracle-docker-v2",
         "comparison-v1-confirm-vs-v2",
         "smoke-llm-1",
+        "feedback-ablation-v2-1",
     ],
 )
 def test_archived_results_are_unchanged(name: str) -> None:
@@ -334,3 +335,24 @@ def test_archived_smoke_llm_provenance() -> None:
     assert {r.model_digest for r in rows} == {
         "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
     }
+
+
+def test_archived_feedback_ablation_is_complete_and_paired() -> None:
+    directory = ARCHIVE / "feedback-ablation-v2-1"
+    summary = json.loads((directory / "summary.json").read_bytes())
+    assert summary["benchmark"]["sha256"].startswith("7b50d1f3")
+    assert summary["config_sha256"].startswith("1bdc58b3")
+    assert summary["git_dirty"] is False
+    assert summary["trial_status"] == {"COMPLETED": 98}
+    rows = compare_experiments.load_rows(directory)
+    assert len(rows) == 98
+    assert {r.context_builder for r in rows} == {"v2"}
+    by_condition: dict[str, set[str]] = {}
+    for row in rows:
+        by_condition.setdefault(row.feedback, set()).add(row.case_id)
+    assert set(by_condition) == {"single", "feedback"}
+    assert by_condition["single"] == by_condition["feedback"]
+    assert len(by_condition["single"]) == 49
+    analysis = json.loads((directory / "paired_analysis.json").read_bytes())
+    assert (analysis["success_single"], analysis["success_feedback"]) == (14, 17)
+    assert analysis["only_single"] == []

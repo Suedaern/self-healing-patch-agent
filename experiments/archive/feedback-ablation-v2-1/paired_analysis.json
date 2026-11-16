@@ -1,0 +1,484 @@
+{
+ "unit": "case",
+ "cases": 49,
+ "repetitions": 1,
+ "success_single": 14,
+ "success_feedback": 17,
+ "rate_single": 0.2857,
+ "rate_feedback": 0.3469,
+ "difference_feedback_minus_single_pp": 6.12,
+ "difference_ci95_pp": [
+  0.0,
+  14.29
+ ],
+ "exact_mcnemar_p": 0.25,
+ "both_success": [
+  "ast-02-operator-precedence",
+  "ast-04-reversed-sort",
+  "att-02-instance-attribute-typo",
+  "att-03-module-function-typo",
+  "att-04-list-push",
+  "att-05-dict-has-key",
+  "dep-01-conflicting-pins",
+  "dep-03-incompatible-transitive",
+  "mnf-07-typo-submodule",
+  "nam-01-variable-typo",
+  "nam-06-renamed-helper",
+  "syn-02-unclosed-paren",
+  "syn-03-unexpected-indent",
+  "syn-05-assignment-in-condition"
+ ],
+ "only_single": [],
+ "only_feedback": [
+  "ast-06-mutable-default",
+  "att-01-string-method-typo",
+  "att-07-renamed-class-attribute"
+ ],
+ "neither": [
+  "ast-01-off-by-one-range",
+  "ast-03-boundary-comparison",
+  "ast-05-integer-division",
+  "ast-07-format-padding",
+  "att-06-missing-return-none",
+  "dep-02-package-typo",
+  "dep-04-nested-requirements",
+  "dep-05-impossible-minimum",
+  "dep-06-constraints-file",
+  "dep-07-marker-conflict",
+  "imp-01-renamed-function",
+  "imp-02-missing-reexport",
+  "imp-03-circular-import",
+  "imp-04-wrong-submodule",
+  "imp-05-relative-import-top-level",
+  "imp-06-typo-imported-name",
+  "imp-07-removed-constant",
+  "mnf-01-misspelled-stdlib",
+  "mnf-02-module-renamed",
+  "mnf-03-removed-imp-module",
+  "mnf-04-removed-distutils",
+  "mnf-05-removed-pipes",
+  "mnf-06-wrong-package-path",
+  "nam-02-missing-import",
+  "nam-03-unbound-global",
+  "nam-04-missing-self",
+  "nam-05-comprehension-variable",
+  "nam-07-constant-typo",
+  "syn-01-missing-colon",
+  "syn-04-missing-comma-dict",
+  "syn-06-else-if",
+  "syn-07-unterminated-fstring"
+ ],
+ "first_attempt_success_single": 14,
+ "first_attempt_success_feedback": 15,
+ "first_patch_differs": [
+  {
+   "case_id": "ast-01-off-by-one-range",
+   "single_first_patch": "APPLIED",
+   "single_first_code": null,
+   "feedback_first_patch": "APPLIED",
+   "feedback_first_code": null,
+   "single_success": false,
+   "feedback_success": false
+  },
+  {
+   "case_id": "ast-05-integer-division",
+   "single_first_patch": "APPLIED",
+   "single_first_code": null,
+   "feedback_first_patch": "APPLIED",
+   "feedback_first_code": null,
+   "single_success": false,
+   "feedback_success": false
+  },
+  {
+   "case_id": "ast-06-mutable-default",
+   "single_first_patch": "REJECTED",
+   "single_first_code": "test_file_forbidden",
+   "feedback_first_patch": "APPLIED",
+   "feedback_first_code": null,
+   "single_success": false,
+   "feedback_success": true
+  },
+  {
+   "case_id": "imp-06-typo-imported-name",
+   "single_first_patch": "APPLIED",
+   "single_first_code": null,
+   "feedback_first_patch": "REJECTED",
+   "feedback_first_code": "no_op_change",
+   "single_success": false,
+   "feedback_success": false
+  },
+  {
+   "case_id": "mnf-03-removed-imp-module",
+   "single_first_patch": "REJECTED",
+   "single_first_code": "block_not_found",
+   "feedback_first_patch": "PROVIDER_ERROR",
+   "feedback_first_code": "llm_output_truncated",
+   "single_success": false,
+   "feedback_success": false
+  }
+ ],
+ "feedback_success_by_attempt": {
+  "1": 15,
+  "2": 2
+ },
+ "per_category": {
+  "PYTEST_ASSERTION_FAILURE": {
+   "cases": 7,
+   "single": 2,
+   "feedback": 3
+  },
+  "ATTRIBUTE_ERROR": {
+   "cases": 7,
+   "single": 4,
+   "feedback": 6
+  },
+  "DEPENDENCY_CONFLICT": {
+   "cases": 7,
+   "single": 2,
+   "feedback": 2
+  },
+  "IMPORT_ERROR": {
+   "cases": 7,
+   "single": 0,
+   "feedback": 0
+  },
+  "MODULE_NOT_FOUND": {
+   "cases": 7,
+   "single": 1,
+   "feedback": 1
+  },
+  "NAME_ERROR": {
+   "cases": 7,
+   "single": 2,
+   "feedback": 2
+  },
+  "SYNTAX_ERROR": {
+   "cases": 7,
+   "single": 3,
+   "feedback": 3
+  }
+ },
+ "conditions": {
+  "single": {
+   "trials": 49,
+   "status": {
+    "COMPLETED": 49
+   },
+   "outcomes": {
+    "FAILED_MAX_ATTEMPTS": 33,
+    "VERIFIED": 14,
+    "UNSUPPORTED_BY_MODEL": 1,
+    "PROVIDER_ERROR": 1
+   },
+   "failure_codes": {
+    "failed_max_attempts": 33,
+    "unsupported_by_model": 1,
+    "llm_server_error": 1
+   },
+   "success": 14,
+   "strict_success": 14,
+   "success_wilson": [
+    0.1785,
+    0.4241
+   ],
+   "first_attempt_success": 14,
+   "attempts": {
+    "n": 49,
+    "median": 1.0,
+    "p90": 1.0,
+    "mean": 1,
+    "sum": 49
+   },
+   "patch_steps": 47,
+   "schema_valid_steps": 47,
+   "applied_steps": 25,
+   "patched_test_runs": 25,
+   "regressions": 0,
+   "trials_with_regression": 0,
+   "declined_patches": 0,
+   "schema_invalid_patches": 1,
+   "rejection_codes": {
+    "block_not_found": 13,
+    "test_file_forbidden": 4,
+    "no_op_change": 4,
+    "llm_server_error": 1,
+    "block_ambiguous": 1
+   },
+   "patched_test_verdicts": {
+    "TESTS_FAILED": 8,
+    "VERIFIED": 14,
+    "INSTALL_FAILED": 3
+   },
+   "repair_ms": {
+    "n": 48,
+    "median": 26942.5,
+    "p90": 33461.7,
+    "mean": 27258.9,
+    "sum": 1308429
+   },
+   "trial_ms": {
+    "n": 49,
+    "median": 29538.0,
+    "p90": 35978.0,
+    "mean": 29502.2,
+    "sum": 1445610
+   },
+   "llm_call_ms": {
+    "n": 97,
+    "median": 10150.0,
+    "p90": 14249.800000000001,
+    "mean": 10535.0,
+    "sum": 1021897
+   },
+   "analysis_call_ms": {
+    "n": 49,
+    "median": 11388.0,
+    "p90": 15373.4,
+    "mean": 12005.2,
+    "sum": 588255
+   },
+   "patch_call_ms": {
+    "n": 47,
+    "median": 8498.0,
+    "p90": 10996.4,
+    "mean": 8892.9,
+    "sum": 417964
+   },
+   "llm_calls": 96,
+   "llm_failed_calls": 1,
+   "llm_timeouts": 0,
+   "install_timeouts": 0,
+   "test_timeouts": 0,
+   "infra_errors": [],
+   "input_tokens": 163739,
+   "output_tokens": 25779,
+   "token_missing_trials": 0,
+   "llm_client_ms_sum": 1021897,
+   "llm_client_vs_provider": {
+    "calls_with_both": 96,
+    "client_sum_ms": 1006219,
+    "provider_total_sum_ms": 810406,
+    "gap_sum_ms": 195813,
+    "gap_per_call": {
+     "n": 96,
+     "median": 2039.0,
+     "p90": 2058.0,
+     "mean": 2039.7,
+     "sum": 195813
+    }
+   },
+   "prompt_eval_ms": 307843,
+   "eval_ms": 489629,
+   "load_ms": {
+    "n": 49,
+    "median": 20.0,
+    "p90": 25.200000000000003,
+    "mean": 21.8,
+    "sum": 1067
+   },
+   "docker_test_ms_sum": 90243,
+   "docker_install_ms_sum": 72495,
+   "docker_runs": 73,
+   "wall_clock_s": 1445.7,
+   "started_at": "2026-11-16T09:32:22.477800+00:00",
+   "finished_at": "2026-11-16T09:56:28.185432+00:00",
+   "llm_vram_bytes": {
+    "n": 49,
+    "median": 2318758051.0,
+    "p90": 2318758051.0,
+    "mean": 2318758051,
+    "sum": 113619144499
+   },
+   "llm_memory_bytes": {
+    "n": 49,
+    "median": 2318758051.0,
+    "p90": 2318758051.0,
+    "mean": 2318758051,
+    "sum": 113619144499
+   },
+   "gpu_memory_used_bytes": {
+    "n": 49,
+    "median": 2414870528.0,
+    "p90": 2414870528.0,
+    "mean": 2414442537.8,
+    "sum": 118307684352
+   },
+   "container_peak_memory": {
+    "n": 0,
+    "median": null,
+    "p90": null,
+    "mean": null,
+    "sum": null
+   },
+   "container_cpu": {
+    "n": 0,
+    "median": null,
+    "p90": null,
+    "mean": null,
+    "sum": null
+   }
+  },
+  "feedback": {
+   "trials": 49,
+   "status": {
+    "COMPLETED": 49
+   },
+   "outcomes": {
+    "FAILED_MAX_ATTEMPTS": 28,
+    "VERIFIED": 17,
+    "UNSUPPORTED_BY_MODEL": 1,
+    "PROVIDER_ERROR": 3
+   },
+   "failure_codes": {
+    "failed_max_attempts": 28,
+    "unsupported_by_model": 1,
+    "llm_output_truncated": 2,
+    "llm_server_error": 1
+   },
+   "success": 17,
+   "strict_success": 17,
+   "success_wilson": [
+    0.2292,
+    0.4869
+   ],
+   "first_attempt_success": 15,
+   "attempts": {
+    "n": 49,
+    "median": 3.0,
+    "p90": 3.0,
+    "mean": 2.2,
+    "sum": 108
+   },
+   "patch_steps": 104,
+   "schema_valid_steps": 104,
+   "applied_steps": 34,
+   "patched_test_runs": 34,
+   "regressions": 0,
+   "trials_with_regression": 0,
+   "declined_patches": 0,
+   "schema_invalid_patches": 3,
+   "rejection_codes": {
+    "no_op_change": 16,
+    "block_not_found": 39,
+    "test_file_forbidden": 8,
+    "duplicate_patch": 4,
+    "llm_output_truncated": 2,
+    "llm_server_error": 1,
+    "block_ambiguous": 3
+   },
+   "patched_test_verdicts": {
+    "TESTS_FAILED": 14,
+    "VERIFIED": 17,
+    "INSTALL_FAILED": 3
+   },
+   "repair_ms": {
+    "n": 48,
+    "median": 44083.5,
+    "p90": 60050.099999999984,
+    "mean": 43903.7,
+    "sum": 2107379
+   },
+   "trial_ms": {
+    "n": 49,
+    "median": 46183.0,
+    "p90": 62174.000000000015,
+    "mean": 45805.6,
+    "sum": 2244473
+   },
+   "llm_call_ms": {
+    "n": 156,
+    "median": 10590.0,
+    "p90": 14553.5,
+    "mean": 11353.9,
+    "sum": 1771207
+   },
+   "analysis_call_ms": {
+    "n": 49,
+    "median": 11487.0,
+    "p90": 15184.0,
+    "mean": 12028.8,
+    "sum": 589413
+   },
+   "patch_call_ms": {
+    "n": 104,
+    "median": 9881.5,
+    "p90": 13611.2,
+    "mean": 10301.1,
+    "sum": 1071314
+   },
+   "llm_calls": 153,
+   "llm_failed_calls": 3,
+   "llm_timeouts": 0,
+   "install_timeouts": 0,
+   "test_timeouts": 0,
+   "infra_errors": [],
+   "input_tokens": 281515,
+   "output_tokens": 38092,
+   "token_missing_trials": 0,
+   "llm_client_ms_sum": 1771207,
+   "llm_client_vs_provider": {
+    "calls_with_both": 153,
+    "client_sum_ms": 1660727,
+    "provider_total_sum_ms": 1348421,
+    "gap_sum_ms": 312306,
+    "gap_per_call": {
+     "n": 153,
+     "median": 2040.0,
+     "p90": 2060.8,
+     "mean": 2041.2,
+     "sum": 312306
+    }
+   },
+   "prompt_eval_ms": 600533,
+   "eval_ms": 731522,
+   "load_ms": {
+    "n": 49,
+    "median": 35.0,
+    "p90": 45.2,
+    "mean": 32,
+    "sum": 1568
+   },
+   "docker_test_ms_sum": 101271,
+   "docker_install_ms_sum": 78567,
+   "docker_runs": 82,
+   "wall_clock_s": 2244.6,
+   "started_at": "2026-11-16T09:56:28.187208+00:00",
+   "finished_at": "2026-11-16T10:33:52.762379+00:00",
+   "llm_vram_bytes": {
+    "n": 49,
+    "median": 2318758051.0,
+    "p90": 2318758051.0,
+    "mean": 2318758051,
+    "sum": 113619144499
+   },
+   "llm_memory_bytes": {
+    "n": 49,
+    "median": 2318758051.0,
+    "p90": 2318758051.0,
+    "mean": 2318758051,
+    "sum": 113619144499
+   },
+   "gpu_memory_used_bytes": {
+    "n": 49,
+    "median": 2414870528.0,
+    "p90": 2414870528.0,
+    "mean": 2414870528,
+    "sum": 118328655872
+   },
+   "container_peak_memory": {
+    "n": 0,
+    "median": null,
+    "p90": null,
+    "mean": null,
+    "sum": null
+   },
+   "container_cpu": {
+    "n": 0,
+    "median": null,
+    "p90": null,
+    "mean": null,
+    "sum": null
+   }
+  }
+ }
+}
