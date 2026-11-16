@@ -727,3 +727,98 @@ hesaplandı (`experiments/measurements/cost-estimate-441-2026-11-16.json`).
 - FAZ 7B verisinden bağlantı düzeltmeli tahmin 4,1–4,3 saattir. Pilot vakaları daha zordur
   (başarı oranı düşük) ve analiz çağrılarının üçte ikisi önbellekten yararlanmıştır.
 - Bu nedenle beklenen aralık **≈ 3,7–4,3 saat**.
+
+### 12.12 FAZ 7C-1.5: prompt önbelleği tanısı ve `interleaved` sıralama
+
+**Tanı deneyi:** `experiments/archive/prompt-cache-v1-1/`.
+- **Çağrılar:** 24 üretim çağrısı. 21'i önceden kayıtlı; 3'ü ilk sonuçları gördükten sonra
+  tasarlanan, ayrıca commit'lenmiş bir takip testi.
+- **Prompt'lar:** pilotun analiz prompt'ları. Girdi hash'leri pilotla birebir aynı; referans
+  çözüm içermezler.
+- **Soğuk sıfırlama:** `keep_alive: 0` ile model boşaltıldı. Ollama 0.40.15 yalnızca önbelleği
+  temizleyen bir API sunmuyor; CLI ve ortam değişkenlerinde böyle bir seçenek yok.
+
+**Bulgular (korelasyon; mekanizma ayrıştırılamadı):**
+1. **Aynı geçmiş, aynı çıktı.** Aynı girdi ve aynı çağrı geçmişi 24 çağrının tamamında aynı
+   çıktıyı verdi; rastgele dalgalanma gözlenmedi.
+2. **Geçmiş değişince çıktı değişiyor.** Aynı girdili 85 çağrı çiftinin 53'ünde (%62) çıktı
+   farklıdır. Çıktıyı etkileyen geçmiş öğeleri:
+   - yükleme sonrası ilk çağrı olup olmaması;
+   - ortak sistem prompt'unun ya da tüm önekin önbellekten gelmesi;
+   - önbellekteki önekin hangi hesaplamadan geldiği.
+
+   P prompt'u için 4 farklı çıktı gözlendi.
+3. **Pilotun açılışı yeniden üretildi.** Boşalt, ısınma, P, P dizisi pilottaki iki çıktıyı
+   bayt düzeyinde aynen üretti. Bu sonuç, pilottaki ABB deseninin çağrı geçmişinin belirlenimci
+   bir sonucu olduğu hipoteziyle tutarlıdır.
+4. **Mekanizma kesin değil.** Olası bir açıklama, farklı önek/yük yollarının farklı sayısal
+   hesaplama yollarına (toplu işlem şekli, GPU çekirdeği) yol açmasıdır. Ancak yuva seçimi ve
+   `OLLAMA_NUM_PARALLEL` gözlemlenemediği için bu kesin değildir.
+
+**Sıcaklık 0'da seed ve tekrarlar:** sıcaklık 0'da açgözlü çözümleme nedeniyle seed'in çıktıyı
+etkilememesi beklenir; ancak bu ölçülmedi. Bu durumda 3 tekrar örnekleme varyansını değil,
+çağrı geçmişi varyansını ölçer.
+
+**`interleaved-v1` sıralama:** ana yapılandırmada artık bu sıra kullanılıyor (`order:
+interleaved`, `min_case_gap: 3`).
+- **Bölüm atama:** her vakanın 9 denemesi (3 strateji × 3 tekrar), Latin kare ile üç bölüme
+  (erken / orta / geç) dağıtılır. Her bölümde her vakanın her stratejisi ve her tekrarı tam bir
+  kez bulunur. Böylece her strateji ve her tekrar her bölümde tam **49** kez yer alır.
+- **Bölüm içi sıra:** bölüm içinde seed'li rastgele sıralama yapılır. Aynı vakanın iki denemesi
+  arasında en az 3 başka deneme bulunur; bölüm sınırlarında da. Aynı vaka hiçbir zaman art arda
+  gelmez.
+- **Plan kontrolü:** `plan_check` 441 kombinasyonun her birinin tam bir kez planlandığını,
+  konumların kesintisiz olduğunu ve en küçük vaka aralığını doğrular.
+- **Kayıt:** `schedule.json` her deneme için bölümü ve vaka aralığını, ayrıca planın kimliğini
+  (`schedule_sha256`) içerir. `--write-plan` planı dondurur, `--expect-schedule-sha256` farklı
+  bir planla çalışmayı yazmadan önce reddeder.
+
+**Eski ve yeni sıralamanın farkı:**
+
+| | `blocked` (FAZ 7A/7B) | `counterbalanced-v1` (pilot) | `interleaved-v1` (ana deney önerisi) |
+|---|---|---|---|
+| Aynı vakanın koşulları | farklı bloklarda | art arda (aynı analiz prompt'u art arda) | en az 3 deneme arayla |
+| Tam önbellek isabeti | nadir | sistematik (bloğun 2. ve 3. denemesi) | tasarım gereği yok (aynı prompt art arda gelmez) |
+| Strateji dengesi | yok (bloklar sırayla) | blok içi konumda tam | erken / orta / geç dilimde tam |
+| Tekrar dengesi | tekrarlar sırayla | tekrarlar sırayla | dilimlerde tam |
+
+**Kalan bağımlılık:** `interleaved` sıra, tam önek isabetini ortadan kaldırır, ama çıktının
+çağrı geçmişine bağlılığını kaldırmaz. Analiz çağrısından önceki çağrı ve ortak sistem
+prompt'unun önbellekte olup olmaması deneme sırasına bağlıdır.
+
+**Kovaryatlar ve duyarlılık analizi (`strategy-analysis-v2`):** her deneme için şu alanlar
+kaydedilir:
+- analiz ve ilk patch girdi/çıktı hash'leri;
+- analiz çağrısının `prompt_eval` ve `load` süreleri;
+- oturum içi çağrı sırası ve aynı girdinin hemen önceki çağrı olup olmadığı.
+
+Analiz şunları raporlar:
+- ilk analiz ve ilk patch eşitliği;
+- aynı ilk patch girdisinden farklı çıktı sayısı;
+- ilk deneme başarısının stratejiler arasında farklı olduğu birimler;
+- ilk adımı aynı olan birimlerle sınırlı duyarlılık analizleri;
+- tekrarlar arası çıktı farkları;
+- çıkarılmış önbellek durumu.
+
+Pilot verisinde bu sayılar elle yapılan sayımlarla birebir tutar: analiz çıktısı 12/14 vakada
+farklı; aynı ilk patch girdili 18 çiftin 4'ünde çıktı farklı.
+
+**İsteğe bağlı alternatif (`llm_reset: unload_before_trial`):**
+- **Etkisi:** her denemeden önce model boşaltılır, böylece her deneme aynı soğuk durumdan
+  başlar. Sıcaklık 0'da 1. deneme stratejiler arasında büyük olasılıkla birebir aynı olur.
+- **Dezavantaj:** üç tekrar aynı sonucu verir ve tekrarlar anlamsızlaşır.
+- **Maliyet:** deneme başına ≈ +10 s (yükleme ≈ 3–4 s ve daha yavaş ilk değerlendirme).
+- **Durum:** uygulanıp test edildi ama ana yapılandırmada kapalı. Seçim ayrı bir karardır.
+
+**Ön doğrulama (sahte LLM, 441 deneme):** `strategy-ablation-v1-oracle-validation.yaml`, ana
+yapılandırmanın oracle modeli ve yerel çalıştırıcıyla birebir kopyasıdır.
+- **Amaç ve yöntem:** 441 kombinasyonun tamamı, araya bir kesinti ve `--resume` konarak
+  yürütüldü. Bu bir araştırma sonucu değildir.
+- **Bulunan hata:** ilk denemede yeniden başlatma sonrası 2 denemede harness hatası çıktı.
+  - **Neden:** süreç içi sayaç her süreçte 1'den başlıyor; aynı vaka aynı numaraya düşünce
+    önceki oturumun anlık görüntü deposu yeniden kullanılıyor ve `git commit` başarısız oluyor.
+  - **Düzeltme:** var olan dizinler artık asla yeniden kullanılmıyor. Düzeltme regresyon
+    testiyle doğrulandı: test düzeltmeden önce başarısız, sonra başarılı.
+  - **Etki:** hata yalnızca devam ettirilen deneyleri etkiler. Önceki gerçek deneylerin hiçbiri
+    devam ettirilmediği için sonuçları etkilenmedi.
+- **Sonuç:** doğrulama sıfırdan tekrarlandı (§12.12 rapor sonuçları).

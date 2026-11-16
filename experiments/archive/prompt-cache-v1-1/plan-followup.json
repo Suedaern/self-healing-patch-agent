@@ -1,0 +1,37 @@
+{
+  "name": "prompt-cache-v1-followup",
+  "purpose": "POST-HOC follow-up (designed after seeing run 1, which showed outputs that are reproducible within a session but differ from the pilot for identical inputs). Replays the pilot opening sequence: unload, warm-up prompt, P, P. Prediction if outputs are a deterministic function of the call history: P outputs equal the pilot (7cff9c..., then f92aca...). 3 calls; cumulative 24 of 24.",
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "ollama_url": "http://127.0.0.1:11434",
+  "generation": {
+    "temperature": 0.0,
+    "seed": 42,
+    "max_output_tokens": 2048,
+    "timeout_seconds": 600,
+    "num_ctx": 8192
+  },
+  "prompts": {
+    "P": "prompts/P.json",
+    "W": "prompts/W.json"
+  },
+  "phases": {
+    "8_pilot_replay": "unload; W P P"
+  },
+  "steps": [
+    {
+      "op": "unload"
+    },
+    {
+      "op": "call",
+      "prompt": "W"
+    },
+    {
+      "op": "call",
+      "prompt": "P"
+    },
+    {
+      "op": "call",
+      "prompt": "P"
+    }
+  ]
+}

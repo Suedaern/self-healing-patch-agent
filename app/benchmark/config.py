@@ -67,14 +67,23 @@ POST_V1_DEFAULTS: dict[str, Any] = {
     "order": "blocked",
     "llm_connection": "per_request",
     "connection_probe": False,
+    "llm_reset": "none",
 }
 # Only meaningful together with another setting; omitted from the identity otherwise.
 DEPENDENT_FIELDS: dict[str, Any] = {
     "order_seed": lambda c: c.order != "blocked",
+    "min_case_gap": lambda c: c.order == "interleaved",
     "retry_notice": lambda c: "retry_no_feedback" in c.feedback,
 }
 CLASSIFIER_VERSION = "v1"  # the log classifier is unchanged since FAZ 7A
-ORDER_ALGORITHM = "counterbalanced-v1"  # bump if _counterbalanced ever changes
+# Algorithm label per order mode; bump if the corresponding function ever changes.
+ORDER_ALGORITHMS = {
+    "blocked": "blocked",
+    "counterbalanced": "counterbalanced-v1",
+    "interleaved": "interleaved-v1",
+}
+ORDER_ALGORITHM = ORDER_ALGORITHMS["counterbalanced"]  # FAZ 7C-0 name, kept for imports
+SEGMENTS = ("early", "middle", "late")
 
 
 class ModelSpec(BaseModel):
@@ -137,8 +146,11 @@ class ExperimentConfig(BaseModel):
     # One unmeasured request per Ollama model before its first trial (cold load recorded).
     warmup: bool = False
     # Execution order of the trials (see module docstring) and the seed of counterbalancing.
-    order: Literal["blocked", "counterbalanced"] = "blocked"
+    order: Literal["blocked", "counterbalanced", "interleaved"] = "blocked"
     order_seed: int = Field(default=20261116, ge=0)
+    # interleaved: at least this many other trials between two trials of the same case, so a
+    # case's analysis prompt is never sent again right after itself (prompt-cache state).
+    min_case_gap: int = Field(default=3, ge=1, le=20)
     # Pre-registered neutral notice of retry_no_feedback (app/agents/retry_notices/).
     retry_notice: str = DEFAULT_RETRY_NOTICE
     # per_request: a new HTTP connection per LLM call (FAZ 7A/7B); persistent: one reused
@@ -147,6 +159,9 @@ class ExperimentConfig(BaseModel):
     # Measure HTTP connection set-up to the LLM endpoint (GET /api/version, no generation)
     # at the start of every execution session; recorded in the run environment.
     connection_probe: bool = False
+    # unload_before_trial: unload the Ollama model (keep_alive=0) before every trial, so each
+    # trial starts from the same cold model state (no prompt cache carried between trials).
+    llm_reset: Literal["none", "unload_before_trial"] = "none"
 
     @model_validator(mode="after")
     def _checks(self) -> ExperimentConfig:
@@ -297,6 +312,58 @@ def _counterbalanced(config: ExperimentConfig, trials: list[PlannedTrial]) -> li
     return ordered
 
 
+def _interleaved(config: ExperimentConfig, trials: list[PlannedTrial]) -> list[PlannedTrial]:
+    """``interleaved-v1``: strategies and repetitions mixed over the whole run, no case twice in
+    a row (at least ``min_case_gap`` other trials in between), each strategy balanced over the
+    early / middle / late third.
+
+    1. Per model, every case gets a segment offset from a balanced, shuffled pool; the trial of
+       condition ``c`` and repetition ``r`` goes to segment ``(c + r + offset) % 3``. With 3
+       conditions x 3 repetitions this is a Latin square per case: each segment holds every
+       condition and every repetition of a case exactly once, so each strategy has exactly
+       n_cases trials per segment.
+    2. Each segment is ordered by seeded random choice under the gap constraint (also across
+       segment boundaries); a dead end restarts the segment with the next random draw.
+    Deterministic for (configuration, order_seed); ``ValueError`` if the gap is infeasible.
+    """
+    rng = random.Random(config.order_seed)  # noqa: S311 - experimental design, not security
+    conditions = [(s, f) for s in config.feedback for f in config.patch_formats]
+    index: dict[tuple[str, PatchFormat], int] = {c: i for i, c in enumerate(conditions)}
+    n_segments = len(SEGMENTS)
+    gap = config.min_case_gap
+    ordered: list[PlannedTrial] = []
+    for model in config.models:
+        members = [t for t in trials if t.model.key == model.key]
+        cases = sorted({t.case.case_id for t in members})
+        offsets = [i % n_segments for i in range(len(cases))]
+        rng.shuffle(offsets)
+        offset = dict(zip(cases, offsets, strict=True))
+        segments: list[list[PlannedTrial]] = [[] for _ in range(n_segments)]
+        for t in members:
+            c = index[(t.feedback, t.patch_format)]
+            segments[(c + t.repetition + offset[t.case.case_id]) % n_segments].append(t)
+        for segment in segments:
+            segment.sort(key=lambda t: (t.case.case_id, t.feedback, t.repetition))
+            for _attempt in range(1000):
+                pool = list(segment)
+                rng.shuffle(pool)
+                placed: list[PlannedTrial] = []
+                recent = [t.case.case_id for t in ordered[-gap:]]
+                while pool:
+                    choice = next((t for t in pool if t.case.case_id not in recent), None)
+                    if choice is None:
+                        break
+                    pool.remove(choice)
+                    placed.append(choice)
+                    recent = [*recent, choice.case.case_id][-gap:]
+                if not pool:
+                    ordered += placed
+                    break
+            else:
+                raise ValueError(f"min_case_gap={gap} is infeasible for this matrix")
+    return ordered
+
+
 def expand(
     config: ExperimentConfig, cases: list[BenchmarkCase], experiment_run_id: str
 ) -> list[PlannedTrial]:
@@ -304,6 +371,8 @@ def expand(
     trials = _matrix(config, cases, experiment_run_id)
     if config.order == "counterbalanced":
         trials = _counterbalanced(config, trials)
+    elif config.order == "interleaved":
+        trials = _interleaved(config, trials)
     return [
         PlannedTrial(
             trial_id=t.trial_id,
@@ -338,8 +407,52 @@ def order_balance(plan: list[PlannedTrial]) -> dict[str, dict[str, int]]:
     return {k: dict(sorted(v.items())) for k, v in sorted(counts.items())}
 
 
+def segment_of(position: int, total: int) -> str:
+    """early / middle / late third of the planned order."""
+    return SEGMENTS[min(len(SEGMENTS) - 1, len(SEGMENTS) * position // max(1, total))]
+
+
+def position_balance(plan: list[PlannedTrial]) -> dict[str, dict[str, int]]:
+    """Trials per strategy in the early / middle / late third of the whole planned order."""
+    counts: dict[str, dict[str, int]] = {}
+    for t in plan:
+        slot = counts.setdefault(f"{t.feedback}/{t.patch_format.value}", dict.fromkeys(SEGMENTS, 0))
+        slot[segment_of(t.position, len(plan))] += 1
+    return dict(sorted(counts.items()))
+
+
+def case_gaps(plan: list[PlannedTrial]) -> list[int | None]:
+    """Per trial: other trials since the previous trial of the same case (None = first)."""
+    last: dict[str, int] = {}
+    gaps: list[int | None] = []
+    for t in plan:
+        previous = last.get(t.case.case_id)
+        gaps.append(None if previous is None else t.position - previous - 1)
+        last[t.case.case_id] = t.position
+    return gaps
+
+
+def plan_check(plan: list[PlannedTrial], config: ExperimentConfig, n_cases: int) -> dict[str, Any]:
+    """Completeness checks of a plan: every (model, strategy, format, repetition, case) exactly
+    once, positions 0..n-1, smallest same-case gap."""
+    keys = [
+        (t.model.key, t.feedback, t.patch_format.value, t.repetition, t.case.case_id) for t in plan
+    ]
+    gaps = [g for g in case_gaps(plan) if g is not None]
+    return {
+        "planned": len(plan),
+        "expected": matrix_size(config, n_cases),
+        "unique_combinations": len(set(keys)),
+        "unique_trial_ids": len({t.trial_id for t in plan}),
+        "positions_contiguous": [t.position for t in plan] == list(range(len(plan))),
+        "min_case_gap": min(gaps) if gaps else None,
+        "adjacent_same_case": sum(1 for g in gaps if g == 0),
+    }
+
+
 def schedule(plan: list[PlannedTrial]) -> list[dict[str, Any]]:
     """The planned order as plain rows (archived as ``schedule.json``)."""
+    gaps = case_gaps(plan)
     return [
         {
             "position": t.position,
@@ -352,9 +465,17 @@ def schedule(plan: list[PlannedTrial]) -> list[dict[str, Any]]:
             "seed": t.seed,
             "max_attempts": t.max_attempts,
             "retry_feedback": t.retry_feedback,
+            "segment": segment_of(t.position, len(plan)),
+            "case_gap": gaps[i],
         }
-        for t in plan
+        for i, t in enumerate(plan)
     ]
+
+
+def schedule_sha256(rows: list[dict[str, Any]]) -> str:
+    """Identity of a planned order (frozen before a main experiment, checked at start)."""
+    payload = json.dumps(rows, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode()).hexdigest()
 
 
 def matrix_size(config: ExperimentConfig, n_cases: int) -> int:

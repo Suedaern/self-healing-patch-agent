@@ -2,13 +2,15 @@
 # 49 supported cases x 1 model x 3 strategies x 1 format x 3 repetitions = 441 trials.
 # Strategies: single (1 attempt) / retry_no_feedback (3 attempts, neutral notice only) /
 # retry_with_feedback (3 attempts, patch-v2 test feedback). Seeds per repetition: 42, 43, 44,
-# identical for all strategies (paired). Order: counterbalanced (seeded); see
+# identical for all strategies (paired). Order: interleaved-v1 (seeded; no case twice in a
+# row, >= 3 other trials between two trials of a case; strategies and repetitions balanced over
+# the early/middle/late third), chosen after the pilot's prompt-cache finding; see
 # docs/experimental-protocol.md, section 12. Model, prompts, context builder and test
 # environment are those of feedback-ablation-v2 (FAZ 7B).
 name: strategy-ablation-v1
 description: >-
   RQ2 three-strategy comparison, qwen2.5 3B, block replacement, context builder v2,
-  3 repetitions, counterbalanced order, IPv4 loopback for Ollama.
+  3 repetitions, interleaved order, IPv4 loopback for Ollama.
 benchmark: benchmark/v1
 cases:
   include_unsupported: false
@@ -32,8 +34,10 @@ test_timeout_seconds: 120
 ollama_url: http://127.0.0.1:11434
 context_builder: v2
 warmup: true
-order: counterbalanced
+order: interleaved
 order_seed: 20261116
+min_case_gap: 3
+llm_reset: none
 retry_notice: retry-neutral-v1
 llm_connection: per_request
 connection_probe: true

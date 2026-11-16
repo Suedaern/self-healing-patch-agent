@@ -295,6 +295,8 @@ ARCHIVE = ROOT / "experiments" / "archive"
         "smoke-llm-1",
         "feedback-ablation-v2-1",
         "strategy-pilot-v1-1",
+        "prompt-cache-v1-1",
+        "oracle-validation-441-r2",
     ],
 )
 def test_archived_results_are_unchanged(name: str) -> None:

@@ -1,0 +1,34 @@
+# FAZ 7C-1.5 harness validation of the 441-trial interleaved plan WITHOUT a real model:
+# identical to strategy-ablation-v1.yaml except the oracle model (reference replay) and the
+# trusted local runner. Validates planning, execution order, resume and reports for all 441
+# combinations; NOT a research result.
+name: strategy-ablation-v1-oracle-validation
+description: >-
+  RQ2 three-strategy comparison, qwen2.5 3B, block replacement, context builder v2,
+  3 repetitions, interleaved order, IPv4 loopback for Ollama.
+benchmark: benchmark/v1
+cases:
+  include_unsupported: false
+models:
+  - key: qwen2.5-3b
+    provider: oracle
+    model: reference
+feedback: [single, retry_no_feedback, retry_with_feedback]
+patch_formats: [block_replacement]
+repetitions: 3
+seed_strategy: per_repetition
+runner: local
+docker_image: self-healing-test-runner:py3.13
+test_timeout_seconds: 120
+# 127.0.0.1 avoids the ~2 s IPv6 (::1) fallback per new connection measured on this machine.
+ollama_url: http://127.0.0.1:11434
+context_builder: v2
+warmup: false
+order: interleaved
+order_seed: 20261116
+min_case_gap: 3
+llm_reset: none
+retry_notice: retry-neutral-v1
+llm_connection: per_request
+connection_probe: false
+output_dir: data/benchmarks

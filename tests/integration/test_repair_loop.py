@@ -332,3 +332,27 @@ def test_provider_error_during_repair_is_not_a_repair_failure(tmp_path: Path, db
     assert result.status is RunStatus.FAILED
     assert result.outcome_kind is K.PROVIDER_ERROR
     assert result.attempt_outcomes == [AttemptOutcome.TESTS_FAILED, AttemptOutcome.ERROR]
+
+
+def test_existing_snapshot_directories_are_never_reused(
+    tmp_path: Path, db: Database, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A resumed experiment restarts the process-local counter while sharing the workdir: a
+    repository left by the earlier session must not be reused (git commit would fail)."""
+    import itertools
+
+    import app.experiments.runner as runner_module
+
+    scenario = SCENARIOS["name_error"]
+    first = run_scenario(
+        scenario, workdir=tmp_path, database=db, test_runner=FakeTestRunner(scenario.rules)
+    )
+    assert first.status is RunStatus.VERIFIED
+    [existing] = list((tmp_path / "repos").iterdir())
+    number = int(existing.name.rsplit("-", 1)[1])
+    monkeypatch.setattr(runner_module, "_RUN_IDS", itertools.count(number))  # "new process"
+    second = run_scenario(
+        scenario, workdir=tmp_path, database=db, test_runner=FakeTestRunner(scenario.rules)
+    )
+    assert second.status is RunStatus.VERIFIED
+    assert len(list((tmp_path / "repos").iterdir())) == 2

@@ -104,3 +104,27 @@ def probe_connection(
         "reused_connection_ms": _dist(reused),
         "errors": errors,
     }
+
+def unload_model(
+    base_url: str,
+    model: str,
+    *,
+    timeout_seconds: float = 30.0,
+    transport: httpx.BaseTransport | None = None,
+    sleep: Callable[[float], None] = time.sleep,
+    clock: Callable[[], float] = time.perf_counter,
+) -> dict[str, Any]:
+    """Unload ``model`` (``keep_alive: 0``, no prompt, no generation) and wait until
+    ``/api/ps`` no longer lists it. Ollama has no API to clear only the prompt cache."""
+    started = clock()
+    with build_http_client(base_url, timeout_seconds, transport=transport) as client:
+        try:
+            client.post("/api/generate", json={"model": model, "keep_alive": 0})
+            while clock() - started < timeout_seconds:
+                models = client.get("/api/ps").json().get("models") or []
+                if not any(m.get("name") == model or m.get("model") == model for m in models):
+                    return {"unloaded": True, "ms": round((clock() - started) * 1000)}
+                sleep(0.25)
+        except (httpx.HTTPError, ValueError) as exc:
+            return {"unloaded": False, "error": type(exc).__name__}
+    return {"unloaded": False, "error": "timeout"}

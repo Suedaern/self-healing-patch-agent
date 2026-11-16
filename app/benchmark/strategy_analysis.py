@@ -35,7 +35,7 @@ from app.benchmark.stats import (
 )
 from app.benchmark.taxonomy import TAXONOMY_VERSION, family
 
-ANALYSIS_VERSION = "strategy-analysis-v1"
+ANALYSIS_VERSION = "strategy-analysis-v2"  # v2 (FAZ 7C-1.5): consistency, sensitivity, cache
 STRATEGY_ALIASES = {"feedback": "retry_with_feedback"}
 STRATEGY_ORDER = ("single", "retry_no_feedback", "retry_with_feedback")
 PRIMARY = (("single", "retry_no_feedback"), ("retry_no_feedback", "retry_with_feedback"))
@@ -267,6 +267,142 @@ def order_effects(rows: Iterable[TrialRow]) -> dict[str, Any]:
     }
 
 
+# Prompt evaluation below this means the full prompt prefix came from the cache. Observed
+# (FAZ 7C-1/1.5): cached 20-230 ms, partially cached >= 3.3 s, uncached >= 1.9 s per call.
+FULL_CACHE_MS = 500
+
+
+def _all_equal(values: list[str | None]) -> bool | None:
+    """True / False if every value is known, None if any is missing (not comparable)."""
+    if any(v is None for v in values):
+        return None
+    return len(set(values)) == 1
+
+
+def first_attempt_consistency(index: Mapping[str, Mapping[Unit, TrialRow]]) -> dict[str, Any]:
+    """Do the strategies of one (case, repetition) really start from the same first step?
+
+    The pipeline gives all strategies identical analysis and first-patch INPUTS, but a real
+    model's outputs depend on the runner state (FAZ 7C-1.5). Reports the equality of analysis
+    inputs/outputs and first-patch inputs/outputs, identical first-patch inputs that produced
+    different outputs, and units whose first-attempt success differs between strategies.
+    """
+    present = [s for s in STRATEGY_ORDER if s in index]
+    units = sorted(set.intersection(*(set(index[s]) for s in present))) if present else []
+    counts: Counter[str] = Counter()
+    first_success_differs: list[str] = []
+    for unit in units:
+        rows = [index[s][unit] for s in present]
+        for name, field in (
+            ("analysis_input", "analysis_input_sha256"),
+            ("analysis_output", "analysis_output_sha256"),
+            ("first_patch_input", "first_patch_input_sha256"),
+            ("first_patch_output", "first_patch_output_sha256"),
+            ("first_attempt_code", "first_attempt_code"),
+        ):
+            equal = _all_equal([getattr(r, field) for r in rows])
+            counts[f"{name}_{'equal' if equal else ('different' if equal is False else 'n/a')}"] += 1
+        if len({r.first_attempt_success for r in rows}) > 1:
+            first_success_differs.append(f"{unit[0]}#{unit[1]}")
+    same_input_pairs = same_input_different_output = 0
+    for unit in units:
+        rows = [index[s][unit] for s in present]
+        for i, a in enumerate(rows):
+            for b in rows[i + 1 :]:
+                if a.first_patch_input_sha256 and a.first_patch_input_sha256 == (
+                    b.first_patch_input_sha256
+                ):
+                    same_input_pairs += 1
+                    same_input_different_output += (
+                        a.first_patch_output_sha256 != b.first_patch_output_sha256
+                    )
+    return {
+        "units_with_all_strategies": len(units),
+        "counts": dict(sorted(counts.items())),
+        "first_patch_identical_input_pairs": same_input_pairs,
+        "first_patch_identical_input_different_output": same_input_different_output,
+        "first_attempt_success_differs": first_success_differs,
+    }
+
+
+def sensitivity(
+    pairs: Sequence[tuple[str, str]], index: Mapping[str, Mapping[Unit, TrialRow]]
+) -> list[dict[str, Any]]:
+    """Success contrasts restricted to units whose first step was identical in both strategies
+    (first-patch input; analysis output). Pre-registered as sensitivity analyses, not tests."""
+    out = []
+    for a_name, b_name in pairs:
+        a, b = index.get(a_name), index.get(b_name)
+        if not a or not b:
+            continue
+        entry: dict[str, Any] = {"contrast": f"{b_name} - {a_name}"}
+        for label, field in (
+            ("matched_first_patch_input", "first_patch_input_sha256"),
+            ("matched_analysis_output", "analysis_output_sha256"),
+        ):
+            shared = [
+                u
+                for u in set(a) & set(b)
+                if getattr(a[u], field) and getattr(a[u], field) == getattr(b[u], field)
+            ]
+            entry[label] = _difference(
+                _paired_values({u: a[u] for u in shared}, {u: b[u] for u in shared}, "success")
+            )
+        out.append(entry)
+    return out
+
+
+def repetition_variation(index: Mapping[str, Mapping[Unit, TrialRow]]) -> dict[str, Any]:
+    """Across the repetitions of one case and strategy: how often do the model's first outputs
+    and the outcome differ? (With temperature 0 the seed is expected not to matter; any
+    difference then reflects the runner state, not sampling.)"""
+    result: dict[str, Any] = {}
+    for strategy, units in sorted(index.items()):
+        by_case: dict[str, list[TrialRow]] = defaultdict(list)
+        for (case, _), row in units.items():
+            by_case[case].append(row)
+        multi = {c: rows for c, rows in by_case.items() if len(rows) > 1}
+        result[strategy] = {
+            "cases_with_repetitions": len(multi),
+            "analysis_output_varies": sum(
+                1 for rows in multi.values() if len({r.analysis_output_sha256 for r in rows}) > 1
+            ),
+            "first_patch_output_varies": sum(
+                1 for rows in multi.values() if len({r.first_patch_output_sha256 for r in rows}) > 1
+            ),
+            "outcome_varies": sum(1 for rows in multi.values() if len({r.success for r in rows}) > 1),
+        }
+    return result
+
+
+def cache_covariates(index: Mapping[str, Mapping[Unit, TrialRow]]) -> dict[str, Any]:
+    """Inferred prompt-cache state of each trial's analysis call (from Ollama's timings)."""
+    result: dict[str, Any] = {}
+    for strategy, units in sorted(index.items()):
+        rows = list(units.values())
+        known = [r for r in rows if r.analysis_prompt_eval_ms is not None]
+        cached = [r for r in known if (r.analysis_prompt_eval_ms or 0) < FULL_CACHE_MS]
+        loads = [r for r in rows if (r.analysis_load_ms or 0) > 1000]
+        result[strategy] = {
+            "analysis_calls_with_timings": len(known),
+            "full_prefix_cached_inferred": len(cached),
+            "same_input_as_previous_call": sum(
+                1 for r in rows if r.analysis_same_input_as_previous_call
+            ),
+            "previous_call_unknown": sum(
+                1 for r in rows if r.analysis_same_input_as_previous_call is None
+            ),
+            "first_call_after_model_load": len(loads),
+            "success_when_cached": _round(mean(r.success for r in cached)) if cached else None,
+            "success_when_not_cached": _round(
+                mean(r.success for r in known if r not in cached)
+            )
+            if len(known) > len(cached)
+            else None,
+        }
+    return result
+
+
 def analyse_strategies(
     rows: list[TrialRow], per_call: Mapping[str, list[dict[str, Any]]] | None = None
 ) -> dict[str, Any]:
@@ -296,6 +432,10 @@ def analyse_strategies(
         "by_category": by_category(index),
         "nondeterminism": nondeterminism(executed, per_call or {}),
         "order_effects": order_effects(executed),
+        "first_attempt_consistency": first_attempt_consistency(index),
+        "sensitivity": sensitivity((*PRIMARY, *SECONDARY), index),
+        "repetition_variation": repetition_variation(index),
+        "cache_covariates": cache_covariates(index),
         "not_executed": not_executed,
         "notes": [
             "Repetitions are averaged within a case; the case is the unit of inference.",
@@ -303,5 +443,11 @@ def analyse_strategies(
             "test environment; their prompts differ from attempt 2 on (see "
             "docs/experimental-protocol.md, section 12).",
             "Missing or not-executed trials are listed, never imputed.",
+            "retry_with_feedback - retry_no_feedback compares the whole feedback condition: "
+            "error information, but also a longer and content-dependent prompt (more diverse "
+            "model inputs); it is not the effect of the error information alone.",
+            "Identical inputs do not guarantee identical model outputs: outputs depend on the "
+            "runner's call history (prompt cache, first call after load); see "
+            "first_attempt_consistency, sensitivity and cache_covariates.",
         ],
     }

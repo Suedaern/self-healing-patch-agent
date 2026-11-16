@@ -23,10 +23,12 @@ from app.benchmark.stats import (
     percentile,
     wilson,
 )
+from app.benchmark.taxonomy import attempt_codes, family, trial_code
 from app.domain.enums import AnalysisOutcome, PatchOutcome, RepairOutcomeKind, TrialStatus
 from app.domain.models import (
     AnalysisRecord,
     BenchmarkTrial,
+    PatchAttemptDiagnostic,
     PatchRecord,
     RepairOutcome,
     TestRecord,
@@ -37,11 +39,11 @@ from app.infrastructure.database.repositories import (
     AnalysisRecordRepository,
     BenchmarkTrialRepository,
     ExperimentRunRepository,
+    PatchAttemptDiagnosticRepository,
     PatchRecordRepository,
     RepairOutcomeRepository,
     TestRecordRepository,
 )
-from app.benchmark.taxonomy import attempt_codes, family, trial_code
 from app.services.metrics_summary import ELIGIBLE, summarize_patches, summarize_repairs
 
 K = RepairOutcomeKind
@@ -123,6 +125,18 @@ class TrialRow:
     llm_client_overhead_ms: int | None = None
     cgroup_memory_peak_bytes: int | None = None
     cgroup_cpu_usage_usec: int | None = None
+    # Added for FAZ 7C-1.5: first-step identity and prompt-cache covariates. Hashes compare
+    # strategies of the same (case, repetition); timings indicate the inferred cache state.
+    analysis_input_sha256: str | None = None
+    analysis_output_sha256: str | None = None
+    analysis_prompt_eval_ms: int | None = None
+    analysis_load_ms: int | None = None
+    analysis_global_sequence: int | None = None
+    analysis_same_input_as_previous_call: bool | None = None
+    first_patch_input_sha256: str | None = None
+    first_patch_output_sha256: str | None = None
+    first_attempt_code: str | None = None
+    llm_reset_unloaded: bool | None = None
 
 
 @dataclass(slots=True)
@@ -133,6 +147,7 @@ class ExperimentRecords:
     patches: dict[str, list[PatchRecord]] = field(default_factory=dict)
     tests: dict[str, list[TestRecord]] = field(default_factory=dict)
     context_builder: str = "v1"
+    diagnostics: dict[str, list[PatchAttemptDiagnostic]] = field(default_factory=dict)
 
 
 def load_records(database: Database, experiment_run_id: str) -> ExperimentRecords:
@@ -155,6 +170,11 @@ def load_records(database: Database, experiment_run_id: str) -> ExperimentRecord
         for t in TestRecordRepository(session).list_records(experiment_id=experiment_run_id):
             if t.run_id in run_ids:
                 records.tests.setdefault(t.run_id, []).append(t)
+        for d in PatchAttemptDiagnosticRepository(session).list_records(
+            experiment_id=experiment_run_id
+        ):
+            if d.run_id in run_ids:
+                records.diagnostics.setdefault(d.run_id, []).append(d)
     return records
 
 
@@ -209,6 +229,14 @@ def trial_rows(records: ExperimentRecords) -> list[TrialRow]:
         cgroup_cpu = [t.cgroup_cpu_usage_usec for t in tests if t.cgroup_cpu_usage_usec]
         codes = attempt_codes(patches, tests)
         code = trial_code(trial, outcome, analyses, codes, llm)
+        first_call = (llm.get("per_call") or [{}])[0]
+        first_timings = first_call.get("timings_ms") or {}
+        ordered = sorted(patches, key=lambda p: (p.attempt_number or 0, p.created_at))
+        diags = sorted(
+            records.diagnostics.get(run_id, []) if run_id else [],
+            key=lambda d: (d.attempt_number or 0, d.created_at),
+        )
+        reset = llm.get("reset")
         rows.append(
             TrialRow(
                 trial_id=trial.id,
@@ -276,6 +304,16 @@ def trial_rows(records: ExperimentRecords) -> list[TrialRow]:
                 # CPU time; peak = the largest single run.
                 cgroup_memory_peak_bytes=max(cgroup_peaks) if cgroup_peaks else None,
                 cgroup_cpu_usage_usec=sum(cgroup_cpu) if cgroup_cpu else None,
+                analysis_input_sha256=first_call.get("input_sha256"),
+                analysis_output_sha256=first_call.get("output_sha256"),
+                analysis_prompt_eval_ms=first_timings.get("prompt_eval"),
+                analysis_load_ms=first_timings.get("load"),
+                analysis_global_sequence=first_call.get("global_sequence"),
+                analysis_same_input_as_previous_call=first_call.get("same_input_as_previous_call"),
+                first_patch_input_sha256=ordered[0].input_sha256 if ordered else None,
+                first_patch_output_sha256=diags[0].raw_output_sha256 if diags else None,
+                first_attempt_code=codes[0] if codes else None,
+                llm_reset_unloaded=reset.get("unloaded") if isinstance(reset, dict) else None,
             )
         )
     return rows
@@ -425,7 +463,11 @@ def group_metrics(
             [float(r.llm_load_ms) for r in executed if r.llm_load_ms is not None]
         ),
         "llm_provider_total_ms_per_trial": _dist(
-            [float(r.llm_provider_total_ms) for r in executed if r.llm_provider_total_ms is not None]
+            [
+                float(r.llm_provider_total_ms)
+                for r in executed
+                if r.llm_provider_total_ms is not None
+            ]
         ),
         "timeouts": {
             "llm_calls": sum(r.llm_timeouts or 0 for r in measured),
@@ -594,9 +636,7 @@ def _holm_into(family: list[dict[str, Any]]) -> None:
         comparison["sign_test_p_holm"] = adjusted[str(n)]
 
 
-def compare_experiments(
-    rows_a: list[TrialRow], rows_b: list[TrialRow]
-) -> list[dict[str, Any]]:
+def compare_experiments(rows_a: list[TrialRow], rows_b: list[TrialRow]) -> list[dict[str, Any]]:
     """Paired comparison of two experiments (e.g. context builder v1 vs v2) per condition.
 
     Conditions are matched by (model, feedback, patch format); units by (case, repetition).
@@ -643,9 +683,7 @@ def compare_experiments(
             )
         family.append(
             {
-                "condition": dict(
-                    zip(("model_key", "feedback", "patch_format"), key, strict=True)
-                ),
+                "condition": dict(zip(("model_key", "feedback", "patch_format"), key, strict=True)),
                 **(result or {"cases": 0, "sign_test_p": 1.0}),
                 "changed_units": [c for c in per_case if c["changed"]],
                 "units": per_case,

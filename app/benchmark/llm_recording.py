@@ -47,6 +47,10 @@ class CallRecord:
     started_at: str | None = None
     input_sha256: str | None = None
     output_sha256: str | None = None
+    # FAZ 7C-1.5: position among ALL LLM calls of the execution session and whether the
+    # identical request was the immediately preceding call (prompt-cache covariate).
+    global_sequence: int | None = None
+    same_input_as_previous_call: bool | None = None
 
     @property
     def client_overhead_ms(self) -> int | None:
@@ -68,7 +72,28 @@ class CallRecord:
             "input_sha256": self.input_sha256,
             "output_sha256": self.output_sha256,
             "client_overhead_ms": self.client_overhead_ms,
+            "global_sequence": self.global_sequence,
+            "same_input_as_previous_call": self.same_input_as_previous_call,
         }
+
+
+@dataclass(slots=True)
+class CallSequence:
+    """Session-wide call order shared by all trials of one execution session.
+
+    ``reset()`` marks a model unload: the next call cannot reuse any cached prompt."""
+
+    count: int = 0
+    last_input: str | None = None
+
+    def next(self, input_sha256: str) -> tuple[int, bool]:
+        self.count += 1
+        same = self.last_input == input_sha256
+        self.last_input = input_sha256
+        return self.count, same
+
+    def reset(self) -> None:
+        self.last_input = None
 
 
 def request_sha256(request: LLMRequest, config: GenerationConfig, model: str) -> str:
@@ -130,9 +155,12 @@ def _sum_known(values: list[int | None]) -> int | None:
 class RecordingProvider:
     """Transparent ``LLMProvider`` decorator that appends one ``CallRecord`` per call."""
 
-    def __init__(self, inner: LLMProvider, log: CallLog) -> None:
+    def __init__(
+        self, inner: LLMProvider, log: CallLog, sequence: CallSequence | None = None
+    ) -> None:
         self._inner = inner
         self._log = log
+        self._sequence = sequence
 
     @property
     def name(self) -> str:
@@ -149,6 +177,7 @@ class RecordingProvider:
     def generate(self, request: LLMRequest) -> LLMResponse:
         started_at = datetime.now(UTC).isoformat()
         input_sha = request_sha256(request, self._inner.config, self._inner.model)
+        position, same = self._sequence.next(input_sha) if self._sequence else (None, None)
         started = time.monotonic()
         try:
             response = self._inner.generate(request)
@@ -159,6 +188,8 @@ class RecordingProvider:
                     error_code=exc.code,
                     started_at=started_at,
                     input_sha256=input_sha,
+                    global_sequence=position,
+                    same_input_as_previous_call=same,
                 )
             )
             raise
@@ -171,6 +202,8 @@ class RecordingProvider:
                 started_at=started_at,
                 input_sha256=input_sha,
                 output_sha256=hashlib.sha256(response.text.encode("utf-8")).hexdigest(),
+                global_sequence=position,
+                same_input_as_previous_call=same,
             )
         )
         return response
@@ -179,10 +212,12 @@ class RecordingProvider:
         self._inner.close()
 
 
-def warm_up(provider: LLMProvider, *, now_iso: str) -> dict[str, Any]:
+def warm_up(
+    provider: LLMProvider, *, now_iso: str, sequence: CallSequence | None = None
+) -> dict[str, Any]:
     """One untimed-for-results request; returns what the cold start cost (or why it failed)."""
     log = CallLog()
-    recorder = RecordingProvider(provider, log)
+    recorder = RecordingProvider(provider, log, sequence)
     request = LLMRequest(messages=[ChatMessage(role="user", content=WARMUP_PROMPT)])
     status = "ok"
     try:

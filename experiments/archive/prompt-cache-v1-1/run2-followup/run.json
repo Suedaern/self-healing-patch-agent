@@ -1,0 +1,10 @@
+{
+  "plan": "experiments/diagnostics/prompt-cache-v1/plan-followup.json",
+  "plan_sha256": "52f5b0e8e21ee7eb988aa840f24eb25eef0bacae5edfcfce9e5326f9d3eadfcc",
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "ollama_url": "http://127.0.0.1:11434",
+  "ollama_version": "0.40.15",
+  "generation_calls": 3,
+  "finished_at": "2026-11-16T14:14:23.352537+00:00"
+}

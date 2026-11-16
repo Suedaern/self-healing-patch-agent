@@ -101,3 +101,37 @@ def test_probe_cli_writes_the_measurement(
     assert json.loads(capsys.readouterr().out)["probes"] == data["probes"]
     with pytest.raises(SystemExit):
         cli.main(["--url", "x", "--samples", "0"])
+
+
+def test_prompt_cache_plan_cap_and_requests(tmp_path: Path) -> None:
+    from scripts.diagnose_prompt_cache import HARD_LIMIT, build_request, load_plan, run
+
+    plan_dir = ROOT / "experiments" / "diagnostics" / "prompt-cache-v1"
+    plan = load_plan(plan_dir / "plan.json")
+    follow = load_plan(plan_dir / "plan-followup.json")
+    assert plan["_calls"] + follow["_calls"] == HARD_LIMIT == 24
+    analysis = build_request(json.loads((plan_dir / "prompts" / "P.json").read_bytes()))
+    assert [m.role for m in analysis.messages] == ["system", "user"]
+    assert analysis.json_schema is not None
+    warm = build_request(json.loads((plan_dir / "prompts" / "W.json").read_bytes()))
+    assert warm.json_schema is None
+    assert len(warm.messages) == 1
+    with pytest.raises(SystemExit, match="limit"):
+        run(plan_dir / "plan.json", tmp_path / "x", max_calls=3)  # refused before any call
+    assert not (tmp_path / "x").exists()
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps({"steps": [{"op": "delete"}]}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="unknown step"):
+        load_plan(bad)
+
+
+def test_prompt_cache_summary_of_the_archived_runs(tmp_path: Path) -> None:
+    from scripts.summarize_prompt_cache import main
+
+    archive = ROOT / "experiments" / "archive" / "prompt-cache-v1-1"
+    out = tmp_path / "s.json"
+    assert main([str(archive / "run1"), str(archive / "run2-followup"), "--output", str(out)]) == 0
+    assert out.read_bytes() == (archive / "summary.json").read_bytes()
+    summary = json.loads(out.read_bytes())
+    assert summary["calls"] == 24
+    assert summary["per_prompt"]["P"]["distinct_outputs"] == 4

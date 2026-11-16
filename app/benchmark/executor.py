@@ -28,14 +28,16 @@ from typing import Any
 import httpx
 
 from app.benchmark.config import (
-    ORDER_ALGORITHM,
+    ORDER_ALGORITHMS,
     ExperimentConfig,
     ModelSpec,
     PlannedTrial,
     expand,
+    plan_check,
     schedule,
+    schedule_sha256,
 )
-from app.benchmark.connection_probe import probe_connection
+from app.benchmark.connection_probe import probe_connection, unload_model
 from app.benchmark.dataset import Benchmark, BenchmarkCase, load_benchmark
 from app.benchmark.environment import (
     capture_environment,
@@ -44,7 +46,7 @@ from app.benchmark.environment import (
     ollama_loaded_memory,
     ollama_models,
 )
-from app.benchmark.llm_recording import CallLog, RecordingProvider, warm_up
+from app.benchmark.llm_recording import CallLog, CallSequence, RecordingProvider, warm_up
 from app.benchmark.local_runner import LocalPytestRunner
 from app.domain.enums import ErrorType, PatchFormat, TrialStatus
 from app.domain.models import BenchmarkTrial, ExperimentRun, TrialExecution
@@ -208,6 +210,7 @@ class BenchmarkExecutor:
         resource_probe: Callable[[ModelSpec], tuple[int | None, int | None]] | None = None,
         gpu_probe: Callable[[], tuple[int | None, str]] | None = None,
         connection_probe: Callable[[str], dict[str, Any]] | None = None,
+        model_reset: Callable[[ModelSpec], dict[str, Any]] | None = None,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         self.config = config
@@ -219,6 +222,8 @@ class BenchmarkExecutor:
             config.ollama_url, connection=config.llm_connection, clients=self._http_clients
         )
         self._probe = connection_probe or (lambda url: probe_connection(url))
+        self._reset = model_reset or (lambda spec: unload_model(config.ollama_url, spec.model))
+        self._sequence = CallSequence()  # all LLM calls of this execution session, in order
         self._session = 1
         self._installed = installed_models or (lambda: ollama_models(config.ollama_url))
         self._resources = resource_probe or (
@@ -341,14 +346,24 @@ class BenchmarkExecutor:
         experiment_run_id: str | None = None,
         resume: bool = False,
         max_trials: int | None = None,
+        expected_schedule_sha256: str | None = None,
     ) -> ExecutionSummary:
+        """``expected_schedule_sha256``: the frozen plan's identity; a different planned order
+        (other configuration, cases, seed or run id) is refused before anything is written."""
         benchmark, cases = self.load()
         run_id = experiment_run_id or (
             f"{self.config.name}-{self._now():%Y%m%dT%H%M%S}-{uuid.uuid4().hex[:6]}"
         )
+        plan = expand(self.config, cases, run_id)
+        rows = schedule(plan)
+        planned_sha = schedule_sha256(rows)
+        if expected_schedule_sha256 is not None and planned_sha != expected_schedule_sha256:
+            raise ExperimentConfigMismatchError(
+                f"planned order {planned_sha[:12]} differs from the frozen plan "
+                f"{expected_schedule_sha256[:12]}"
+            )
         directory = self.output_dir / run_id
         database = self._database(directory)
-        plan = expand(self.config, cases, run_id)
         summary = ExecutionSummary(run_id, directory, planned=len(plan))
         try:
             self._start(database, benchmark, run_id, resume=resume, planned=len(plan))
@@ -360,11 +375,14 @@ class BenchmarkExecutor:
                 json.dumps(
                     {
                         "order": self.config.order,
-                        "algorithm": ORDER_ALGORITHM
-                        if self.config.order == "counterbalanced"
-                        else "blocked",
+                        "algorithm": ORDER_ALGORITHMS[self.config.order],
                         "order_seed": self.config.order_seed,
-                        "trials": schedule(plan),
+                        "min_case_gap": self.config.min_case_gap
+                        if self.config.order == "interleaved"
+                        else None,
+                        "schedule_sha256": planned_sha,
+                        "plan_check": plan_check(plan, self.config, len(cases)),
+                        "trials": rows,
                     },
                     indent=2,
                 ).encode()
@@ -439,7 +457,7 @@ class BenchmarkExecutor:
         factory = self._provider_factory(model, model.seed)
         if factory is None:
             return
-        record = warm_up(factory(), now_iso=self._now().isoformat())
+        record = warm_up(factory(), now_iso=self._now().isoformat(), sequence=self._sequence)
         with database.session() as session:
             repo = ExperimentRunRepository(session)
             current = repo.get(run_id)
@@ -458,6 +476,10 @@ class BenchmarkExecutor:
         stored: BenchmarkTrial,
         run_id: str,
     ) -> None:
+        reset: dict[str, Any] | None = None
+        if self.config.llm_reset == "unload_before_trial" and trial.model.provider == "ollama":
+            reset = self._reset(trial.model)  # cold model: no prompt cache from earlier trials
+            self._sequence.reset()
         started = time.monotonic()
         started_at = self._now()
         execution_id = uuid.uuid4().hex
@@ -489,7 +511,7 @@ class BenchmarkExecutor:
             inner = factory
 
             def recorded() -> LLMProvider:
-                return RecordingProvider(inner(), calls)
+                return RecordingProvider(inner(), calls, self._sequence)
 
         try:
             result = run_scenario(
@@ -538,7 +560,9 @@ class BenchmarkExecutor:
         values.update(
             finished_at=self._now(),
             duration_ms=round((time.monotonic() - started) * 1000),
-            llm_metrics=calls.summary() if factory is not None else None,
+            llm_metrics=({**calls.summary(), "reset": reset} if reset else calls.summary())
+            if factory is not None
+            else None,
         )
         with database.session() as session:
             BenchmarkTrialRepository(session).update(trial.trial_id, **values)

@@ -170,6 +170,11 @@ def run_scenario(
     git = GitRunner(sandbox_dir=workdir / ".sandbox", timeout_seconds=120)
     number = next(_RUN_IDS)
     repo = workdir / "repos" / f"{scenario.name}-{number}"
+    # The counter restarts with every process; a resumed experiment shares ``workdir`` with
+    # the earlier session, so never reuse a directory that already exists.
+    while repo.exists() or (workdir / "remotes" / f"{scenario.name}-{number}.git").exists():
+        number = next(_RUN_IDS)
+        repo = workdir / "repos" / f"{scenario.name}-{number}"
     sha = create_local_repo(repo, scenario.files, git)
     if expected_commit is not None and sha != expected_commit:
         raise SnapshotMismatchError(
