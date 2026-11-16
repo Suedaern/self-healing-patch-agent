@@ -277,7 +277,8 @@ def build_analysis_stage(
                 max_snippet_chars=settings.context_max_snippet_chars,
                 max_files=settings.context_max_files,
                 max_tokens=settings.context_max_tokens,
-            )
+            ),
+            version=settings.context_builder_version,
         ),
         settings=AnalysisSettings(
             prompt_version=settings.prompt_version,

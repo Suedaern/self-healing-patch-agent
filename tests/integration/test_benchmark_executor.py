@@ -334,10 +334,48 @@ def test_paired_comparison_inputs() -> None:
     [comparison] = paired_comparisons(trial_rows(records))
     assert comparison["factor"] == "feedback"
     assert comparison["pairs"] == 5
+    assert comparison["unit"] == "case"
+    assert comparison["cases"] == 5
     a_is_feedback = comparison["a"]["feedback"] == "feedback"
-    only_a, only_b = comparison["discordant_a_only"], comparison["discordant_b_only"]
-    assert (only_a, only_b) == ((2, 1) if a_is_feedback else (1, 2))
-    assert comparison["mcnemar_p"] == 1.0
-    assert comparison["mcnemar_p_holm"] == 1.0
+    better_a, better_b = comparison["cases_a_better"], comparison["cases_b_better"]
+    feedback_better, single_better = ["case-2", "case-3"], ["case-5"]
+    assert (better_a, better_b) == (
+        (feedback_better, single_better) if a_is_feedback else (single_better, feedback_better)
+    )
+    # one repetition: the case-level sign test equals the trial-level McNemar test
+    assert comparison["sign_test_p"] == comparison["trial_level_mcnemar_p"] == 1.0
+    assert comparison["sign_test_p_holm"] == 1.0
     low, high = comparison["difference_ci95"]
     assert low <= comparison["difference"] <= high
+
+
+def _rep_trial(case: int, rep: int, feedback: str) -> BenchmarkTrial:
+    return _trial(case, feedback=feedback).model_copy(
+        update={
+            "id": f"t{case}-{rep}-{feedback}",
+            "repetition": rep,
+            "run_id": f"r{case}-{rep}-{feedback}",
+        }
+    )
+
+
+def test_repetitions_are_not_independent_units() -> None:
+    """3 repetitions of 4 cases: 12 trial pairs but only 4 independent units (cases)."""
+    trials = [
+        _rep_trial(c, r, fb) for c in range(1, 5) for r in range(3) for fb in ("single", "feedback")
+    ]
+    records = ExperimentRecords(trials)
+    for t in trials:
+        ok = t.feedback == "feedback"  # feedback always succeeds, single always fails
+        kind = RepairOutcomeKind.VERIFIED if ok else RepairOutcomeKind.FAILED_MAX_ATTEMPTS
+        records.outcomes[t.run_id or ""] = _outcome(t, kind)
+    [comparison] = paired_comparisons(trial_rows(records))
+    assert comparison["pairs"] == 12
+    assert comparison["cases"] == 4
+    assert comparison["repetitions_per_case"] == 3
+    # 12 discordant trial pairs would give p = 2 * 0.5**12; with 4 cases the honest p is 0.125
+    assert comparison["trial_level_mcnemar_p"] == round(2 * 0.5**12, 6)
+    assert comparison["sign_test_p"] == 0.125
+    group = compute_metrics(trial_rows(records), records, {})["groups"][0]
+    assert group["e2e_rsr_case_level"]["cases"] == 4
+    assert group["e2e_rsr_case_level"]["trials"] == 12

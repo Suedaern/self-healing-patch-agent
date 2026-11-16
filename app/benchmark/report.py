@@ -87,6 +87,13 @@ def _flat_metrics(groups: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 if isinstance(g["llm_vram_bytes"], dict)
                 else "unavailable",
                 "unsupported_acceptable_rate": g["unsupported_cases"]["acceptable_outcome"]["rate"],
+                "e2e_rsr_case_level": g["e2e_rsr_case_level"]["e2e_rsr"],
+                "e2e_rsr_case_ci_low": g["e2e_rsr_case_level"]["cluster_bootstrap_ci95"][0],
+                "e2e_rsr_case_ci_high": g["e2e_rsr_case_level"]["cluster_bootstrap_ci95"][1],
+                "median_llm_load_ms": g["llm_load_ms_per_trial"]["median"],
+                "llm_timeout_calls": g["timeouts"]["llm_calls"],
+                "install_timeout_runs": g["timeouts"]["dependency_install_runs"],
+                "test_timeout_runs": g["timeouts"]["test_runs"],
             }
         )
     return flat
@@ -153,6 +160,11 @@ def write_reports(directory: Path, experiment_run_id: str, benchmark: Benchmark)
         "git_dirty": run.git_dirty,
         "created_at": run.created_at,
         "finished_at": run.finished_at,
+        "wall_clock_seconds": round((run.finished_at - run.created_at).total_seconds(), 1)
+        if run.finished_at and run.created_at
+        else None,
+        "system_version": (run.environment or {}).get("system_version"),
+        "warmup": (run.environment or {}).get("warmup"),
         "trials_planned": run.trials_planned,
         "trial_status": status_counts,
         "overall_supported": case_level_rates(rows),

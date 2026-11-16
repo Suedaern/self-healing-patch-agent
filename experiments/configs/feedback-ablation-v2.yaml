@@ -1,0 +1,28 @@
+# RQ2 feedback ablation with context builder v2 (requires separate approval: "Onay C").
+# 49 supported cases x 1 model x 2 feedback x 1 format x 1 repetition = 98 trials.
+# The 3B model fits the 4 GB GPU entirely; the 7B Q4_K_M file (~4.7 GB) does not and would be
+# partly offloaded to the CPU, mixing latency with timeouts. feedback-ablation-small.yaml (7B,
+# context v1) is kept unchanged for reference.
+name: feedback-ablation-v2
+description: RQ2 slice, qwen2.5 3B, block replacement, one repetition, context builder v2.
+benchmark: benchmark/v1
+cases:
+  include_unsupported: false
+models:
+  - key: qwen2.5-3b
+    provider: ollama
+    model: qwen2.5:3b-instruct-q4_K_M
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 600
+feedback: [single, feedback]
+patch_formats: [block_replacement]
+repetitions: 1
+runner: docker
+docker_image: self-healing-test-runner:py3.13
+test_timeout_seconds: 120
+context_builder: v2
+warmup: true
+output_dir: data/benchmarks

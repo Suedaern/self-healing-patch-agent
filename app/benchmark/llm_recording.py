@@ -1,0 +1,152 @@
+"""Per-call LLM measurements for benchmark trials, and the model warm-up.
+
+``RecordingProvider`` wraps the provider a trial uses and records every call (latency, the
+provider-reported phase timings, tokens, or the error code) without changing behaviour. The
+summary is stored with the trial; LLM timeouts are therefore counted separately from test and
+dependency-installation timeouts.
+
+The warm-up sends one tiny request before a model's first measured trial, so the cold model
+load is recorded on its own (``warmup``) and not mixed into the first trial's latency. A later
+reload (e.g. after Ollama's keep-alive expired) stays visible through per-call ``load`` times.
+Values that a provider does not report are stored as ``None``, never estimated.
+"""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+from typing import Any
+
+from app.llm.base import (
+    ChatMessage,
+    GenerationConfig,
+    LLMError,
+    LLMProvider,
+    LLMRequest,
+    LLMResponse,
+)
+
+# Asks for JSON: providers run in JSON mode, and a non-JSON prompt in JSON mode can make a
+# model emit whitespace until the output limit.
+WARMUP_PROMPT = 'Return exactly this JSON object and nothing else: {"status": "ready"}'
+
+
+@dataclass(slots=True)
+class CallRecord:
+    latency_ms: int | None
+    timings_ms: dict[str, int] | None = None
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    error_code: str | None = None
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "latency_ms": self.latency_ms,
+            "timings_ms": self.timings_ms,
+            "input_tokens": self.input_tokens,
+            "output_tokens": self.output_tokens,
+            "error_code": self.error_code,
+        }
+
+
+@dataclass(slots=True)
+class CallLog:
+    calls: list[CallRecord] = field(default_factory=list)
+
+    def summary(self) -> dict[str, Any]:
+        """Aggregates over the calls; a timing sum is ``None`` unless every successful call
+        reported it (partial sums would understate the time)."""
+        ok = [c for c in self.calls if c.error_code is None]
+        errors: dict[str, int] = {}
+        for call in self.calls:
+            if call.error_code is not None:
+                errors[call.error_code] = errors.get(call.error_code, 0) + 1
+
+        def total(key: str) -> int | None:
+            values = [(c.timings_ms or {}).get(key) for c in ok]
+            if not ok or any(v is None for v in values):
+                return None
+            return sum(v for v in values if v is not None)
+
+        return {
+            "calls": len(self.calls),
+            "failed_calls": len(self.calls) - len(ok),
+            "errors": dict(sorted(errors.items())),
+            "timeouts": errors.get("llm_timeout", 0),
+            "latency_ms": sum(c.latency_ms or 0 for c in self.calls) if self.calls else None,
+            "load_ms": total("load"),
+            "prompt_eval_ms": total("prompt_eval"),
+            "eval_ms": total("eval"),
+            "provider_total_ms": total("total"),
+            "max_load_ms": max(
+                ((c.timings_ms or {}).get("load", 0) for c in ok if c.timings_ms), default=None
+            ),
+            "per_call": [c.as_dict() for c in self.calls],
+        }
+
+
+class RecordingProvider:
+    """Transparent ``LLMProvider`` decorator that appends one ``CallRecord`` per call."""
+
+    def __init__(self, inner: LLMProvider, log: CallLog) -> None:
+        self._inner = inner
+        self._log = log
+
+    @property
+    def name(self) -> str:
+        return self._inner.name
+
+    @property
+    def model(self) -> str:
+        return self._inner.model
+
+    @property
+    def config(self) -> GenerationConfig:
+        return self._inner.config
+
+    def generate(self, request: LLMRequest) -> LLMResponse:
+        started = time.monotonic()
+        try:
+            response = self._inner.generate(request)
+        except LLMError as exc:
+            self._log.calls.append(
+                CallRecord(
+                    latency_ms=round((time.monotonic() - started) * 1000), error_code=exc.code
+                )
+            )
+            raise
+        self._log.calls.append(
+            CallRecord(
+                latency_ms=response.latency_ms,
+                timings_ms=response.provider_timings_ms,
+                input_tokens=response.input_tokens,
+                output_tokens=response.output_tokens,
+            )
+        )
+        return response
+
+    def close(self) -> None:
+        self._inner.close()
+
+
+def warm_up(provider: LLMProvider, *, now_iso: str) -> dict[str, Any]:
+    """One untimed-for-results request; returns what the cold start cost (or why it failed)."""
+    log = CallLog()
+    recorder = RecordingProvider(provider, log)
+    request = LLMRequest(messages=[ChatMessage(role="user", content=WARMUP_PROMPT)])
+    status = "ok"
+    try:
+        recorder.generate(request)
+    except LLMError:
+        status = "failed"
+    finally:
+        provider.close()
+    call = log.calls[0] if log.calls else CallRecord(latency_ms=None)
+    return {
+        "at": now_iso,
+        "status": status,
+        "latency_ms": call.latency_ms,
+        "load_ms": (call.timings_ms or {}).get("load"),
+        "provider_total_ms": (call.timings_ms or {}).get("total"),
+        "error_code": call.error_code,
+    }

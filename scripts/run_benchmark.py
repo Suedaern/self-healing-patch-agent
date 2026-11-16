@@ -18,6 +18,7 @@ from pathlib import Path
 
 from app.benchmark.config import load_config, matrix_size
 from app.benchmark.dataset import BenchmarkError
+from app.benchmark.environment import ollama_models
 from app.benchmark.executor import BenchmarkExecutor, ExperimentConfigMismatchError
 from app.benchmark.report import write_reports
 
@@ -41,22 +42,31 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR {problem}", file=sys.stderr)
         return 1
     size = matrix_size(config, len(cases))
-    print(
-        json.dumps(
-            {
-                "experiment": config.name,
-                "config_sha256": config.sha256(),
-                "benchmark": f"{benchmark.name} {benchmark.version} ({benchmark.sha256[:12]})",
-                "cases": len(cases),
-                "models": [m.key for m in config.models],
-                "feedback": config.feedback,
-                "patch_formats": [f.value for f in config.patch_formats],
-                "repetitions": config.repetitions,
-                "trials": size,
-            },
-            indent=2,
-        )
-    )
+    plan: dict[str, object] = {
+        "experiment": config.name,
+        "config_sha256": config.sha256(),
+        "benchmark": f"{benchmark.name} {benchmark.version} ({benchmark.sha256[:12]})",
+        "system_version": config.system_version(),
+        "cases": len(cases),
+        "models": [m.key for m in config.models],
+        "feedback": config.feedback,
+        "patch_formats": [f.value for f in config.patch_formats],
+        "repetitions": config.repetitions,
+        "trials": size,
+        "warmup": config.warmup,
+        "runner": config.runner,
+    }
+    if args.dry_run:
+        plan["case_ids"] = [c.case_id for c in cases]
+        if any(m.provider == "ollama" for m in config.models):
+            # Read-only check (GET /api/tags); missing models are reported, never pulled.
+            installed = ollama_models(config.ollama_url)
+            plan["models_installed"] = {
+                m.key: (m.model in installed) if installed else "unknown (Ollama unreachable)"
+                for m in config.models
+                if m.provider == "ollama"
+            }
+    print(json.dumps(plan, indent=2))
     if args.dry_run:
         return 0
     try:

@@ -1,0 +1,18 @@
+# Oracle ceiling with context builder v2 (FAZ 7B preparation). Identical to oracle-docker.yaml
+# except for the system version (context_builder) and the name: same benchmark, Docker image,
+# test timeout and evaluation. The v1 results (oracle-docker.yaml) are archived, not replaced.
+name: oracle-docker-v2
+description: Oracle replay of reference fixes in the Docker test runner, context builder v2.
+benchmark: benchmark/v1
+models:
+  - key: oracle
+    provider: oracle
+    model: reference-fix
+feedback: [single]
+patch_formats: [block_replacement, unified_diff]
+repetitions: 1
+runner: docker
+docker_image: self-healing-test-runner:py3.13
+test_timeout_seconds: 120
+context_builder: v2
+output_dir: data/benchmarks

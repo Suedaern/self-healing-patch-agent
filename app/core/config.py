@@ -80,6 +80,8 @@ class Settings(BaseSettings):
     context_max_snippet_chars: int = Field(default=8_000, ge=500, le=200_000)
     context_max_files: int = Field(default=8, ge=1, le=100)
     context_max_tokens: int = Field(default=6_000, ge=500, le=500_000)
+    # Context selection rules (docs/architecture.md). v1 stays the default until v2 is adopted.
+    context_builder_version: Literal["v1", "v2"] = "v1"
     log_excerpt_max_chars: int = Field(default=6_000, ge=500, le=200_000)
     experiment_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9._-]{1,100}$")
 

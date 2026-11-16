@@ -5,6 +5,11 @@ combination uses the same case snapshots (commit verified), CI logs and test env
 The configuration hash identifies the experiment: a resumed run must use the identical
 configuration. ``output_dir`` is excluded from the hash (where results go does not change what
 is measured).
+
+Fields added after FAZ 7A (``POST_V1_DEFAULTS``) are left out of the hash *while they hold
+their default*, and each default reproduces the FAZ 7A behaviour. Existing configurations
+therefore keep their hash (and their recorded experiments stay resumable/comparable); any
+non-default value, e.g. ``context_builder: v2``, yields a new hash and a new experiment.
 """
 
 from __future__ import annotations
@@ -20,8 +25,12 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.benchmark.dataset import BenchmarkCase
 from app.domain.enums import ErrorType, PatchFormat
+from app.services.context_builder import ContextBuilderVersion
 
 FEEDBACK_ATTEMPTS = {"single": 1, "feedback": 3}
+# Field -> default that reproduces FAZ 7A; omitted from the identity while at that default.
+POST_V1_DEFAULTS: dict[str, Any] = {"context_builder": "v1", "warmup": False}
+CLASSIFIER_VERSION = "v1"  # the log classifier is unchanged since FAZ 7A
 
 
 class ModelSpec(BaseModel):
@@ -79,6 +88,10 @@ class ExperimentConfig(BaseModel):
     ollama_url: str = "http://localhost:11434"
     patch_prompt_version: str = "patch-v2"
     output_dir: str = "data/benchmarks"
+    # System version of the repository context selection (see app/services/context_builder.py).
+    context_builder: ContextBuilderVersion = "v1"
+    # One unmeasured request per Ollama model before its first trial (cold load recorded).
+    warmup: bool = False
 
     @model_validator(mode="after")
     def _checks(self) -> ExperimentConfig:
@@ -94,7 +107,19 @@ class ExperimentConfig(BaseModel):
         return self
 
     def identity(self) -> dict[str, Any]:
-        return self.model_dump(mode="json", exclude={"output_dir"})
+        data = self.model_dump(mode="json", exclude={"output_dir"})
+        for name, default in POST_V1_DEFAULTS.items():
+            if data.get(name) == default:
+                del data[name]
+        return data
+
+    def system_version(self) -> dict[str, str]:
+        """Versions of the evaluated system's components that experiments may vary."""
+        return {
+            "context_builder": self.context_builder,
+            "classifier": CLASSIFIER_VERSION,
+            "patch_prompt": self.patch_prompt_version,
+        }
 
     def sha256(self) -> str:
         payload = json.dumps(self.identity(), sort_keys=True, separators=(",", ":"))

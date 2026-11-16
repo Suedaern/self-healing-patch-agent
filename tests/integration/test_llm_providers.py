@@ -105,6 +105,15 @@ def test_ollama_request_and_response(mock: respx.MockRouter) -> None:
     assert response.latency_ms >= 0
 
 
+def test_ollama_phase_timings(mock: respx.MockRouter) -> None:
+    timed = _ollama_ok(load_duration=1_500_000_000, total_duration=2_000_000_000)
+    mock.post(f"{OLLAMA}/api/chat").respond(200, json=timed)
+    response = _ollama().generate(REQUEST)
+    assert response.provider_timings_ms == {"load": 1500, "total": 2000}
+    mock.post(f"{OLLAMA}/api/chat").respond(200, json=_ollama_ok())
+    assert _ollama().generate(REQUEST).provider_timings_ms is None  # not reported: not invented
+
+
 def test_ollama_json_object_mode_and_no_format(mock: respx.MockRouter) -> None:
     route = mock.post(f"{OLLAMA}/api/chat").respond(200, json=_ollama_ok())
     _ollama(response_format="json_object").generate(REQUEST)

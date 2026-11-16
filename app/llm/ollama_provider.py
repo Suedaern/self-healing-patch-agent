@@ -71,4 +71,27 @@ class OllamaProvider(HttpProviderBase):
             output_tokens=output_tokens if isinstance(output_tokens, int) else None,
             token_source="provider" if has_counts else "unavailable",
             finish_reason=finish if isinstance(finish, str) else None,
+            provider_timings_ms=ollama_timings_ms(data),
         )
+
+
+_OLLAMA_DURATIONS = {
+    "load": "load_duration",
+    "prompt_eval": "prompt_eval_duration",
+    "eval": "eval_duration",
+    "total": "total_duration",
+}
+
+
+def ollama_timings_ms(data: object) -> dict[str, int] | None:
+    """Ollama reports durations in nanoseconds; missing or non-integer fields are left out."""
+    if not isinstance(data, dict):
+        return None
+    timings = {
+        key: round(value / 1_000_000)
+        for key, field_name in _OLLAMA_DURATIONS.items()
+        if isinstance(value := data.get(field_name), int)
+        and not isinstance(value, bool)
+        and value >= 0
+    }
+    return timings or None

@@ -183,8 +183,23 @@ def prompt_identity(analysis_version: str, patch_version: str) -> dict[str, Any]
     return result
 
 
+MEASUREMENT_NOTES = {
+    "container_cpu_memory": "docker stats of the test container (peak); null if not sampled",
+    "llm_memory_vram": "Ollama /api/ps after the trial (size, size_vram); null if unavailable",
+    "gpu_memory": "nvidia-smi used memory after the trial; 'unavailable' without nvidia-smi",
+    "llm_process_cpu": "not measured (no portable probe); reported as unavailable",
+    "llm_timings": "Ollama load/prompt_eval/eval/total durations per call; null if not reported",
+}
+
+
 def capture_environment(
-    *, root: Path, runner: str, image: str, ollama_url: str | None, patch_prompt_version: str
+    *,
+    root: Path,
+    runner: str,
+    image: str,
+    ollama_url: str | None,
+    patch_prompt_version: str,
+    system_version: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     gpu = gpu_reading()
     packages: dict[str, str | None] = {}
@@ -218,5 +233,7 @@ def capture_environment(
             "max_tokens": budget.max_tokens,
             "patch_max_context_chars": PatchSettings().max_context_chars,
         },
+        "system_version": system_version,
+        "measurement_notes": MEASUREMENT_NOTES,
         "determinism_note": DETERMINISM_NOTE,
     }

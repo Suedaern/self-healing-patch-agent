@@ -36,6 +36,7 @@ from app.infrastructure.database.engine import Database
 from app.infrastructure.database.repositories import (
     AnalysisRecordRepository,
     BenchmarkTrialRepository,
+    ExperimentRunRepository,
     PatchRecordRepository,
     RepairOutcomeRepository,
     TestRecordRepository,
@@ -98,6 +99,20 @@ class TrialRow:
     gpu_status: str | None = None
     failure_reason: str | None = None
     error: str | None = None
+    # Added for FAZ 7B (defaults keep FAZ 7A trial files loadable).
+    context_builder: str = "v1"
+    failure_code: str | None = None
+    started_at: str | None = None
+    finished_at: str | None = None
+    llm_failed_calls: int | None = None
+    llm_timeouts: int | None = None
+    llm_load_ms: int | None = None
+    llm_prompt_eval_ms: int | None = None
+    llm_eval_ms: int | None = None
+    llm_provider_total_ms: int | None = None
+    install_timeouts: int = 0
+    test_timeouts: int = 0
+    infra_error_codes: str | None = None
 
 
 @dataclass(slots=True)
@@ -107,6 +122,7 @@ class ExperimentRecords:
     analyses: dict[str, list[AnalysisRecord]] = field(default_factory=dict)
     patches: dict[str, list[PatchRecord]] = field(default_factory=dict)
     tests: dict[str, list[TestRecord]] = field(default_factory=dict)
+    context_builder: str = "v1"
 
 
 def load_records(database: Database, experiment_run_id: str) -> ExperimentRecords:
@@ -114,7 +130,9 @@ def load_records(database: Database, experiment_run_id: str) -> ExperimentRecord
     with database.session() as session:
         trials = BenchmarkTrialRepository(session).list_for_experiment(experiment_run_id)
         run_ids = {t.run_id for t in trials if t.run_id}
-        records = ExperimentRecords(trials)
+        run = ExperimentRunRepository(session).get(experiment_run_id)
+        system = ((run.environment or {}).get("system_version") or {}) if run else {}
+        records = ExperimentRecords(trials, context_builder=system.get("context_builder", "v1"))
         for o in RepairOutcomeRepository(session).list_records(experiment_id=experiment_run_id):
             if o.run_id in run_ids:
                 records.outcomes[o.run_id] = o
@@ -171,6 +189,10 @@ def trial_rows(records: ExperimentRecords) -> list[TrialRow]:
             and t.verdict is not None
             and t.verdict is not RepairVerdict.INFRA_ERROR
         ]
+        llm = trial.llm_metrics or {}
+        install_timeouts = sum(1 for t in tests if t.install_status == "timeout")
+        test_timeouts = sum(1 for t in tests if t.timed_out)
+        infra_codes = sorted({t.infra_error_code for t in tests if t.infra_error_code})
         memories = [t.peak_memory_bytes for t in tests if t.peak_memory_bytes]
         cpus = [t.max_cpu_percent for t in tests if t.max_cpu_percent is not None]
         rows.append(
@@ -215,9 +237,56 @@ def trial_rows(records: ExperimentRecords) -> list[TrialRow]:
                 gpu_status=trial.gpu_status,
                 failure_reason=trial.failure_reason,
                 error=trial.error,
+                context_builder=records.context_builder,
+                failure_code=failure_code(
+                    cls, trial.error, llm, install_timeouts, test_timeouts, infra_codes
+                ),
+                started_at=trial.started_at.isoformat() if trial.started_at else None,
+                finished_at=trial.finished_at.isoformat() if trial.finished_at else None,
+                llm_failed_calls=llm.get("failed_calls"),
+                llm_timeouts=llm.get("timeouts"),
+                llm_load_ms=llm.get("load_ms"),
+                llm_prompt_eval_ms=llm.get("prompt_eval_ms"),
+                llm_eval_ms=llm.get("eval_ms"),
+                llm_provider_total_ms=llm.get("provider_total_ms"),
+                install_timeouts=install_timeouts,
+                test_timeouts=test_timeouts,
+                infra_error_codes=",".join(infra_codes) or None,
             )
         )
     return rows
+
+
+def failure_code(
+    outcome: str,
+    error: str | None,
+    llm: Mapping[str, Any],
+    install_timeouts: int,
+    test_timeouts: int,
+    infra_codes: list[str],
+) -> str | None:
+    """A single machine-readable reason for a trial that did not end VERIFIED.
+
+    Precedence: harness exception > LLM timeout > other LLM error > dependency-installation
+    timeout > test timeout > infrastructure code > the outcome class itself.
+    """
+    if outcome == K.VERIFIED.value:
+        return None
+    if outcome in ("SKIPPED", "NOT_RUN"):
+        return outcome.lower()
+    if outcome == "HARNESS_ERROR":
+        return f"harness_error:{(error or 'unknown').split(':', 1)[0]}"
+    if llm.get("timeouts"):
+        return "llm_timeout"
+    if errors := llm.get("errors"):
+        return str(sorted(errors)[0])
+    if install_timeouts:
+        return "install_timeout"
+    if test_timeouts:
+        return "test_timeout"
+    if infra_codes:
+        return infra_codes[0]
+    return outcome.lower()
 
 
 def _rate(k: int, n: int) -> dict[str, Any]:
@@ -273,6 +342,11 @@ def group_metrics(
     ]
     acceptable_hits = [r for r in unsupported if _acceptable(r, acceptable)]
     vram = [r.llm_vram_bytes for r in executed if r.llm_vram_bytes is not None]
+    codes: dict[str, int] = defaultdict(int)
+    for r in executed:
+        if r.failure_code:
+            codes[r.failure_code] += 1
+    measured = [r for r in executed if r.llm_timeouts is not None]
     return {
         "trials_planned": len([r for r in rows if r.supported]),
         "trials_executed": len(executed),
@@ -282,6 +356,8 @@ def group_metrics(
         "strict_rsr": _rate(verified, eligible),
         "strict_rsr_check": strict_from_summary,  # same value from summarize_repairs
         "e2e_rsr": _rate(verified, len(executed)),
+        # Inferential estimate: cases are the unit (repetitions averaged within a case).
+        "e2e_rsr_case_level": case_level_rates(executed),
         "first_attempt_sr": _rate(sum(1 for r in executed if r.first_attempt_success), eligible),
         "patch_generation_rate": patch[0]["patch_generation_rate"] if len(patch) == 1 else None,
         "patch_application_rate": patch[0]["patch_application_rate"] if len(patch) == 1 else None,
@@ -321,6 +397,20 @@ def group_metrics(
             [float(r.llm_memory_bytes) for r in executed if r.llm_memory_bytes]
         ),
         "llm_vram_bytes": _dist([float(v) for v in vram]) if vram else "unavailable",
+        "llm_load_ms_per_trial": _dist(
+            [float(r.llm_load_ms) for r in executed if r.llm_load_ms is not None]
+        ),
+        "llm_provider_total_ms_per_trial": _dist(
+            [float(r.llm_provider_total_ms) for r in executed if r.llm_provider_total_ms is not None]
+        ),
+        "timeouts": {
+            "llm_calls": sum(r.llm_timeouts or 0 for r in measured),
+            "llm_trials": sum(1 for r in measured if r.llm_timeouts),
+            "llm_measured_trials": len(measured),
+            "dependency_install_runs": sum(r.install_timeouts for r in executed),
+            "test_runs": sum(r.test_timeouts for r in executed),
+        },
+        "failure_codes": dict(sorted(codes.items())),
         "failure_taxonomy": {
             "repaired": verified,
             "repair_failed": counts.get("FAILED_MAX_ATTEMPTS", 0),
@@ -393,11 +483,11 @@ FACTORS = {"feedback": 1, "patch_format": 2, "model": 0}
 
 
 def paired_comparisons(rows: list[TrialRow]) -> list[dict[str, Any]]:
-    """Compare conditions that differ in exactly one factor, paired by (case, repetition).
+    """Compare conditions that differ in exactly one factor within one experiment.
 
-    Unit of pairing: the same case and repetition index under both conditions (supported,
-    executed trials only). McNemar uses discordant pairs; the CI of the difference in
-    end-to-end success resamples cases (cluster bootstrap). Holm adjustment per factor family.
+    Pairing: same case and repetition index under both conditions (supported, executed trials
+    only). Inference uses the CASE as the unit (repetitions are not independent): see
+    ``paired_case_comparison``. Holm adjustment per factor family on the case-level p-values.
     """
     index: dict[GroupKey, dict[tuple[str, int], TrialRow]] = defaultdict(dict)
     for row in rows:
@@ -412,40 +502,133 @@ def paired_comparisons(rows: list[TrialRow]) -> list[dict[str, Any]]:
                 differing = [j for j in range(3) if a[j] != b[j]]
                 if differing != [position]:
                     continue
-                shared = sorted(set(index[a]) & set(index[b]))
-                if not shared:
+                result = paired_case_comparison(index[a], index[b])
+                if result is None:
                     continue
-                pairs: dict[str, list[tuple[float, float]]] = defaultdict(list)
-                b_count = c_count = 0
-                for unit in shared:
-                    sa, sb = index[a][unit].success, index[b][unit].success
-                    pairs[unit[0]].append((float(sa), float(sb)))
-                    b_count += int(sa and not sb)
-                    c_count += int(sb and not sa)
-                rate_a = sum(index[a][u].success for u in shared) / len(shared)
-                rate_b = sum(index[b][u].success for u in shared) / len(shared)
-                low, high = cluster_bootstrap_difference(pairs)
                 family.append(
                     {
                         "factor": factor,
                         "a": dict(zip(("model_key", "feedback", "patch_format"), a, strict=True)),
                         "b": dict(zip(("model_key", "feedback", "patch_format"), b, strict=True)),
-                        "pairs": len(shared),
-                        "cases": len(pairs),
-                        "success_a": round(rate_a, 4),
-                        "success_b": round(rate_b, 4),
-                        "difference": round(rate_a - rate_b, 4),
-                        "difference_ci95": [low, high],
-                        "discordant_a_only": b_count,
-                        "discordant_b_only": c_count,
-                        "mcnemar_p": round(mcnemar_exact(b_count, c_count), 6),
+                        **result,
                     }
                 )
-        adjusted = holm({str(n): c["mcnemar_p"] for n, c in enumerate(family)})
-        for n, comparison in enumerate(family):
-            comparison["mcnemar_p_holm"] = adjusted[str(n)]
+        _holm_into(family)
         comparisons += family
     return comparisons
+
+
+def paired_case_comparison(
+    a: Mapping[tuple[str, int], TrialRow], b: Mapping[tuple[str, int], TrialRow]
+) -> dict[str, Any] | None:
+    """Paired comparison of two conditions on the (case, repetition) units they share.
+
+    - Per case, success is averaged over its shared repetitions (case = statistical unit).
+    - ``sign_test_p``: exact two-sided sign test on the cases whose averages differ (with one
+      repetition this equals the exact McNemar test on cases).
+    - ``difference_ci95``: case-cluster bootstrap of the difference in success.
+    - ``trial_level_mcnemar_p``: descriptive only; it treats repetitions as independent.
+    """
+    shared = sorted(set(a) & set(b))
+    if not shared:
+        return None
+    pairs: dict[str, list[tuple[float, float]]] = defaultdict(list)
+    b_trials = c_trials = 0
+    for unit in shared:
+        sa, sb = a[unit].success, b[unit].success
+        pairs[unit[0]].append((float(sa), float(sb)))
+        b_trials += int(sa and not sb)
+        c_trials += int(sb and not sa)
+    case_a = {c: mean(x for x, _ in v) for c, v in pairs.items()}
+    case_b = {c: mean(y for _, y in v) for c, v in pairs.items()}
+    a_better = sorted(c for c in pairs if case_a[c] > case_b[c])
+    b_better = sorted(c for c in pairs if case_b[c] > case_a[c])
+    low, high = cluster_bootstrap_difference(pairs)
+    rate_a = sum(case_a.values()) / len(pairs)
+    rate_b = sum(case_b.values()) / len(pairs)
+    return {
+        "unit": "case",
+        "cases": len(pairs),
+        "pairs": len(shared),
+        "repetitions_per_case": round(len(shared) / len(pairs), 2),
+        "success_a": round(rate_a, 4),
+        "success_b": round(rate_b, 4),
+        "difference": round(rate_a - rate_b, 4),
+        "difference_ci95": [low, high],
+        "cases_a_better": a_better,
+        "cases_b_better": b_better,
+        "sign_test_p": round(mcnemar_exact(len(a_better), len(b_better)), 6),
+        "trial_discordant_a_only": b_trials,
+        "trial_discordant_b_only": c_trials,
+        "trial_level_mcnemar_p": round(mcnemar_exact(b_trials, c_trials), 6),
+    }
+
+
+def _holm_into(family: list[dict[str, Any]]) -> None:
+    adjusted = holm({str(n): c["sign_test_p"] for n, c in enumerate(family)})
+    for n, comparison in enumerate(family):
+        comparison["sign_test_p_holm"] = adjusted[str(n)]
+
+
+def compare_experiments(
+    rows_a: list[TrialRow], rows_b: list[TrialRow]
+) -> list[dict[str, Any]]:
+    """Paired comparison of two experiments (e.g. context builder v1 vs v2) per condition.
+
+    Conditions are matched by (model, feedback, patch format); units by (case, repetition).
+    Trials that are skipped, not run or harness errors stay visible in ``status_a/status_b``
+    of the per-case listing. Holm adjustment over the compared conditions.
+    """
+
+    def index(rows: list[TrialRow]) -> dict[GroupKey, dict[tuple[str, int], TrialRow]]:
+        result: dict[GroupKey, dict[tuple[str, int], TrialRow]] = defaultdict(dict)
+        for row in rows:
+            result[group_key(row)][(row.case_id, row.repetition)] = row
+        return result
+
+    all_a, all_b = index(rows_a), index(rows_b)
+    family: list[dict[str, Any]] = []
+    for key in sorted(set(all_a) & set(all_b)):
+
+        def executed(group: dict[tuple[str, int], TrialRow]) -> dict[tuple[str, int], TrialRow]:
+            return {
+                u: r
+                for u, r in group.items()
+                if r.supported and r.status in {s.value for s in EXECUTED_STATUSES}
+            }
+
+        result = paired_case_comparison(executed(all_a[key]), executed(all_b[key]))
+        units = sorted(set(all_a[key]) | set(all_b[key]))
+        per_case = []
+        for unit in units:
+            ra, rb = all_a[key].get(unit), all_b[key].get(unit)
+            either = ra or rb
+            out_a = ra.outcome_class if ra else None
+            out_b = rb.outcome_class if rb else None
+            per_case.append(
+                {
+                    "case_id": unit[0],
+                    "repetition": unit[1],
+                    "supported": either.supported if either else None,
+                    "outcome_a": out_a,
+                    "outcome_b": out_b,
+                    "status_a": ra.status if ra else None,
+                    "status_b": rb.status if rb else None,
+                    "changed": out_a != out_b,
+                }
+            )
+        family.append(
+            {
+                "condition": dict(
+                    zip(("model_key", "feedback", "patch_format"), key, strict=True)
+                ),
+                **(result or {"cases": 0, "sign_test_p": 1.0}),
+                "changed_units": [c for c in per_case if c["changed"]],
+                "units": per_case,
+            }
+        )
+    _holm_into(family)
+    return family
 
 
 def case_level_rates(rows: Iterable[TrialRow]) -> dict[str, Any]:

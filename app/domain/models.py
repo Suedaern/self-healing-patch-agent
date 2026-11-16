@@ -468,3 +468,5 @@ class BenchmarkTrial(BaseModel):
     llm_vram_bytes: int | None = None
     gpu_memory_used_bytes: int | None = None
     gpu_status: str | None = None
+    # Per-call LLM measurements of the trial (llm_recording.CallLog.summary); None for oracle.
+    llm_metrics: dict[str, Any] | None = None

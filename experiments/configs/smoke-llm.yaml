@@ -1,0 +1,36 @@
+# Real-LLM smoke test (requires separate approval: "Onay B"). Checks that the real model path
+# works end to end (Ollama, JSON output, Docker tests, measurements); NOT an inferential
+# experiment. 8 cases x 1 model x 1 feedback x 1 format x 1 repetition = 8 trials.
+# Cases: one per supported category plus one out-of-scope case; none of the four cases that
+# were inspected while designing context builder v2 (ast-04/06/07, dep-06) is included.
+name: smoke-llm
+description: Real-LLM smoke test, qwen2.5 3B, feedback loop, context builder v2.
+benchmark: benchmark/v1
+cases:
+  ids:
+    - syn-01-missing-colon
+    - imp-01-renamed-function
+    - mnf-02-module-renamed
+    - att-02-instance-attribute-typo
+    - nam-06-renamed-helper
+    - ast-05-integer-division
+    - dep-01-conflicting-pins
+    - uns-02-type-error
+models:
+  - key: qwen2.5-3b
+    provider: ollama
+    model: qwen2.5:3b-instruct-q4_K_M
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 600
+feedback: [feedback]
+patch_formats: [block_replacement]
+repetitions: 1
+runner: docker
+docker_image: self-healing-test-runner:py3.13
+test_timeout_seconds: 120
+context_builder: v2
+warmup: true
+output_dir: data/benchmarks

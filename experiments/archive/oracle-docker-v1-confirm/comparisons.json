@@ -1,0 +1,28 @@
+[
+  {
+    "factor": "patch_format",
+    "a": {
+      "model_key": "oracle",
+      "feedback": "single",
+      "patch_format": "block_replacement"
+    },
+    "b": {
+      "model_key": "oracle",
+      "feedback": "single",
+      "patch_format": "unified_diff"
+    },
+    "pairs": 49,
+    "cases": 49,
+    "success_a": 0.9184,
+    "success_b": 0.9184,
+    "difference": 0.0,
+    "difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "discordant_a_only": 0,
+    "discordant_b_only": 0,
+    "mcnemar_p": 1.0,
+    "mcnemar_p_holm": 1.0
+  }
+]

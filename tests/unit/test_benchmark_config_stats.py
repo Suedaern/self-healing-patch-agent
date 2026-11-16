@@ -23,6 +23,7 @@ from app.domain.enums import ErrorType, PatchFormat
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIGS = ROOT / "experiments" / "configs"
+SUPPORTED_CATEGORIES = [e for e in ErrorType if e is not ErrorType.UNKNOWN]
 OLLAMA = {"key": "m7", "provider": "ollama", "model": "qwen2.5:7b-instruct-q4_K_M"}
 
 
@@ -171,3 +172,66 @@ def test_cluster_bootstrap_is_deterministic_and_bounded() -> None:
     assert cluster_bootstrap_mean({}) == (None, None)
     same = cluster_bootstrap_difference({"a": [(1.0, 1.0)], "b": [(0.0, 0.0)]})
     assert same == (0.0, 0.0)
+
+
+# ------------------------------------------------------------------ FAZ 7B: system versions
+# Hashes recorded with the FAZ 7A code (commit 33e03eb, tag context-v1). Fields added later must
+# not change them, otherwise archived experiments could no longer be identified or resumed.
+FAZ7A_CONFIG_HASHES = {
+    "feedback-ablation-small.yaml": (
+        "941b43b4d90f2f5aee2254834409cea8a05fbb03d57f7f993267342133cad6b6"
+    ),
+    "oracle-docker.yaml": "6cd7688f95a06c4a7fd8a4d35def7afa49b83935d98ea391a5f0410cf22ee585",
+    "pilot.yaml": "b177f80e67059c357119255b7fb698bb15d0e05657207eccb940f28cb0c16804",
+    "smoke-oracle.yaml": "96591ecb4a2a06c6f5a5e748403f1b43faa722356088f70acb75fd8ab05731f1",
+}
+
+
+@pytest.mark.parametrize(("name", "digest"), sorted(FAZ7A_CONFIG_HASHES.items()))
+def test_faz7a_config_hashes_are_preserved(name: str, digest: str) -> None:
+    config = load_config(CONFIGS / name)
+    assert config.sha256() == digest
+    assert config.context_builder == "v1"
+    assert config.warmup is False
+
+
+def test_non_default_post_v1_fields_change_identity() -> None:
+    base = load_config(CONFIGS / "oracle-docker.yaml")
+    v2 = base.model_copy(update={"context_builder": "v2"})
+    warm = base.model_copy(update={"warmup": True})
+    assert len({base.sha256(), v2.sha256(), warm.sha256()}) == 3
+    assert "context_builder" not in base.identity()
+    assert v2.identity()["context_builder"] == "v2"
+
+
+def test_system_version() -> None:
+    config = load_config(CONFIGS / "oracle-docker-v2.yaml")
+    assert config.system_version() == {
+        "context_builder": "v2",
+        "classifier": "v1",
+        "patch_prompt": "patch-v2",
+    }
+
+
+def test_v2_oracle_config_differs_from_v1_only_in_system_version_and_name() -> None:
+    v1 = load_config(CONFIGS / "oracle-docker.yaml").identity()
+    v2 = load_config(CONFIGS / "oracle-docker-v2.yaml").identity()
+    differing = {k for k in set(v1) | set(v2) if v1.get(k) != v2.get(k)}
+    assert differing == {"name", "description", "context_builder"}
+
+
+@pytest.mark.parametrize(
+    ("name", "trials"), [("smoke-llm.yaml", 8), ("feedback-ablation-v2.yaml", 98)]
+)
+def test_llm_preparation_configs(name: str, trials: int) -> None:
+    config = load_config(CONFIGS / name)
+    benchmark = load_benchmark(ROOT / "benchmark" / "v1")
+    cases = config.cases.select(benchmark.cases)
+    assert matrix_size(config, len(cases)) == trials
+    assert config.context_builder == "v2"
+    assert config.warmup is True
+    assert config.runner == "docker"  # model-generated code never runs on the host
+    post_hoc = {"ast-04-reversed-sort", "ast-06-mutable-default", "ast-07-format-padding"}
+    if name == "smoke-llm.yaml":
+        assert not post_hoc & {c.case_id for c in cases}
+        assert {c.meta.category for c in cases if c.meta.supported} == set(SUPPORTED_CATEGORIES)

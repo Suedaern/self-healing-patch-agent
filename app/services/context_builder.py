@@ -7,15 +7,37 @@ and the reason it was selected; files that were skipped are listed with the reas
 
 Budgets: per-file size (``max_file_bytes``), per-snippet characters, number of files and an
 overall token budget. Tokens are *estimated* as ``ceil(chars / 4)``; no tokenizer is used.
+
+Versions (a *system version* for experiments; ``v1`` stays byte-for-byte unchanged):
+
+- ``v1``: the original selection rules.
+- ``v2``: ``v1`` plus three general rules, each tagged in the snippet reason:
+
+  - **R1** - if the primary finding has no file location (e.g. pytest split one failure into
+    a location-less and a located finding), the first finding of the same category that has a
+    location becomes the anchor; its location and the imports of the failing test are used.
+  - **R2** - for assertion failures, the failing test's top-level ``import pkg.mod`` and
+    ``from pkg import submodule`` imports are also resolved to repository files (at most
+    ``_MAX_R2_MODULES`` additional modules, in source order, one level deep).
+  - **R3** - for dependency/import categories, ``-r``/``-c`` (``--requirement``/
+    ``--constraint``) includes in requirements files are followed (depth <= 2, cycle-safe).
+    Include targets must be relative repository paths: absolute paths, ``..`` escapes, URLs,
+    environment variables and sensitive files are rejected and listed as omitted.
+
+All rules depend only on the CI log classification and the repository files; nothing is
+derived from benchmark metadata or reference fixes.
 """
 
 from __future__ import annotations
 
 import ast
 import math
+import posixpath
 from collections.abc import Iterable
 from dataclasses import dataclass, field
+from typing import Literal, get_args
 
+from app.core.file_policy import ensure_readable_repo_path
 from app.core.security import redact_secrets
 from app.domain.analysis import (
     Classification,
@@ -38,6 +60,22 @@ DEPENDENCY_FILES = (
 _MAX_FUNCTION_LINES = 80
 _MAX_IMPORT_BLOCK_LINES = 40
 _MIN_USEFUL_CHARS = 200
+
+ContextBuilderVersion = Literal["v1", "v2"]
+CONTEXT_BUILDER_VERSIONS: tuple[str, ...] = get_args(ContextBuilderVersion)
+_MAX_R2_MODULES = 3  # additional modules R2 may add per failing test file
+_MAX_INCLUDE_DEPTH = 2  # R3: requirements.txt -> include -> include
+_INCLUDE_OPTIONS = (
+    ("--requirement", "-r"),
+    ("--constraint", "-c"),
+    ("-r", "-r"),
+    ("-c", "-c"),
+)
+_DEPENDENCY_CATEGORIES = (
+    ErrorType.MODULE_NOT_FOUND,
+    ErrorType.IMPORT_ERROR,
+    ErrorType.DEPENDENCY_CONFLICT,
+)
 
 
 def estimate_tokens(chars: int) -> int:
@@ -69,8 +107,13 @@ class _Range:
 
 
 class ContextBuilder:
-    def __init__(self, budget: ContextBudget | None = None) -> None:
+    def __init__(
+        self, budget: ContextBudget | None = None, *, version: ContextBuilderVersion = "v1"
+    ) -> None:
+        if version not in CONTEXT_BUILDER_VERSIONS:
+            raise ValueError(f"unknown context builder version {version!r}")
         self.budget = budget or ContextBudget()
+        self.version: ContextBuilderVersion = version
 
     # ------------------------------------------------------------------ public
     def build(self, classification: Classification, source: SourceProvider) -> RepositoryContext:
@@ -80,7 +123,7 @@ class ContextBuilder:
         ranges: dict[str, list[_Range]] = {}
         order: list[str] = []
 
-        for candidate in self._candidates(classification, source, cache):
+        for candidate in self._candidates(classification, source, cache, omitted):
             path = candidate.path
             if path in omitted:
                 continue
@@ -122,37 +165,61 @@ class ContextBuilder:
 
     # ------------------------------------------------------------------ candidates
     def _candidates(
-        self, classification: Classification, source: SourceProvider, texts: dict[str, str]
+        self,
+        classification: Classification,
+        source: SourceProvider,
+        texts: dict[str, str],
+        omitted: dict[str, str],
     ) -> Iterable[_Candidate]:
+        v2 = self.version == "v2"
         primary = classification.primary
+        anchor = primary
         if primary is not None:
             yield from self._finding_candidates(primary, primary=True)
+            if v2 and not primary.file:
+                anchor = _located_finding(classification) or primary  # R1
+                if anchor is not primary:
+                    yield from self._finding_candidates(anchor, primary=True, rule="R1")
             category = classification.category
-            if category in (
-                ErrorType.MODULE_NOT_FOUND,
-                ErrorType.IMPORT_ERROR,
-                ErrorType.DEPENDENCY_CONFLICT,
-            ):
+            if category in _DEPENDENCY_CATEGORIES:
                 for manifest in DEPENDENCY_FILES:
                     yield _Candidate(manifest, None, f"dependency manifest ({category.value})")
-            if category is ErrorType.PYTEST_ASSERTION_FAILURE and primary.file:
-                yield from self._imported_definitions(primary.file, source, texts)
+                    if v2 and manifest.endswith(".txt"):
+                        yield from self._requirement_includes(manifest, source, texts, omitted)
+            if category is ErrorType.PYTEST_ASSERTION_FAILURE and anchor and anchor.file:
+                yield from self._imported_definitions(
+                    anchor.file, source, texts, via_r1=anchor is not primary
+                )
         for finding in classification.findings[1:]:
+            if v2 and finding is anchor:
+                continue  # already yielded by R1
             yield from self._finding_candidates(finding, primary=False)
 
     @staticmethod
-    def _finding_candidates(finding: ErrorFinding, *, primary: bool) -> Iterable[_Candidate]:
+    def _finding_candidates(
+        finding: ErrorFinding, *, primary: bool, rule: str | None = None
+    ) -> Iterable[_Candidate]:
         label = "primary" if primary else "secondary"
         kind = finding.exception_type or finding.category.value
+        tag = ""
+        if rule is not None:
+            label, tag = "located finding of primary", f" [{rule}]"
         if finding.file:
-            yield _Candidate(finding.file, finding.line, f"{label} error location ({kind})")
+            yield _Candidate(finding.file, finding.line, f"{label} error location ({kind}){tag}")
         frames = [f for f in finding.frames if f.repo_path and f.repo_path != finding.file]
         for frame in reversed(frames):  # deepest first
             assert frame.repo_path is not None  # noqa: S101 - filtered above
-            yield _Candidate(frame.repo_path, frame.line, f"stack frame of {label} error ({kind})")
+            yield _Candidate(
+                frame.repo_path, frame.line, f"stack frame of {label} error ({kind}){tag}"
+            )
 
     def _imported_definitions(
-        self, test_path: str, source: SourceProvider, texts: dict[str, str]
+        self,
+        test_path: str,
+        source: SourceProvider,
+        texts: dict[str, str],
+        *,
+        via_r1: bool = False,
     ) -> Iterable[_Candidate]:
         """For assertion failures, add the definitions the failing test imports from the repo."""
         try:
@@ -164,7 +231,20 @@ class ContextBuilder:
             tree = ast.parse(text)
         except SyntaxError:
             return
+        tag = " [R1]" if via_r1 else ""
+        seen: set[str] = set()
+        r2_budget = _MAX_R2_MODULES if self.version == "v2" else 0
         for node in tree.body:
+            if isinstance(node, ast.Import) and r2_budget:
+                for alias in node.names:
+                    found = self._resolve_module(alias.name, source, texts)
+                    if found and found not in seen and r2_budget:
+                        seen.add(found)
+                        r2_budget -= 1
+                        yield _Candidate(
+                            found, None, f"module imported by failing test {test_path} [R2]"
+                        )
+                continue
             if not isinstance(node, ast.ImportFrom) or not node.module or node.level:
                 continue
             names = tuple(a.name for a in node.names if a.name != "*")
@@ -173,13 +253,68 @@ class ContextBuilder:
                     texts.setdefault(candidate_path, source.read_text(candidate_path))
                 except SourceAccessError:
                     continue
+                seen.add(candidate_path)
                 yield _Candidate(
                     candidate_path,
                     None,
-                    f"definitions imported by failing test {test_path}: {', '.join(names)}",
+                    f"definitions imported by failing test {test_path}: {', '.join(names)}{tag}",
                     symbols=names,
                 )
                 break
+            for name in names if r2_budget else ():
+                found = self._resolve_module(f"{node.module}.{name}", source, texts)
+                if found and found not in seen and r2_budget:
+                    seen.add(found)
+                    r2_budget -= 1
+                    yield _Candidate(
+                        found, None, f"submodule imported by failing test {test_path} [R2]"
+                    )
+
+    @staticmethod
+    def _resolve_module(module: str, source: SourceProvider, texts: dict[str, str]) -> str | None:
+        """First repository file that implements ``module`` (stdlib/third party: ``None``)."""
+        for candidate_path in _module_paths(module):
+            if candidate_path in texts:
+                return candidate_path
+            try:
+                texts[candidate_path] = source.read_text(candidate_path)
+            except SourceAccessError:
+                continue
+            return candidate_path
+        return None
+
+    def _requirement_includes(
+        self,
+        manifest: str,
+        source: SourceProvider,
+        texts: dict[str, str],
+        omitted: dict[str, str],
+    ) -> Iterable[_Candidate]:
+        """R3: follow ``-r``/``-c`` includes of a requirements file (breadth-first, cycle-safe)."""
+        visited = {manifest}
+        queue: list[tuple[str, int]] = [(manifest, 0)]
+        while queue:
+            including, depth = queue.pop(0)
+            try:
+                text = texts[including] if including in texts else source.read_text(including)
+            except SourceAccessError:
+                continue  # missing manifest / include: reported by the main loop if selected
+            texts.setdefault(including, text)
+            for kind, target in requirement_includes(text):
+                path = resolve_include(including, target)
+                if path is None:
+                    omitted.setdefault(
+                        target[:200],
+                        f"unsafe requirements include ({kind}) in {including} rejected [R3]",
+                    )
+                    continue
+                if path in visited:
+                    continue
+                visited.add(path)
+                label = "constraints file" if kind == "-c" else "requirements file"
+                yield _Candidate(path, None, f"{label} included by {including} ({kind}) [R3]")
+                if depth + 1 < _MAX_INCLUDE_DEPTH:
+                    queue.append((path, depth + 1))
 
     # ------------------------------------------------------------------ reading
     def _read(
@@ -268,6 +403,59 @@ class ContextBuilder:
 
 
 # ------------------------------------------------------------------ helpers
+def _located_finding(classification: Classification) -> ErrorFinding | None:
+    """R1: first finding (classifier order) of the primary's category that has a location."""
+    primary = classification.primary
+    if primary is None:
+        return None
+    for finding in classification.findings:
+        if finding is not primary and finding.category is primary.category and finding.file:
+            return finding
+    return None
+
+
+def requirement_includes(text: str) -> list[tuple[str, str]]:
+    """``(kind, target)`` for every ``-r``/``-c`` include line of a pip requirements file.
+
+    Supports ``-r x``, ``-rx``, ``--requirement x`` and ``--requirement=x`` (same for ``-c`` /
+    ``--constraint``); comments (``#`` at line start or after whitespace) are ignored.
+    """
+    result: list[tuple[str, str]] = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        for marker in (" #", "\t#"):
+            line = line.split(marker, 1)[0].rstrip()
+        for option, kind in _INCLUDE_OPTIONS:
+            if not line.startswith(option):
+                continue
+            rest = line[len(option) :]
+            if option.startswith("--"):
+                if rest[:1] not in ("=", " ", "\t"):
+                    break  # e.g. ``--requirements-foo``: not an include option
+                rest = rest[1:] if rest.startswith("=") else rest
+            parts = rest.split()
+            if parts:
+                result.append((kind, parts[0]))
+            break
+    return result
+
+
+def resolve_include(including: str, target: str) -> str | None:
+    """Repository path of an include target, relative to the including file; ``None`` if it is
+    absolute, escapes the repository, is a URL, uses variables or is a sensitive file."""
+    if "://" in target or "$" in target or "%" in target:
+        return None
+    if target.startswith(("/", "~")) or "\\" in target or (len(target) > 1 and target[1] == ":"):
+        return None
+    joined = posixpath.normpath(posixpath.join(posixpath.dirname(including), target))
+    try:
+        return ensure_readable_repo_path(joined)
+    except ValueError:  # UnsafePathError / SensitivePathError
+        return None
+
+
 def _parse(text: str) -> ast.Module | None:
     try:
         return ast.parse(text)

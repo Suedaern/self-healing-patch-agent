@@ -34,6 +34,7 @@ from app.benchmark.environment import (
     ollama_loaded_memory,
     ollama_models,
 )
+from app.benchmark.llm_recording import CallLog, RecordingProvider, warm_up
 from app.benchmark.local_runner import LocalPytestRunner
 from app.domain.enums import ErrorType, PatchFormat, TrialStatus
 from app.domain.models import BenchmarkTrial, ExperimentRun
@@ -264,6 +265,7 @@ class BenchmarkExecutor:
                         if any(m.provider == "ollama" for m in self.config.models)
                         else None,
                         patch_prompt_version=self.config.patch_prompt_version,
+                        system_version=self.config.system_version(),
                     ),
                     status="running",
                     trials_planned=planned,
@@ -331,6 +333,7 @@ class BenchmarkExecutor:
                             skip_reason=None,
                             model_digest=digests[t.model.model],
                         )
+            warmed: set[str] = set()
             for trial in plan:
                 if max_trials is not None and summary.executed_now >= max_trials:
                     summary.interrupted = True
@@ -340,6 +343,9 @@ class BenchmarkExecutor:
                 assert stored is not None  # noqa: S101
                 if stored.status not in (TrialStatus.PENDING, TrialStatus.RUNNING):
                     continue
+                if trial.model.key not in warmed:
+                    warmed.add(trial.model.key)
+                    self._warm_up(database, run_id, trial.model)
                 self._execute(database, directory, trial, stored, run_id)
                 summary.executed_now += 1
         except KeyboardInterrupt:
@@ -349,6 +355,24 @@ class BenchmarkExecutor:
             self._finish(database, run_id, summary)
             database.dispose()
         return summary
+
+    def _warm_up(self, database: Database, run_id: str, model: ModelSpec) -> None:
+        """Cold-load the model once per execution session; recorded in the run environment."""
+        if not self.config.warmup or model.provider != "ollama":
+            return
+        factory = self._provider_factory(model, model.seed)
+        if factory is None:
+            return
+        record = warm_up(factory(), now_iso=self._now().isoformat())
+        with database.session() as session:
+            repo = ExperimentRunRepository(session)
+            current = repo.get(run_id)
+            assert current is not None  # noqa: S101
+            env = dict(current.environment or {})
+            warmups = dict(env.get("warmup") or {})
+            warmups[model.key] = [*warmups.get(model.key, []), record]
+            env["warmup"] = warmups
+            repo.update(run_id, environment=env, updated_at=self._now())
 
     def _execute(
         self,
@@ -367,13 +391,22 @@ class BenchmarkExecutor:
                 executions=stored.executions + 1,
             )
         values: dict[str, Any]
+        factory = self._provider_factory(trial.model, trial.seed)
+        calls = CallLog()
+        recorded: Callable[[], LLMProvider] | None = None
+        if factory is not None:
+            inner = factory
+
+            def recorded() -> LLMProvider:
+                return RecordingProvider(inner(), calls)
+
         try:
             result = run_scenario(
                 scenario_for(trial.case, trial.patch_format),
                 workdir=directory / "runs",
                 database=database,
                 test_runner=self._runner_factory(),
-                provider_factory=self._provider_factory(trial.model, trial.seed),
+                provider_factory=recorded,
                 experiment_id=run_id,
                 max_attempts=trial.max_attempts,
                 patch_format=trial.patch_format,
@@ -381,6 +414,7 @@ class BenchmarkExecutor:
                 workflow_run_id=secrets.randbelow(2**40) + 1,
                 expected_commit=trial.case.commit_sha,
                 patch_prompt_version=self.config.patch_prompt_version,
+                context_builder_version=self.config.context_builder,
             )
             memory, vram = self._resources(trial.model)
             gpu_used, gpu_status = self._gpu()
@@ -406,7 +440,9 @@ class BenchmarkExecutor:
             logger.exception("benchmark trial failed", extra={"trial": trial.trial_id})
             values = {"status": TrialStatus.ERROR, "error": f"{type(exc).__name__}: {exc}"[:1000]}
         values.update(
-            finished_at=self._now(), duration_ms=round((time.monotonic() - started) * 1000)
+            finished_at=self._now(),
+            duration_ms=round((time.monotonic() - started) * 1000),
+            llm_metrics=calls.summary() if factory is not None else None,
         )
         with database.session() as session:
             BenchmarkTrialRepository(session).update(trial.trial_id, **values)

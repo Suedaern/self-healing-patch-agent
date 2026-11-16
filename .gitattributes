@@ -1,2 +1,5 @@
 # Repository files use LF everywhere (also on Windows checkouts).
 * text=auto eol=lf
+
+# Frozen experiment results are archived byte-for-byte (checksummed); never normalize them.
+experiments/archive/** -text

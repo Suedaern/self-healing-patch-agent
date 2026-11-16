@@ -525,3 +525,4 @@ class BenchmarkTrialRow(Base):
     llm_vram_bytes: Mapped[int | None] = mapped_column(Integer)
     gpu_memory_used_bytes: Mapped[int | None] = mapped_column(Integer)
     gpu_status: Mapped[str | None] = mapped_column(String(32))
+    llm_metrics: Mapped[dict[str, Any] | None] = mapped_column(JSON)

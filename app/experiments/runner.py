@@ -38,6 +38,7 @@ from app.infrastructure.storage.artifacts import ArtifactStore
 from app.llm.base import LLMProvider, LLMRequest
 from app.llm.mock_provider import MockLLMProvider
 from app.services.analysis_service import AnalysisSettings, AnalysisStage
+from app.services.context_builder import ContextBuilder, ContextBuilderVersion
 from app.services.patch_service import PatchSettings, PatchStage
 from app.services.pull_requests.stage import PullRequestSettings, PullRequestStage
 from app.services.repair_controller import RepairController, RepairSettings
@@ -157,6 +158,7 @@ def run_scenario(
     workflow_run_id: int | None = None,
     expected_commit: str | None = None,
     patch_prompt_version: str = "patch-v2",
+    context_builder_version: ContextBuilderVersion = "v1",
 ) -> ScenarioResult:
     """``pull_requests``: ``fake`` = in-memory GitHub double; ``git`` = the same double backed
     by a local bare repository that receives a REAL ``git push`` (never a real GitHub)."""
@@ -239,6 +241,7 @@ def run_scenario(
         artifacts=artifacts,
         source_factory=lambda run_obj: nullcontext(LocalRepositorySource(workspace(run_obj).path)),
         provider_factory=provider,
+        context_builder=ContextBuilder(version=context_builder_version),
         settings=AnalysisSettings(experiment_id=experiment_id, patch_format=patch_format),
         patch_stage=controller,
     )

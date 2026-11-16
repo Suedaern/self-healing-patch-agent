@@ -47,6 +47,9 @@ class LLMResponse(BaseModel):
     output_tokens: int | None = None
     token_source: TokenSource = "unavailable"
     finish_reason: str | None = None
+    # Provider-reported phase durations in ms (Ollama: load, prompt_eval, eval, total); only the
+    # keys the provider actually reported are present. ``None``: provider reports no timings.
+    provider_timings_ms: dict[str, int] | None = None
 
 
 class LLMError(Exception):

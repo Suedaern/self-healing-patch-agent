@@ -65,6 +65,11 @@ def detect_legacy_revision(engine: Engine) -> str | None:
                         revision = "0006"
                         if "benchmark_trials" in tables:
                             revision = "0007"
+                            trial_columns = {
+                                c["name"] for c in inspector.get_columns("benchmark_trials")
+                            }
+                            if "llm_metrics" in trial_columns:
+                                revision = "0008"
     return revision
 
 

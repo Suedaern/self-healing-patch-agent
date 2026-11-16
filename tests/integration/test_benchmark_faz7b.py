@@ -1,0 +1,279 @@
+"""FAZ 7B preparation: context builder v1/v2 experiments, paired comparison, LLM measurements.
+
+Oracle trials use the trusted local runner (reference code only); the Ollama path uses a fake
+provider. No real model, Docker daemon or network is needed.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from app.benchmark.config import ExperimentConfig
+from app.benchmark.dataset import load_benchmark
+from app.benchmark.executor import BenchmarkExecutor
+from app.benchmark.llm_recording import WARMUP_PROMPT
+from app.benchmark.metrics import failure_code
+from app.benchmark.report import write_reports
+from app.domain.models import BenchmarkTrial
+from app.infrastructure.database.engine import Database
+from app.infrastructure.database.repositories import (
+    BenchmarkTrialRepository,
+    ExperimentRunRepository,
+)
+from app.llm.base import LLMRequest, LLMResponse, LLMTimeoutError
+from app.llm.mock_provider import MockLLMProvider
+from app.services.testing.fake_runner import FakeTestRunner
+from scripts import compare_experiments
+from tests.gitutil import requires_git
+
+ROOT = Path(__file__).resolve().parents[2]
+TARGETS = [
+    "ast-04-reversed-sort",
+    "ast-06-mutable-default",
+    "ast-07-format-padding",
+    "dep-06-constraints-file",
+]
+ORACLE = {"key": "oracle", "provider": "oracle", "model": "reference"}
+
+
+def _config(name: str, **overrides: object) -> ExperimentConfig:
+    data: dict[str, object] = {
+        "name": name,
+        "benchmark": str(ROOT / "benchmark" / "v1"),
+        "models": [ORACLE],
+        "feedback": ["single"],
+        "patch_formats": ["block_replacement"],
+        "runner": "local",
+        "cases": {"ids": TARGETS},
+    }
+    data.update(overrides)
+    return ExperimentConfig.model_validate(data)
+
+
+def _gpu() -> tuple[int | None, str]:
+    return None, "unavailable"
+
+
+def _trials(directory: Path, run_id: str) -> list[BenchmarkTrial]:
+    db = Database(f"sqlite:///{(directory / 'experiment.db').as_posix()}")
+    with db.session() as session:
+        trials = BenchmarkTrialRepository(session).list_for_experiment(run_id)
+    db.dispose()
+    return trials
+
+
+@pytest.fixture(scope="module")
+def v1_v2(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
+    requires_git()
+    base = tmp_path_factory.mktemp("faz7b")
+    benchmark = load_benchmark(ROOT / "benchmark" / "v1")
+    dirs = []
+    for version in ("v1", "v2"):
+        config = _config(f"ctx-{version}", context_builder=version)
+        summary = BenchmarkExecutor(config, output_dir=base, gpu_probe=_gpu).run(
+            experiment_run_id=f"ctx-{version}"
+        )
+        assert summary.status_counts == {"COMPLETED": len(TARGETS)}
+        write_reports(base / f"ctx-{version}", f"ctx-{version}", benchmark)
+        dirs.append(base / f"ctx-{version}")
+    return dirs[0], dirs[1]
+
+
+def _outcomes(directory: Path) -> dict[str, str]:
+    lines = (directory / "trials.jsonl").read_bytes().decode().splitlines()
+    return {r["case_id"]: r["outcome_class"] for r in map(json.loads, lines)}
+
+
+def test_v2_repairs_the_cases_v1_could_not_reach(v1_v2: tuple[Path, Path]) -> None:
+    v1, v2 = v1_v2
+    assert set(_outcomes(v1).values()) == {"UNSUPPORTED_BY_MODEL"}
+    assert set(_outcomes(v2).values()) == {"VERIFIED"}
+
+
+def test_system_version_and_provenance_recorded(v1_v2: tuple[Path, Path]) -> None:
+    for directory, version in zip(v1_v2, ("v1", "v2"), strict=True):
+        summary = json.loads((directory / "summary.json").read_bytes())
+        assert summary["system_version"]["context_builder"] == version
+        assert summary["system_version"]["classifier"] == "v1"
+        assert summary["benchmark"]["sha256"].startswith("7b50d1f3")
+        assert summary["config_sha256"]
+        assert "git_commit" in summary
+        assert "git_dirty" in summary
+        assert summary["wall_clock_seconds"] is not None
+        rows = [json.loads(x) for x in (directory / "trials.jsonl").read_bytes().splitlines()]
+        assert {r["context_builder"] for r in rows} == {version}
+    a = json.loads((v1_v2[0] / "summary.json").read_bytes())["config_sha256"]
+    b = json.loads((v1_v2[1] / "summary.json").read_bytes())["config_sha256"]
+    assert a != b
+
+
+def test_v2_prompts_do_not_leak_reference_fixes(v1_v2: tuple[Path, Path]) -> None:
+    """The v2 context now contains the defective source files; it must still contain no
+    line that only the reference fix has (lines also visible in the repository or the CI log,
+    such as ``pytest>=8`` in requirements.txt, are agent-visible information)."""
+    v2 = v1_v2[1]
+    benchmark = load_benchmark(ROOT / "benchmark" / "v1").by_id()
+    artifacts = v2 / "runs" / "artifacts"
+    for trial in _trials(v2, "ctx-v2"):
+        case = benchmark[trial.case_id]
+        sent = [
+            json.loads(p.read_bytes())
+            for p in (artifacts / str(trial.run_id)).glob("*prompt*.json")
+        ]
+        prompts = " ".join(f"{d['system']} {d['user']}" for d in sent)
+        assert prompts
+        visible = {line for text in case.repo_files.values() for line in text.splitlines()}
+        visible |= set((case.ci_log or "").splitlines())
+        reference_only = {
+            line
+            for fixed in case.reference_files.values()
+            for line in fixed.splitlines()
+            if line.strip() and line not in visible
+        }
+        # Not vacuous for the source-code cases; dep-06's only fixed line (pytest>=8) is already
+        # in requirements.txt and in the CI log, so nothing in it is reference-only.
+        assert reference_only or trial.case_id == "dep-06-constraints-file"
+        for line in reference_only:
+            assert line not in prompts, (trial.case_id, line)
+        assert case.meta.description not in prompts
+        assert case.meta.expected_behavior not in prompts
+        for key in ("target_tests", "acceptable_outcomes", "difficulty", "family"):
+            assert key not in prompts
+
+
+def test_paired_comparison_of_two_experiments(v1_v2: tuple[Path, Path], tmp_path: Path) -> None:
+    out = tmp_path / "cmp"
+    assert (
+        compare_experiments.main(["--a", str(v1_v2[0]), "--b", str(v1_v2[1]), "--output", str(out)])
+        == 0
+    )
+    report = json.loads((out / "comparison.json").read_bytes())
+    assert report["a"]["system_version"]["context_builder"] == "v1"
+    assert report["b"]["system_version"]["context_builder"] == "v2"
+    [condition] = report["conditions"]
+    assert condition["unit"] == "case"
+    assert condition["cases"] == 4
+    assert (condition["success_a"], condition["success_b"]) == (0.0, 1.0)
+    assert condition["cases_b_better"] == sorted(TARGETS)
+    assert condition["sign_test_p"] == 0.125  # 4 of 4 cases improved: 2 * 0.5**4
+    assert {u["case_id"] for u in condition["changed_units"]} == set(TARGETS)
+    rows = (out / "changed_cases.csv").read_bytes().decode().splitlines()
+    assert len(rows) == 1 + len(TARGETS)
+    # inputs are read only
+    assert (v1_v2[0] / "trials.jsonl").is_file()
+
+
+def test_comparison_refuses_different_benchmarks(v1_v2: tuple[Path, Path], tmp_path: Path) -> None:
+    other = tmp_path / "other"
+    shutil.copytree(v1_v2[1], other, ignore=shutil.ignore_patterns("runs", "*.db"))
+    summary = json.loads((other / "summary.json").read_bytes())
+    summary["benchmark"]["sha256"] = "0" * 64
+    (other / "summary.json").write_bytes(json.dumps(summary).encode())
+    code = compare_experiments.main(
+        ["--a", str(v1_v2[0]), "--b", str(other), "--output", str(tmp_path / "x")]
+    )
+    assert code == 2
+
+
+def test_archived_faz7a_trials_load_with_implicit_v1() -> None:
+    directory = ROOT / "experiments" / "archive" / "oracle-docker-v1"
+    rows = compare_experiments.load_rows(directory)
+    assert len(rows) == 108
+    assert {r.context_builder for r in rows} == {"v1"}
+    assert compare_experiments.provenance(directory)["git_dirty"] is True  # kept as recorded
+
+
+# ------------------------------------------------------------------ fake Ollama path
+class _SlowModel(MockLLMProvider):
+    """Answers the warm-up (with a cold-load time) and times out on every real request."""
+
+    def __init__(self) -> None:
+        super().__init__(lambda _r: "{}", model="fake")
+
+    def generate(self, request: LLMRequest) -> LLMResponse:
+        if request.messages[-1].content == WARMUP_PROMPT:
+            return (
+                super()
+                .generate(request)
+                .model_copy(update={"provider_timings_ms": {"load": 4200, "total": 4500}})
+            )
+        raise LLMTimeoutError("no answer within the timeout")
+
+
+def test_warmup_timeouts_and_failure_codes_are_recorded(tmp_path: Path) -> None:
+    requires_git()
+    config = ExperimentConfig.model_validate(
+        {
+            "name": "slow",
+            "benchmark": str(ROOT / "benchmark" / "v1"),
+            "models": [{"key": "fake", "provider": "ollama", "model": "fake:1b"}],
+            "feedback": ["feedback"],
+            "cases": {"ids": ["nam-01-variable-typo", "syn-01-missing-colon"]},
+            "context_builder": "v2",
+            "warmup": True,
+        }
+    )
+    factories: list[object] = []
+
+    def provider_factory(spec, seed):  # type: ignore[no-untyped-def]
+        factories.append(seed)
+        return _SlowModel
+
+    executor = BenchmarkExecutor(
+        config,
+        output_dir=tmp_path,
+        provider_factory=provider_factory,
+        installed_models=lambda: {"fake:1b": "sha256:fake"},
+        runner_factory=lambda: FakeTestRunner([]),
+        resource_probe=lambda spec: (None, None),
+        gpu_probe=_gpu,
+    )
+    summary = executor.run(experiment_run_id="slow")
+    assert summary.status_counts == {"COMPLETED": 2}
+    db = Database(f"sqlite:///{(tmp_path / 'slow' / 'experiment.db').as_posix()}")
+    with db.session() as session:
+        run = ExperimentRunRepository(session).get("slow")
+    db.dispose()
+    assert run is not None
+    assert run.environment is not None
+    [warm] = run.environment["warmup"]["fake"]  # once per model, not per trial
+    assert (warm["status"], warm["load_ms"]) == ("ok", 4200)
+    assert run.environment["system_version"]["context_builder"] == "v2"
+    for trial in _trials(tmp_path / "slow", "slow"):
+        assert trial.llm_metrics is not None
+        assert trial.llm_metrics["timeouts"] >= 1
+        assert trial.llm_metrics["load_ms"] is None  # nothing measured: not invented
+    report = write_reports(tmp_path / "slow", "slow", load_benchmark(ROOT / "benchmark" / "v1"))
+    assert report["warmup"]["fake"][0]["load_ms"] == 4200
+    group = json.loads((tmp_path / "slow" / "metrics.json").read_bytes())["groups"][0]
+    assert group["timeouts"]["llm_trials"] == 2
+    assert group["timeouts"]["dependency_install_runs"] == 0
+    assert group["failure_codes"] == {"llm_timeout": 2}
+    assert group["e2e_rsr"]["denominator"] == 2  # failed trials stay in the denominator
+    assert group["llm_load_ms_per_trial"]["n"] == 0
+
+
+@pytest.mark.parametrize(
+    ("args", "expected"),
+    [
+        (("VERIFIED", None, {}, 0, 0, []), None),
+        (("SKIPPED", None, {}, 0, 0, []), "skipped"),
+        (("HARNESS_ERROR", "RuntimeError: x", {}, 0, 0, []), "harness_error:RuntimeError"),
+        (("HARNESS_ERROR", None, {}, 0, 0, []), "harness_error:unknown"),
+        (("FAILED_MAX_ATTEMPTS", None, {"timeouts": 1}, 1, 1, []), "llm_timeout"),
+        (
+            ("ANALYSIS_PROVIDER_ERROR", None, {"errors": {"llm_server_error": 2}}, 0, 0, []),
+            "llm_server_error",
+        ),
+        (("FAILED_MAX_ATTEMPTS", None, {}, 1, 1, ["x"]), "install_timeout"),
+        (("FAILED_MAX_ATTEMPTS", None, {}, 0, 2, []), "test_timeout"),
+        (("INFRA_ERROR", None, {}, 0, 0, ["container_failed"]), "container_failed"),
+        (("MODEL_DECLINED", None, {}, 0, 0, []), "model_declined"),
+    ],
+)
+def test_failure_code_precedence(args: tuple, expected: str | None) -> None:  # type: ignore[type-arg]
+    assert failure_code(*args) == expected
