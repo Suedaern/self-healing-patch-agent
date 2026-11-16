@@ -1,0 +1,40 @@
+{
+  "name": "oracle-docker-v2",
+  "description": "Oracle replay of reference fixes in the Docker test runner, context builder v2.",
+  "benchmark": "benchmark/v1",
+  "cases": {
+    "ids": null,
+    "categories": null,
+    "include_unsupported": true,
+    "limit": null
+  },
+  "models": [
+    {
+      "key": "oracle",
+      "provider": "oracle",
+      "model": "reference-fix",
+      "temperature": 0.0,
+      "seed": 42,
+      "num_ctx": null,
+      "max_output_tokens": 2048,
+      "timeout_seconds": 600.0
+    }
+  ],
+  "feedback": [
+    "single"
+  ],
+  "patch_formats": [
+    "block_replacement",
+    "unified_diff"
+  ],
+  "repetitions": 1,
+  "seed_strategy": "per_repetition",
+  "runner": "docker",
+  "docker_image": "self-healing-test-runner:py3.13",
+  "test_timeout_seconds": 120,
+  "ollama_url": "http://localhost:11434",
+  "patch_prompt_version": "patch-v2",
+  "output_dir": "data/benchmarks",
+  "context_builder": "v2",
+  "warmup": false
+}

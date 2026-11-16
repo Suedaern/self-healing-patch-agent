@@ -101,3 +101,35 @@ oranlarına **dahil edilmez**; ayrı olarak *kabul edilebilir sonuç oranı* (do
 `oracle` sağlayıcısı referans düzeltmeyi oynatır. Amacı ölçüm altyapısını doğrulamak ve
 pipeline'ın **üst sınırını** (oracle tavanı) belirlemektir; araştırma sonuçlarına katılmaz.
 Oracle'ın onaramadığı vakalar, modelden bağımsız pipeline sınırlamalarını gösterir.
+Oracle tavanı **sistem sürümüne bağlıdır** (context builder v1 ve v2 için ayrı ölçülmüştür, bkz.
+[experimental-protocol.md](experimental-protocol.md) §4); model sonuçları her zaman aynı sistem
+sürümünün tavanıyla birlikte raporlanır.
+
+## Bağlam oluşturucu sürümü (kontrol değişkeni)
+
+RQ1–RQ5 deneylerinde bağlam oluşturucu sürümü **sabit tutulur** ve kaydedilir
+(`system_version.context_builder`). v1 ve v2'nin karşılaştırılması bir araştırma sorusu değil,
+pipeline iyileştirmesinin doğrulamasıdır; v2 kuralları, v1 oracle ölçümünde başarısız olan dört
+vaka incelenerek tasarlandığı için bu karşılaştırma **post-hoc** niteliktedir ve aynı benchmark
+üzerinde iyimser olabilir. Bağımsız doğrulama gereksinimi için bkz. protokol §9.
+
+## Genellenebilirlik sınırları
+
+Bu çalışmanın bulguları yalnızca aşağıdaki koşullar için geçerlidir; ötesine genelleme
+**yapılmamalıdır**:
+
+- **Veri:** sentetik, küçük (mini proje), tek hatalı 54 vaka; kategori başına 7 desteklenen vaka.
+  Gerçek projelerin çok dosyalı, çok hatalı, uzun loglu ve bağımlılık ağaçları karmaşık
+  başarısızlıklarını temsil etmez. Zorluk düzeyleri yazarın değerlendirmesidir, ampirik değildir.
+- **Modeller:** yalnızca **Qwen2.5** ailesi (3B ve 7B, instruct, Q4_K_M kuantizasyon), yerel
+  Ollama. Sonuçlar başka model ailelerine (ör. kod odaklı modeller, ticari API'ler), başka
+  boyutlara veya kuantizasyon düzeylerine aktarılamaz; aynı ailenin iki boyutu "model boyutu
+  etkisi" için yalnızca iki noktalı, aile içi bir gözlemdir.
+- **Dil ve araçlar:** yalnızca Python 3.13 ve pytest; ağsız Docker test ortamı. Bağımlılık
+  çakışması vakaları çevrimdışı pip denetimiyle değerlendirilir, gerçek CI'daki çevrimiçi
+  çözümlemeden farklılaşabilir.
+- **Donanım:** tek makine (8 çekirdek, 17 GB RAM, GTX 1650 4 GB). 7B Q4_K_M model dosyası
+  (~4,7 GB) VRAM'e sığmaz, kısmen CPU'da çalışır; gecikme ve bellek ölçümleri bu donanıma özgüdür.
+- **Kontaminasyon:** hata kalıpları (yazım hataları, kaldırılan standart kütüphane modülleri)
+  modellerin eğitim verisinden tanıdık olabilir; başarı oranları gerçek dünyadaki yeni hatalar
+  için üst tahmin olabilir.

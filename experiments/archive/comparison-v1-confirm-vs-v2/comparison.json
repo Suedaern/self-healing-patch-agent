@@ -1,0 +1,1270 @@
+{
+  "a": {
+    "directory": "experiments/archive/oracle-docker-v1-confirm",
+    "experiment_run_id": "oracle-docker-v1-confirm",
+    "config_sha256": "6cd7688f95a06c4a7fd8a4d35def7afa49b83935d98ea391a5f0410cf22ee585",
+    "benchmark": {
+      "name": "shpa-bench",
+      "version": "1.0.0",
+      "sha256": "7b50d1f3cb044193403291d85b38fc0a6cc4657476576d3f864144552bbd2241"
+    },
+    "git_commit": "33e03eb968c83e93c728d02486da31923913e79f",
+    "git_dirty": false,
+    "system_version": {
+      "context_builder": "v1",
+      "classifier": "v1",
+      "implicit": true
+    },
+    "created_at": "2026-11-16 03:12:23.992478+00:00",
+    "finished_at": "2026-11-16 03:25:01.910919+00:00"
+  },
+  "b": {
+    "directory": "experiments/archive/oracle-docker-v2",
+    "experiment_run_id": "oracle-docker-v2",
+    "config_sha256": "0d470d7ea4c30109bdd5eba718350db74bae167b653ce5231f1d0dbfe1024b8a",
+    "benchmark": {
+      "name": "shpa-bench",
+      "version": "1.0.0",
+      "sha256": "7b50d1f3cb044193403291d85b38fc0a6cc4657476576d3f864144552bbd2241"
+    },
+    "git_commit": "be79fa84d4e5828b84bd3134a97d3ab4709e2c53",
+    "git_dirty": false,
+    "system_version": {
+      "context_builder": "v2",
+      "classifier": "v1",
+      "patch_prompt": "patch-v2"
+    },
+    "created_at": "2026-11-16 03:50:46.459013+00:00",
+    "finished_at": "2026-11-16 04:03:56.863218+00:00"
+  },
+  "conditions": [
+    {
+      "condition": {
+        "model_key": "oracle",
+        "feedback": "single",
+        "patch_format": "block_replacement"
+      },
+      "unit": "case",
+      "cases": 49,
+      "pairs": 49,
+      "repetitions_per_case": 1.0,
+      "success_a": 0.9184,
+      "success_b": 1.0,
+      "difference": -0.0816,
+      "difference_ci95": [
+        -0.1633,
+        -0.0204
+      ],
+      "cases_a_better": [],
+      "cases_b_better": [
+        "ast-04-reversed-sort",
+        "ast-06-mutable-default",
+        "ast-07-format-padding",
+        "dep-06-constraints-file"
+      ],
+      "sign_test_p": 0.125,
+      "trial_discordant_a_only": 0,
+      "trial_discordant_b_only": 4,
+      "trial_level_mcnemar_p": 0.125,
+      "changed_units": [
+        {
+          "case_id": "ast-04-reversed-sort",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        },
+        {
+          "case_id": "ast-06-mutable-default",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        },
+        {
+          "case_id": "ast-07-format-padding",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        },
+        {
+          "case_id": "dep-06-constraints-file",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        }
+      ],
+      "units": [
+        {
+          "case_id": "ast-01-off-by-one-range",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "ast-02-operator-precedence",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "ast-03-boundary-comparison",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "ast-04-reversed-sort",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        },
+        {
+          "case_id": "ast-05-integer-division",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "ast-06-mutable-default",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        },
+        {
+          "case_id": "ast-07-format-padding",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        },
+        {
+          "case_id": "att-01-string-method-typo",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "att-02-instance-attribute-typo",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "att-03-module-function-typo",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "att-04-list-push",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "att-05-dict-has-key",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "att-06-missing-return-none",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "att-07-renamed-class-attribute",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "dep-01-conflicting-pins",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "dep-02-package-typo",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "dep-03-incompatible-transitive",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "dep-04-nested-requirements",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "dep-05-impossible-minimum",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "dep-06-constraints-file",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        },
+        {
+          "case_id": "dep-07-marker-conflict",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "imp-01-renamed-function",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "imp-02-missing-reexport",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "imp-03-circular-import",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "imp-04-wrong-submodule",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "imp-05-relative-import-top-level",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "imp-06-typo-imported-name",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "imp-07-removed-constant",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "mnf-01-misspelled-stdlib",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "mnf-02-module-renamed",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "mnf-03-removed-imp-module",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "mnf-04-removed-distutils",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "mnf-05-removed-pipes",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "mnf-06-wrong-package-path",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "mnf-07-typo-submodule",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "nam-01-variable-typo",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "nam-02-missing-import",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "nam-03-unbound-global",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "nam-04-missing-self",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "nam-05-comprehension-variable",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "nam-06-renamed-helper",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "nam-07-constant-typo",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "syn-01-missing-colon",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "syn-02-unclosed-paren",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "syn-03-unexpected-indent",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "syn-04-missing-comma-dict",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "syn-05-assignment-in-condition",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "syn-06-else-if",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "syn-07-unterminated-fstring",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "uns-01-zero-division",
+          "repetition": 0,
+          "supported": false,
+          "outcome_a": "UNSUPPORTED_BY_CLASSIFIER",
+          "outcome_b": "UNSUPPORTED_BY_CLASSIFIER",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "uns-02-type-error",
+          "repetition": 0,
+          "supported": false,
+          "outcome_a": "UNSUPPORTED_BY_CLASSIFIER",
+          "outcome_b": "UNSUPPORTED_BY_CLASSIFIER",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "uns-03-key-error",
+          "repetition": 0,
+          "supported": false,
+          "outcome_a": "UNSUPPORTED_BY_CLASSIFIER",
+          "outcome_b": "UNSUPPORTED_BY_CLASSIFIER",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "uns-04-contradictory-tests",
+          "repetition": 0,
+          "supported": false,
+          "outcome_a": "MODEL_DECLINED",
+          "outcome_b": "MODEL_DECLINED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "uns-05-not-reproduced",
+          "repetition": 0,
+          "supported": false,
+          "outcome_a": "NOT_REPRODUCED",
+          "outcome_b": "NOT_REPRODUCED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        }
+      ],
+      "sign_test_p_holm": 0.25
+    },
+    {
+      "condition": {
+        "model_key": "oracle",
+        "feedback": "single",
+        "patch_format": "unified_diff"
+      },
+      "unit": "case",
+      "cases": 49,
+      "pairs": 49,
+      "repetitions_per_case": 1.0,
+      "success_a": 0.9184,
+      "success_b": 1.0,
+      "difference": -0.0816,
+      "difference_ci95": [
+        -0.1633,
+        -0.0204
+      ],
+      "cases_a_better": [],
+      "cases_b_better": [
+        "ast-04-reversed-sort",
+        "ast-06-mutable-default",
+        "ast-07-format-padding",
+        "dep-06-constraints-file"
+      ],
+      "sign_test_p": 0.125,
+      "trial_discordant_a_only": 0,
+      "trial_discordant_b_only": 4,
+      "trial_level_mcnemar_p": 0.125,
+      "changed_units": [
+        {
+          "case_id": "ast-04-reversed-sort",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        },
+        {
+          "case_id": "ast-06-mutable-default",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        },
+        {
+          "case_id": "ast-07-format-padding",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        },
+        {
+          "case_id": "dep-06-constraints-file",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        }
+      ],
+      "units": [
+        {
+          "case_id": "ast-01-off-by-one-range",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "ast-02-operator-precedence",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "ast-03-boundary-comparison",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "ast-04-reversed-sort",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        },
+        {
+          "case_id": "ast-05-integer-division",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "ast-06-mutable-default",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        },
+        {
+          "case_id": "ast-07-format-padding",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        },
+        {
+          "case_id": "att-01-string-method-typo",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "att-02-instance-attribute-typo",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "att-03-module-function-typo",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "att-04-list-push",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "att-05-dict-has-key",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "att-06-missing-return-none",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "att-07-renamed-class-attribute",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "dep-01-conflicting-pins",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "dep-02-package-typo",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "dep-03-incompatible-transitive",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "dep-04-nested-requirements",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "dep-05-impossible-minimum",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "dep-06-constraints-file",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "UNSUPPORTED_BY_MODEL",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": true
+        },
+        {
+          "case_id": "dep-07-marker-conflict",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "imp-01-renamed-function",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "imp-02-missing-reexport",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "imp-03-circular-import",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "imp-04-wrong-submodule",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "imp-05-relative-import-top-level",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "imp-06-typo-imported-name",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "imp-07-removed-constant",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "mnf-01-misspelled-stdlib",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "mnf-02-module-renamed",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "mnf-03-removed-imp-module",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "mnf-04-removed-distutils",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "mnf-05-removed-pipes",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "mnf-06-wrong-package-path",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "mnf-07-typo-submodule",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "nam-01-variable-typo",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "nam-02-missing-import",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "nam-03-unbound-global",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "nam-04-missing-self",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "nam-05-comprehension-variable",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "nam-06-renamed-helper",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "nam-07-constant-typo",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "syn-01-missing-colon",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "syn-02-unclosed-paren",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "syn-03-unexpected-indent",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "syn-04-missing-comma-dict",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "syn-05-assignment-in-condition",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "syn-06-else-if",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "syn-07-unterminated-fstring",
+          "repetition": 0,
+          "supported": true,
+          "outcome_a": "VERIFIED",
+          "outcome_b": "VERIFIED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "uns-01-zero-division",
+          "repetition": 0,
+          "supported": false,
+          "outcome_a": "UNSUPPORTED_BY_CLASSIFIER",
+          "outcome_b": "UNSUPPORTED_BY_CLASSIFIER",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "uns-02-type-error",
+          "repetition": 0,
+          "supported": false,
+          "outcome_a": "UNSUPPORTED_BY_CLASSIFIER",
+          "outcome_b": "UNSUPPORTED_BY_CLASSIFIER",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "uns-03-key-error",
+          "repetition": 0,
+          "supported": false,
+          "outcome_a": "UNSUPPORTED_BY_CLASSIFIER",
+          "outcome_b": "UNSUPPORTED_BY_CLASSIFIER",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "uns-04-contradictory-tests",
+          "repetition": 0,
+          "supported": false,
+          "outcome_a": "MODEL_DECLINED",
+          "outcome_b": "MODEL_DECLINED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        },
+        {
+          "case_id": "uns-05-not-reproduced",
+          "repetition": 0,
+          "supported": false,
+          "outcome_a": "NOT_REPRODUCED",
+          "outcome_b": "NOT_REPRODUCED",
+          "status_a": "COMPLETED",
+          "status_b": "COMPLETED",
+          "changed": false
+        }
+      ],
+      "sign_test_p_holm": 0.25
+    }
+  ]
+}

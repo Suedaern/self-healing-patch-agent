@@ -1004,3 +1004,57 @@ yakalandı). Bunun yerine yerel `ADD COLUMN` / `DROP COLUMN` kullanılır.
   (aynı veritabanında tekrar ve devam ettirme çakışmasız).
 - Deney veritabanı servisle aynı şemadır (Alembic `0007`): `experiment_runs`, `benchmark_trials`.
 
+
+## 16. Uygulama notları — FAZ 7B hazırlığı (bağlam oluşturucu v2, ölçüm altyapısı)
+
+### 16.1 Sistem sürümleri
+
+Deneylerin değiştirebildiği bileşenler bir **sistem sürümü** olarak kaydedilir
+(`ExperimentConfig.system_version()` → `environment.system_version`):
+`context_builder` (`v1` | `v2`), `classifier` (`v1`, değişmedi), `patch_prompt`. Ürün tarafında
+`CONTEXT_BUILDER_VERSION` ayarı vardır; varsayılan **`v1`**'dir (v2'nin benimsenmesi ayrı bir
+karardır). FAZ 7A'dan sonra eklenen yapılandırma alanları (`context_builder`, `warmup`)
+varsayılan değerlerindeyken yapılandırma hash'ine katılmaz: mevcut dört yapılandırmanın hash'i
+değişmez (testle sabitlenmiştir), v2 ise yeni hash ve yeni deney kimliği alır.
+
+### 16.2 Bağlam oluşturucu v2 (`services/context_builder.py`)
+
+v1 kod yolu korunur ve `tests/fixtures/context/context_v1_golden.json` ile byte düzeyinde
+sabitlenmiştir (54 vaka; altın kayıt v2 yazılmadan önce değiştirilmemiş kodla üretildi). v2,
+v1'e üç genel kural ekler; her kural seçilen parçanın gerekçesinde etiketlenir:
+
+| Kural | Ne zaman | Ne yapar | Sınırlar |
+|---|---|---|---|
+| **R1** | birincil bulgunun dosya konumu yok | sınıflandırıcı sırasındaki, aynı kategoriden ilk konumlu bulguyu çapa yapar; konumu ve (assertion için) testin import'ları kullanılır | başka kategorideki bulgular kullanılmaz; deterministik |
+| **R2** | assertion hatası | testin en üst düzey `import pkg.mod` ve `from pkg import altmodul` import'larını depo dosyalarına çözer | tek derinlik, kaynak sırasıyla en fazla 3 ek modül; depoda olmayan (stdlib, üçüncü taraf) modüller kendiliğinden elenir |
+| **R3** | DependencyConflict / ModuleNotFound / ImportError | `requirements*.txt` içindeki `-r`, `-c`, `--requirement`, `--constraint` include'larını izler | yol, içeren dosyaya göre çözülür ve yol politikasından geçer (mutlak yol, `..` kaçışı, URL, `$`/`%` değişkenleri, sürücü harfi, ters bölü, hassas dosyalar reddedilir ve `omitted` listesinde `[R3]` ile görünür); derinlik ≤ 2, döngü korumalı; `max_files` ve token bütçesine tabidir |
+
+Kurallar yalnızca sınıflandırma çıktısını ve `SourceProvider` üzerinden depo dosyalarını kullanır;
+benchmark meta verisi ve referans düzeltmeler yapısal olarak erişilemez (okuma kaydı tutan
+sağlayıcıyla test edilir). `app/benchmark/context_snapshot.py` ve
+`scripts/context_snapshot.py` seçimin vaka bazında anlık görüntüsünü (parça içerikleri SHA-256
+olarak) üretir, altın kayıtla karşılaştırır ve iki sürüm arasındaki farkı tetiklenen kurallarla
+listeler.
+
+**Bilinen sınıflandırıcı sorunu (classifier v1, bilinçli olarak değiştirilmedi):** pytest
+assertion açıklaması boş bir `E` satırı içerdiğinde (ör. `At index 0 diff` çıktısı) sınıflandırıcı
+tek hatayı iki bulguya böler: konumsuz bir `AssertionError` bulgusu (birincil seçilir) ve
+`dosya:satır` içeren ikinci bir bulgu. Etkilenen vakalar: `ast-04`, `ast-06`, `ast-07`. R1 bu
+durumu bağlam tarafında telafi eder; sınıflandırıcının düzeltilmesi bağlam değişikliğinin
+etkisini izole etmek için ileride ayrı bir `classifier-v2` çalışmasıdır.
+
+### 16.3 Ölçüm altyapısı
+
+- `LLMResponse.provider_timings_ms`: Ollama `load/prompt_eval/eval/total` süreleri (ns → ms);
+  bildirilmeyen alanlar yoktur, uydurulmaz.
+- `app/benchmark/llm_recording.py`: deneme sağlayıcısını davranışını değiştirmeden saran
+  `RecordingProvider` (çağrı başına gecikme, faz süreleri, token, hata kodu) ve model başına bir
+  kez çalışan ısınma (`warmup: true`); soğuk yükleme `environment.warmup` altında ayrı kaydedilir.
+- Alembic `0008`: `benchmark_trials.llm_metrics` (JSON, yerel `ADD COLUMN`; eski satırlar korunur).
+- `metrics.py`: başarısızlık kodu, LLM / bağımlılık kurulumu / test zaman aşımı sayaçları, vaka
+  düzeyi E2E RSR; eşleştirilmiş karşılaştırmalarda birim vakadır (kesin işaret testi + kümeli
+  bootstrap), deneme düzeyi McNemar betimseldir; `compare_experiments` iki deneyi eşleştirir.
+- `scripts/compare_experiments.py`: iki deney dizinini (ör. arşivlenmiş v1 ve v2) salt okunur
+  karşılaştırır; benchmark hash'leri farklıysa reddeder.
+- `run_benchmark.py --dry-run`: sistem sürümü, vaka kimlikleri ve modelin kurulu olup olmadığı
+  (salt okunur `GET /api/tags`; indirme yok) gösterilir.

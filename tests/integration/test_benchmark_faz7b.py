@@ -6,6 +6,7 @@ provider. No real model, Docker daemon or network is needed.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -277,3 +278,43 @@ def test_warmup_timeouts_and_failure_codes_are_recorded(tmp_path: Path) -> None:
 )
 def test_failure_code_precedence(args: tuple, expected: str | None) -> None:  # type: ignore[type-arg]
     assert failure_code(*args) == expected
+
+
+# ------------------------------------------------------------------ frozen archives
+ARCHIVE = ROOT / "experiments" / "archive"
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "oracle-docker-v1",
+        "oracle-docker-v1-confirm",
+        "oracle-docker-v2",
+        "comparison-v1-confirm-vs-v2",
+    ],
+)
+def test_archived_results_are_unchanged(name: str) -> None:
+    directory = ARCHIVE / name
+    entries = (directory / "SHA256SUMS").read_bytes().decode().splitlines()
+    assert entries
+    for entry in entries:
+        digest, filename = entry.split(maxsplit=1)
+        data = (directory / filename.lstrip("*")).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == digest, filename
+
+
+def test_archived_oracle_ceilings() -> None:
+    expected = {
+        "oracle-docker-v1": ("v1", 0.9184, True),
+        "oracle-docker-v1-confirm": ("v1", 0.9184, False),
+        "oracle-docker-v2": ("v2", 1.0, False),
+    }
+    for name, (version, rate, dirty) in expected.items():
+        summary = json.loads((ARCHIVE / name / "summary.json").read_bytes())
+        assert summary["benchmark"]["sha256"].startswith("7b50d1f3")
+        assert summary["overall_supported"]["e2e_rsr"] == rate
+        assert summary["git_dirty"] is dirty
+        assert (
+            compare_experiments.provenance(ARCHIVE / name)["system_version"]["context_builder"]
+            == version
+        )

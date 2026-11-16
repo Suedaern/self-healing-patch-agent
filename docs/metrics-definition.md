@@ -82,8 +82,15 @@ bağımsız değildir ve güven aralıkları betimsel olarak yorumlanmalıdır.
 | **Container CPU/RAM** | test konteynerinin tepe belleği ve maksimum CPU %'si | `docker stats` örneklemesi (~1 s) |
 | **LLM belleği / VRAM** | yüklü modelin `size` / `size_vram` değeri | Ollama `/api/ps` (deneme sonunda) |
 | **GPU bellek kullanımı** | cihazda kullanılan bellek | `nvidia-smi`; yoksa `unavailable` |
+| **LLM faz süreleri** (FAZ 7B) | deneme başına `load_ms`, `prompt_eval_ms`, `eval_ms`, `provider_total_ms` toplamı; bir çağrı bile bildirmediyse toplam `None` (eksik toplam süreyi olduğundan az gösterirdi) | Ollama `load_duration`, `prompt_eval_duration`, `eval_duration`, `total_duration` (ns → ms) |
+| **Soğuk yükleme** (FAZ 7B) | modelin ilk ölçülen denemesinden önce bir kez gönderilen ısınma isteğinin `load_ms`'i; denemelere karışmaz (`summary.json` → `warmup`) | Ollama `load_duration` |
+| **Zaman aşımları** (FAZ 7B) | üç ayrı sayaç: LLM çağrısı (`llm_timeout`), bağımlılık kurulumu (`install_status = timeout`), test fazı (`timed_out`) | sağlayıcı hata kodu, test kaydı |
+| **Başarısızlık kodu** (FAZ 7B) | `VERIFIED` olmayan her deneme için tek bir makine-okunur neden; öncelik: harness istisnası > LLM zaman aşımı > diğer LLM hatası > kurulum zaman aşımı > test zaman aşımı > altyapı kodu > sonuç sınıfı | `trials.csv` → `failure_code` |
+| **Tamamlanma süresi** | deneyin duvar saati süresi (`wall_clock_seconds`), denemelerin başlangıç/bitiş zamanları | UTC zaman damgaları |
 
-Ölçülemeyen değerler `None` veya `"unavailable"` olarak kaydedilir; asla tahmin edilmez.
+Ölçülemeyen değerler `None` veya `"unavailable"` olarak kaydedilir; asla tahmin edilmez. LLM
+sürecinin (Ollama) CPU kullanımı taşınabilir bir araçla ölçülemediğinden **ölçülmez** ve
+`unavailable` olarak raporlanır.
 Token tahminleri (`estimated_input_tokens`) ayrı kolondadır ve bu metriklere girmez.
 
 ## 6. Kapsam dışı vakalar
@@ -95,21 +102,38 @@ listesi vardır (ör. `UNSUPPORTED_BY_CLASSIFIER`, `MODEL_DECLINED`, `NOT_REPROD
 - **False Repairs** = kabul edilebilir listede olmayan `VERIFIED` sonuçlar (ör. çelişkili test
   vakasında kaynak kodun teste uydurulması).
 
-## 7. Belirsizlik
+## 7. Belirsizlik ve istatistiksel birim
 
-- Oranlar için **Wilson skor aralığı** (%95): küçük örneklemde ve 0/1'e yakın oranlarda normal
-  yaklaşımdan daha güvenilirdir. Aralık deneme düzeyindedir; tekrarlar vaka içinde korele
-  olduğundan **vaka-kümeli bootstrap** aralığı (`overall_supported.cluster_bootstrap_ci95`) daha
-  temkinli olandır ve çıkarım için tercih edilir.
+**Çıkarım birimi vakadır; tekrarlar bağımsız gözlem sayılmaz.** Aynı vakanın tekrarları aynı
+kaynak koda, loga ve testlere sahiptir; sonuçları korelidir.
+
+- **Vaka düzeyi oran** (FAZ 7B, `e2e_rsr_case_level`):
+  $\hat p = \frac{1}{\lvert C\rvert}\sum_{c} \bar s_c$, burada $\bar s_c$ vaka $c$'nin yürütülmüş
+  tekrarlarındaki başarı ortalamasıdır. %95 GA: vakalar yerine konarak yeniden örnekleme
+  (kümeli bootstrap, 2000 tekrar, sabit tohum). Çıkarım ve yorum için **birincil** tahmindir.
+- **Wilson skor aralığı** (`e2e_rsr`, `strict_rsr`): deneme düzeyindedir. Yalnızca tek tekrarda
+  (her vaka bir kez) vaka düzeyi GA olarak yorumlanabilir; birden fazla tekrarda n'yi şişirir
+  ve **yalnızca betimseldir**.
 - Eşleştirilmiş karşılaştırmalar: §8 ve [experimental-protocol.md](experimental-protocol.md) §7.
 
 ## 8. Eşleştirilmiş karşılaştırma
 
-Yalnızca bir faktörde farklı iki hücre $A, B$ için ortak birimler
-$U = \{(c, r)\}$ (vaka, tekrar), her ikisinde de yürütülmüş desteklenen denemeler:
+İki koşul $A, B$ için ortak birimler $U = \{(c, r)\}$ (vaka, tekrar): her ikisinde de yürütülmüş
+desteklenen denemeler. İki kullanım vardır: (i) **aynı deney içinde** yalnızca bir faktörde
+farklı hücreler (`comparisons.json`); (ii) **iki deney arasında** aynı (model, geri bildirim,
+format) koşulu, ör. context builder v1 ve v2 (`scripts/compare_experiments.py`; benchmark
+hash'leri farklıysa karşılaştırma reddedilir).
 
-- $b = \lvert\{u : A_u = 1, B_u = 0\}\rvert$, $c = \lvert\{u : A_u = 0, B_u = 1\}\rvert$
-- **Kesin McNemar:** $p = \min\left(1,\ 2 \sum_{i=0}^{\min(b,c)} \binom{b+c}{i} 2^{-(b+c)}\right)$
-- **Fark:** $\hat\Delta = \bar A - \bar B$; %95 GA: vakalar yerine konarak yeniden örnekleme
-  (2000 tekrar, sabit tohum), yüzdelik yöntemi.
-- **Çoklu karşılaştırma:** faktör ailesi (model / geri bildirim / format) içinde Holm–Bonferroni.
+- **Vaka düzeyi değerler:** $\bar A_c$, $\bar B_c$ = vakanın ortak tekrarlarındaki başarı ortalaması.
+- **Kesin işaret testi (birincil, FAZ 7B):** $b = \lvert\{c : \bar A_c > \bar B_c\}\rvert$,
+  $c' = \lvert\{c : \bar A_c < \bar B_c\}\rvert$ (eşit vakalar dışarıda kalır);
+  $p = \min\left(1,\ 2 \sum_{i=0}^{\min(b,c')} \binom{b+c'}{i} 2^{-(b+c')}\right)$.
+  Tek tekrarda bu, vakalar üzerindeki kesin McNemar testiyle aynıdır.
+- **Fark:** $\hat\Delta = \frac{1}{\lvert C\rvert}\sum_c (\bar A_c - \bar B_c)$; %95 GA: vaka-kümeli
+  bootstrap (2000 tekrar, sabit tohum), yüzdelik yöntemi.
+- **Deneme düzeyi McNemar** (`trial_level_mcnemar_p`): (vaka, tekrar) birimlerini bağımsız
+  sayar; birden fazla tekrarda p-değeri iyimserdir ve **yalnızca betimsel** olarak raporlanır.
+- **Çoklu karşılaştırma:** faktör ailesi (model / geri bildirim / format) içinde ya da deneyler
+  arası karşılaştırılan koşullar üzerinde Holm–Bonferroni (işaret testi p-değerlerine).
+- Deneyler arası karşılaştırmada her birim için iki tarafın sonuç sınıfı ve durumu
+  (`SKIPPED`, `ERROR` dahil) listelenir; değişen vakalar `changed_cases.csv`'ye yazılır.

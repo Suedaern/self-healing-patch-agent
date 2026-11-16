@@ -354,6 +354,26 @@ yapılandırma hash'i, benchmark hash'i, agent commit'i, model digest'leri, Dock
 donanım bilgisiyle kaydedilir. Kurulu olmayan modeller **otomatik indirilmez** (`SKIPPED`).
 `oracle` koşulu referans düzeltmeyi oynatarak harness'i doğrular; araştırma sonucu değildir.
 
+### FAZ 7B hazırlığı: sistem sürümleri ve bağlam oluşturucu v2
+
+Bağlam oluşturucunun iki sürümü vardır (`CONTEXT_BUILDER_VERSION` / yapılandırmada
+`context_builder`, varsayılan `v1`); v2 üç genel kural (R1–R3) ekler, v1 altın kayıtla byte
+düzeyinde sabittir ([docs/architecture.md](docs/architecture.md) §16). Her deney sistem
+sürümünü kaydeder; v1 ve v2 oracle sonuçları `experiments/archive/` altında ayrı kimliklerle
+dondurulmuştur.
+
+```bash
+python scripts/context_snapshot.py --version v2 --check tests/fixtures/context/context_v2_golden.json
+python scripts/run_benchmark.py --config experiments/configs/oracle-docker-v2.yaml   # v2 tavanı
+python scripts/run_benchmark.py --config experiments/configs/smoke-llm.yaml --dry-run  # 8 deneme
+python scripts/compare_experiments.py --a experiments/archive/oracle-docker-v1-confirm \
+    --b experiments/archive/oracle-docker-v2 --output data/comparisons/v1-vs-v2
+```
+
+Gerçek LLM smoke testi (`smoke-llm.yaml`) ve geri bildirim ablasyonu (`feedback-ablation-v2.yaml`)
+hazırdır ancak **ayrı onay olmadan çalıştırılmaz**. İstatistiksel birim vakadır; tekrarlar
+bağımsız gözlem sayılmaz.
+
 ## Veritabanı ve migration'lar (Alembic)
 
 Şema Alembic migration'larıyla yönetilir ve uygulama açılışında otomatik olarak `head`'e yükseltilir.

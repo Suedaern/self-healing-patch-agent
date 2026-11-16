@@ -1,0 +1,33 @@
+[
+  {
+    "factor": "patch_format",
+    "a": {
+      "model_key": "oracle",
+      "feedback": "single",
+      "patch_format": "block_replacement"
+    },
+    "b": {
+      "model_key": "oracle",
+      "feedback": "single",
+      "patch_format": "unified_diff"
+    },
+    "unit": "case",
+    "cases": 49,
+    "pairs": 49,
+    "repetitions_per_case": 1.0,
+    "success_a": 1.0,
+    "success_b": 1.0,
+    "difference": 0.0,
+    "difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "cases_a_better": [],
+    "cases_b_better": [],
+    "sign_test_p": 1.0,
+    "trial_discordant_a_only": 0,
+    "trial_discordant_b_only": 0,
+    "trial_level_mcnemar_p": 1.0,
+    "sign_test_p_holm": 1.0
+  }
+]

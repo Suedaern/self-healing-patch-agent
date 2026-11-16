@@ -1,0 +1,9 @@
+model_key,feedback,patch_format,case_id,repetition,outcome_a,outcome_b
+oracle,single,block_replacement,ast-04-reversed-sort,0,UNSUPPORTED_BY_MODEL,VERIFIED
+oracle,single,block_replacement,ast-06-mutable-default,0,UNSUPPORTED_BY_MODEL,VERIFIED
+oracle,single,block_replacement,ast-07-format-padding,0,UNSUPPORTED_BY_MODEL,VERIFIED
+oracle,single,block_replacement,dep-06-constraints-file,0,UNSUPPORTED_BY_MODEL,VERIFIED
+oracle,single,unified_diff,ast-04-reversed-sort,0,UNSUPPORTED_BY_MODEL,VERIFIED
+oracle,single,unified_diff,ast-06-mutable-default,0,UNSUPPORTED_BY_MODEL,VERIFIED
+oracle,single,unified_diff,ast-07-format-padding,0,UNSUPPORTED_BY_MODEL,VERIFIED
+oracle,single,unified_diff,dep-06-constraints-file,0,UNSUPPORTED_BY_MODEL,VERIFIED
