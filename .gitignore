@@ -27,6 +27,8 @@ data/
 workspaces/
 experiments/results/
 *.db
+# Frozen experiment databases are part of the checksummed archives
+!experiments/archive/**/experiment.db
 *.log
 # CI log samples used by the test suite
 !tests/fixtures/**/*.log
