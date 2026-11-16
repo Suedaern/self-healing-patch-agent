@@ -1,0 +1,22 @@
+{
+  "created_at": "2026-11-16T12:28:08.290970+00:00",
+  "source_archive": "experiments/archive/feedback-ablation-v2-1",
+  "experiment_run_id": "feedback-ablation-v2-1",
+  "source_experiment_db_sha256": "e18695747049314c1d83ce3408312862b0629e35d02135b03ebae6812db3a900",
+  "source_schema_revision": "0008",
+  "analysed_copy_schema_revision": "head (temporary copy only)",
+  "taxonomy_version": "outcome-taxonomy-v1",
+  "analysis_version": "strategy-analysis-v1",
+  "trials": 98,
+  "outcome_codes": {
+    "invalid_patch": 19,
+    "model_declined_analysis": 2,
+    "output_truncated": 2,
+    "patch_apply_failed": 29,
+    "patched_install_failed": 3,
+    "provider_error": 2,
+    "test_failure": 10,
+    "verified": 31
+  },
+  "note": "Re-analysis of recorded data with later analysis code; the archived reports remain the original results of the experiment."
+}

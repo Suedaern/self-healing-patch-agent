@@ -1,0 +1,51 @@
+{
+  "measured_at": "2026-11-16T12:24:00.146377+00:00",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.13.3",
+  "method": "GET /api/version; fresh = new HTTP client per request, reused = one client (first request sets up the connection)",
+  "probes": [
+    {
+      "url": "http://localhost:11434",
+      "endpoint": "/api/version",
+      "resolved_addresses": [
+        "::1",
+        "127.0.0.1"
+      ],
+      "fresh_connection_ms": {
+        "n": 10,
+        "min": 2018.3,
+        "median": 2033.2,
+        "max": 2071.3
+      },
+      "reused_first_request_ms": 2026.4,
+      "reused_connection_ms": {
+        "n": 10,
+        "min": 0.6,
+        "median": 0.7,
+        "max": 0.7
+      },
+      "errors": []
+    },
+    {
+      "url": "http://127.0.0.1:11434",
+      "endpoint": "/api/version",
+      "resolved_addresses": [
+        "127.0.0.1"
+      ],
+      "fresh_connection_ms": {
+        "n": 10,
+        "min": 1.1,
+        "median": 1.5,
+        "max": 27.0
+      },
+      "reused_first_request_ms": 15.7,
+      "reused_connection_ms": {
+        "n": 10,
+        "min": 0.7,
+        "median": 0.8,
+        "max": 1.5
+      },
+      "errors": []
+    }
+  ]
+}

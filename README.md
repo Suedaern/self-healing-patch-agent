@@ -370,9 +370,38 @@ python scripts/compare_experiments.py --a experiments/archive/oracle-docker-v1-c
     --b experiments/archive/oracle-docker-v2 --output data/comparisons/v1-vs-v2
 ```
 
-Gerçek LLM smoke testi (`smoke-llm.yaml`) ve geri bildirim ablasyonu (`feedback-ablation-v2.yaml`)
-hazırdır ancak **ayrı onay olmadan çalıştırılmaz**. İstatistiksel birim vakadır; tekrarlar
-bağımsız gözlem sayılmaz.
+Gerçek LLM smoke testi (`smoke-llm-1`) ve geri bildirim ablasyonu (`feedback-ablation-v2-1`)
+tamamlanmış ve `experiments/archive/` altında dondurulmuştur. İstatistiksel birim vakadır;
+tekrarlar bağımsız gözlem sayılmaz.
+
+### FAZ 7C-0: üç koşullu, tekrarlı deney altyapısı
+
+Bu altyapı hazırlanmıştır ama henüz çalıştırılmamıştır. Ayrıntılar:
+[docs/experimental-protocol.md](docs/experimental-protocol.md) §12.
+
+**Stratejiler:**
+- `single`: tek deneme.
+- `retry_no_feedback`: ≤ 3 deneme; modele yalnızca önceden kayıtlı nötr bildirim gider.
+- `retry_with_feedback`: ≤ 3 deneme; `patch-v2` test geri bildirimi verilir.
+
+**Deney düzeni ve kayıtlar:**
+- **Sıralama:** seed'li ve dengeli (`order: counterbalanced`). Planlanan sıra `schedule.json`'a,
+  gerçek sıra `executions.csv`'ye yazılır.
+- **Tanı kaydı:** reddedilen patch'ler dahil, her deneme için maskelenmiş ve boyut sınırlı bir
+  tanı kaydı tutulur.
+- **Ölçümler:** Ollama bağlantı ölçümü ve cgroup tabanlı test kaynak sayaçları alınır.
+- **Sınıflandırma:** `outcome-taxonomy-v1`.
+
+```bash
+python scripts/run_benchmark.py --config experiments/configs/strategy-pilot-v1.yaml --dry-run    # 42
+python scripts/run_benchmark.py --config experiments/configs/strategy-ablation-v1.yaml --dry-run # 441
+python scripts/probe_llm_connection.py --url http://localhost:11434 --url http://127.0.0.1:11434
+python scripts/estimate_experiment_cost.py --trials experiments/archive/feedback-ablation-v2-1/trials.csv
+python scripts/reanalyze_archive.py --archive experiments/archive/feedback-ablation-v2-1 \
+    --output experiments/reanalysis/feedback-ablation-v2-1/strategy-analysis-v1
+```
+
+Pilot ve ana deney **ayrı onay olmadan çalıştırılmaz**.
 
 ## Veritabanı ve migration'lar (Alembic)
 

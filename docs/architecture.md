@@ -1051,6 +1051,13 @@ etkisini izole etmek için ileride ayrı bir `classifier-v2` çalışmasıdır.
   `RecordingProvider` (çağrı başına gecikme, faz süreleri, token, hata kodu) ve model başına bir
   kez çalışan ısınma (`warmup: true`); soğuk yükleme `environment.warmup` altında ayrı kaydedilir.
 - Alembic `0008`: `benchmark_trials.llm_metrics` (JSON, yerel `ADD COLUMN`; eski satırlar korunur).
+- Alembic `0009` (FAZ 7C-0):
+  - Yeni tablolar: `patch_attempt_diagnostics` (patch denemesi başına maskelenmiş ve boyut
+    sınırlı tanı kaydı) ve `trial_executions` (gerçek çalıştırma sırası).
+  - Yeni sütunlar: `test_records.cgroup_*` ve `benchmark_trials.planned_position`.
+  - `benchmark_trials.feedback` 32 karaktere genişletildi. Bu değişiklik SQLite batch yeniden
+    oluşturmasıyla yapılır; tablonun alt tablosu olmadığı için satırlar korunur.
+  - Ayrıntı: [experimental-protocol.md](experimental-protocol.md) §12.3.
 - `metrics.py`: başarısızlık kodu, LLM / bağımlılık kurulumu / test zaman aşımı sayaçları, vaka
   düzeyi E2E RSR; eşleştirilmiş karşılaştırmalarda birim vakadır (kesin işaret testi + kümeli
   bootstrap), deneme düzeyi McNemar betimseldir; `compare_experiments` iki deneyi eşleştirir.

@@ -1,0 +1,37 @@
+{
+  "source": "experiments/archive/feedback-ablation-v2-1/trials.csv",
+  "source_trials": 98,
+  "paired_cases": 49,
+  "median_client_overhead_per_call_ms": 2041.0,
+  "median_ms_per_llm_call_without_overhead": 8044.1,
+  "matrix": {
+    "cases": 49,
+    "strategies": 3,
+    "repetitions": 3
+  },
+  "variants": {
+    "as_measured": {
+      "seconds_per_trial": {
+        "single": 29.5,
+        "retry_no_feedback_central": 45.8,
+        "retry_no_feedback_lower": 39.2,
+        "retry_with_feedback": 45.8
+      },
+      "trials_per_strategy": 147,
+      "total_hours_central": 4.95,
+      "total_hours_lower": 4.68
+    },
+    "fixed_connection": {
+      "seconds_per_trial": {
+        "single": 25.5,
+        "retry_no_feedback_central": 39.4,
+        "retry_no_feedback_lower": 35.2,
+        "retry_with_feedback": 39.4
+      },
+      "trials_per_strategy": 147,
+      "total_hours_central": 4.26,
+      "total_hours_lower": 4.09
+    }
+  },
+  "not_included": "warm-up (~6 s per session), report writing, interruptions/resume"
+}

@@ -5,10 +5,11 @@ prosedür, tekrarlanabilirlik kayıtları, istatistiksel analiz planı ve geçer
 Araştırma soruları: [research-questions.md](research-questions.md); veri kümesi:
 [benchmark-dataset.md](benchmark-dataset.md); metrikler: [metrics-definition.md](metrics-definition.md).
 
-> **Durum (FAZ 7B, Onay C):** oracle ölçümleri (v1 orijinal, v1 doğrulama, v2), 8 denemelik
-> gerçek LLM **altyapı smoke testi** (`smoke-llm-1`, §11.1) ve 98 denemelik tek tekrarlı geri
-> bildirim ablasyonu (`feedback-ablation-v2-1`, §11.2) tamamlanmıştır. Daha büyük deney matrisleri
-> ayrı onay gerektirir.
+> **Durum (FAZ 7C-0):** oracle ölçümleri (v1 orijinal, v1 doğrulama, v2), 8 denemelik gerçek LLM
+> **altyapı smoke testi** (`smoke-llm-1`, §11.1) ve 98 denemelik tek tekrarlı geri bildirim
+> ablasyonu (`feedback-ablation-v2-1`, §11.2) tamamlanmıştır. Üç koşullu, tekrarlı deney
+> tasarımı ve altyapısı hazırlanmıştır (§12); bu tasarımla **henüz hiçbir gerçek LLM deneyi
+> çalıştırılmamıştır**. Pilot ve ana deney ayrı onay gerektirir.
 
 ## 1. Sistem ve test ortamı
 
@@ -360,3 +361,308 @@ yok. Süre 61,7 dakika (tahmin ≈ 65).
   (4 / 16). Başarısız `feedback` denemelerinin 12/32'sinde üç denemede de aynı ret kodu tekrarlandı.
 - **Gecikme ölçüm notu:** istemci süresi Ollama süresinden çağrı başına ≈ 2,04 s fazladır; tanı
   ölçümü `localhost` → `::1` (IPv6) bağlantı denemesini işaret eder (bkz. arşiv `PROVENANCE.md`).
+
+## 12. FAZ 7C-0: üç koşullu ve tekrarlı deney tasarımı (hazırlık; çalıştırılmadı)
+
+§11.2'deki ablasyonda `feedback` koşulu hem test geri bildirimini hem de iki ek deneme hakkını
+aldığı için fark geri bildirimin etkisine bağlanamıyordu. Bu bölüm, iki etkeni ayırmak için
+hazırlanan tasarımı tanımlar. Yapılandırmalar: `experiments/configs/strategy-ablation-v1.yaml`
+(ana deney, 441 deneme) ve `experiments/configs/strategy-pilot-v1.yaml` (pilot, 42 deneme).
+İkisi de **çalıştırılmamıştır**.
+
+### 12.1 Koşullar ve model girdilerindeki farklar
+
+| Koşul | Patch denemesi | 2. ve sonraki denemelerde modele giden |
+|---|---|---|
+| A `single` | 1 | — |
+| B `retry_no_feedback` | ≤ 3 | Önceden kaydedilmiş nötr bildirim `retry-neutral-v1` |
+| C `retry_with_feedback` | ≤ 3 | `patch-v2` geri bildirimi (önceki patch, ret kodu, test sonucu) |
+
+`feedback` adı (FAZ 7B) C ile aynı davranışın eski adıdır. Eski yapılandırmaların hash'i
+değişmesin diye geçerli kalır. İkisi aynı deneyde birlikte kullanılamaz.
+
+**Ortak olanlar (A, B, C):**
+- Model ve sürüm digest'i, sıcaklık, `num_ctx`, `max_output_tokens`.
+- Tekrar başına seed (42, 43, 44; aynı vaka ve tekrarda üç koşulda aynı).
+- Context builder v2, `analysis-v1` analiz prompt'u.
+- `patch-v2` sistem/görev şablonları ve patch doğrulama politikası.
+- Docker imajı, kaynak sınırları, zaman aşımları.
+- Temiz çalışma alanı: her deneme taban commit'ten başlar.
+
+**1. deneme:** üç koşulda patch prompt'u **bayt düzeyinde aynıdır** (geri bildirim yuvası
+boştur). Bu, test ile doğrulanmıştır. Sonuç: koşullar arasındaki 1. deneme farkları doğrudan
+belirlenimsizliği ölçer.
+
+**B ile C arasındaki fark (2. denemeden itibaren):** her iki koşulda da prompt'un aynı yuvası
+dolar.
+- **C** `patch-v2/feedback.md` başlığını ve güvenilmeyen veri bloğunu alır. Blokta şunlar
+  bulunur: atılmış önceki patch diff'i, gerekçe, ret kodu ve ayrıntısı, test durumu, hâlâ
+  başarısız testler, hata mesajları ve traceback'ler (≤ 8 000 karakter).
+- **B** yalnızca `app/agents/retry_notices/retry-neutral-v1.md` metnini alır.
+  - **İçeriği:** bir önceki denemenin kabul edilmediği (modelin yeniden istenmesinden zaten
+    çıkarılabilir), önceki denemeler hakkında bilgi verilmediği, dosyaların taban commit olduğu
+    ve `patch-v2` başlığındaki genel kurallar (aynı patch'i tekrarlama, testleri zayıflatma,
+    güvenli değilse reddet).
+  - **Değişkenleri:** yalnızca deneme sayaçları. Başarısızlık türü, ret kodu, test çıktısı veya
+    önceki çözüm sızmaz.
+  - **Kayıt:** metnin SHA-256 değeri `system_version.retry_notice_sha256` olarak kaydedilir.
+  - **Konumu:** bildirim `patch-v2` dizininin dışında tutulur. Böylece `patch-v2` içerik hash'i
+    (`785cf041…`) değişmez.
+
+**B–C karşılaştırmasının sınırları:**
+- **Prompt uzunluğu:** C'nin prompt'u daha uzundur (FAZ 7B'de geri bildirim 111–1 540
+  karakter). Fark prompt değerlendirme süresini ve token sayısını da etkiler.
+- **Yinelenen patch riski:** sıcaklık 0 ve sabit seed altında B'nin 2. ve 3. denemelerinin
+  prompt'ları yalnızca sayaçlarda farklıdır. Model büyük olasılıkla aynı patch'i üretir; bu
+  patch `duplicate_patch` ile reddedilir ve başarılı sayılmaz (politika değişmedi). Yani B,
+  "bilgi vermeden yeniden sorma" stratejisini T = 0'da ölçer; ek denemelerin değeri burada
+  büyük ölçüde belirlenimsizliğe bağlıdır.
+- **Bilgi ile çeşitlilik karışır:** C'de prompt her denemede içeriğe bağlı olarak değişir ve bu
+  da çıktıyı farklılaştırır. B–C farkı bu nedenle "bilgi içeriği" ile "prompt
+  çeşitliliğinin" toplamıdır.
+- **Önerilen ek koşul (bu fazda uygulanmadı):** deneme başına farklı seed veya T > 0 ile
+  örnekleme. Ayrı bir tasarım kararıdır.
+
+### 12.2 Tekrarlar, seed ve sıralama
+
+- **Tekrarlar ve seed:** `repetitions` 1–20 arasında ayarlanır (öneri: 3).
+  `seed_strategy: per_repetition` ile tekrar r'nin seed'i 42 + r'dir. Tekrarlar bağımsız vaka
+  sayılmaz (§12.6).
+- **Sıralama:** `order: counterbalanced` (algoritma `counterbalanced-v1`, `order_seed`
+  20261116). Her model ve tekrar için şu adımlar uygulanır:
+  1. Vaka blokları seed'li olarak karıştırılır.
+  2. Her blokta üç koşul art arda çalışır.
+  3. Koşul sırası, her permütasyonu eşit sayıda içeren bir havuzdan çekilir. Artan bloklara
+     döngüsel (Latin kare) sıralar verilir.
+- **Denge:** 49 vaka × 3 tekrarda her koşul her sırada tam **49'ar** kez bulunur (kuru
+  çalıştırmada doğrulandı). Tekrarlar sırayla çalışır; böylece yarıda kalan bir deneyde bile
+  tamamlanmış tekrarlar dengelidir.
+- **Varsayılan ve hash:** varsayılan `blocked` (FAZ 7A sırası). Bu değer yapılandırma
+  hash'ine girmez.
+- **Planlanan ve gerçek sıra:**
+  - Planlanan sıra deney başında `schedule.json`'a yazılır (konum, deneme kimliği, strateji,
+    tekrar, vaka, seed). Her denemenin konumu `benchmark_trials.planned_position` alanında
+    tutulur.
+  - Gerçek sıra `trial_executions` tablosundadır: sıra numarası, oturum (her `--resume` yeni
+    oturum), başlangıç/bitiş zamanı, durum, çalıştırma kimliği. Rapor bunu `executions.csv`
+    olarak yazar.
+- **Isınma ve önbellek:** model ısınması oturum başına kaydedilir (§11).
+  - Çağrı başına Ollama `load` süresi yeniden yüklemeleri gösterir.
+  - Ollama'nın istem önbelleği (KV cache) doğrudan ölçülmez. Dolaylı göstergeleri çağrı başına
+    `prompt_eval` süresi ve token sayısıdır.
+  - Dengeli sıra, önbellek ve zamana bağlı kaymanın koşullardan birine yığılmasını önler.
+    `strategy_analysis.json` → `order_effects` planlanan sıranın üçte birlik dilimlerine göre
+    başarıyı betimsel olarak verir.
+- **Aynı girdide farklı çıktı:** her LLM çağrısı için iki hash kaydedilir. Girdi hash'i
+  mesajları, şemayı, modeli ve üretim parametrelerini (seed dahil) kapsar; çıktı hash'i
+  yanıt metnini. Analiz, birden çok kez görülen girdilerden kaçının farklı çıktı verdiğini
+  raporlar (`nondeterminism`). FAZ 7C-0'dan önceki kayıtlarda hash yoktur; bunlar
+  "belirlenimci" değil, "ölçülmedi" olarak sayılır.
+
+### 12.3 Yeni kayıt alanları (migration 0009)
+
+**`patch_attempt_diagnostics` tablosu** (`patch-diag-v1`): her patch denemesi için bir satır.
+Reddedilen denemeler dahildir. Alanlar:
+- Ham model çıktısı. JSON onarım turları varsa tümü sırayla etiketlenir.
+- Ayrıştırılmış patch önerisi; yalnızca şemayı geçtiyse bulunur, ham çıktıdan ayrı tutulur.
+- Hash'ler:
+  - ham çıktı ve ayrıştırılmış öneri için hash'ler **orijinal** metin üzerinden hesaplanır;
+  - kanonik diff hash'i, yinelenen patch reddinde bile kaydedilir.
+- Ret kodu.
+- Modelin gördüğü dosya sürümleri (yol → doğrulanmış içeriğin SHA-256'sı).
+- Modele giden değişken geri bildirim:
+  - tür: `none`, `test_feedback` veya `neutral_notice`;
+  - sürüm: `attempt-feedback-v1` veya `retry-neutral-v1`;
+  - metin, hash ve karakter sayısı.
+
+Güvenlik önlemleri:
+- **Maskeleme:** saklanan metinler `redact_secrets` ile maskelenir; bir şey maskelendiyse
+  `secrets_redacted` alanı bunu gösterir.
+- **Boyut sınırları:** ham çıktı 20 000, öneri 40 000, geri bildirim 10 000 karakter.
+  Sınırı aşan metin kırpılır, uzunluğu kaydedilir.
+- **Yürütme yok:** model metni hiçbir yerde yürütülmez veya pipeline'a geri okunmaz.
+- **Davranış değişmedi:** `patch-v2` geri bildirim metni ve doğrulama kuralları aynıdır. Testler
+  FAZ 6'dan beri aynı prompt'ları doğrular.
+- **Bilinen boşluk:** `llm_output_truncated` durumunda ham metin sağlayıcı katmanında atıldığı
+  için saklanmaz.
+
+**Diğer yeni alanlar:**
+- `trial_executions` tablosu (§12.2) ve `benchmark_trials.planned_position`.
+- `benchmark_trials.feedback` alanının uzunluğu 32 karaktere çıkarıldı.
+- Çağrı başına `started_at`, `input_sha256`, `output_sha256` ve `client_overhead_ms`
+  (istemci süresi − Ollama `total_duration`). Deneme özetinde `client_overhead_ms` toplamı yer
+  alır; kısmi toplam yapılmaz.
+- `test_records.cgroup_memory_peak_bytes` ve `cgroup_cpu_usage_usec` (§12.5).
+
+Rapor bu kayıtları `patch_diagnostics.jsonl`, `executions.csv` ve `strategy_analysis.json`
+dosyalarına yazar.
+
+### 12.4 Ollama bağlantı gecikmesi (ölçüm: `experiments/measurements/ollama-connection-probe-2026-11-16.json`)
+
+Ölçüm yalnızca `GET /api/version` istekleriyle yapıldı; model çağrısı yoktur. Her satır 10
+örnek içerir.
+
+| Adres | Çözümleme sırası | Yeni bağlantı (medyan) | Yeniden kullanılan bağlantı (medyan) |
+|---|---|---|---|
+| `localhost` (öncesi) | `::1`, `127.0.0.1` | 2 033 ms (2 018–2 071) | 0,7 ms (ilk istek 2 026 ms) |
+| `127.0.0.1` (sonrası) | `127.0.0.1` | 1,5 ms (1,1–27,0) | 0,8 ms |
+
+- **Sonuç:** FAZ 7B'deki çağrı başına ≈ 2,04 s fark, her LLM çağrısında yeni bağlantı açılırken
+  önce IPv6 `::1`'in denenip IPv4'e düşülmesinden kaynaklanıyor. Ölçülen yeni bağlantı maliyeti
+  bu farkla örtüşüyor.
+- **Seçilen yöntem:** iki yöntem de yapılandırılabilir.
+  - **`ollama_url: http://127.0.0.1:11434`:** yeni yapılandırmalarda kullanılır. En az değişiklik
+    budur; her çağrı önceki gibi bağımsızdır.
+  - **`llm_connection: persistent`:** isteğe bağlı alternatif; model başına bir HTTP istemcisi
+    paylaşılır, oturum sonunda kapatılır.
+  - Varsayılan değerler (`localhost` / `per_request`) eski yapılandırmaların hash'ini korur.
+- **Deney başına ölçüm:** `connection_probe: true` ile her oturumun başında aynı ölçüm
+  `environment.connection_probe` alanına yazılır.
+- **Ayrı raporlama:** model süresi (Ollama `total_duration` ve bileşenleri) ile istemci/iletişim
+  süresi (`client_overhead_ms`) ayrı raporlanır.
+- **Eski kayıtlar:** eski deneylerin gecikme kayıtları değiştirilmedi.
+
+### 12.5 Kaynak ölçümü
+
+- **Önceki durum ve yeni ölçüm:** FAZ 7B'de test konteynerinin CPU/RAM tepe değerleri tüm
+  denemelerde `null` idi. `docker stats` örneklemesi 1–2 saniyelik konteynerleri yakalayamıyor.
+  - **Alternatif:** pytest rapor eklentisi oturum sonunda konteynerin kendi cgroup v2
+    sayaçlarını okur. `memory.peak` (tepe bellek) ve `cpu.stat` → `usage_usec` (toplam CPU
+    süresi) okunur.
+  - **Ölçülebilirlik:** test imajında ve WSL2 çekirdeğinde (6.18) bu dosyaların okunabildiği
+    doğrulandı.
+  - **Kapsam:** değerler yalnızca test aşamasını kapsar; kurulum aşaması ayrı bir konteynerdir ve
+    kapsanmaz.
+  - **Güvenilirlik:** değerler tanısaldır; test edilen kod aynı süreçte çalıştığı için kuramsal
+    olarak değiştirilebilir.
+  - **Eksik dosya:** dosya yoksa (cgroup v1, başka platform) değer `None` olur, tahmin edilmez.
+- **LLM süreci CPU'su:** ölçülmüyor (`unavailable`). Önerilen alternatif: `ollama` sürecinin
+  kümülatif CPU süresini (psutil) her çağrının öncesinde ve sonrasında okumak. Yeni bağımlılık
+  gerektirdiği için uygulanmadı.
+- **VRAM:** VRAM ve model belleği önceki gibi Ollama `/api/ps` ve `nvidia-smi` ile ölçülür;
+  araç yoksa `unavailable` yazılır.
+
+### 12.6 Sonuç sınıflandırması (`outcome-taxonomy-v1`)
+
+`app/benchmark/taxonomy.py` saklanan kayıtları değiştirmeden her denemeye ve her patch
+denemesine bir kod atar. Bütçesini tüketen bir deneme, **son** denemesinin koduyla etiketlenir;
+tüm deneme kodları ayrıca saklanır.
+
+| İstenen sınıf | Kod |
+|---|---|
+| Modelin onarımdan vazgeçmesi | `model_declined_analysis`, `model_declined_patch` |
+| Şema hatası | `schema_invalid_analysis`, `schema_invalid_patch` |
+| Geçersiz patch | `invalid_patch` |
+| Patch uygulama hatası | `patch_apply_failed` |
+| Test başarısızlığı | `test_failure`, `patched_install_failed`, `test_timeout` |
+| Çıktı token sınırı | `output_truncated` |
+| Ollama sağlayıcı hatası | `provider_error` |
+| LLM zaman aşımı | `llm_timeout` |
+| Docker / kurulum / test altyapı hatası | `infra_error` |
+
+- **Kodların kapsamı:**
+  - `invalid_patch`: politika veya geçerlilik reddi; test dosyası, no-op, yinelenen patch, yol,
+    sınır ihlali.
+  - `patch_apply_failed`: düzenleme taban dosyaya uygulanamıyor; blok bulunamadı veya belirsiz,
+    diff uyuşmazlığı, `git apply`, taban değişti.
+  - `test_failure`: patch uygulandı ama testler başarısız veya regresyon var.
+- **Ek kodlar:** `verified`, `passed_unverified_baseline`, `not_reproduced`,
+  `unsupported_by_classifier`, `harness_error`, `skipped`, `not_run`, `cancelled`.
+- **Strict / E2E paydaları değişmedi:**
+  - E2E: tüm yürütülen desteklenen denemeler.
+  - Strict: onarım sonucu `ELIGIBLE` olan denemeler (VERIFIED, PASSED_UNVERIFIED_BASELINE,
+    FAILED_MAX_ATTEMPTS, MODEL_DECLINED).
+  - `STRICT_DENOMINATOR` hangi kodların Strict paydasına düştüğünü belgeler.
+- **Eski metriklere etkisi:**
+  - Sınıflandırma yalnızca yeniden etiketlemedir; başarı sayıları ve paydalar değişmez.
+  - Eski tek alanlı `failure_code` korunur; yeni `outcome_code`, `outcome_family` ve
+    `attempt_codes` alanları eklenir.
+  - Farkın açıklaması: eski koddaki `FAILED_MAX_ATTEMPTS` artık son denemeye göre ayrışır.
+    Ayrıca `block_not_found` artık "geçersiz patch" değil "uygulama hatası" ailesindedir.
+    Bu nedenle §11.2'deki ret kodu sayımları ile aile sayımları bire bir karşılaştırılmamalıdır.
+- **Yeniden analiz:** `feedback-ablation-v2-1` yeni sınıflandırmayla ayrı ve sürümlü olarak
+  yeniden analiz edildi: `experiments/reanalysis/feedback-ablation-v2-1/strategy-analysis-v1/`,
+  arşivin geçici kopyası üzerinden. Arşiv bayt düzeyinde aynı kaldı; orijinal sonuç (+6,12 yp,
+  GA [0; 14,29], p = 0,25; Strict 14/47 ve 17/45) aynen yeniden üretildi.
+
+### 12.7 İstatistiksel analiz planı (önceden kayıtlı; `strategy-analysis-v1`)
+
+1. **Birim:** vaka. Vaka ve koşul başına başarı tekrarlar üzerinden ortalanır (k/r).
+   Tekrarlar bağımsız gözlem sayılmaz.
+2. **Önceden tanımlı temel karşılaştırmalar:** iki test Holm ile tek aile olarak düzeltilir;
+   α = 0,05, çift yönlü.
+   - **H1:** B − A, bilgi olmadan ek deneme bütçesinin etkisi.
+   - **H2:** C − B, eşit bütçede geri bildirim içeriğinin etkisi.
+3. **İkincil (keşifsel):** C − A, FAZ 7B ile karşılaştırılabilirlik için. Düzeltilmemiş ve kendi
+   ailesinde Holm ile ayrıca raporlanır.
+4. **Etki ve belirsizlik:**
+   - **Etki büyüklüğü:** vaka başına farkların ortalaması.
+   - **Güven aralığı:** %95 vaka-kümeli bootstrap; vakalar tüm tekrarlarıyla yeniden örneklenir,
+     2 000 iterasyon, seed 20260101.
+   - **Test:** vaka ortalamaları üzerinde eşleştirilmiş işaret çevirme (permütasyon) testi.
+     Sıfır olmayan vaka sayısı 20'ye kadarsa kesin, üzerindeyse sabit seed'li Monte Carlo
+     (100 000). Tek tekrarda bu test kesin McNemar'a eşittir (test edildi).
+5. **Gecikme ve token:** deneme süresi, LLM çağrısı, giriş/çıkış token sayıları için aynı
+   eşleştirilmiş vaka farkı ve bootstrap GA. Model süresi ile istemci süresi ayrı verilir.
+6. **Kategoriler:** yalnızca betimsel (kategori başına 7 vaka, çıkarım yok).
+7. **Kontroller ve duyarlılık analizleri:**
+   - 1. deneme başarısının koşullar arası farkı (prompt'lar aynı, yani belirlenimsizlik).
+   - `order_effects`.
+   - Post-hoc dört vaka (`ast-04`, `ast-06`, `ast-07`, `dep-06`) hariç tutularak tekrar.
+   - Strict ve E2E birlikte.
+8. **Eksik veriler:** eksik veya yürütülmemiş denemeler listelenir, sıfırla doldurulmaz. Bir
+   karşılaştırma yalnızca iki koşulda da bulunan (vaka, tekrar) birimlerini kullanır.
+9. **Ara bakış yok:** deney sırasında sonuçlara göre durdurma veya değişiklik yapılmaz. Altyapı
+   kesintisinde `--resume` kullanılır ve olay kaydedilir.
+
+### 12.8 Maliyet tahmini ve pilot
+
+Tahmin, `scripts/estimate_experiment_cost.py` ile `feedback-ablation-v2-1` denemelerinden
+hesaplandı (`experiments/measurements/cost-estimate-441-2026-11-16.json`).
+- **Kaldırılan gecikme:** "bağlantı düzeltilmiş" varyantta deneme başına ölçülen istemci
+  fazlası çıkarılıp çağrı başına 1,5 ms eklendi.
+- **B için varsayım:** B hiç çalışmadı. Merkez tahmin olarak C'nin vaka başına süresi alındı.
+  Alt sınır: A süresi + C'nin ihtiyaç duyduğu her ek deneme için bir model çağrısı (≈ 8,0 s),
+  test koşusu olmadan.
+
+| 49 × 3 × 3 = 441 deneme | A (s/deneme) | B (s/deneme) | C (s/deneme) | Toplam |
+|---|---|---|---|---|
+| Ölçüldüğü gibi (`localhost`) | 29,5 | 39,2–45,8 | 45,8 | ≈ 4,7–5,0 saat |
+| `127.0.0.1` ile | 25,5 | 35,2–39,4 | 39,4 | **≈ 4,1–4,3 saat** |
+
+- **Tahmine dahil olmayanlar:** ısınma (oturum başına ≈ 6 s), rapor yazımı, kesintiler.
+- **Belirsizlik:** B, C'den daha sık başarısız olursa tüm denemeleri kullanır. Yinelenen
+  patch'ler testsiz reddedildiği için bu durum süreyi çok az artırır.
+
+**Pilot seçenekleri:**
+- **Önerilen: `strategy-pilot-v1`.** 14 vaka × 3 koşul × 1 tekrar = **42 deneme**, ≈ 25 dakika.
+  - **Vakalar:** her kategoriden 2 vaka, `random.Random(20261116).sample` ile çekildi, önceki
+    sonuçlara göre seçilmedi.
+  - **Amaç:** B'nin kablolaması, yinelenen patch oranı, tanı kayıtlarının içeriği, cgroup
+    değerleri ve süre.
+  - **Kapsam dışı:** etki tahmini değildir, ana deneyle birleştirilmez.
+- **Alternatif:** 49 × 3 × 1 = 147 deneme (≈ 1,4 saat). Tam kapsamlı ama tek tekrarlı.
+
+### 12.9 Mevcut sonuçlarla uyumluluk
+
+- **Arşivler değişmedi:** `experiments/archive/**` bayt düzeyinde değişmedi (SHA256SUMS testleri).
+- **Yapılandırma hash'leri korunuyor:** yeni alanlar varsayılan değerlerindeyken hash'e girmez.
+  `feedback-ablation-v2` → `1bdc58b3…`, `smoke-llm` → `1d9c1c63…` (test edildi).
+- **Eski veritabanları:** eski deney veritabanları 0008 şemasındadır.
+  - Yeni kod onları **yalnızca geçici bir kopya** üzerinde 0009'a yükselterek okur
+    (`scripts/reanalyze_archive.py`).
+  - Betik önce arşivin tüm SHA256SUMS değerlerini doğrular ve arşiv içine yazmayı reddeder.
+- **Sistem sürümü:** `system_version` artık `patch_diagnostics` ve (ilgiliyse)
+  `attempt_feedback` / `retry_notice` sürümlerini de içerir. Eski deneylerde kaydedilen sürüm
+  bilgisi olduğu gibi kalır.
+
+### 12.10 Bilinen sınırlamalar
+
+- B–C farkı bilgi ile prompt çeşitliliğini birlikte içerir; T = 0'da B'nin ek denemeleri sık sık
+  yinelenen patch üretebilir (§12.1).
+- Tekrarlar seed'i değiştirir (42/43/44). Seed dışındaki belirlenimsizlik kaynakları (GPU
+  çekirdekleri, Ollama önbelleği) kontrol edilemez, yalnızca ölçülür.
+- cgroup değerleri yalnızca test aşamasını kapsar ve tanısaldır. LLM süreci CPU'su ölçülmüyor.
+- Kesilen (`llm_output_truncated`) çıktıların ham metni saklanmıyor.
+- Ana deney ve pilot aynı 49 geliştirme vakasını kullanır. Genelleme için bağımsız doğrulama
+  kümesi gerekir: [validation-set-plan.md](validation-set-plan.md).

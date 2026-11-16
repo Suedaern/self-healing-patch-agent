@@ -137,3 +137,18 @@ hash'leri farklıysa karşılaştırma reddedilir).
   arası karşılaştırılan koşullar üzerinde Holm–Bonferroni (işaret testi p-değerlerine).
 - Deneyler arası karşılaştırmada her birim için iki tarafın sonuç sınıfı ve durumu
   (`SKIPPED`, `ERROR` dahil) listelenir; değişen vakalar `changed_cases.csv`'ye yazılır.
+
+## Sonuç sınıflandırması `outcome-taxonomy-v1` (FAZ 7C-0)
+
+Her denemeye bir `outcome_code`, `outcome_family` ve deneme sırasıyla `attempt_codes` atanır.
+Kodlar `app/benchmark/taxonomy.py` içinde tanımlıdır; ayrıntılı tablo için bkz.
+[experimental-protocol.md](experimental-protocol.md) §12.6.
+
+- **Sınıflandırmanın niteliği:** saklanan kayıtların yalnızca yeniden etiketlenmesidir.
+- **Değişmeyenler:** Strict RSR ve E2E RSR'nin tanımı ve paydaları değişmez. Eski
+  `failure_code` alanı korunur.
+- **Strict paydası:** `STRICT_DENOMINATOR` hangi deneme kodlarının Strict paydasına düştüğünü
+  belgeler.
+- **Eski deneyler:** eski deneyler yeni sınıflandırmayla yalnızca ayrı ve sürümlü bir yeniden
+  analiz çıktısında raporlanır (`experiments/reanalysis/`). Arşivlenmiş metrik dosyaları
+  orijinal sonuç olarak kalır.

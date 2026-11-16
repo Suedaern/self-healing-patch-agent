@@ -1,0 +1,1391 @@
+{
+  "analysis_version": "strategy-analysis-v1",
+  "taxonomy_version": "outcome-taxonomy-v1",
+  "unit": "case",
+  "strategies": [
+    "single",
+    "retry_with_feedback"
+  ],
+  "repetitions": 1,
+  "single_repetition_warning": true,
+  "summary": {
+    "single": {
+      "trials": 49,
+      "cases": 49,
+      "e2e_rsr_trials": 0.2857,
+      "e2e_rsr_case_mean": 0.2857,
+      "strict_rsr": {
+        "numerator": 14,
+        "denominator": 47,
+        "rate": 0.2979
+      },
+      "first_attempt_successes": 14,
+      "outcome_codes": {
+        "invalid_patch": 8,
+        "model_declined_analysis": 1,
+        "patch_apply_failed": 14,
+        "patched_install_failed": 3,
+        "provider_error": 1,
+        "test_failure": 8,
+        "verified": 14
+      },
+      "outcome_families": {
+        "invalid_patch": 8,
+        "model_declined": 1,
+        "patch_apply_failed": 14,
+        "provider_error": 1,
+        "repaired": 14,
+        "test_failure": 11
+      },
+      "attempt_codes": {
+        "invalid_patch": 8,
+        "patch_apply_failed": 14,
+        "patched_install_failed": 3,
+        "provider_error": 1,
+        "test_failure": 8,
+        "verified": 14
+      },
+      "attempts_used": {
+        "n": 49,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0
+      },
+      "trial_ms": {
+        "n": 49,
+        "mean": 29502.2,
+        "median": 29538.0,
+        "p90": 35978.0
+      },
+      "llm_calls": 96,
+      "input_tokens": 163739,
+      "output_tokens": 25779,
+      "token_rows_unavailable": 0,
+      "llm_provider_total_ms": 810406,
+      "llm_client_overhead_ms": 0,
+      "llm_client_overhead_unavailable": 49
+    },
+    "retry_with_feedback": {
+      "trials": 49,
+      "cases": 49,
+      "e2e_rsr_trials": 0.3469,
+      "e2e_rsr_case_mean": 0.3469,
+      "strict_rsr": {
+        "numerator": 17,
+        "denominator": 45,
+        "rate": 0.3778
+      },
+      "first_attempt_successes": 15,
+      "outcome_codes": {
+        "invalid_patch": 11,
+        "model_declined_analysis": 1,
+        "output_truncated": 2,
+        "patch_apply_failed": 15,
+        "provider_error": 1,
+        "test_failure": 2,
+        "verified": 17
+      },
+      "outcome_families": {
+        "invalid_patch": 11,
+        "llm_limit": 2,
+        "model_declined": 1,
+        "patch_apply_failed": 15,
+        "provider_error": 1,
+        "repaired": 17,
+        "test_failure": 2
+      },
+      "attempt_codes": {
+        "invalid_patch": 28,
+        "output_truncated": 2,
+        "patch_apply_failed": 42,
+        "patched_install_failed": 3,
+        "provider_error": 1,
+        "test_failure": 14,
+        "verified": 17
+      },
+      "attempts_used": {
+        "n": 49,
+        "mean": 2.2,
+        "median": 3.0,
+        "p90": 3.0
+      },
+      "trial_ms": {
+        "n": 49,
+        "mean": 45805.6,
+        "median": 46183.0,
+        "p90": 62174.000000000015
+      },
+      "llm_calls": 153,
+      "input_tokens": 281515,
+      "output_tokens": 38092,
+      "token_rows_unavailable": 0,
+      "llm_provider_total_ms": 1348421,
+      "llm_client_overhead_ms": 0,
+      "llm_client_overhead_unavailable": 49
+    }
+  },
+  "primary": [],
+  "secondary": [
+    {
+      "a": "single",
+      "b": "retry_with_feedback",
+      "contrast": "retry_with_feedback - single",
+      "shared_units": 49,
+      "units_only_in_a": [],
+      "units_only_in_b": [],
+      "success": {
+        "cases": 49,
+        "units": 49,
+        "mean_a": 0.2857,
+        "mean_b": 0.3469,
+        "difference": 0.0612,
+        "median_case_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.1429
+        ],
+        "p_value": 0.25,
+        "test": "paired sign-flip permutation on case means (exact)",
+        "cases_b_better": [
+          "ast-06-mutable-default",
+          "att-01-string-method-typo",
+          "att-07-renamed-class-attribute"
+        ],
+        "cases_a_better": [],
+        "p_value_holm": 0.25
+      },
+      "trial_ms": {
+        "cases": 49,
+        "units": 49,
+        "mean_a": 29502.2449,
+        "mean_b": 45805.5714,
+        "difference": 16303.3265,
+        "median_case_difference": 19301.0,
+        "ci95": [
+          12635.5612,
+          20013.977
+        ],
+        "p_value": 1e-05,
+        "test": "paired sign-flip permutation on case means (monte_carlo)",
+        "cases_b_better": [
+          "ast-01-off-by-one-range",
+          "ast-02-operator-precedence",
+          "ast-03-boundary-comparison",
+          "ast-04-reversed-sort",
+          "ast-05-integer-division",
+          "ast-07-format-padding",
+          "att-01-string-method-typo",
+          "att-02-instance-attribute-typo",
+          "att-03-module-function-typo",
+          "att-04-list-push",
+          "att-05-dict-has-key",
+          "att-06-missing-return-none",
+          "att-07-renamed-class-attribute",
+          "dep-04-nested-requirements",
+          "dep-05-impossible-minimum",
+          "dep-06-constraints-file",
+          "dep-07-marker-conflict",
+          "imp-01-renamed-function",
+          "imp-02-missing-reexport",
+          "imp-03-circular-import",
+          "imp-04-wrong-submodule",
+          "imp-05-relative-import-top-level",
+          "imp-06-typo-imported-name",
+          "imp-07-removed-constant",
+          "mnf-01-misspelled-stdlib",
+          "mnf-02-module-renamed",
+          "mnf-03-removed-imp-module",
+          "mnf-04-removed-distutils",
+          "mnf-05-removed-pipes",
+          "mnf-06-wrong-package-path",
+          "nam-03-unbound-global",
+          "nam-04-missing-self",
+          "nam-05-comprehension-variable",
+          "nam-07-constant-typo",
+          "syn-01-missing-colon",
+          "syn-04-missing-comma-dict",
+          "syn-06-else-if",
+          "syn-07-unterminated-fstring"
+        ],
+        "cases_a_better": [
+          "ast-06-mutable-default",
+          "dep-01-conflicting-pins",
+          "dep-02-package-typo",
+          "dep-03-incompatible-transitive",
+          "mnf-07-typo-submodule",
+          "nam-01-variable-typo",
+          "nam-02-missing-import",
+          "nam-06-renamed-helper",
+          "syn-02-unclosed-paren",
+          "syn-03-unexpected-indent",
+          "syn-05-assignment-in-condition"
+        ]
+      },
+      "llm_calls": {
+        "cases": 49,
+        "units": 49,
+        "mean_a": 1.9592,
+        "mean_b": 3.1224,
+        "difference": 1.1633,
+        "median_case_difference": 2.0,
+        "ci95": [
+          0.8776,
+          1.4286
+        ],
+        "p_value": 1e-05,
+        "test": "paired sign-flip permutation on case means (monte_carlo)",
+        "cases_b_better": [
+          "ast-01-off-by-one-range",
+          "ast-03-boundary-comparison",
+          "ast-05-integer-division",
+          "ast-07-format-padding",
+          "att-01-string-method-typo",
+          "att-06-missing-return-none",
+          "att-07-renamed-class-attribute",
+          "dep-04-nested-requirements",
+          "dep-05-impossible-minimum",
+          "dep-06-constraints-file",
+          "dep-07-marker-conflict",
+          "imp-01-renamed-function",
+          "imp-02-missing-reexport",
+          "imp-03-circular-import",
+          "imp-04-wrong-submodule",
+          "imp-06-typo-imported-name",
+          "imp-07-removed-constant",
+          "mnf-01-misspelled-stdlib",
+          "mnf-02-module-renamed",
+          "mnf-04-removed-distutils",
+          "mnf-05-removed-pipes",
+          "mnf-06-wrong-package-path",
+          "nam-03-unbound-global",
+          "nam-04-missing-self",
+          "nam-05-comprehension-variable",
+          "nam-07-constant-typo",
+          "syn-01-missing-colon",
+          "syn-04-missing-comma-dict",
+          "syn-06-else-if",
+          "syn-07-unterminated-fstring"
+        ],
+        "cases_a_better": [
+          "mnf-03-removed-imp-module"
+        ]
+      },
+      "input_tokens": {
+        "cases": 49,
+        "units": 49,
+        "mean_a": 3341.6122,
+        "mean_b": 5745.2041,
+        "difference": 2403.5918,
+        "median_case_difference": 3741.0,
+        "ci95": [
+          1818.3643,
+          2989.3536
+        ],
+        "p_value": 1e-05,
+        "test": "paired sign-flip permutation on case means (monte_carlo)",
+        "cases_b_better": [
+          "ast-01-off-by-one-range",
+          "ast-03-boundary-comparison",
+          "ast-05-integer-division",
+          "ast-07-format-padding",
+          "att-01-string-method-typo",
+          "att-06-missing-return-none",
+          "att-07-renamed-class-attribute",
+          "dep-04-nested-requirements",
+          "dep-05-impossible-minimum",
+          "dep-06-constraints-file",
+          "dep-07-marker-conflict",
+          "imp-01-renamed-function",
+          "imp-02-missing-reexport",
+          "imp-03-circular-import",
+          "imp-04-wrong-submodule",
+          "imp-06-typo-imported-name",
+          "imp-07-removed-constant",
+          "mnf-01-misspelled-stdlib",
+          "mnf-02-module-renamed",
+          "mnf-04-removed-distutils",
+          "mnf-05-removed-pipes",
+          "mnf-06-wrong-package-path",
+          "nam-03-unbound-global",
+          "nam-04-missing-self",
+          "nam-05-comprehension-variable",
+          "nam-07-constant-typo",
+          "syn-01-missing-colon",
+          "syn-04-missing-comma-dict",
+          "syn-06-else-if",
+          "syn-07-unterminated-fstring"
+        ],
+        "cases_a_better": [
+          "ast-04-reversed-sort",
+          "ast-06-mutable-default",
+          "mnf-03-removed-imp-module"
+        ]
+      },
+      "output_tokens": {
+        "cases": 49,
+        "units": 49,
+        "mean_a": 526.102,
+        "mean_b": 777.3878,
+        "difference": 251.2857,
+        "median_case_difference": 302.0,
+        "ci95": [
+          182.4847,
+          325.6561
+        ],
+        "p_value": 1e-05,
+        "test": "paired sign-flip permutation on case means (monte_carlo)",
+        "cases_b_better": [
+          "ast-01-off-by-one-range",
+          "ast-03-boundary-comparison",
+          "ast-04-reversed-sort",
+          "ast-05-integer-division",
+          "ast-07-format-padding",
+          "att-01-string-method-typo",
+          "att-06-missing-return-none",
+          "att-07-renamed-class-attribute",
+          "dep-04-nested-requirements",
+          "dep-05-impossible-minimum",
+          "dep-06-constraints-file",
+          "dep-07-marker-conflict",
+          "imp-01-renamed-function",
+          "imp-02-missing-reexport",
+          "imp-03-circular-import",
+          "imp-04-wrong-submodule",
+          "imp-06-typo-imported-name",
+          "imp-07-removed-constant",
+          "mnf-01-misspelled-stdlib",
+          "mnf-02-module-renamed",
+          "mnf-04-removed-distutils",
+          "mnf-05-removed-pipes",
+          "mnf-06-wrong-package-path",
+          "nam-03-unbound-global",
+          "nam-04-missing-self",
+          "nam-05-comprehension-variable",
+          "nam-07-constant-typo",
+          "syn-01-missing-colon",
+          "syn-04-missing-comma-dict",
+          "syn-06-else-if",
+          "syn-07-unterminated-fstring"
+        ],
+        "cases_a_better": [
+          "ast-06-mutable-default",
+          "att-04-list-push",
+          "mnf-03-removed-imp-module",
+          "nam-06-renamed-helper"
+        ]
+      }
+    }
+  ],
+  "case_rates": {
+    "single": {
+      "ast-01-off-by-one-range": {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "test_failure"
+        ]
+      },
+      "ast-02-operator-precedence": {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "ast-03-boundary-comparison": {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "ast-04-reversed-sort": {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "ast-05-integer-division": {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "test_failure"
+        ]
+      },
+      "ast-06-mutable-default": {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "ast-07-format-padding": {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "att-01-string-method-typo": {
+        "category": "ATTRIBUTE_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "att-02-instance-attribute-typo": {
+        "category": "ATTRIBUTE_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "att-03-module-function-typo": {
+        "category": "ATTRIBUTE_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "att-04-list-push": {
+        "category": "ATTRIBUTE_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "att-05-dict-has-key": {
+        "category": "ATTRIBUTE_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "att-06-missing-return-none": {
+        "category": "ATTRIBUTE_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "test_failure"
+        ]
+      },
+      "att-07-renamed-class-attribute": {
+        "category": "ATTRIBUTE_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "dep-01-conflicting-pins": {
+        "category": "DEPENDENCY_CONFLICT",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "dep-02-package-typo": {
+        "category": "DEPENDENCY_CONFLICT",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "model_declined_analysis"
+        ]
+      },
+      "dep-03-incompatible-transitive": {
+        "category": "DEPENDENCY_CONFLICT",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "dep-04-nested-requirements": {
+        "category": "DEPENDENCY_CONFLICT",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patched_install_failed"
+        ]
+      },
+      "dep-05-impossible-minimum": {
+        "category": "DEPENDENCY_CONFLICT",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patched_install_failed"
+        ]
+      },
+      "dep-06-constraints-file": {
+        "category": "DEPENDENCY_CONFLICT",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "dep-07-marker-conflict": {
+        "category": "DEPENDENCY_CONFLICT",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patched_install_failed"
+        ]
+      },
+      "imp-01-renamed-function": {
+        "category": "IMPORT_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "imp-02-missing-reexport": {
+        "category": "IMPORT_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "imp-03-circular-import": {
+        "category": "IMPORT_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "imp-04-wrong-submodule": {
+        "category": "IMPORT_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "imp-05-relative-import-top-level": {
+        "category": "IMPORT_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "test_failure"
+        ]
+      },
+      "imp-06-typo-imported-name": {
+        "category": "IMPORT_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "test_failure"
+        ]
+      },
+      "imp-07-removed-constant": {
+        "category": "IMPORT_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "test_failure"
+        ]
+      },
+      "mnf-01-misspelled-stdlib": {
+        "category": "MODULE_NOT_FOUND",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "mnf-02-module-renamed": {
+        "category": "MODULE_NOT_FOUND",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "mnf-03-removed-imp-module": {
+        "category": "MODULE_NOT_FOUND",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "mnf-04-removed-distutils": {
+        "category": "MODULE_NOT_FOUND",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "mnf-05-removed-pipes": {
+        "category": "MODULE_NOT_FOUND",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "mnf-06-wrong-package-path": {
+        "category": "MODULE_NOT_FOUND",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "mnf-07-typo-submodule": {
+        "category": "MODULE_NOT_FOUND",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "nam-01-variable-typo": {
+        "category": "NAME_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "nam-02-missing-import": {
+        "category": "NAME_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "provider_error"
+        ]
+      },
+      "nam-03-unbound-global": {
+        "category": "NAME_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "nam-04-missing-self": {
+        "category": "NAME_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "nam-05-comprehension-variable": {
+        "category": "NAME_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "test_failure"
+        ]
+      },
+      "nam-06-renamed-helper": {
+        "category": "NAME_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "nam-07-constant-typo": {
+        "category": "NAME_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "syn-01-missing-colon": {
+        "category": "SYNTAX_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "syn-02-unclosed-paren": {
+        "category": "SYNTAX_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "syn-03-unexpected-indent": {
+        "category": "SYNTAX_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "syn-04-missing-comma-dict": {
+        "category": "SYNTAX_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "test_failure"
+        ]
+      },
+      "syn-05-assignment-in-condition": {
+        "category": "SYNTAX_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "syn-06-else-if": {
+        "category": "SYNTAX_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "syn-07-unterminated-fstring": {
+        "category": "SYNTAX_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      }
+    },
+    "retry_with_feedback": {
+      "ast-01-off-by-one-range": {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "ast-02-operator-precedence": {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "ast-03-boundary-comparison": {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "ast-04-reversed-sort": {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "ast-05-integer-division": {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "ast-06-mutable-default": {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "ast-07-format-padding": {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "att-01-string-method-typo": {
+        "category": "ATTRIBUTE_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "att-02-instance-attribute-typo": {
+        "category": "ATTRIBUTE_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "att-03-module-function-typo": {
+        "category": "ATTRIBUTE_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "att-04-list-push": {
+        "category": "ATTRIBUTE_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "att-05-dict-has-key": {
+        "category": "ATTRIBUTE_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "att-06-missing-return-none": {
+        "category": "ATTRIBUTE_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "att-07-renamed-class-attribute": {
+        "category": "ATTRIBUTE_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "dep-01-conflicting-pins": {
+        "category": "DEPENDENCY_CONFLICT",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "dep-02-package-typo": {
+        "category": "DEPENDENCY_CONFLICT",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "model_declined_analysis"
+        ]
+      },
+      "dep-03-incompatible-transitive": {
+        "category": "DEPENDENCY_CONFLICT",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "dep-04-nested-requirements": {
+        "category": "DEPENDENCY_CONFLICT",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "dep-05-impossible-minimum": {
+        "category": "DEPENDENCY_CONFLICT",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "dep-06-constraints-file": {
+        "category": "DEPENDENCY_CONFLICT",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "dep-07-marker-conflict": {
+        "category": "DEPENDENCY_CONFLICT",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "imp-01-renamed-function": {
+        "category": "IMPORT_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "imp-02-missing-reexport": {
+        "category": "IMPORT_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "imp-03-circular-import": {
+        "category": "IMPORT_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "imp-04-wrong-submodule": {
+        "category": "IMPORT_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "test_failure"
+        ]
+      },
+      "imp-05-relative-import-top-level": {
+        "category": "IMPORT_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "output_truncated"
+        ]
+      },
+      "imp-06-typo-imported-name": {
+        "category": "IMPORT_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "imp-07-removed-constant": {
+        "category": "IMPORT_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "mnf-01-misspelled-stdlib": {
+        "category": "MODULE_NOT_FOUND",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "mnf-02-module-renamed": {
+        "category": "MODULE_NOT_FOUND",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "mnf-03-removed-imp-module": {
+        "category": "MODULE_NOT_FOUND",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "output_truncated"
+        ]
+      },
+      "mnf-04-removed-distutils": {
+        "category": "MODULE_NOT_FOUND",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "mnf-05-removed-pipes": {
+        "category": "MODULE_NOT_FOUND",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "mnf-06-wrong-package-path": {
+        "category": "MODULE_NOT_FOUND",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "mnf-07-typo-submodule": {
+        "category": "MODULE_NOT_FOUND",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "nam-01-variable-typo": {
+        "category": "NAME_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "nam-02-missing-import": {
+        "category": "NAME_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "provider_error"
+        ]
+      },
+      "nam-03-unbound-global": {
+        "category": "NAME_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "nam-04-missing-self": {
+        "category": "NAME_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "test_failure"
+        ]
+      },
+      "nam-05-comprehension-variable": {
+        "category": "NAME_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "nam-06-renamed-helper": {
+        "category": "NAME_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "nam-07-constant-typo": {
+        "category": "NAME_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "syn-01-missing-colon": {
+        "category": "SYNTAX_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "syn-02-unclosed-paren": {
+        "category": "SYNTAX_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "syn-03-unexpected-indent": {
+        "category": "SYNTAX_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "syn-04-missing-comma-dict": {
+        "category": "SYNTAX_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      },
+      "syn-05-assignment-in-condition": {
+        "category": "SYNTAX_ERROR",
+        "repetitions": 1,
+        "successes": 1,
+        "rate": 1.0,
+        "outcome_codes": [
+          "verified"
+        ]
+      },
+      "syn-06-else-if": {
+        "category": "SYNTAX_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "invalid_patch"
+        ]
+      },
+      "syn-07-unterminated-fstring": {
+        "category": "SYNTAX_ERROR",
+        "repetitions": 1,
+        "successes": 0,
+        "rate": 0.0,
+        "outcome_codes": [
+          "patch_apply_failed"
+        ]
+      }
+    }
+  },
+  "by_category": [
+    {
+      "category": "ATTRIBUTE_ERROR",
+      "retry_with_feedback": {
+        "cases": 7,
+        "successes": 6,
+        "trials": 7,
+        "case_mean_rate": 0.8571
+      },
+      "single": {
+        "cases": 7,
+        "successes": 4,
+        "trials": 7,
+        "case_mean_rate": 0.5714
+      }
+    },
+    {
+      "category": "DEPENDENCY_CONFLICT",
+      "retry_with_feedback": {
+        "cases": 7,
+        "successes": 2,
+        "trials": 7,
+        "case_mean_rate": 0.2857
+      },
+      "single": {
+        "cases": 7,
+        "successes": 2,
+        "trials": 7,
+        "case_mean_rate": 0.2857
+      }
+    },
+    {
+      "category": "IMPORT_ERROR",
+      "retry_with_feedback": {
+        "cases": 7,
+        "successes": 0,
+        "trials": 7,
+        "case_mean_rate": 0.0
+      },
+      "single": {
+        "cases": 7,
+        "successes": 0,
+        "trials": 7,
+        "case_mean_rate": 0.0
+      }
+    },
+    {
+      "category": "MODULE_NOT_FOUND",
+      "retry_with_feedback": {
+        "cases": 7,
+        "successes": 1,
+        "trials": 7,
+        "case_mean_rate": 0.1429
+      },
+      "single": {
+        "cases": 7,
+        "successes": 1,
+        "trials": 7,
+        "case_mean_rate": 0.1429
+      }
+    },
+    {
+      "category": "NAME_ERROR",
+      "retry_with_feedback": {
+        "cases": 7,
+        "successes": 2,
+        "trials": 7,
+        "case_mean_rate": 0.2857
+      },
+      "single": {
+        "cases": 7,
+        "successes": 2,
+        "trials": 7,
+        "case_mean_rate": 0.2857
+      }
+    },
+    {
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "retry_with_feedback": {
+        "cases": 7,
+        "successes": 3,
+        "trials": 7,
+        "case_mean_rate": 0.4286
+      },
+      "single": {
+        "cases": 7,
+        "successes": 2,
+        "trials": 7,
+        "case_mean_rate": 0.2857
+      }
+    },
+    {
+      "category": "SYNTAX_ERROR",
+      "retry_with_feedback": {
+        "cases": 7,
+        "successes": 3,
+        "trials": 7,
+        "case_mean_rate": 0.4286
+      },
+      "single": {
+        "cases": 7,
+        "successes": 3,
+        "trials": 7,
+        "case_mean_rate": 0.4286
+      }
+    }
+  ],
+  "nondeterminism": {
+    "calls_with_hashes": 0,
+    "calls_without_hashes": 253,
+    "distinct_inputs": 0,
+    "inputs_seen_more_than_once": 0,
+    "inputs_with_differing_outputs": 0,
+    "share_differing": null
+  },
+  "order_effects": {
+    "available": false
+  },
+  "not_executed": [],
+  "notes": [
+    "Repetitions are averaged within a case; the case is the unit of inference.",
+    "retry_no_feedback and retry_with_feedback share budget, model, seed, context and test environment; their prompts differ from attempt 2 on (see docs/experimental-protocol.md, section 12).",
+    "Missing or not-executed trials are listed, never imputed."
+  ]
+}
