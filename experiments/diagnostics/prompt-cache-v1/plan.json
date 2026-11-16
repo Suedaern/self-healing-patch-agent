@@ -1,0 +1,55 @@
+{
+  "name": "prompt-cache-v1",
+  "purpose": "FAZ 7C-1.5: does the ABB pattern of the pilot follow the prompt-cache state? Compare consecutive vs interleaved repeats and cold (unloaded) vs warm model. 21 generation calls (budget 24).",
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "ollama_url": "http://127.0.0.1:11434",
+  "generation": {
+    "temperature": 0.0,
+    "seed": 42,
+    "max_output_tokens": 2048,
+    "timeout_seconds": 600,
+    "num_ctx": 8192
+  },
+  "prompts": {
+    "P": "prompts/P.json",
+    "Q": "prompts/Q.json",
+    "F": "prompts/F.json"
+  },
+  "phases": {
+    "1_cold_consecutive": "unload; P P P  (replicates the pilot block: expected ABB if cache-dependent)",
+    "2_warm_interleaved": "Q F Q F Q  (same prompt repeated with another prompt in between)",
+    "3_warm_return": "P P  (P after other prompts, then consecutive)",
+    "4_cold_repeat": "unload; P P  (is the cold first output reproducible?)",
+    "5_cold_interleaved": "unload; Q F Q",
+    "6_cold_consecutive_control": "unload; F F F  (F gave AAA in the pilot)",
+    "7_cold_third": "unload; P Q P"
+  },
+  "steps": [
+    {"op": "unload"},
+    {"op": "call", "prompt": "P"},
+    {"op": "call", "prompt": "P"},
+    {"op": "call", "prompt": "P"},
+    {"op": "call", "prompt": "Q"},
+    {"op": "call", "prompt": "F"},
+    {"op": "call", "prompt": "Q"},
+    {"op": "call", "prompt": "F"},
+    {"op": "call", "prompt": "Q"},
+    {"op": "call", "prompt": "P"},
+    {"op": "call", "prompt": "P"},
+    {"op": "unload"},
+    {"op": "call", "prompt": "P"},
+    {"op": "call", "prompt": "P"},
+    {"op": "unload"},
+    {"op": "call", "prompt": "Q"},
+    {"op": "call", "prompt": "F"},
+    {"op": "call", "prompt": "Q"},
+    {"op": "unload"},
+    {"op": "call", "prompt": "F"},
+    {"op": "call", "prompt": "F"},
+    {"op": "call", "prompt": "F"},
+    {"op": "unload"},
+    {"op": "call", "prompt": "P"},
+    {"op": "call", "prompt": "Q"},
+    {"op": "call", "prompt": "P"}
+  ]
+}
