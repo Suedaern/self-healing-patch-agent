@@ -299,6 +299,8 @@ ARCHIVE = ROOT / "experiments" / "archive"
         "oracle-validation-441-r2",
         "strategy-ablation-v1-1",
         "model-pilot-7b-v1-1",
+        "model-comparison-v1-precheck-1",
+        "model-comparison-v1-oracle-validation-r1",
     ],
 )
 def test_archived_results_are_unchanged(name: str) -> None:
@@ -448,3 +450,51 @@ def test_archived_7b_pilot_is_complete_and_follows_the_frozen_plan() -> None:
     assert executed == [t["trial_id"] for t in schedule["trials"]]
     runner = json.loads((directory / "host" / "runner_command_line.json").read_bytes())
     assert "%USERPROFILE%" in runner["command_line"]  # user path redacted
+
+
+def test_frozen_model_comparison_plan_matches_the_configuration() -> None:
+    from app.benchmark.config import expand, load_config, schedule, schedule_sha256
+    from app.benchmark.dataset import load_benchmark
+
+    plan_dir = ROOT / "experiments" / "plans" / "model-comparison-v1"
+    frozen = json.loads((plan_dir / "plan.json").read_bytes())
+    rows = json.loads((plan_dir / "schedule.json").read_bytes())
+    config = load_config(ROOT / "experiments" / "configs" / "model-comparison-v1.yaml")
+    cases = config.cases.select(load_benchmark(ROOT / "benchmark" / "v1").cases)
+    planned = schedule(expand(config, cases, "model-comparison-v1-1"))
+    assert planned == rows
+    assert schedule_sha256(rows) == frozen["schedule_sha256"]
+    assert frozen["schedule_sha256"].startswith("94e589d5")
+    assert frozen["config_sha256"] == config.sha256()
+    assert frozen["order_algorithm"] == "model-blocks-v1"
+    assert frozen["analysis_version"] == "model-analysis-v1"
+    assert frozen["model_block_check"]["pattern_matches"] is True
+    assert frozen["model_digests"] == {
+        "qwen2.5-3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "qwen2.5-7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    }
+
+
+def test_archived_model_precheck_used_one_call_per_model() -> None:
+    result = json.loads((ARCHIVE / "model-comparison-v1-precheck-1" / "precheck.json").read_bytes())
+    assert result["llm_calls_made"] == 2
+    assert result["problems"] == []
+    assert result["loaded_after"] == []
+    for entry in result["models"]:
+        isolation = entry["isolation"]
+        assert isolation["installed_digest"] == isolation["expected_digest"]
+        assert isolation["loaded"]["digest"] == isolation["expected_digest"]
+        assert entry["http_check"] == {"requests": 1, "missing_fields": [], "final_ok": True}
+    assert result["memory_guard"]["real_reading"]["ok"] is True
+    assert result["memory_guard"]["self_test_impossible_threshold"]["ok"] is False
+
+
+def test_archived_model_comparison_oracle_validation_passed() -> None:
+    directory = ARCHIVE / "model-comparison-v1-oracle-validation-r1"
+    checks = json.loads((directory / "validation_checks.json").read_bytes())
+    assert checks["all_passed"] is True
+    assert checks["status"] == {"COMPLETED": 294}
+    assert checks["sessions"] == {"1": 100, "2": 194}
+    assert checks["switch_positions"] == [0, 49, 100, 147, 245]
+    summary = json.loads((directory / "summary.json").read_bytes())
+    assert summary["git_dirty"] is False

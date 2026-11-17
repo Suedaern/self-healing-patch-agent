@@ -1,0 +1,86 @@
+{
+ "schedule_sha256_matches_frozen": true,
+ "plan_check": {
+  "planned": 294,
+  "expected": 294,
+  "unique_combinations": 294,
+  "unique_trial_ids": 294,
+  "positions_contiguous": true,
+  "min_case_gap": 5,
+  "adjacent_same_case": 0
+ },
+ "model_block_check": {
+  "pattern": [
+   "oracle-a",
+   "oracle-b",
+   "oracle-b",
+   "oracle-a",
+   "oracle-a",
+   "oracle-b"
+  ],
+  "blocks": 6,
+  "block_models": [
+   "oracle-a",
+   "oracle-b",
+   "oracle-b",
+   "oracle-a",
+   "oracle-a",
+   "oracle-b"
+  ],
+  "pattern_matches": true,
+  "single_model_per_block": true,
+  "single_repetition_per_block": true,
+  "cases_per_block": [
+   49
+  ],
+  "blocks_contiguous": true,
+  "repeated_case_order_within_model": false,
+  "unique_case_repetitions_per_model": {
+   "oracle-a": 147,
+   "oracle-b": 147
+  }
+ },
+ "trials": 294,
+ "status": {
+  "COMPLETED": 294
+ },
+ "unique_model_case_repetition": 294,
+ "duplicate_combinations": [],
+ "missing_trials": [],
+ "executions": 294,
+ "executions_per_trial": {
+  "1": 294
+ },
+ "trials_executions_column": {
+  "1": 294
+ },
+ "planned_equals_actual_order": true,
+ "sessions": {
+  "1": 100,
+  "2": 194
+ },
+ "model_matches_block_for_every_trial": true,
+ "blocks_in_order": true,
+ "switch_positions": [
+  0,
+  49,
+  100,
+  147,
+  245
+ ],
+ "switch_positions_expected": [
+  0,
+  49,
+  100,
+  147,
+  245
+ ],
+ "switches_as_expected": true,
+ "switch_model_keys_match_block": true,
+ "memory_guard_stops": [],
+ "model_isolation_failures": [],
+ "resumed_at": [
+  "2026-11-17T07:39:33.141825+00:00"
+ ],
+ "all_passed": true
+}

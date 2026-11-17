@@ -1,0 +1,64 @@
+{
+  "name": "model-comparison-v1-oracle-validation",
+  "description": "FAZ 7D-1 harness validation (oracle models, local runner) of the model-comparison-v1 matrix, order and resume.",
+  "benchmark": "benchmark/v1",
+  "cases": {
+    "ids": null,
+    "categories": null,
+    "include_unsupported": false,
+    "limit": null
+  },
+  "models": [
+    {
+      "key": "oracle-a",
+      "provider": "oracle",
+      "model": "reference",
+      "temperature": 0.0,
+      "seed": 42,
+      "num_ctx": null,
+      "max_output_tokens": 2048,
+      "timeout_seconds": 600.0,
+      "digest": null
+    },
+    {
+      "key": "oracle-b",
+      "provider": "oracle",
+      "model": "reference",
+      "temperature": 0.0,
+      "seed": 42,
+      "num_ctx": null,
+      "max_output_tokens": 2048,
+      "timeout_seconds": 600.0,
+      "digest": null
+    }
+  ],
+  "feedback": [
+    "retry_no_feedback"
+  ],
+  "patch_formats": [
+    "block_replacement"
+  ],
+  "repetitions": 3,
+  "seed_strategy": "per_repetition",
+  "runner": "local",
+  "docker_image": "self-healing-test-runner:py3.13",
+  "test_timeout_seconds": 120,
+  "ollama_url": "http://localhost:11434",
+  "patch_prompt_version": "patch-v2",
+  "output_dir": "data/benchmarks",
+  "context_builder": "v2",
+  "warmup": false,
+  "order": "model_blocks",
+  "order_seed": 20261117,
+  "min_case_gap": 3,
+  "retry_notice": "retry-neutral-v1",
+  "llm_connection": "per_request",
+  "connection_probe": false,
+  "llm_reset": "none",
+  "model_isolation": true,
+  "memory_guard": {
+    "min_available_mib": 768,
+    "recheck_seconds": 15.0,
+    "rechecks": 4
+  }
+}

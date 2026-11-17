@@ -442,11 +442,17 @@ reddedilir. Sonuçlara bakılarak değiştirilmeyecektir.
    - örnekleyici, bir sürecin son örneğinden sonra harcadığı en çok bir aralıklık CPU'yu
      göremez.
 
-## 12. Tam deneyden önceki kabul kriterleri
+## 12. Tam deneyden önceki kabul kriterleri (FAZ 7D-1 durumu)
 
-1. `model-blocks-v1` sıralaması: her (model, vaka, tekrar) tam bir kez; her model her dilimde
-   eşit; plan dondurulmuş ve `--expect-schedule-sha256` ile korunuyor.
-2. Sahte LLM ile 294 denemelik ön doğrulama, kesinti ve resume dahil.
-3. Kaynak örnekleyici ve özet betiği her iki model için çalışıyor.
-4. Yapılandırma farkı yalnızca model alanları; prompt, benchmark ve doğrulayıcı hash'leri aynı.
-5. Eski arşiv checksum'ları değişmedi.
+| # | Kriter | Durum ve kanıt |
+|---|---|---|
+| 1 | Her (model, vaka, tekrar) tam bir kez; 6 blok 3B-7B-7B-3B-3B-7B; blok başına 49 vaka; aynı modelin ardışık bloklarında aynı sıra yok | Karşılandı. `plan.json` → `plan_check` ve `model_block_check`; `tests/unit/test_model_blocks.py` (sıra tekrarı kuralı için mutasyon testi dahil) |
+| 2 | Plan dondurulmuş ve hash ile korunuyor | Karşılandı. `experiments/plans/model-comparison-v1/`, `schedule_sha256` `94e589d5…`; yanlış hash yazmadan reddediliyor (CLI çıkış kodu 2, test) |
+| 3 | Sahte LLM ile 294 denemelik doğrulama: kesinti ve resume, tekrar yok, eksik yok, doğru model, doğru geçişler | Karşılandı. `experiments/archive/model-comparison-v1-oracle-validation-r1` (`all_passed`); `tests/integration/test_model_comparison_executor.py` |
+| 4 | Model izolasyonu: boşaltma, digest, yükleme ve deneme öncesi kontrol; ihlalde deneme başlamıyor | Karşılandı. Birim ve entegrasyon testleri; gerçek modellerle ön kontrol (`model-comparison-v1-precheck-1`) |
+| 5 | Her fiziksel HTTP isteği kayıtlı; mantıksal çağrı ve HTTP istek sayısı ayrı; yeniden deneme politikası değişmedi | Karşılandı. `tests/unit/test_http_attempts.py`; ön kontrolde her iki çağrının istek kaydı eksiksiz |
+| 6 | Kaynak örnekleyici 1 s aralıkla, iki modelde aynı yöntemle, doğru süreci (`llama-server`) izliyor; takas ölçümünün sınırı açık | Karşılandı. Ön kontrol `host_check.json`; §5 ve §9.5 |
+| 7 | Bellek koruması: eşikler önceden kayıtlı, test edilmiş, hash'in parçası | Karşılandı. §9.4; testler; gerçek okumayla öz test |
+| 8 | Yapılandırma farkı yalnızca model alanları; prompt, benchmark ve sistem sürümleri FAZ 7C-2 ile aynı | Karşılandı. `system_version` aynı; benchmark `7b50d1f3…` |
+| 9 | Eski arşivler değişmedi | Karşılandı. SHA256SUMS testleri (tüm arşivler) |
+| 10 | Analiz planı dondurulmuş | Karşılandı. `model-analysis-v1` (§8), `plan.json` → `analysis_version` |

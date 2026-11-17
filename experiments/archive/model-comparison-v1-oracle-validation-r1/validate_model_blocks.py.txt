@@ -1,0 +1,81 @@
+"""Read-only checks of a model-blocks-v1 run (FAZ 7D-1 fake-LLM validation).
+
+Usage: python validate_model_blocks.py <experiment_dir> <run_id> <expected_schedule_sha256> <out.json>
+"""
+import csv, json, sqlite3, sys
+from collections import Counter
+from pathlib import Path
+
+D, RUN, SHA, OUT = Path(sys.argv[1]), sys.argv[2], sys.argv[3], Path(sys.argv[4])
+PATTERN = (0, 1, 1, 0, 0, 1)
+db = sqlite3.connect(f"file:{(D / 'experiment.db').as_posix()}?mode=ro&immutable=1", uri=True)
+db.row_factory = sqlite3.Row
+sched = json.loads((D / "schedule.json").read_text("utf-8"))
+rows = sched["trials"]
+config = json.loads((D / "config.json").read_text("utf-8"))
+keys = [m["key"] for m in config["models"]]
+trials = {r["id"]: dict(r) for r in db.execute("select * from benchmark_trials")}
+with (D / "executions.csv").open(encoding="utf-8", newline="") as fh:
+    executions = sorted(csv.DictReader(fh), key=lambda r: int(r["sequence"]))
+env = json.loads(db.execute("select environment from experiment_runs where id = ?", (RUN,)).fetchone()[0])
+
+checks: dict = {}
+checks["schedule_sha256_matches_frozen"] = sched["schedule_sha256"] == SHA
+checks["plan_check"] = sched["plan_check"]
+checks["model_block_check"] = sched["model_block_check"]
+checks["trials"] = len(trials)
+checks["status"] = dict(Counter(t["status"] for t in trials.values()))
+combos = Counter((t["model_key"], t["case_id"], t["repetition"]) for t in trials.values())
+checks["unique_model_case_repetition"] = len(combos)
+checks["duplicate_combinations"] = [k for k, n in combos.items() if n > 1]
+planned_ids = [r["trial_id"] for r in rows]
+checks["missing_trials"] = sorted(set(planned_ids) - {t for t, v in trials.items() if v["status"] == "COMPLETED"})
+checks["executions"] = len(executions)
+checks["executions_per_trial"] = dict(Counter(Counter(e["trial_id"] for e in executions).values()))
+checks["trials_executions_column"] = dict(Counter(t["executions"] for t in trials.values()))
+checks["planned_equals_actual_order"] = [e["trial_id"] for e in executions] == planned_ids
+checks["sessions"] = dict(Counter(e["session"] for e in executions))
+# every trial ran the model of its block, blocks in pattern order
+checks["model_matches_block_for_every_trial"] = all(
+    trials[r["trial_id"]]["model_key"] == keys[PATTERN[r["block"]]] == r["model_key"] for r in rows
+)
+blocks_seen = []
+for r in rows:
+    if not blocks_seen or blocks_seen[-1] != r["block"]:
+        blocks_seen.append(r["block"])
+checks["blocks_in_order"] = blocks_seen == list(range(6))
+# expected switches: start of each session + every block boundary where the model changes
+by_pos = {r["position"]: r for r in rows}
+session_start = {}
+for e in executions:
+    session_start.setdefault(e["session"], int(e["planned_position"]))
+expected = set(session_start.values())
+for r in rows:
+    p = r["position"]
+    if p > 0 and by_pos[p - 1]["model_key"] != r["model_key"]:
+        expected.add(p)
+switches = env.get("model_switches", [])
+actual = [s["position"] for s in switches]
+checks["switch_positions"] = actual
+checks["switch_positions_expected"] = sorted(expected)
+checks["switches_as_expected"] = sorted(actual) == sorted(expected) and len(actual) == len(set(actual))
+checks["switch_model_keys_match_block"] = all(s["model_key"] == by_pos[s["position"]]["model_key"] for s in switches)
+checks["memory_guard_stops"] = env.get("memory_guard_stops", [])
+checks["model_isolation_failures"] = env.get("model_isolation_failures", [])
+checks["resumed_at"] = env.get("resumed_at")
+ok_keys = [
+    "schedule_sha256_matches_frozen", "planned_equals_actual_order", "model_matches_block_for_every_trial",
+    "blocks_in_order", "switches_as_expected", "switch_model_keys_match_block",
+]
+checks["all_passed"] = (
+    all(checks[k] for k in ok_keys)
+    and checks["status"] == {"COMPLETED": 294}
+    and checks["unique_model_case_repetition"] == 294
+    and not checks["duplicate_combinations"]
+    and not checks["missing_trials"]
+    and checks["executions_per_trial"] == {1: 294}
+    and not checks["memory_guard_stops"]
+    and not checks["model_isolation_failures"]
+)
+OUT.write_text(json.dumps(checks, indent=1, default=str) + "\n", "utf-8")
+print(json.dumps({k: v for k, v in checks.items() if k not in ("model_block_check",)}, indent=1, default=str))

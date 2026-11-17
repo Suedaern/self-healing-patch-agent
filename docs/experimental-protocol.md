@@ -882,3 +882,9 @@ etkisidir. Ayrıntılı geri bildirimin (C) nötr tekrara (B) üstünlüğü gö
   - 7B'nin bellekteki 5 158 MiB'ının %41,7'si GPU'da.
   - Üretim hızı 5,5 token/s (3B: 51 token/s); deneme süresi 3B'nin yaklaşık 4,75 katı.
   - Sistemde en az 1,3 GiB boş bellek kaldı.
+- **FAZ 7D-1 (son hazırlık; tam deney çalıştırılmadı):**
+  - Uygulananlar: `model-blocks-v1` sıralaması, model izolasyonu, fiziksel HTTP istek kaydı
+    (errata E1 düzeltmesi), önceden kayıtlı bellek koruması ve `model-analysis-v1`.
+  - Dondurulmuş plan: `experiments/plans/model-comparison-v1/` (`schedule_sha256` `94e589d5…`).
+  - Doğrulama: sahte LLM ile 294/294 (kesinti + resume) ve gerçek modellerle model başına bir
+    çağrılık ön kontrol.

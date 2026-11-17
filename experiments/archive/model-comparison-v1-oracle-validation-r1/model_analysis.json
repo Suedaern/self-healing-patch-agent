@@ -1,0 +1,421 @@
+{
+  "analysis_version": "model-analysis-v1",
+  "unit": "case",
+  "models": [
+    "oracle-a",
+    "oracle-b"
+  ],
+  "summary": {
+    "oracle-a": {
+      "trials": 147,
+      "cases": 49,
+      "model_digests": [],
+      "e2e_rsr_trials": 1.0,
+      "e2e_rsr_case_mean": 1,
+      "strict_rsr": {
+        "numerator": 147,
+        "denominator": 147,
+        "rate": 1.0
+      },
+      "first_attempt_successes": 147,
+      "trial_s": {
+        "n": 147,
+        "mean": 5.4,
+        "median": 5.3,
+        "p90": 6.1
+      },
+      "repair_s": {
+        "n": 147,
+        "mean": 5.1,
+        "median": 5.0,
+        "p90": 5.7
+      },
+      "per_successful_repair": {
+        "trial_s": 5.4,
+        "tokens": null
+      },
+      "prompt_tokens_per_s": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "output_tokens_per_s": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "llm_logical_calls": 294,
+      "llm_failed_calls": 0,
+      "llm_http_requests": null,
+      "llm_http_retries": null,
+      "llm_calls_retried_then_ok": null,
+      "trials_without_http_record": 147,
+      "llm_timeouts": 0,
+      "loaded_model_mib": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "loaded_model_vram_mib": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "gpu_memory_used_mib": {
+        "n": 147,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0
+      },
+      "outcome_codes": {
+        "verified": 147
+      }
+    },
+    "oracle-b": {
+      "trials": 147,
+      "cases": 49,
+      "model_digests": [],
+      "e2e_rsr_trials": 1.0,
+      "e2e_rsr_case_mean": 1,
+      "strict_rsr": {
+        "numerator": 147,
+        "denominator": 147,
+        "rate": 1.0
+      },
+      "first_attempt_successes": 147,
+      "trial_s": {
+        "n": 147,
+        "mean": 5.6,
+        "median": 5.4,
+        "p90": 6.4
+      },
+      "repair_s": {
+        "n": 147,
+        "mean": 5.3,
+        "median": 5.1,
+        "p90": 6.0
+      },
+      "per_successful_repair": {
+        "trial_s": 5.6,
+        "tokens": null
+      },
+      "prompt_tokens_per_s": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "output_tokens_per_s": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "llm_logical_calls": 294,
+      "llm_failed_calls": 0,
+      "llm_http_requests": null,
+      "llm_http_retries": null,
+      "llm_calls_retried_then_ok": null,
+      "trials_without_http_record": 147,
+      "llm_timeouts": 0,
+      "loaded_model_mib": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "loaded_model_vram_mib": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "gpu_memory_used_mib": {
+        "n": 147,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0
+      },
+      "outcome_codes": {
+        "verified": 147
+      }
+    }
+  },
+  "not_executed": [],
+  "model_switches": [
+    {
+      "session": 1,
+      "position": 0,
+      "block": 0,
+      "model_key": "oracle-a",
+      "isolation": "not_applicable",
+      "load_ms": null,
+      "warmup_latency_ms": null,
+      "unload_ms": null,
+      "total_ms": null
+    },
+    {
+      "session": 1,
+      "position": 49,
+      "block": 1,
+      "model_key": "oracle-b",
+      "isolation": "not_applicable",
+      "load_ms": null,
+      "warmup_latency_ms": null,
+      "unload_ms": null,
+      "total_ms": null
+    },
+    {
+      "session": 2,
+      "position": 100,
+      "block": 2,
+      "model_key": "oracle-b",
+      "isolation": "not_applicable",
+      "load_ms": null,
+      "warmup_latency_ms": null,
+      "unload_ms": null,
+      "total_ms": null
+    },
+    {
+      "session": 2,
+      "position": 147,
+      "block": 3,
+      "model_key": "oracle-a",
+      "isolation": "not_applicable",
+      "load_ms": null,
+      "warmup_latency_ms": null,
+      "unload_ms": null,
+      "total_ms": null
+    },
+    {
+      "session": 2,
+      "position": 245,
+      "block": 5,
+      "model_key": "oracle-b",
+      "isolation": "not_applicable",
+      "load_ms": null,
+      "warmup_latency_ms": null,
+      "unload_ms": null,
+      "total_ms": null
+    }
+  ],
+  "primary": {
+    "contrast": "oracle-b - oracle-a",
+    "metric": "e2e_rsr",
+    "shared_units": 147,
+    "units_only_in_a": [],
+    "units_only_in_b": [],
+    "success": {
+      "cases": 49,
+      "units": 147,
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "difference": 0.0,
+      "median_case_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value": 1.0,
+      "test": "paired sign-flip permutation on case means (exact)",
+      "cases_b_better": [],
+      "cases_a_better": []
+    }
+  },
+  "secondary": {
+    "strict_success": {
+      "cases": 49,
+      "units": 147,
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "difference": 0.0,
+      "median_case_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value": 1.0,
+      "test": "paired sign-flip permutation on case means (exact)",
+      "cases_b_better": [],
+      "cases_a_better": []
+    },
+    "first_attempt_success": {
+      "cases": 49,
+      "units": 147,
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "difference": 0.0,
+      "median_case_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value": 1.0,
+      "test": "paired sign-flip permutation on case means (exact)",
+      "cases_b_better": [],
+      "cases_a_better": []
+    },
+    "repair_s": {
+      "cases": 49,
+      "units": 147,
+      "mean_a": 5.1475,
+      "mean_b": 5.2579,
+      "difference": 0.1104,
+      "median_case_difference": 0.1053,
+      "ci95": [
+        0.0317,
+        0.191
+      ],
+      "p_value": 0.00744,
+      "test": "paired sign-flip permutation on case means (monte_carlo)",
+      "cases_b_better": [
+        "ast-01-off-by-one-range",
+        "ast-02-operator-precedence",
+        "ast-03-boundary-comparison",
+        "ast-05-integer-division",
+        "ast-06-mutable-default",
+        "ast-07-format-padding",
+        "att-01-string-method-typo",
+        "att-02-instance-attribute-typo",
+        "att-04-list-push",
+        "dep-01-conflicting-pins",
+        "dep-02-package-typo",
+        "dep-04-nested-requirements",
+        "dep-06-constraints-file",
+        "imp-01-renamed-function",
+        "imp-02-missing-reexport",
+        "imp-03-circular-import",
+        "imp-04-wrong-submodule",
+        "imp-05-relative-import-top-level",
+        "imp-06-typo-imported-name",
+        "imp-07-removed-constant",
+        "mnf-01-misspelled-stdlib",
+        "mnf-02-module-renamed",
+        "mnf-03-removed-imp-module",
+        "mnf-04-removed-distutils",
+        "mnf-05-removed-pipes",
+        "mnf-06-wrong-package-path",
+        "nam-01-variable-typo",
+        "nam-02-missing-import",
+        "nam-04-missing-self",
+        "nam-06-renamed-helper",
+        "nam-07-constant-typo",
+        "syn-01-missing-colon",
+        "syn-02-unclosed-paren",
+        "syn-03-unexpected-indent",
+        "syn-05-assignment-in-condition",
+        "syn-06-else-if",
+        "syn-07-unterminated-fstring"
+      ],
+      "cases_a_better": [
+        "ast-04-reversed-sort",
+        "att-03-module-function-typo",
+        "att-05-dict-has-key",
+        "att-06-missing-return-none",
+        "att-07-renamed-class-attribute",
+        "dep-03-incompatible-transitive",
+        "dep-05-impossible-minimum",
+        "dep-07-marker-conflict",
+        "mnf-07-typo-submodule",
+        "nam-03-unbound-global",
+        "nam-05-comprehension-variable",
+        "syn-04-missing-comma-dict"
+      ]
+    },
+    "trial_s": {
+      "cases": 49,
+      "units": 147,
+      "mean_a": 5.4443,
+      "mean_b": 5.5619,
+      "difference": 0.1175,
+      "median_case_difference": 0.102,
+      "ci95": [
+        0.0367,
+        0.199
+      ],
+      "p_value": 0.00554,
+      "test": "paired sign-flip permutation on case means (monte_carlo)",
+      "cases_b_better": [
+        "ast-01-off-by-one-range",
+        "ast-02-operator-precedence",
+        "ast-03-boundary-comparison",
+        "ast-05-integer-division",
+        "ast-06-mutable-default",
+        "ast-07-format-padding",
+        "att-02-instance-attribute-typo",
+        "att-04-list-push",
+        "dep-01-conflicting-pins",
+        "dep-02-package-typo",
+        "dep-04-nested-requirements",
+        "dep-06-constraints-file",
+        "imp-02-missing-reexport",
+        "imp-03-circular-import",
+        "imp-04-wrong-submodule",
+        "imp-05-relative-import-top-level",
+        "imp-06-typo-imported-name",
+        "imp-07-removed-constant",
+        "mnf-01-misspelled-stdlib",
+        "mnf-02-module-renamed",
+        "mnf-03-removed-imp-module",
+        "mnf-04-removed-distutils",
+        "mnf-05-removed-pipes",
+        "mnf-06-wrong-package-path",
+        "nam-01-variable-typo",
+        "nam-02-missing-import",
+        "nam-04-missing-self",
+        "nam-06-renamed-helper",
+        "nam-07-constant-typo",
+        "syn-01-missing-colon",
+        "syn-02-unclosed-paren",
+        "syn-03-unexpected-indent",
+        "syn-05-assignment-in-condition",
+        "syn-06-else-if",
+        "syn-07-unterminated-fstring"
+      ],
+      "cases_a_better": [
+        "ast-04-reversed-sort",
+        "att-01-string-method-typo",
+        "att-03-module-function-typo",
+        "att-05-dict-has-key",
+        "att-06-missing-return-none",
+        "att-07-renamed-class-attribute",
+        "dep-03-incompatible-transitive",
+        "dep-05-impossible-minimum",
+        "dep-07-marker-conflict",
+        "imp-01-renamed-function",
+        "mnf-07-typo-submodule",
+        "nam-03-unbound-global",
+        "nam-05-comprehension-variable",
+        "syn-04-missing-comma-dict"
+      ]
+    },
+    "llm_provider_s": {
+      "cases": 0,
+      "difference": null,
+      "ci95": [
+        null,
+        null
+      ],
+      "p_value": null
+    },
+    "tokens": {
+      "cases": 0,
+      "difference": null,
+      "ci95": [
+        null,
+        null
+      ],
+      "p_value": null
+    }
+  },
+  "notes": [
+    "Case = unit of inference; repetitions are averaged within a case.",
+    "Primary: E2E RSR only; secondary contrasts are unadjusted and exploratory.",
+    "Trial and repair times exclude model load / warm-up (isolation events, listed apart).",
+    "Latency reflects deployment on this machine (CPU/GPU split), not model capacity alone."
+  ]
+}

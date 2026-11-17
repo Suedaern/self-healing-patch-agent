@@ -1,0 +1,100 @@
+{
+ "samples": 31,
+ "idle_before": {
+  "samples": 10,
+  "available": true,
+  "seconds": 9.2,
+  "ollama_cpu_cores_busy": 0.0,
+  "ollama_cpu_pct_of_machine": 0.0,
+  "ollama_working_set_peak_mib": 30,
+  "ollama_private_bytes_peak_mib": 60,
+  "system_memory_used_peak_mib": 11154,
+  "system_memory_free_min_mib": null,
+  "system_memory_available_min_mib": 5098,
+  "pagefile_usage_peak_mib": 1808,
+  "pagefile_usage_start_mib": 1808,
+  "pages_input_per_s_mean": 0,
+  "pages_input_per_s_max": 0,
+  "commit_peak_mib": 19826,
+  "sample_interval_s_median": 1.014,
+  "sample_interval_s_max": 1.144,
+  "gpu_memory_used_peak_mib": 0,
+  "gpu_memory_total_mib": 4096,
+  "gpu_utilization_mean_pct": 0,
+  "gpu_utilization_max_pct": 0
+ },
+ "models": {
+  "qwen2.5-3b": {
+   "samples": 6,
+   "llama_server_pids": [
+    14728,
+    25980
+   ],
+   "main_runner_pid": 14728,
+   "main_runner_ws_peak_mib": 657,
+   "window": {
+    "samples": 6,
+    "available": true,
+    "seconds": 5.0,
+    "ollama_cpu_cores_busy": 0.49,
+    "ollama_cpu_pct_of_machine": 6.1,
+    "ollama_working_set_peak_mib": 690,
+    "ollama_private_bytes_peak_mib": 3194,
+    "system_memory_used_peak_mib": 11897,
+    "system_memory_free_min_mib": null,
+    "system_memory_available_min_mib": 4355,
+    "pagefile_usage_peak_mib": 1808,
+    "pagefile_usage_start_mib": 1808,
+    "pages_input_per_s_mean": 92700,
+    "pages_input_per_s_max": 376347,
+    "commit_peak_mib": 22960,
+    "sample_interval_s_median": 1.009,
+    "sample_interval_s_max": 1.016,
+    "gpu_memory_used_peak_mib": 1885,
+    "gpu_memory_total_mib": 4096,
+    "gpu_utilization_mean_pct": 13.3,
+    "gpu_utilization_max_pct": 37
+   }
+  },
+  "qwen2.5-7b": {
+   "samples": 11,
+   "llama_server_pids": [
+    11184,
+    16584,
+    25980,
+    28680
+   ],
+   "main_runner_pid": 11184,
+   "main_runner_ws_peak_mib": 3397,
+   "window": {
+    "samples": 11,
+    "available": true,
+    "seconds": 10.1,
+    "ollama_cpu_cores_busy": 1.35,
+    "ollama_cpu_pct_of_machine": 16.9,
+    "ollama_working_set_peak_mib": 3430,
+    "ollama_private_bytes_peak_mib": 5865,
+    "system_memory_used_peak_mib": 14436,
+    "system_memory_free_min_mib": null,
+    "system_memory_available_min_mib": 1816,
+    "pagefile_usage_peak_mib": 2025,
+    "pagefile_usage_start_mib": 1808,
+    "pages_input_per_s_mean": 97165.5,
+    "pages_input_per_s_max": 405057,
+    "commit_peak_mib": 25613,
+    "sample_interval_s_median": 1.006,
+    "sample_interval_s_max": 1.024,
+    "gpu_memory_used_peak_mib": 2211,
+    "gpu_memory_total_mib": 4096,
+    "gpu_utilization_mean_pct": 17.6,
+    "gpu_utilization_max_pct": 94
+   }
+  }
+ },
+ "after_final_unload": {
+  "samples": 4,
+  "llama_server_pids": [],
+  "available_min_mib": 5576,
+  "gpu_used_max_mib": 0
+ }
+}

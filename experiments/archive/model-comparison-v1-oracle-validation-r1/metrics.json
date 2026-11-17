@@ -1,0 +1,698 @@
+{
+  "groups": [
+    {
+      "trials_planned": 147,
+      "trials_executed": 147,
+      "trials_skipped": 0,
+      "trials_not_run": 0,
+      "outcomes": {
+        "VERIFIED": 147
+      },
+      "strict_rsr": {
+        "numerator": 147,
+        "denominator": 147,
+        "rate": 1.0,
+        "ci95": [
+          0.9745,
+          1.0
+        ]
+      },
+      "strict_rsr_check": 1.0,
+      "e2e_rsr": {
+        "numerator": 147,
+        "denominator": 147,
+        "rate": 1.0,
+        "ci95": [
+          0.9745,
+          1.0
+        ]
+      },
+      "e2e_rsr_case_level": {
+        "trials": 147,
+        "cases": 49,
+        "e2e_rsr": 1.0,
+        "cluster_bootstrap_ci95": [
+          1.0,
+          1.0
+        ],
+        "median_case_success": 1.0
+      },
+      "first_attempt_sr": {
+        "numerator": 147,
+        "denominator": 147,
+        "rate": 1.0,
+        "ci95": [
+          0.9745,
+          1.0
+        ]
+      },
+      "patch_generation_rate": 1.0,
+      "patch_application_rate": 1.0,
+      "schema_validation_rate": {
+        "numerator": 147,
+        "denominator": 147,
+        "rate": 1.0,
+        "ci95": [
+          0.9745,
+          1.0
+        ]
+      },
+      "regression_rate": {
+        "numerator": 0,
+        "denominator": 147,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0255
+        ]
+      },
+      "attempts_to_success": {
+        "n": 147,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0
+      },
+      "repair_latency_ms": {
+        "n": 147,
+        "mean": 5147.54,
+        "median": 4991.0,
+        "p90": 5731.2
+      },
+      "trial_latency_ms": {
+        "n": 147,
+        "mean": 5444.32,
+        "median": 5305.0,
+        "p90": 6068.6
+      },
+      "llm_latency_per_call_ms": 5.0,
+      "input_tokens_per_trial": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "output_tokens_per_trial": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "token_coverage": {
+        "numerator": 0,
+        "denominator": 147,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0255
+        ]
+      },
+      "container_peak_memory_bytes": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "container_max_cpu_percent": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "llm_memory_bytes": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "llm_vram_bytes": "unavailable",
+      "llm_load_ms_per_trial": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "llm_provider_total_ms_per_trial": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "timeouts": {
+        "llm_calls": 0,
+        "llm_trials": 0,
+        "llm_measured_trials": 0,
+        "dependency_install_runs": 0,
+        "test_runs": 0
+      },
+      "failure_codes": {},
+      "failure_taxonomy": {
+        "repaired": 147,
+        "repair_failed": 0,
+        "model_declined": 0,
+        "invalid_output": 0,
+        "not_attempted": 0,
+        "infrastructure": 0,
+        "unverified_pass": 0
+      },
+      "unsupported_cases": {
+        "trials": 0,
+        "acceptable_outcome": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "false_repairs": 0
+      },
+      "model_key": "oracle-a",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement"
+    },
+    {
+      "trials_planned": 147,
+      "trials_executed": 147,
+      "trials_skipped": 0,
+      "trials_not_run": 0,
+      "outcomes": {
+        "VERIFIED": 147
+      },
+      "strict_rsr": {
+        "numerator": 147,
+        "denominator": 147,
+        "rate": 1.0,
+        "ci95": [
+          0.9745,
+          1.0
+        ]
+      },
+      "strict_rsr_check": 1.0,
+      "e2e_rsr": {
+        "numerator": 147,
+        "denominator": 147,
+        "rate": 1.0,
+        "ci95": [
+          0.9745,
+          1.0
+        ]
+      },
+      "e2e_rsr_case_level": {
+        "trials": 147,
+        "cases": 49,
+        "e2e_rsr": 1.0,
+        "cluster_bootstrap_ci95": [
+          1.0,
+          1.0
+        ],
+        "median_case_success": 1.0
+      },
+      "first_attempt_sr": {
+        "numerator": 147,
+        "denominator": 147,
+        "rate": 1.0,
+        "ci95": [
+          0.9745,
+          1.0
+        ]
+      },
+      "patch_generation_rate": 1.0,
+      "patch_application_rate": 1.0,
+      "schema_validation_rate": {
+        "numerator": 147,
+        "denominator": 147,
+        "rate": 1.0,
+        "ci95": [
+          0.9745,
+          1.0
+        ]
+      },
+      "regression_rate": {
+        "numerator": 0,
+        "denominator": 147,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0255
+        ]
+      },
+      "attempts_to_success": {
+        "n": 147,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0
+      },
+      "repair_latency_ms": {
+        "n": 147,
+        "mean": 5257.93,
+        "median": 5083.0,
+        "p90": 6034.400000000001
+      },
+      "trial_latency_ms": {
+        "n": 147,
+        "mean": 5561.85,
+        "median": 5398.0,
+        "p90": 6381.400000000001
+      },
+      "llm_latency_per_call_ms": 5.0,
+      "input_tokens_per_trial": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "output_tokens_per_trial": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "token_coverage": {
+        "numerator": 0,
+        "denominator": 147,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0255
+        ]
+      },
+      "container_peak_memory_bytes": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "container_max_cpu_percent": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "llm_memory_bytes": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "llm_vram_bytes": "unavailable",
+      "llm_load_ms_per_trial": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "llm_provider_total_ms_per_trial": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "timeouts": {
+        "llm_calls": 0,
+        "llm_trials": 0,
+        "llm_measured_trials": 0,
+        "dependency_install_runs": 0,
+        "test_runs": 0
+      },
+      "failure_codes": {},
+      "failure_taxonomy": {
+        "repaired": 147,
+        "repair_failed": 0,
+        "model_declined": 0,
+        "invalid_output": 0,
+        "not_attempted": 0,
+        "infrastructure": 0,
+        "unverified_pass": 0
+      },
+      "unsupported_cases": {
+        "trials": 0,
+        "acceptable_outcome": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "false_repairs": 0
+      },
+      "model_key": "oracle-b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement"
+    }
+  ],
+  "by_category": [
+    {
+      "model_key": "oracle-a",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "ATTRIBUTE_ERROR",
+      "e2e_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    },
+    {
+      "model_key": "oracle-a",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "DEPENDENCY_CONFLICT",
+      "e2e_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    },
+    {
+      "model_key": "oracle-a",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "IMPORT_ERROR",
+      "e2e_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    },
+    {
+      "model_key": "oracle-a",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "MODULE_NOT_FOUND",
+      "e2e_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    },
+    {
+      "model_key": "oracle-a",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "NAME_ERROR",
+      "e2e_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    },
+    {
+      "model_key": "oracle-a",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "e2e_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    },
+    {
+      "model_key": "oracle-a",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "SYNTAX_ERROR",
+      "e2e_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    },
+    {
+      "model_key": "oracle-b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "ATTRIBUTE_ERROR",
+      "e2e_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    },
+    {
+      "model_key": "oracle-b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "DEPENDENCY_CONFLICT",
+      "e2e_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    },
+    {
+      "model_key": "oracle-b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "IMPORT_ERROR",
+      "e2e_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    },
+    {
+      "model_key": "oracle-b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "MODULE_NOT_FOUND",
+      "e2e_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    },
+    {
+      "model_key": "oracle-b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "NAME_ERROR",
+      "e2e_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    },
+    {
+      "model_key": "oracle-b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "e2e_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    },
+    {
+      "model_key": "oracle-b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "SYNTAX_ERROR",
+      "e2e_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8454,
+          1.0
+        ]
+      },
+      "mean_attempts_to_success": 1
+    }
+  ]
+}

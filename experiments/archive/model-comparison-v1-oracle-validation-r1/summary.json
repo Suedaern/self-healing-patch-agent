@@ -1,0 +1,220 @@
+{
+  "experiment_run_id": "model-comparison-v1-oracle-validation-r1",
+  "name": "model-comparison-v1-oracle-validation",
+  "status": "completed",
+  "config_sha256": "45add546f697a3354e8d544de6147affb9d80f30e5d94162aaaebf1af3441c0f",
+  "benchmark": {
+    "name": "shpa-bench",
+    "version": "1.0.0",
+    "sha256": "7b50d1f3cb044193403291d85b38fc0a6cc4657476576d3f864144552bbd2241"
+  },
+  "git_commit": "855a25f0e75992b0ac1d6dca28b383441a01ab89",
+  "git_dirty": false,
+  "created_at": "2026-11-17 07:30:22.196366+00:00",
+  "finished_at": "2026-11-17 07:57:26.003713+00:00",
+  "wall_clock_seconds": 1623.8,
+  "system_version": {
+    "context_builder": "v2",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1"
+  },
+  "warmup": null,
+  "trials_planned": 294,
+  "trial_status": {
+    "COMPLETED": 294
+  },
+  "overall_supported": {
+    "trials": 294,
+    "cases": 49,
+    "e2e_rsr": 1.0,
+    "cluster_bootstrap_ci95": [
+      1.0,
+      1.0
+    ],
+    "median_case_success": 1.0
+  },
+  "groups": [
+    {
+      "model_key": "oracle-a",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "trials_executed": 147,
+      "trials_skipped": 0,
+      "strict_rsr": 1.0,
+      "strict_rsr_ci_low": 0.9745,
+      "strict_rsr_ci_high": 1.0,
+      "e2e_rsr": 1.0,
+      "e2e_rsr_ci_low": 0.9745,
+      "e2e_rsr_ci_high": 1.0,
+      "first_attempt_sr": 1.0,
+      "patch_generation_rate": 1.0,
+      "patch_application_rate": 1.0,
+      "schema_validation_rate": 1.0,
+      "regression_rate": 0.0,
+      "mean_attempts_to_success": 1.0,
+      "median_repair_ms": 4991.0,
+      "p90_repair_ms": 5731.2,
+      "llm_latency_per_call_ms": 5.0,
+      "mean_input_tokens": null,
+      "mean_output_tokens": null,
+      "median_container_memory_bytes": null,
+      "median_llm_memory_bytes": null,
+      "median_llm_vram_bytes": "unavailable",
+      "unsupported_acceptable_rate": null,
+      "e2e_rsr_case_level": 1.0,
+      "e2e_rsr_case_ci_low": 1.0,
+      "e2e_rsr_case_ci_high": 1.0,
+      "median_llm_load_ms": null,
+      "llm_timeout_calls": 0,
+      "install_timeout_runs": 0,
+      "test_timeout_runs": 0
+    },
+    {
+      "model_key": "oracle-b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "trials_executed": 147,
+      "trials_skipped": 0,
+      "strict_rsr": 1.0,
+      "strict_rsr_ci_low": 0.9745,
+      "strict_rsr_ci_high": 1.0,
+      "e2e_rsr": 1.0,
+      "e2e_rsr_ci_low": 0.9745,
+      "e2e_rsr_ci_high": 1.0,
+      "first_attempt_sr": 1.0,
+      "patch_generation_rate": 1.0,
+      "patch_application_rate": 1.0,
+      "schema_validation_rate": 1.0,
+      "regression_rate": 0.0,
+      "mean_attempts_to_success": 1.0,
+      "median_repair_ms": 5083.0,
+      "p90_repair_ms": 6034.400000000001,
+      "llm_latency_per_call_ms": 5.0,
+      "mean_input_tokens": null,
+      "mean_output_tokens": null,
+      "median_container_memory_bytes": null,
+      "median_llm_memory_bytes": null,
+      "median_llm_vram_bytes": "unavailable",
+      "unsupported_acceptable_rate": null,
+      "e2e_rsr_case_level": 1.0,
+      "e2e_rsr_case_ci_low": 1.0,
+      "e2e_rsr_case_ci_high": 1.0,
+      "median_llm_load_ms": null,
+      "llm_timeout_calls": 0,
+      "install_timeout_runs": 0,
+      "test_timeout_runs": 0
+    }
+  ],
+  "environment": {
+    "python": "3.13.3",
+    "implementation": "CPython",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "fastapi": "0.162.7",
+      "pydantic": "2.14.3",
+      "sqlalchemy": "2.0.57",
+      "httpx": "0.28.1",
+      "alembic": "1.20.1",
+      "pytest": "9.2.0",
+      "PyYAML": "6.0.3"
+    },
+    "hardware": {
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+      "cpu_count": 8,
+      "memory_bytes": 17041248256,
+      "gpu": {
+        "status": "available",
+        "used_bytes": 0,
+        "total_bytes": 4294967296,
+        "name": "NVIDIA GeForce GTX 1650"
+      }
+    },
+    "test_runner": "local",
+    "docker": null,
+    "ollama_version": null,
+    "prompts": {
+      "analysis-v1": "0c99ba148c3ef5e2e3cb31f2d7aec7963176b7dc16ec112f6a18a736b2ac9bad",
+      "patch-v2": "785cf041e7a9a4002de45fe94903aa19e5fbdbbb66087536e36658f11ea19f6a"
+    },
+    "context_budget": {
+      "window_lines": 20,
+      "max_file_bytes": 200000,
+      "max_snippet_chars": 8000,
+      "max_files": 8,
+      "max_tokens": 6000,
+      "patch_max_context_chars": 30000
+    },
+    "system_version": {
+      "context_builder": "v2",
+      "classifier": "v1",
+      "patch_prompt": "patch-v2",
+      "retry_notice": "retry-neutral-v1",
+      "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+      "patch_diagnostics": "patch-diag-v1"
+    },
+    "measurement_notes": {
+      "container_cpu_memory": "docker stats of the test container (peak); null if not sampled",
+      "llm_memory_vram": "Ollama /api/ps after the trial (size, size_vram); null if unavailable",
+      "gpu_memory": "nvidia-smi used memory after the trial; 'unavailable' without nvidia-smi",
+      "llm_process_cpu": "not measured (no portable probe); reported as unavailable",
+      "llm_timings": "Ollama load/prompt_eval/eval/total durations per call; null if not reported"
+    },
+    "determinism_note": "A fixed seed and temperature 0 make Ollama outputs repeatable on the same machine, model file and Ollama version in most cases, but not guaranteed across hardware, drivers, thread counts, batching or library versions (floating-point non-associativity). Results are therefore reported over repetitions, not assumed deterministic.",
+    "model_switches": [
+      {
+        "at": "2026-11-17T07:30:22.431468+00:00",
+        "session": 1,
+        "position": 0,
+        "block": 0,
+        "model_key": "oracle-a",
+        "provider": "oracle",
+        "isolation": "not_applicable"
+      },
+      {
+        "at": "2026-11-17T07:34:53.313233+00:00",
+        "session": 1,
+        "position": 49,
+        "block": 1,
+        "model_key": "oracle-b",
+        "provider": "oracle",
+        "isolation": "not_applicable"
+      },
+      {
+        "at": "2026-11-17T07:39:33.333162+00:00",
+        "session": 2,
+        "position": 100,
+        "block": 2,
+        "model_key": "oracle-b",
+        "provider": "oracle",
+        "isolation": "not_applicable"
+      },
+      {
+        "at": "2026-11-17T07:44:11.905984+00:00",
+        "session": 2,
+        "position": 147,
+        "block": 3,
+        "model_key": "oracle-a",
+        "provider": "oracle",
+        "isolation": "not_applicable"
+      },
+      {
+        "at": "2026-11-17T07:53:01.678134+00:00",
+        "session": 2,
+        "position": 245,
+        "block": 5,
+        "model_key": "oracle-b",
+        "provider": "oracle",
+        "isolation": "not_applicable"
+      }
+    ],
+    "resumed_at": [
+      "2026-11-17T07:39:33.141825+00:00"
+    ]
+  },
+  "determinism_note": "A fixed seed and temperature 0 make Ollama outputs repeatable on the same machine, model file and Ollama version in most cases, but not guaranteed across hardware, drivers, thread counts, batching or library versions (floating-point non-associativity). Results are therefore reported over repetitions, not assumed deterministic.",
+  "oracle_note": "Oracle trials replay the reference fix to validate the harness; they are an upper bound, not a model result."
+}

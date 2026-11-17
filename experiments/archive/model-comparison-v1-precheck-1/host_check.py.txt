@@ -1,0 +1,32 @@
+"""Produces host_check.json from precheck.json and host_samples.jsonl (read-only; run from the
+repository root with PYTHONPATH=. after removing the .txt suffix)."""
+import json
+from datetime import datetime
+from pathlib import Path
+
+from scripts.summarize_host_samples import load_samples, summarize_window
+
+D = Path(__file__).parent
+ts = lambda s: datetime.fromisoformat(s).timestamp()  # noqa: E731
+r = json.load(open(D / "precheck.json", encoding="utf-8"))
+s = load_samples(D / "host_samples.jsonl")
+out = {"samples": len(s), "idle_before": summarize_window(s, s[0]["t"], ts(r["started_at"]), 8), "models": {}}
+for m in r["models"]:
+    a, b = ts(m["window_start"]), ts(m["window_end"])
+    win = [x for x in s if a <= x["t"] <= b + 1.5]
+    main = max(((p["pid"], p["working_set"]) for x in win for p in x["ollama"] if p.get("name") == "llama-server"), key=lambda v: v[1])
+    out["models"][m["model_key"]] = {
+        "samples": len(win),
+        "llama_server_pids": sorted({p["pid"] for x in win for p in x["ollama"] if p.get("name") == "llama-server"}),
+        "main_runner_pid": main[0],
+        "main_runner_ws_peak_mib": round(main[1] / 2**20),
+        "window": summarize_window(s, a, b + 1.5, 8),
+    }
+after = [x for x in s if x["t"] > ts(r["finished_at"]) + 1.5]
+out["after_final_unload"] = {
+    "samples": len(after),
+    "llama_server_pids": sorted({p["pid"] for x in after for p in x["ollama"] if p.get("name") == "llama-server"}),
+    "available_min_mib": min(x["mem_available_kb"] for x in after) // 1024,
+    "gpu_used_max_mib": max((x["gpu"] or {}).get("memory_used_mib", 0) for x in after),
+}
+json.dump(out, open(D / "host_check.json", "w"), indent=1)

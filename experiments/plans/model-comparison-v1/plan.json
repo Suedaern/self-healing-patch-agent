@@ -1,0 +1,70 @@
+{
+  "experiment": "model-comparison-v1",
+  "experiment_run_id": "model-comparison-v1-1",
+  "config_sha256": "532aae67112632b2dc799c8114acbc87c35629cacd5fa7ed0ffe805f06abefff",
+  "benchmark": "shpa-bench 1.0.0 (7b50d1f3cb04)",
+  "system_version": {
+    "context_builder": "v2",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1"
+  },
+  "trials": 294,
+  "schedule_sha256": "94e589d5c3a665d15903fdff900ee2a35e070d892c0d63c418cb8a70ea6badee",
+  "plan_check": {
+    "planned": 294,
+    "expected": 294,
+    "unique_combinations": 294,
+    "unique_trial_ids": 294,
+    "positions_contiguous": true,
+    "min_case_gap": 5,
+    "adjacent_same_case": 0
+  },
+  "position_balance": {
+    "retry_no_feedback/block_replacement": {
+      "early": 98,
+      "middle": 98,
+      "late": 98
+    }
+  },
+  "order_algorithm": "model-blocks-v1",
+  "model_block_check": {
+    "pattern": [
+      "qwen2.5-3b",
+      "qwen2.5-7b",
+      "qwen2.5-7b",
+      "qwen2.5-3b",
+      "qwen2.5-3b",
+      "qwen2.5-7b"
+    ],
+    "blocks": 6,
+    "block_models": [
+      "qwen2.5-3b",
+      "qwen2.5-7b",
+      "qwen2.5-7b",
+      "qwen2.5-3b",
+      "qwen2.5-3b",
+      "qwen2.5-7b"
+    ],
+    "pattern_matches": true,
+    "single_model_per_block": true,
+    "single_repetition_per_block": true,
+    "cases_per_block": [
+      49
+    ],
+    "blocks_contiguous": true,
+    "repeated_case_order_within_model": false,
+    "unique_case_repetitions_per_model": {
+      "qwen2.5-3b": 147,
+      "qwen2.5-7b": 147
+    }
+  },
+  "model_digests": {
+    "qwen2.5-3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "qwen2.5-7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+  },
+  "analysis_version": "model-analysis-v1",
+  "taxonomy_version": "outcome-taxonomy-v1"
+}
