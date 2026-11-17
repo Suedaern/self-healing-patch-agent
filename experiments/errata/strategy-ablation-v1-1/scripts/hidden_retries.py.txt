@@ -1,0 +1,35 @@
+"""Locate LLM calls that were silently retried (HTTP retry inside the provider).
+
+The recorder stores the provider latency of the *final* HTTP attempt and the start time of the
+first, so a retried call shows an unexplained gap before the next recorded event.
+"""
+import json, sqlite3, sys
+from datetime import datetime
+from statistics import median
+
+D = sys.argv[1]
+c = sqlite3.connect(f"file:{D}/experiment.db?mode=ro", uri=True)
+def ts(s):
+    return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+rows = []
+for tid, case, fb, rep, m, pos, fin in c.execute(
+        "select id,case_id,feedback,repetition,llm_metrics,planned_position,finished_at from benchmark_trials"):
+    calls = json.loads(m)["per_call"]
+    for i, x in enumerate(calls):
+        if x.get("started_at") is None:
+            continue
+        end = ts(x["started_at"]) + (x["latency_ms"] or 0) / 1000
+        nxt = calls[i + 1]["started_at"] if i + 1 < len(calls) else None
+        gap = (ts(nxt) - end) if nxt else None
+        kind = "analysis->patch" if i == 0 else "patch->next"
+        rows.append(dict(pos=pos, case=case, strategy=fb, rep=rep, call=i, kind=kind, gap_s=gap,
+                         error=x.get("error_code"), latency_ms=x["latency_ms"],
+                         out_tokens=x.get("output_tokens")))
+a2p = sorted(r["gap_s"] for r in rows if r["kind"] == "analysis->patch" and r["gap_s"] is not None)
+print("analysis->patch gaps: n", len(a2p), "median", round(median(a2p), 3), "top", [round(g, 2) for g in a2p[-12:]])
+p2n = sorted(r["gap_s"] for r in rows if r["kind"] == "patch->next" and r["gap_s"] is not None)
+print("patch->next gaps: n", len(p2n), "median", round(median(p2n), 2), "top", [round(g, 2) for g in p2n[-12:]])
+sus = [r for r in rows if r["gap_s"] is not None and r["kind"] == "analysis->patch" and r["gap_s"] > 1.0]
+for r in sorted(sus, key=lambda r: r["pos"]):
+    print(r)
+json.dump({"analysis_to_patch_suspects": sus}, open(sys.argv[2], "w"), indent=1)

@@ -1,0 +1,35 @@
+{
+  "experiment": "model-pilot-7b-v1",
+  "experiment_run_id": "model-pilot-7b-v1-1",
+  "config_sha256": "6e2347c2d9e8395beb3a5d2557f2c0c4a0f9000ba7b0dc5cbccc6631fe246d20",
+  "benchmark": "shpa-bench 1.0.0 (7b50d1f3cb04)",
+  "system_version": {
+    "context_builder": "v2",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1"
+  },
+  "trials": 6,
+  "schedule_sha256": "5bd81d63d88ff6bcc95aaf7ec0665dec33e7b686bdf43707ff2fa11cb70514d9",
+  "plan_check": {
+    "planned": 6,
+    "expected": 6,
+    "unique_combinations": 6,
+    "unique_trial_ids": 6,
+    "positions_contiguous": true,
+    "min_case_gap": null,
+    "adjacent_same_case": 0
+  },
+  "position_balance": {
+    "retry_no_feedback/block_replacement": {
+      "early": 2,
+      "middle": 2,
+      "late": 2
+    }
+  },
+  "order_algorithm": "interleaved-v1",
+  "analysis_version": "strategy-analysis-v2",
+  "taxonomy_version": "outcome-taxonomy-v1"
+}

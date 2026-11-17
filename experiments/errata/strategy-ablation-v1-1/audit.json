@@ -1,0 +1,545 @@
+{
+ "source_archive": "experiments/archive/strategy-ablation-v1-1",
+ "success_by_attempt": {
+  "single": {
+   "trials": 147,
+   "successes": 44,
+   "by_attempt": {
+    "1": 44
+   },
+   "first_attempt_successes": 44
+  },
+  "retry_no_feedback": {
+   "trials": 147,
+   "successes": 55,
+   "by_attempt": {
+    "1": 43,
+    "2": 9,
+    "3": 3
+   },
+   "first_attempt_successes": 43
+  },
+  "retry_with_feedback": {
+   "trials": 147,
+   "successes": 48,
+   "by_attempt": {
+    "1": 39,
+    "2": 9
+   },
+   "first_attempt_successes": 39
+  }
+ },
+ "reconciliation_B_vs_A": {
+  "cells": {
+   "single=F|retry_no_feedback=F": 90,
+   "single=F|retry_no_feedback=S@1": 2,
+   "single=F|retry_no_feedback=S@2": 8,
+   "single=F|retry_no_feedback=S@3": 3,
+   "single=S|retry_no_feedback=F": 2,
+   "single=S|retry_no_feedback=S@1": 41,
+   "single=S|retry_no_feedback=S@2": 1
+  },
+  "discordant_units": {
+   "single=F|retry_no_feedback=S@3": [
+    "ast-04-reversed-sort#1",
+    "dep-05-impossible-minimum#1",
+    "imp-07-removed-constant#0"
+   ],
+   "single=F|retry_no_feedback=S@2": [
+    "att-01-string-method-typo#0",
+    "att-01-string-method-typo#1",
+    "att-01-string-method-typo#2",
+    "imp-05-relative-import-top-level#2",
+    "nam-02-missing-import#0",
+    "nam-02-missing-import#2",
+    "nam-05-comprehension-variable#1",
+    "nam-05-comprehension-variable#2"
+   ],
+   "single=S|retry_no_feedback=F": [
+    "att-02-instance-attribute-typo#0",
+    "syn-04-missing-comma-dict#1"
+   ],
+   "single=F|retry_no_feedback=S@1": [
+    "att-02-instance-attribute-typo#2",
+    "att-07-renamed-class-attribute#0"
+   ]
+  }
+ },
+ "reconciliation_C_vs_B": {
+  "cells": {
+   "retry_no_feedback=F|retry_with_feedback=F": 86,
+   "retry_no_feedback=F|retry_with_feedback=S@1": 4,
+   "retry_no_feedback=F|retry_with_feedback=S@2": 2,
+   "retry_no_feedback=S|retry_with_feedback=F": 13,
+   "retry_no_feedback=S|retry_with_feedback=S@1": 35,
+   "retry_no_feedback=S|retry_with_feedback=S@2": 7
+  },
+  "discordant_units": {
+   "retry_no_feedback=S|retry_with_feedback=F": [
+    "ast-04-reversed-sort#1",
+    "att-02-instance-attribute-typo#2",
+    "att-03-module-function-typo#1",
+    "dep-05-impossible-minimum#1",
+    "imp-05-relative-import-top-level#2",
+    "imp-07-removed-constant#0",
+    "nam-05-comprehension-variable#1",
+    "nam-05-comprehension-variable#2",
+    "nam-06-renamed-helper#0",
+    "nam-06-renamed-helper#1",
+    "nam-06-renamed-helper#2",
+    "syn-04-missing-comma-dict#0",
+    "syn-07-unterminated-fstring#0"
+   ],
+   "retry_no_feedback=F|retry_with_feedback=S@1": [
+    "ast-05-integer-division#0",
+    "att-03-module-function-typo#0",
+    "syn-01-missing-colon#0",
+    "syn-04-missing-comma-dict#1"
+   ],
+   "retry_no_feedback=F|retry_with_feedback=S@2": [
+    "nam-02-missing-import#1",
+    "syn-03-unexpected-indent#0"
+   ]
+  }
+ },
+ "B_minus_A_decomposition": {
+  "total_difference": 11,
+  "first_attempt_difference": -1,
+  "later_attempt_successes_B": 12,
+  "note": "attempt-1 prompts are identical across strategies; the attempt-1 difference is call-history variation"
+ },
+ "denominators": {
+  "single": {
+   "e2e_denominator": 147,
+   "strict_denominator": 144,
+   "excluded": [
+    {
+     "unit": "mnf-03-removed-imp-module#0",
+     "outcome_code": "provider_error",
+     "reason": "llm_server_error: ollama HTTP 500: prediction aborted, token repeat limit reached"
+    },
+    {
+     "unit": "dep-02-package-typo#1",
+     "outcome_code": "model_declined_analysis",
+     "reason": "model_declined: The exact version of pytset that is available in the environment is not specified in the provided logs."
+    },
+    {
+     "unit": "mnf-03-removed-imp-module#2",
+     "outcome_code": "provider_error",
+     "reason": "llm_server_error: ollama HTTP 500: prediction aborted, token repeat limit reached"
+    }
+   ]
+  },
+  "retry_no_feedback": {
+   "e2e_denominator": 147,
+   "strict_denominator": 144,
+   "excluded": [
+    {
+     "unit": "imp-07-removed-constant#1",
+     "outcome_code": "output_truncated",
+     "reason": "llm_output_truncated: output hit num_predict=2048; increase LLM_MAX_OUTPUT_TOKENS"
+    },
+    {
+     "unit": "nam-02-missing-import#1",
+     "outcome_code": "provider_error",
+     "reason": "llm_server_error: ollama HTTP 500: prediction aborted, token repeat limit reached"
+    },
+    {
+     "unit": "imp-07-removed-constant#2",
+     "outcome_code": "output_truncated",
+     "reason": "llm_output_truncated: output hit num_predict=2048; increase LLM_MAX_OUTPUT_TOKENS"
+    }
+   ]
+  },
+  "retry_with_feedback": {
+   "e2e_denominator": 147,
+   "strict_denominator": 146,
+   "excluded": [
+    {
+     "unit": "mnf-03-removed-imp-module#1",
+     "outcome_code": "provider_error",
+     "reason": "llm_server_error: ollama HTTP 500: prediction aborted, token repeat limit reached"
+    }
+   ]
+  }
+ },
+ "strict_paired_units": {
+  "retry_no_feedback - single": {
+   "units": 141,
+   "cases": 49,
+   "cases_dropped": []
+  },
+  "retry_with_feedback - retry_no_feedback": {
+   "units": 143,
+   "cases": 49,
+   "cases_dropped": []
+  },
+  "retry_with_feedback - single": {
+   "units": 143,
+   "cases": 48,
+   "cases_dropped": [
+    "mnf-03-removed-imp-module"
+   ]
+  }
+ },
+ "regressions": {
+  "count": 13,
+  "by_strategy": {
+   "retry_with_feedback": 3,
+   "single": 3,
+   "retry_no_feedback": 7
+  },
+  "cases": [
+   "ast-06-mutable-default"
+  ],
+  "diff_variants": {
+   "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,3 @@\n def add_item(item, items=[]):\n     items.append(item)\n-    return items\n+    return [item]\n": 7,
+   "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,3 @@\n def add_item(item, items=[]):\n     items.append(item)\n-    return items\n+    return items[-1:]\n": 2,
+   "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,4 @@\n-def add_item(item, items=[]):\n+def add_item(item):\n+    items = items or []\n     items.append(item)\n     return items\n": 1,
+   "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,3 @@\n def add_item(item, items=[]):\n     items.append(item)\n-    return items\n+    return items == ['b']\n": 1,
+   "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,3 @@\n-def add_item(item, items=[]):\n-    items.append(item)\n-    return items\n+def add_item(item):\n+    items = [item]\n+    return items[-1:]\n": 1,
+   "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,5 @@\n-def add_item(item, items=[]):\n+def add_item(item, items=None):\n+    if items is None:\n+        items = []\n     items.append(item)\n-    return items\n+    return [item]\n": 1
+  },
+  "records": [
+   {
+    "unit": "ast-06-mutable-default#1",
+    "strategy": "retry_with_feedback",
+    "attempt": 1,
+    "new_failures": [
+     "tests/test_items.py::test_existing_list"
+    ],
+    "fixed_targets": [
+     "tests/test_items.py::test_independent_calls"
+    ],
+    "still_failing_targets": [],
+    "diff": "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,3 @@\n def add_item(item, items=[]):\n     items.append(item)\n-    return items\n+    return [item]\n"
+   },
+   {
+    "unit": "ast-06-mutable-default#0",
+    "strategy": "single",
+    "attempt": 1,
+    "new_failures": [
+     "tests/test_items.py::test_existing_list"
+    ],
+    "fixed_targets": [
+     "tests/test_items.py::test_independent_calls"
+    ],
+    "still_failing_targets": [],
+    "diff": "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,3 @@\n def add_item(item, items=[]):\n     items.append(item)\n-    return items\n+    return [item]\n"
+   },
+   {
+    "unit": "ast-06-mutable-default#2",
+    "strategy": "retry_no_feedback",
+    "attempt": 1,
+    "new_failures": [
+     "tests/test_items.py::test_existing_list"
+    ],
+    "fixed_targets": [
+     "tests/test_items.py::test_independent_calls"
+    ],
+    "still_failing_targets": [],
+    "diff": "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,3 @@\n def add_item(item, items=[]):\n     items.append(item)\n-    return items\n+    return [item]\n"
+   },
+   {
+    "unit": "ast-06-mutable-default#2",
+    "strategy": "retry_no_feedback",
+    "attempt": 2,
+    "new_failures": [
+     "tests/test_items.py::test_existing_list"
+    ],
+    "fixed_targets": [
+     "tests/test_items.py::test_independent_calls"
+    ],
+    "still_failing_targets": [],
+    "diff": "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,3 @@\n def add_item(item, items=[]):\n     items.append(item)\n-    return items\n+    return items[-1:]\n"
+   },
+   {
+    "unit": "ast-06-mutable-default#0",
+    "strategy": "retry_no_feedback",
+    "attempt": 2,
+    "new_failures": [
+     "tests/test_items.py::test_existing_list"
+    ],
+    "fixed_targets": [],
+    "still_failing_targets": [
+     "tests/test_items.py::test_independent_calls"
+    ],
+    "diff": "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,4 @@\n-def add_item(item, items=[]):\n+def add_item(item):\n+    items = items or []\n     items.append(item)\n     return items\n"
+   },
+   {
+    "unit": "ast-06-mutable-default#0",
+    "strategy": "retry_no_feedback",
+    "attempt": 3,
+    "new_failures": [
+     "tests/test_items.py::test_existing_list"
+    ],
+    "fixed_targets": [],
+    "still_failing_targets": [
+     "tests/test_items.py::test_independent_calls"
+    ],
+    "diff": "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,3 @@\n def add_item(item, items=[]):\n     items.append(item)\n-    return items\n+    return items == ['b']\n"
+   },
+   {
+    "unit": "ast-06-mutable-default#2",
+    "strategy": "retry_with_feedback",
+    "attempt": 1,
+    "new_failures": [
+     "tests/test_items.py::test_existing_list"
+    ],
+    "fixed_targets": [
+     "tests/test_items.py::test_independent_calls"
+    ],
+    "still_failing_targets": [],
+    "diff": "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,3 @@\n def add_item(item, items=[]):\n     items.append(item)\n-    return items\n+    return [item]\n"
+   },
+   {
+    "unit": "ast-06-mutable-default#1",
+    "strategy": "single",
+    "attempt": 1,
+    "new_failures": [
+     "tests/test_items.py::test_existing_list"
+    ],
+    "fixed_targets": [
+     "tests/test_items.py::test_independent_calls"
+    ],
+    "still_failing_targets": [],
+    "diff": "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,3 @@\n def add_item(item, items=[]):\n     items.append(item)\n-    return items\n+    return [item]\n"
+   },
+   {
+    "unit": "ast-06-mutable-default#0",
+    "strategy": "retry_with_feedback",
+    "attempt": 1,
+    "new_failures": [
+     "tests/test_items.py::test_existing_list"
+    ],
+    "fixed_targets": [
+     "tests/test_items.py::test_independent_calls"
+    ],
+    "still_failing_targets": [],
+    "diff": "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,3 @@\n def add_item(item, items=[]):\n     items.append(item)\n-    return items\n+    return [item]\n"
+   },
+   {
+    "unit": "ast-06-mutable-default#1",
+    "strategy": "retry_no_feedback",
+    "attempt": 1,
+    "new_failures": [
+     "tests/test_items.py::test_existing_list"
+    ],
+    "fixed_targets": [
+     "tests/test_items.py::test_independent_calls"
+    ],
+    "still_failing_targets": [],
+    "diff": "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,3 @@\n def add_item(item, items=[]):\n     items.append(item)\n-    return items\n+    return [item]\n"
+   },
+   {
+    "unit": "ast-06-mutable-default#1",
+    "strategy": "retry_no_feedback",
+    "attempt": 2,
+    "new_failures": [
+     "tests/test_items.py::test_existing_list"
+    ],
+    "fixed_targets": [
+     "tests/test_items.py::test_independent_calls"
+    ],
+    "still_failing_targets": [],
+    "diff": "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,3 @@\n def add_item(item, items=[]):\n     items.append(item)\n-    return items\n+    return items[-1:]\n"
+   },
+   {
+    "unit": "ast-06-mutable-default#1",
+    "strategy": "retry_no_feedback",
+    "attempt": 3,
+    "new_failures": [
+     "tests/test_items.py::test_existing_list"
+    ],
+    "fixed_targets": [
+     "tests/test_items.py::test_independent_calls"
+    ],
+    "still_failing_targets": [],
+    "diff": "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,3 @@\n-def add_item(item, items=[]):\n-    items.append(item)\n-    return items\n+def add_item(item):\n+    items = [item]\n+    return items[-1:]\n"
+   },
+   {
+    "unit": "ast-06-mutable-default#2",
+    "strategy": "single",
+    "attempt": 1,
+    "new_failures": [
+     "tests/test_items.py::test_existing_list"
+    ],
+    "fixed_targets": [
+     "tests/test_items.py::test_independent_calls"
+    ],
+    "still_failing_targets": [],
+    "diff": "--- a/todo/items.py\n+++ b/todo/items.py\n@@ -1,3 +1,5 @@\n-def add_item(item, items=[]):\n+def add_item(item, items=None):\n+    if items is None:\n+        items = []\n     items.append(item)\n-    return items\n+    return [item]\n"
+   }
+  ]
+ },
+ "llm_call_failures": {
+  "failed_calls_recorded": [
+   {
+    "unit": "imp-07-removed-constant#1",
+    "strategy": "retry_no_feedback",
+    "outcome_code": "output_truncated",
+    "trial_success": false
+   },
+   {
+    "unit": "nam-02-missing-import#1",
+    "strategy": "retry_no_feedback",
+    "outcome_code": "provider_error",
+    "trial_success": false
+   },
+   {
+    "unit": "imp-07-removed-constant#2",
+    "strategy": "retry_no_feedback",
+    "outcome_code": "output_truncated",
+    "trial_success": false
+   },
+   {
+    "unit": "mnf-03-removed-imp-module#1",
+    "strategy": "retry_with_feedback",
+    "outcome_code": "provider_error",
+    "trial_success": false
+   },
+   {
+    "unit": "mnf-03-removed-imp-module#0",
+    "strategy": "single",
+    "outcome_code": "provider_error",
+    "trial_success": false
+   },
+   {
+    "unit": "mnf-03-removed-imp-module#2",
+    "strategy": "single",
+    "outcome_code": "provider_error",
+    "trial_success": false
+   }
+  ],
+  "silent_retries_succeeded": [
+   {
+    "unit": "mnf-03-removed-imp-module#2",
+    "strategy": "retry_no_feedback",
+    "attempt": 1,
+    "generation_ms": 12542,
+    "recorded_latency_ms": 3451,
+    "unrecorded_ms": 9091,
+    "rejection_code": "block_not_found",
+    "trial_success": false
+   },
+   {
+    "unit": "nam-02-missing-import#1",
+    "strategy": "retry_with_feedback",
+    "attempt": 2,
+    "generation_ms": 14578,
+    "recorded_latency_ms": 4122,
+    "unrecorded_ms": 10456,
+    "rejection_code": null,
+    "trial_success": true
+   },
+   {
+    "unit": "imp-03-circular-import#1",
+    "strategy": "retry_with_feedback",
+    "attempt": 2,
+    "generation_ms": 17692,
+    "recorded_latency_ms": 6557,
+    "unrecorded_ms": 11135,
+    "rejection_code": "no_op_change",
+    "trial_success": false
+   },
+   {
+    "unit": "nam-02-missing-import#2",
+    "strategy": "retry_with_feedback",
+    "attempt": 2,
+    "generation_ms": 14573,
+    "recorded_latency_ms": 4131,
+    "unrecorded_ms": 10442,
+    "rejection_code": null,
+    "trial_success": true
+   },
+   {
+    "unit": "mnf-03-removed-imp-module#1",
+    "strategy": "single",
+    "attempt": 1,
+    "generation_ms": 12484,
+    "recorded_latency_ms": 3447,
+    "unrecorded_ms": 9037,
+    "rejection_code": "block_not_found",
+    "trial_success": false
+   },
+   {
+    "unit": "mnf-03-removed-imp-module#2",
+    "strategy": "retry_with_feedback",
+    "attempt": 1,
+    "generation_ms": 12344,
+    "recorded_latency_ms": 3451,
+    "unrecorded_ms": 8893,
+    "rejection_code": "block_not_found",
+    "trial_success": false
+   },
+   {
+    "unit": "nam-02-missing-import#0",
+    "strategy": "retry_with_feedback",
+    "attempt": 2,
+    "generation_ms": 14550,
+    "recorded_latency_ms": 4126,
+    "unrecorded_ms": 10424,
+    "rejection_code": null,
+    "trial_success": true
+   }
+  ],
+  "log_retry_warnings": 11,
+  "reconciliation": "11 warnings = 4 failed HTTP 500 calls (1 retry each) + 7 silently retried calls that succeeded on the retry",
+  "max_unexplained_analysis_ms": 24
+ },
+ "sensitivity_without_llm_anomaly_units": {
+  "post_hoc": true,
+  "excluded_units": [
+   "imp-03-circular-import#1",
+   "imp-07-removed-constant#1",
+   "imp-07-removed-constant#2",
+   "mnf-03-removed-imp-module#0",
+   "mnf-03-removed-imp-module#1",
+   "mnf-03-removed-imp-module#2",
+   "nam-02-missing-import#0",
+   "nam-02-missing-import#1",
+   "nam-02-missing-import#2"
+  ],
+  "remaining_trials": 414,
+  "primary": [
+   {
+    "contrast": "retry_no_feedback - single",
+    "mean_a": 0.3121,
+    "mean_b": 0.3901,
+    "difference": 0.078,
+    "ci95": [
+     0.0142,
+     0.125
+    ],
+    "p_value": 0.046875,
+    "p_value_holm": 0.09375
+   },
+   {
+    "contrast": "retry_with_feedback - retry_no_feedback",
+    "mean_a": 0.3901,
+    "mean_b": 0.3191,
+    "difference": -0.0709,
+    "ci95": [
+     -0.125,
+     0.0002
+    ],
+    "p_value": 0.101562,
+    "p_value_holm": 0.101562
+   }
+  ],
+  "secondary": [
+   {
+    "contrast": "retry_with_feedback - single",
+    "mean_a": 0.3121,
+    "mean_b": 0.3191,
+    "difference": 0.0071,
+    "ci95": [
+     -0.0643,
+     0.0741
+    ],
+    "p_value": 1.0,
+    "p_value_holm": 1.0
+   }
+  ]
+ }
+}

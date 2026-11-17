@@ -1,0 +1,130 @@
+"""FAZ 7D-0 read-only audit of the FAZ 7C-2 archive (strategy-ablation-v1-1).
+
+Never writes into the archive. Output: one JSON file with every reconciled number.
+"""
+import json, sqlite3, sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+A = Path(sys.argv[1])
+OUT = Path(sys.argv[2])
+rows = [json.loads(l) for l in (A / "trials.jsonl").read_text("utf-8").splitlines()]
+db = sqlite3.connect(f"file:{(A / 'experiment.db').as_posix()}?mode=ro", uri=True)
+db.row_factory = sqlite3.Row
+S = ["single", "retry_no_feedback", "retry_with_feedback"]
+by = {(r["case_id"], r["feedback"], r["repetition"]): r for r in rows}
+units = sorted({(r["case_id"], r["repetition"]) for r in rows})
+out: dict = {"source_archive": str(A.as_posix())}
+
+# 1. success by attempt, per strategy (trial level) -------------------------------------------
+att = {}
+for s in S:
+    rs = [r for r in rows if r["feedback"] == s]
+    att[s] = {
+        "trials": len(rs),
+        "successes": sum(r["success"] for r in rs),
+        "by_attempt": dict(sorted(Counter(r["attempts_to_success"] for r in rs if r["success"]).items())),
+        "first_attempt_successes": sum(1 for r in rs if r["success"] and r["attempts_to_success"] == 1),
+    }
+out["success_by_attempt"] = att
+
+# 2. B vs A reconciliation at unit level -------------------------------------------------------
+def recon(a, b):
+    cells = Counter()
+    detail = defaultdict(list)
+    for c, rep in units:
+        ra, rb = by[(c, a, rep)], by[(c, b, rep)]
+        key = f"{a}={'S' if ra['success'] else 'F'}|{b}={'S@' + str(rb['attempts_to_success']) if rb['success'] else 'F'}"
+        cells[key] += 1
+        if ra["success"] != rb["success"]:
+            detail[key].append(f"{c}#{rep}")
+    return {"cells": dict(sorted(cells.items())), "discordant_units": dict(detail)}
+out["reconciliation_B_vs_A"] = recon("single", "retry_no_feedback")
+out["reconciliation_C_vs_B"] = recon("retry_no_feedback", "retry_with_feedback")
+fa = {s: sum(1 for r in rows if r["feedback"] == s and r["success"] and r["attempts_to_success"] == 1) for s in S}
+out["B_minus_A_decomposition"] = {
+    "total_difference": att["retry_no_feedback"]["successes"] - att["single"]["successes"],
+    "first_attempt_difference": fa["retry_no_feedback"] - fa["single"],
+    "later_attempt_successes_B": att["retry_no_feedback"]["successes"] - fa["retry_no_feedback"],
+    "note": "attempt-1 prompts are identical across strategies; the attempt-1 difference is call-history variation",
+}
+
+# 3. E2E vs Strict denominators ----------------------------------------------------------------
+den = {}
+for s in S:
+    rs = [r for r in rows if r["feedback"] == s]
+    excl = [r for r in rs if not r["strict_eligible"]]
+    den[s] = {
+        "e2e_denominator": len(rs),
+        "strict_denominator": len(rs) - len(excl),
+        "excluded": [{"unit": f"{r['case_id']}#{r['repetition']}", "outcome_code": r["outcome_code"],
+                      "reason": (r.get("failure_reason") or "")[:120]} for r in excl],
+    }
+out["denominators"] = den
+paired_strict = {}
+for a, b in [("single", "retry_no_feedback"), ("retry_no_feedback", "retry_with_feedback"), ("single", "retry_with_feedback")]:
+    shared = [(c, rep) for c, rep in units if by[(c, a, rep)]["strict_eligible"] and by[(c, b, rep)]["strict_eligible"]]
+    cases_all = {c for c, _ in units}
+    cases_kept = {c for c, _ in shared}
+    paired_strict[f"{b} - {a}"] = {"units": len(shared), "cases": len(cases_kept), "cases_dropped": sorted(cases_all - cases_kept)}
+out["strict_paired_units"] = paired_strict
+
+# 4. regressions ------------------------------------------------------------------------------
+reg = []
+for t in db.execute("""select b.case_id, b.feedback, b.repetition, t.attempt_number, t.comparison, a.patch
+                       from test_records t join benchmark_trials b on b.run_id = t.run_id
+                       join attempts a on a.id = t.attempt_id where t.verdict = 'REGRESSION'"""):
+    comp = json.loads(t["comparison"] or "{}")
+    reg.append({"unit": f"{t['case_id']}#{t['repetition']}", "strategy": t["feedback"], "attempt": t["attempt_number"],
+                "new_failures": comp.get("new_failures"), "fixed_targets": comp.get("fixed_targets") or [],
+                "still_failing_targets": comp.get("still_failing_targets") or [], "diff": t["patch"]})
+out["regressions"] = {
+    "count": len(reg),
+    "by_strategy": dict(Counter(r["strategy"] for r in reg)),
+    "cases": sorted({r["unit"].split("#")[0] for r in reg}),
+    "diff_variants": dict(Counter(r["diff"] for r in reg).most_common()),
+    "records": reg,
+}
+
+# 5. silent HTTP retries (generation wall time vs recorded latency) ---------------------------
+silent = []
+for p in db.execute("""select b.case_id, b.feedback, b.repetition, p.attempt_number, p.generation_ms,
+                              p.llm_latency_ms, p.rejection_code, p.applied
+                       from patch_records p join benchmark_trials b on b.run_id = p.run_id
+                       where p.generation_ms - p.llm_latency_ms > 2000"""):
+    silent.append({"unit": f"{p['case_id']}#{p['repetition']}", "strategy": p["feedback"], "attempt": p["attempt_number"],
+                   "generation_ms": p["generation_ms"], "recorded_latency_ms": p["llm_latency_ms"],
+                   "unrecorded_ms": p["generation_ms"] - p["llm_latency_ms"], "rejection_code": p["rejection_code"]})
+an = db.execute("select max(total_analysis_ms - llm_latency_ms - coalesce(context_build_ms,0) - coalesce(classification_ms,0)) from analysis_records").fetchone()[0]
+failed = []
+for r in rows:
+    if r.get("llm_failed_calls"):
+        failed.append({"unit": f"{r['case_id']}#{r['repetition']}", "strategy": r["feedback"], "outcome_code": r["outcome_code"]})
+out["llm_call_failures"] = {
+    "failed_calls_recorded": failed,
+    "silent_retries_succeeded": silent,
+    "log_retry_warnings": 11,
+    "reconciliation": "11 warnings = 4 failed HTTP 500 calls (1 retry each) + 7 silently retried calls that succeeded on the retry",
+    "max_unexplained_analysis_ms": an,
+}
+for item in silent + failed:
+    c, rep = item["unit"].split("#")
+    item["trial_success"] = by[(c, item["strategy"], int(rep))]["success"]
+
+# 6. post-hoc sensitivity: drop units (case#rep, all strategies) touched by any LLM call anomaly
+sys.path.insert(0, ".")
+from app.benchmark.metrics import TrialRow
+from app.benchmark.strategy_analysis import analyse_strategies
+anomalous = sorted({i["unit"] for i in silent + failed})
+kept = [TrialRow(**r) for r in rows if f"{r['case_id']}#{r['repetition']}" not in anomalous]
+res = analyse_strategies(kept)
+pick = ("mean_a", "mean_b", "difference", "ci95", "p_value", "p_value_holm")
+out["sensitivity_without_llm_anomaly_units"] = {
+    "post_hoc": True,
+    "excluded_units": anomalous,
+    "remaining_trials": len(kept),
+    "primary": [{"contrast": c["contrast"], **{k: c["success"].get(k) for k in pick}} for c in res["primary"]],
+    "secondary": [{"contrast": c["contrast"], **{k: c["success"].get(k) for k in pick}} for c in res["secondary"]],
+}
+OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", "utf-8")
+print(json.dumps({k: v for k, v in out.items() if k not in ("regressions",)}, indent=1, ensure_ascii=False)[:9000])

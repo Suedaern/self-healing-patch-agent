@@ -1,0 +1,31 @@
+"""Read-only inspection of patched test runs classified as REGRESSION."""
+import json, sqlite3, sys
+
+D = sys.argv[1]
+c = sqlite3.connect(f"file:{D}/experiment.db?mode=ro", uri=True)
+c.row_factory = sqlite3.Row
+q = """select b.case_id, b.feedback, b.repetition, t.attempt_number, t.total, t.passed, t.failed,
+              t.errors, t.skipped, t.comparison, t.failed_tests, t.baseline_record_id,
+              p.files_changed, p.lines_added, p.lines_removed, p.proposal, p.rejection_code
+       from test_records t join benchmark_trials b on b.run_id = t.run_id
+       left join patch_records p on p.id = t.patch_record_id
+       where t.verdict = 'REGRESSION' order by b.case_id, b.feedback, b.repetition"""
+out = []
+for r in c.execute(q):
+    base = c.execute("select total, passed, failed, errors, failed_tests from test_records where id = ?",
+                     (r["baseline_record_id"],)).fetchone()
+    comp = json.loads(r["comparison"] or "{}")
+    prop = json.loads(r["proposal"] or "{}")
+    edits = prop.get("edits") or prop.get("changes") or []
+    rec = {
+        "case": r["case_id"], "strategy": r["feedback"], "rep": r["repetition"], "attempt": r["attempt_number"],
+        "patched": {k: r[k] for k in ("total", "passed", "failed", "errors", "skipped")},
+        "baseline": dict(base) if base else None,
+        "comparison": {k: v for k, v in comp.items() if v},
+        "files": [e.get("file") or e.get("path") for e in edits],
+        "lines": [r["lines_added"], r["lines_removed"]],
+    }
+    rec["baseline"] = {k: v for k, v in (rec["baseline"] or {}).items() if k != "failed_tests"}
+    out.append(rec)
+    print(json.dumps(rec, ensure_ascii=False)[:700])
+json.dump(out, open(sys.argv[2], "w", encoding="utf-8"), indent=1, ensure_ascii=False)
