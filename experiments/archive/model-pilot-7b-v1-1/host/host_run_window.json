@@ -1,0 +1,19 @@
+{
+ "note": "run window from the first sample that includes llama-server.exe (sampler restarted at this time); trial 0 CPU is not valid (runner CPU accumulated before the sampler saw it)",
+ "first_runner_sample": "2026-11-17T05:37:52.6272250Z",
+ "window": {
+  "samples": 658,
+  "available": true,
+  "seconds": 763.2,
+  "ollama_cpu_cores_busy": 3.49,
+  "ollama_cpu_pct_of_machine": 43.7,
+  "ollama_working_set_peak_mib": 3567,
+  "ollama_private_bytes_peak_mib": 6007,
+  "system_memory_used_peak_mib": 14916,
+  "system_memory_free_min_mib": 1336,
+  "gpu_memory_used_peak_mib": 2235,
+  "gpu_memory_total_mib": 4096,
+  "gpu_utilization_mean_pct": 34.5,
+  "gpu_utilization_max_pct": 100
+ }
+}

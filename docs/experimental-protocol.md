@@ -865,3 +865,20 @@ Holm iki birincil karşılaştırma üzerinde):**
 için sınırdadır (0,055). Fark, ek deneme bütçesinin ve nötr tekrar protokolünün birlikte
 etkisidir. Ayrıntılı geri bildirimin (C) nötr tekrara (B) üstünlüğü gözlenmedi. Bu sonuç tek bir
 3B model, tek bir benchmark ve tek bir makine için geçerlidir. Ayrıntılar FAZ 7C-2 raporundadır.
+
+**Errata (FAZ 7D-0):** `experiments/errata/strategy-ablation-v1-1/ERRATA.md`.
+- **Sessiz yeniden denemeler:** 7 HTTP yeniden denemesi kayıtlarda görünmüyordu. Bunların 3'ü
+  C'nin başarılı denemelerindedir.
+- **Strict analizleri:** deney sonrasında eklenmiştir; ön kayıtlı değildir.
+- **Diğer düzeltmeler:** paydalar, B uzlaştırması, regresyonlar (hepsi `ast-06`'da) ve rapordaki
+  etiket düzeltmeleri.
+- **Ön kayıtlı E2E sonuçları değişmedi.**
+
+## 13. FAZ 7D: model karşılaştırması
+
+- **Protokol:** `docs/model-comparison-protocol.md` (taslak; tam deney çalıştırılmadı).
+- **7B donanım uygunluk pilotu:** `experiments/archive/model-pilot-7b-v1-1/`.
+  - 6/6 deneme tamamlandı, LLM hatası yok.
+  - 7B'nin bellekteki 5 158 MiB'ının %41,7'si GPU'da.
+  - Üretim hızı 5,5 token/s (3B: 51 token/s); deneme süresi 3B'nin yaklaşık 4,75 katı.
+  - Sistemde en az 1,3 GiB boş bellek kaldı.

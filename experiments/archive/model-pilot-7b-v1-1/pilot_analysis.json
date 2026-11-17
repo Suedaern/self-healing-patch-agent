@@ -1,0 +1,338 @@
+{
+ "experiment_run_id": "model-pilot-7b-v1-1",
+ "wall_clock_seconds": 871.6,
+ "trial_status": {
+  "COMPLETED": 6
+ },
+ "warmup": {
+  "qwen2.5-7b": [
+   {
+    "at": "2026-11-17T05:35:58.628974+00:00",
+    "status": "ok",
+    "latency_ms": 12102,
+    "load_ms": 10391,
+    "provider_total_ms": 12100,
+    "client_overhead_ms": 2,
+    "error_code": null
+   }
+  ]
+ },
+ "connection_probe": [
+  {
+   "at": "2026-11-17T05:35:58.298502+00:00",
+   "session": 1,
+   "llm_connection": "per_request",
+   "url": "http://127.0.0.1:11434",
+   "endpoint": "/api/version",
+   "resolved_addresses": [
+    "127.0.0.1"
+   ],
+   "fresh_connection_ms": {
+    "n": 5,
+    "min": 15.6,
+    "median": 19.7,
+    "max": 26.3
+   },
+   "reused_first_request_ms": 14.8,
+   "reused_connection_ms": {
+    "n": 5,
+    "min": 0.6,
+    "median": 0.6,
+    "max": 0.8
+   },
+   "errors": []
+  }
+ ],
+ "model_digest": [
+  "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+ ],
+ "trials": [
+  {
+   "position": 0,
+   "case": "mnf-05-removed-pipes",
+   "status": "COMPLETED",
+   "outcome_code": "test_failure",
+   "success": false,
+   "attempts_used": 3,
+   "attempt_codes": "test_failure,test_failure,test_failure",
+   "trial_s": 220.1,
+   "llm_calls": 4,
+   "llm_failed_calls": 0,
+   "llm_timeouts": 0,
+   "input_tokens": 6884,
+   "output_tokens": 798,
+   "llm_provider_s": 199.5,
+   "llm_memory_mib": 5158,
+   "llm_vram_mib": 2153,
+   "gpu_used_mib": 2233,
+   "host": {
+    "samples": 179,
+    "ollama_cpu_cores_busy": 3.36,
+    "ollama_cpu_pct_of_machine": 42.0,
+    "ollama_working_set_peak_mib": 3558,
+    "ollama_private_bytes_peak_mib": 5997,
+    "system_memory_free_min_mib": 1399,
+    "gpu_memory_used_peak_mib": 2233,
+    "gpu_utilization_mean_pct": 36.8
+   }
+  },
+  {
+   "position": 1,
+   "case": "ast-02-operator-precedence",
+   "status": "COMPLETED",
+   "outcome_code": "verified",
+   "success": true,
+   "attempts_used": 1,
+   "attempt_codes": "verified",
+   "trial_s": 106.2,
+   "llm_calls": 2,
+   "llm_failed_calls": 0,
+   "llm_timeouts": 0,
+   "input_tokens": 3274,
+   "output_tokens": 425,
+   "llm_provider_s": 96.9,
+   "llm_memory_mib": 5158,
+   "llm_vram_mib": 2153,
+   "gpu_used_mib": 2233,
+   "host": {
+    "samples": 88,
+    "ollama_cpu_cores_busy": 3.37,
+    "ollama_cpu_pct_of_machine": 42.2,
+    "ollama_working_set_peak_mib": 3558,
+    "ollama_private_bytes_peak_mib": 5997,
+    "system_memory_free_min_mib": 1386,
+    "gpu_memory_used_peak_mib": 2233,
+    "gpu_utilization_mean_pct": 32.9
+   }
+  },
+  {
+   "position": 2,
+   "case": "syn-03-unexpected-indent",
+   "status": "COMPLETED",
+   "outcome_code": "verified",
+   "success": true,
+   "attempts_used": 1,
+   "attempt_codes": "verified",
+   "trial_s": 88.7,
+   "llm_calls": 2,
+   "llm_failed_calls": 0,
+   "llm_timeouts": 0,
+   "input_tokens": 3414,
+   "output_tokens": 362,
+   "llm_provider_s": 79.8,
+   "llm_memory_mib": 5158,
+   "llm_vram_mib": 2153,
+   "gpu_used_mib": 2233,
+   "host": {
+    "samples": 77,
+    "ollama_cpu_cores_busy": 3.4,
+    "ollama_cpu_pct_of_machine": 42.6,
+    "ollama_working_set_peak_mib": 3564,
+    "ollama_private_bytes_peak_mib": 6003,
+    "system_memory_free_min_mib": 1433,
+    "gpu_memory_used_peak_mib": 2233,
+    "gpu_utilization_mean_pct": 37.3
+   }
+  },
+  {
+   "position": 3,
+   "case": "imp-04-wrong-submodule",
+   "status": "COMPLETED",
+   "outcome_code": "patch_apply_failed",
+   "success": false,
+   "attempts_used": 3,
+   "attempt_codes": "patch_apply_failed,patch_apply_failed,patch_apply_failed",
+   "trial_s": 164.5,
+   "llm_calls": 4,
+   "llm_failed_calls": 0,
+   "llm_timeouts": 0,
+   "input_tokens": 7204,
+   "output_tokens": 754,
+   "llm_provider_s": 158.8,
+   "llm_memory_mib": 5158,
+   "llm_vram_mib": 2153,
+   "gpu_used_mib": 2235,
+   "host": {
+    "samples": 143,
+    "ollama_cpu_cores_busy": 3.73,
+    "ollama_cpu_pct_of_machine": 46.6,
+    "ollama_working_set_peak_mib": 3567,
+    "ollama_private_bytes_peak_mib": 6007,
+    "system_memory_free_min_mib": 1336,
+    "gpu_memory_used_peak_mib": 2235,
+    "gpu_utilization_mean_pct": 36.2
+   }
+  },
+  {
+   "position": 4,
+   "case": "nam-02-missing-import",
+   "status": "COMPLETED",
+   "outcome_code": "invalid_patch",
+   "success": false,
+   "attempts_used": 3,
+   "attempt_codes": "invalid_patch,invalid_patch,invalid_patch",
+   "trial_s": 179.1,
+   "llm_calls": 4,
+   "llm_failed_calls": 0,
+   "llm_timeouts": 0,
+   "input_tokens": 6771,
+   "output_tokens": 875,
+   "llm_provider_s": 173.4,
+   "llm_memory_mib": 5158,
+   "llm_vram_mib": 2153,
+   "gpu_used_mib": 2235,
+   "host": {
+    "samples": 155,
+    "ollama_cpu_cores_busy": 3.77,
+    "ollama_cpu_pct_of_machine": 47.1,
+    "ollama_working_set_peak_mib": 3329,
+    "ollama_private_bytes_peak_mib": 6007,
+    "system_memory_free_min_mib": 1662,
+    "gpu_memory_used_peak_mib": 2235,
+    "gpu_utilization_mean_pct": 34.8
+   }
+  },
+  {
+   "position": 5,
+   "case": "att-04-list-push",
+   "status": "COMPLETED",
+   "outcome_code": "verified",
+   "success": true,
+   "attempts_used": 1,
+   "attempt_codes": "verified",
+   "trial_s": 99.3,
+   "llm_calls": 2,
+   "llm_failed_calls": 0,
+   "llm_timeouts": 0,
+   "input_tokens": 3374,
+   "output_tokens": 410,
+   "llm_provider_s": 90.4,
+   "llm_memory_mib": 5158,
+   "llm_vram_mib": 2153,
+   "gpu_used_mib": 2235,
+   "host": {
+    "samples": 86,
+    "ollama_cpu_cores_busy": 3.47,
+    "ollama_cpu_pct_of_machine": 43.4,
+    "ollama_working_set_peak_mib": 3327,
+    "ollama_private_bytes_peak_mib": 6003,
+    "system_memory_free_min_mib": 1673,
+    "gpu_memory_used_peak_mib": 2235,
+    "gpu_utilization_mean_pct": 34.3
+   }
+  }
+ ],
+ "time_7b": {
+  "trial_s_mean": 143.0,
+  "median": 135.3,
+  "min": 88.7,
+  "max": 220.1,
+  "total_s": 857.9
+ },
+ "time_3b_same_cases_retry_no_feedback_7c2": {
+  "trials": 18,
+  "trial_s_mean": 30.6,
+  "median": 28.9,
+  "min": 21.7,
+  "max": 39.5
+ },
+ "ratio_7b_to_3b_mean_per_case": {
+  "values": [
+   7.72,
+   3.85,
+   2.58,
+   4.23,
+   5.96,
+   4.15
+  ],
+  "mean": 4.75,
+  "min": 2.58,
+  "max": 7.72
+ },
+ "rates_7b": {
+  "calls": 18,
+  "ok_calls": 18,
+  "failed_calls": 0,
+  "prompt_tokens_per_s": {
+   "median": 247.2,
+   "min": 80.9,
+   "max": 731.2
+  },
+  "output_tokens_per_s": {
+   "median": 5.54,
+   "min": 4.67,
+   "max": 6.14
+  },
+  "call_total_s": {
+   "median": 38.5,
+   "max": 84.9
+  },
+  "input_tokens_median": 1724.0,
+  "output_tokens_median": 192.5,
+  "load_ms_max_in_trials": 76
+ },
+ "rates_3b_same_cases_7c2": {
+  "calls": 62,
+  "ok_calls": 61,
+  "failed_calls": 1,
+  "prompt_tokens_per_s": {
+   "median": 611.2,
+   "min": 453.9,
+   "max": 15631.6
+  },
+  "output_tokens_per_s": {
+   "median": 51.2,
+   "min": 49.2,
+   "max": 53.17
+  },
+  "call_total_s": {
+   "median": 5.6,
+   "max": 11.2
+  },
+  "input_tokens_median": 1762,
+  "output_tokens_median": 165,
+  "load_ms_max_in_trials": 51
+ },
+ "success_descriptive_only": {
+  "7b_pilot": "3/6",
+  "3b_7c2_same_cases_B": "5/18",
+  "3b_per_case": {
+   "ast-02-operator-precedence": 0,
+   "att-04-list-push": 3,
+   "imp-04-wrong-submodule": 0,
+   "mnf-05-removed-pipes": 0,
+   "nam-02-missing-import": 2,
+   "syn-03-unexpected-indent": 0
+  }
+ },
+ "host_run": {
+  "samples": 750,
+  "available": true,
+  "seconds": 882.1,
+  "ollama_cpu_cores_busy": 3.41,
+  "ollama_cpu_pct_of_machine": 42.7,
+  "ollama_working_set_peak_mib": 3567,
+  "ollama_private_bytes_peak_mib": 6007,
+  "system_memory_used_peak_mib": 14916,
+  "system_memory_free_min_mib": 1336,
+  "gpu_memory_used_peak_mib": 2235,
+  "gpu_memory_total_mib": 4096,
+  "gpu_utilization_mean_pct": 34.7,
+  "gpu_utilization_max_pct": 100
+ },
+ "host_before_first_trial": {
+  "samples": 15,
+  "available": true,
+  "seconds": 16.2,
+  "ollama_cpu_cores_busy": 0.02,
+  "ollama_cpu_pct_of_machine": 0.2,
+  "ollama_working_set_peak_mib": 33,
+  "ollama_private_bytes_peak_mib": 63,
+  "system_memory_used_peak_mib": 14647,
+  "system_memory_free_min_mib": 1605,
+  "gpu_memory_used_peak_mib": 2211,
+  "gpu_memory_total_mib": 4096,
+  "gpu_utilization_mean_pct": 6.8,
+  "gpu_utilization_max_pct": 53
+ }
+}

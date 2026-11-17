@@ -2,8 +2,9 @@
 #
 # Writes one JSON object per line every -IntervalMs until -StopFile exists (or -MaxSeconds):
 #   ts           UTC timestamp (ISO 8601)
-#   ollama       per Ollama process (server + model runners; "ollama app" tray excluded):
-#                pid, cpu_s (cumulative processor time), working_set, private_bytes
+#   ollama       per Ollama process: the API server (ollama.exe) and the model runner it starts
+#                (llama-server.exe in Ollama 0.40; "ollama app" tray excluded):
+#                pid, name, cpu_s (cumulative processor time), working_set, private_bytes
 #   mem_free_kb / mem_total_kb   system physical memory (Win32_OperatingSystem)
 #   gpu          nvidia-smi: memory_used_mib, memory_total_mib, utilization_pct (null if absent)
 #
@@ -28,11 +29,13 @@ try {
     while (-not (Test-Path $StopFile) -and ((Get-Date) - $started).TotalSeconds -lt $MaxSeconds) {
         $ts = (Get-Date).ToUniversalTime().ToString('o')
         $procs = @()
-        foreach ($p in (Get-Process -Name ollama -ErrorAction SilentlyContinue)) {
+        # ollama.exe = API server; llama-server.exe = the model runner it starts (Ollama 0.40).
+        foreach ($p in (Get-Process -Name ollama, llama-server, ollama_llama_server -ErrorAction SilentlyContinue)) {
             $cpu = $null
             try { $cpu = $p.TotalProcessorTime.TotalSeconds } catch { $cpu = $null }
             $procs += [ordered]@{
                 pid           = $p.Id
+                name          = $p.ProcessName
                 cpu_s         = $cpu
                 working_set   = $p.WorkingSet64
                 private_bytes = $p.PrivateMemorySize64

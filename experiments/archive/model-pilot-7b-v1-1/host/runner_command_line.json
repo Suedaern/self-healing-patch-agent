@@ -1,0 +1,7 @@
+{
+ "captured_at": "2026-11-17T05:38:10.8110340Z",
+ "pid": 17544,
+ "command_line": "%USERPROFILE%\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe --model %USERPROFILE%\\.ollama\\models\\blobs\\sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 --port 65021 --host 127.0.0.1 --no-webui --offline -c 8192 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+ "note": "Ollama 0.40.15 model runner started for qwen2.5:7b-instruct-q4_K_M during model-pilot-7b-v1-1",
+ "redaction": "user profile path replaced by %USERPROFILE%"
+}

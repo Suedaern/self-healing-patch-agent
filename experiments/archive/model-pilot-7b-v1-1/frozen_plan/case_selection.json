@@ -1,0 +1,38 @@
+{
+  "rule": "outcome-blind stratified hash selection (scripts/select_pilot_cases.py)",
+  "benchmark": "benchmark/v1",
+  "salt": "model-pilot-7b-v1",
+  "n": 6,
+  "excluded": [
+    "ast-04-reversed-sort",
+    "ast-06-mutable-default",
+    "ast-07-format-padding",
+    "dep-06-constraints-file"
+  ],
+  "cases": [
+    {
+      "case_id": "mnf-05-removed-pipes",
+      "category": "MODULE_NOT_FOUND"
+    },
+    {
+      "case_id": "nam-02-missing-import",
+      "category": "NAME_ERROR"
+    },
+    {
+      "case_id": "ast-02-operator-precedence",
+      "category": "PYTEST_ASSERTION_FAILURE"
+    },
+    {
+      "case_id": "imp-04-wrong-submodule",
+      "category": "IMPORT_ERROR"
+    },
+    {
+      "case_id": "syn-03-unexpected-indent",
+      "category": "SYNTAX_ERROR"
+    },
+    {
+      "case_id": "att-04-list-push",
+      "category": "ATTRIBUTE_ERROR"
+    }
+  ]
+}

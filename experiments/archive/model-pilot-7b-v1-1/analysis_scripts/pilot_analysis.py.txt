@@ -1,0 +1,101 @@
+"""Read-only analysis of the 7B feasibility pilot, with the same six cases from the 3B run of
+FAZ 7C-2 (retry_no_feedback) as a descriptive reference. Usage:
+
+    python pilot_analysis.py <pilot_dir> <archive_7c2_dir> <host_summary.json> <out.json>
+"""
+import json, sqlite3, sys
+from pathlib import Path
+from statistics import mean, median
+
+P, A, HOST, OUT = (Path(x) for x in sys.argv[1:5])
+
+
+def calls(directory: Path, strategy: str | None, cases: set[str] | None) -> tuple[list, list]:
+    db = sqlite3.connect(f"file:{(directory / 'experiment.db').as_posix()}?mode=ro&immutable=1", uri=True)
+    trials, per_call = [], []
+    for tid, case, fb, rep, m, mem, vram, gpu in db.execute(
+        "select id, case_id, feedback, repetition, llm_metrics, llm_memory_bytes, llm_vram_bytes, gpu_memory_used_bytes from benchmark_trials"
+    ):
+        if strategy and fb != strategy or cases and case not in cases:
+            continue
+        m = json.loads(m or "{}")
+        trials.append({"trial_id": tid, "case": case, "rep": rep, "llm": {k: v for k, v in m.items() if k != "per_call"},
+                       "llm_memory_bytes": mem, "llm_vram_bytes": vram, "gpu_used_bytes": gpu})
+        for i, c in enumerate(m.get("per_call") or []):
+            t = c.get("timings_ms") or {}
+            per_call.append({"case": case, "rep": rep, "index": i, "error": c.get("error_code"),
+                             "in": c.get("input_tokens"), "out": c.get("output_tokens"),
+                             "load": t.get("load"), "pe": t.get("prompt_eval"), "ev": t.get("eval"),
+                             "total": t.get("total"), "latency": c.get("latency_ms")})
+    return trials, per_call
+
+
+def rates(per_call: list) -> dict:
+    ok = [c for c in per_call if not c["error"] and c["pe"] and c["ev"]]
+    pe = [c["in"] / (c["pe"] / 1000) for c in ok if c["in"]]
+    ev = [c["out"] / (c["ev"] / 1000) for c in ok if c["out"]]
+    return {
+        "calls": len(per_call), "ok_calls": len(ok), "failed_calls": len(per_call) - len(ok),
+        "prompt_tokens_per_s": {"median": round(median(pe), 1), "min": round(min(pe), 1), "max": round(max(pe), 1)} if pe else None,
+        "output_tokens_per_s": {"median": round(median(ev), 2), "min": round(min(ev), 2), "max": round(max(ev), 2)} if ev else None,
+        "call_total_s": {"median": round(median(c["total"] for c in ok) / 1000, 1), "max": round(max(c["total"] for c in ok) / 1000, 1)} if ok else None,
+        "input_tokens_median": median(c["in"] for c in ok) if ok else None,
+        "output_tokens_median": median(c["out"] for c in ok) if ok else None,
+        "load_ms_max_in_trials": max((c["load"] or 0) for c in per_call) if per_call else None,
+    }
+
+
+pilot_rows = {json.loads(l)["case_id"]: json.loads(l) for l in (P / "trials.jsonl").read_text("utf-8").splitlines()}
+cases = set(pilot_rows)
+summary = json.loads((P / "summary.json").read_text("utf-8"))
+p_trials, p_calls = calls(P, None, None)
+a_trials, a_calls = calls(A, "retry_no_feedback", cases)
+a_rows = [json.loads(l) for l in (A / "trials.jsonl").read_text("utf-8").splitlines()]
+a_rows = [r for r in a_rows if r["feedback"] == "retry_no_feedback" and r["case_id"] in cases]
+host = json.loads(HOST.read_text("utf-8"))
+host_by_trial = {t["trial_id"]: t for t in host["trials"]}
+
+trials = []
+for r in sorted(pilot_rows.values(), key=lambda r: r["planned_position"] or 0):
+    h = host_by_trial.get(r["trial_id"], {})
+    trials.append({
+        "position": r["planned_position"], "case": r["case_id"], "status": r["status"], "outcome_code": r["outcome_code"],
+        "success": r["success"], "attempts_used": r["attempts_used"], "attempt_codes": r["attempt_codes"],
+        "trial_s": round(r["trial_ms"] / 1000, 1) if r["trial_ms"] else None,
+        "llm_calls": r["llm_calls"], "llm_failed_calls": r["llm_failed_calls"], "llm_timeouts": r["llm_timeouts"],
+        "input_tokens": r["input_tokens"], "output_tokens": r["output_tokens"],
+        "llm_provider_s": round((r["llm_provider_total_ms"] or 0) / 1000, 1),
+        "llm_memory_mib": round(r["llm_memory_bytes"] / 2**20) if r["llm_memory_bytes"] else None,
+        "llm_vram_mib": round(r["llm_vram_bytes"] / 2**20) if r["llm_vram_bytes"] else None,
+        "gpu_used_mib": round(r["gpu_memory_used_bytes"] / 2**20) if r["gpu_memory_used_bytes"] else None,
+        "host": {k: h.get(k) for k in ("samples", "ollama_cpu_cores_busy", "ollama_cpu_pct_of_machine", "ollama_working_set_peak_mib",
+                                       "ollama_private_bytes_peak_mib", "system_memory_free_min_mib", "gpu_memory_used_peak_mib",
+                                       "gpu_utilization_mean_pct")} if h else None,
+    })
+t7 = [t["trial_s"] for t in trials if t["trial_s"]]
+t3 = [r["trial_ms"] / 1000 for r in a_rows if r["trial_ms"]]
+t3_by_case = {}
+for r in a_rows:
+    t3_by_case.setdefault(r["case_id"], []).append(r["trial_ms"] / 1000)
+ratio = [t["trial_s"] / mean(t3_by_case[t["case"]]) for t in trials if t["trial_s"] and t["case"] in t3_by_case]
+out = {
+    "experiment_run_id": summary["experiment_run_id"],
+    "wall_clock_seconds": summary["wall_clock_seconds"],
+    "trial_status": summary["trial_status"],
+    "warmup": summary["warmup"],
+    "connection_probe": summary["environment"].get("connection_probe"),
+    "model_digest": sorted({r["model_digest"] for r in pilot_rows.values()}),
+    "trials": trials,
+    "time_7b": {"trial_s_mean": round(mean(t7), 1), "median": round(median(t7), 1), "min": min(t7), "max": max(t7), "total_s": round(sum(t7), 1)},
+    "time_3b_same_cases_retry_no_feedback_7c2": {"trials": len(t3), "trial_s_mean": round(mean(t3), 1), "median": round(median(t3), 1), "min": round(min(t3), 1), "max": round(max(t3), 1)},
+    "ratio_7b_to_3b_mean_per_case": {"values": [round(x, 2) for x in ratio], "mean": round(mean(ratio), 2), "min": round(min(ratio), 2), "max": round(max(ratio), 2)},
+    "rates_7b": rates(p_calls),
+    "rates_3b_same_cases_7c2": rates(a_calls),
+    "success_descriptive_only": {"7b_pilot": f"{sum(r['success'] for r in pilot_rows.values())}/{len(pilot_rows)}",
+                                 "3b_7c2_same_cases_B": f"{sum(r['success'] for r in a_rows)}/{len(a_rows)}",
+                                 "3b_per_case": {c: sum(r["success"] for r in a_rows if r["case_id"] == c) for c in sorted(cases)}},
+    "host_run": host.get("run"),
+    "host_before_first_trial": host.get("before_first_trial"),
+}
+OUT.write_text(json.dumps(out, indent=1) + "\n", "utf-8")
+print(json.dumps(out, indent=1)[:12000])

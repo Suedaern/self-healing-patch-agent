@@ -298,6 +298,7 @@ ARCHIVE = ROOT / "experiments" / "archive"
         "prompt-cache-v1-1",
         "oracle-validation-441-r2",
         "strategy-ablation-v1-1",
+        "model-pilot-7b-v1-1",
     ],
 )
 def test_archived_results_are_unchanged(name: str) -> None:
@@ -425,3 +426,25 @@ def test_archived_strategy_ablation_is_complete_and_follows_the_frozen_plan() ->
         "retry_with_feedback - retry_no_feedback",
     ]
     assert analysis["not_executed"] == []
+
+
+def test_archived_7b_pilot_is_complete_and_follows_the_frozen_plan() -> None:
+    directory = ARCHIVE / "model-pilot-7b-v1-1"
+    summary = json.loads((directory / "summary.json").read_bytes())
+    assert summary["benchmark"]["sha256"].startswith("7b50d1f3")
+    assert summary["git_dirty"] is False
+    assert summary["trial_status"] == {"COMPLETED": 6}
+    rows = compare_experiments.load_rows(directory)
+    assert {r.model_digest for r in rows} == {
+        "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+    }
+    assert {r.feedback for r in rows} == {"retry_no_feedback"}
+    selection = json.loads((directory / "frozen_plan" / "case_selection.json").read_bytes())
+    assert sorted(r.case_id for r in rows) == sorted(c["case_id"] for c in selection["cases"])
+    schedule = json.loads((directory / "schedule.json").read_bytes())
+    assert schedule["schedule_sha256"].startswith("5bd81d63")
+    with (directory / "executions.csv").open(encoding="utf-8", newline="") as handle:
+        executed = [r["trial_id"] for r in csv.DictReader(handle)]
+    assert executed == [t["trial_id"] for t in schedule["trials"]]
+    runner = json.loads((directory / "host" / "runner_command_line.json").read_bytes())
+    assert "%USERPROFILE%" in runner["command_line"]  # user path redacted

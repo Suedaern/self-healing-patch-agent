@@ -1,0 +1,35 @@
+"""Archive model-pilot-7b-v1-1 (byte-for-byte copies; derived files from read-only scripts)."""
+import json, os, re, shutil, sys
+from pathlib import Path
+
+SRC = Path("data/benchmarks/model-pilot-7b-v1-1")
+HOST = Path("data/host-samples")
+DST = Path("experiments/archive/model-pilot-7b-v1-1")
+SCRATCH = Path(sys.argv[1])
+if DST.exists():
+    raise SystemExit("archive exists; refusing to overwrite")
+DST.mkdir(parents=True)
+for name in ["analysis.csv", "comparisons.json", "config.json", "executions.csv", "experiment.db",
+             "metrics.csv", "metrics.json", "patch.csv", "patch_diagnostics.jsonl", "repair.csv",
+             "schedule.json", "strategy_analysis.json", "summary.json", "test.csv", "trials.csv", "trials.jsonl"]:
+    if (SRC / name).exists():
+        shutil.copyfile(SRC / name, DST / name)
+shutil.copyfile("experiments/configs/model-pilot-7b-v1.yaml", DST / "config.yaml")
+(DST / "frozen_plan").mkdir()
+for name in ["plan.json", "schedule.json", "case_selection.json", "README.md"]:
+    shutil.copyfile(Path("experiments/plans/model-pilot-7b-v1") / name, DST / "frozen_plan" / name)
+(DST / "host").mkdir()
+shutil.copyfile(HOST / "model-pilot-7b-v1-1.jsonl", DST / "host" / "host_samples.jsonl")
+shutil.copyfile(HOST / "model-pilot-7b-v1-1.summary.json", DST / "host" / "host_summary.json")
+shutil.copyfile(HOST / "model-pilot-7b-v1-1.run-window.json", DST / "host" / "host_run_window.json")
+runner = json.loads((HOST / "model-pilot-7b-v1-1.runner.json").read_text("utf-8-sig"))
+home = os.path.expanduser("~")
+runner["command_line"] = re.sub(re.escape(home), "%USERPROFILE%", runner["command_line"], flags=re.I)
+runner["redaction"] = "user profile path replaced by %USERPROFILE%"
+(DST / "host" / "runner_command_line.json").write_bytes((json.dumps(runner, indent=1) + "\n").encode())
+shutil.copyfile(SCRATCH / "pilot_out.json", DST / "pilot_analysis.json")
+(DST / "analysis_scripts").mkdir()
+for s in ["pilot_analysis.py", "archive_pilot7b.py"]:
+    shutil.copyfile(SCRATCH / s, DST / "analysis_scripts" / f"{s}.txt")
+shutil.copyfile(Path("data/model-pilot-7b-v1-1.log"), DST / "run.log")
+print("copied", len(list(DST.rglob("*"))))
