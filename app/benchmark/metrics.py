@@ -137,6 +137,37 @@ class TrialRow:
     first_patch_output_sha256: str | None = None
     first_attempt_code: str | None = None
     llm_reset_unloaded: bool | None = None
+    # Added for FAZ 7D-1: physical HTTP requests behind the logical LLM calls (retries
+    # visible), token rates of the trial's successful calls, model block of the plan.
+    llm_http_requests: int | None = None
+    llm_http_retries: int | None = None
+    llm_calls_retried_then_ok: int | None = None
+    llm_prompt_tokens_per_s: float | None = None
+    llm_output_tokens_per_s: float | None = None
+
+
+def token_rates(per_call: list[dict[str, Any]]) -> tuple[float | None, float | None]:
+    """(prompt tokens/s, output tokens/s) over the successful calls that report both the token
+    count and the phase duration; ``None`` if no call does. Ratio of sums, so long calls weigh
+    more. ``prompt_eval_count`` may exclude prompt tokens served from the prompt cache."""
+    prompt = [
+        (c["input_tokens"], (c.get("timings_ms") or {}).get("prompt_eval"))
+        for c in per_call
+        if not c.get("error_code") and c.get("input_tokens")
+    ]
+    output = [
+        (c["output_tokens"], (c.get("timings_ms") or {}).get("eval"))
+        for c in per_call
+        if not c.get("error_code") and c.get("output_tokens")
+    ]
+
+    def rate(pairs: list[tuple[int, int | None]]) -> float | None:
+        known = [(n, ms) for n, ms in pairs if ms]
+        if not known:
+            return None
+        return round(sum(n for n, _ in known) / (sum(ms for _, ms in known) / 1000), 2)
+
+    return rate(prompt), rate(output)
 
 
 @dataclass(slots=True)
@@ -237,6 +268,7 @@ def trial_rows(records: ExperimentRecords) -> list[TrialRow]:
             key=lambda d: (d.attempt_number or 0, d.created_at),
         )
         reset = llm.get("reset")
+        prompt_rate, output_rate = token_rates(llm.get("per_call") or [])
         rows.append(
             TrialRow(
                 trial_id=trial.id,
@@ -314,6 +346,11 @@ def trial_rows(records: ExperimentRecords) -> list[TrialRow]:
                 first_patch_output_sha256=diags[0].raw_output_sha256 if diags else None,
                 first_attempt_code=codes[0] if codes else None,
                 llm_reset_unloaded=reset.get("unloaded") if isinstance(reset, dict) else None,
+                llm_http_requests=llm.get("http_requests"),
+                llm_http_retries=llm.get("http_retries"),
+                llm_calls_retried_then_ok=llm.get("calls_retried_then_ok"),
+                llm_prompt_tokens_per_s=prompt_rate,
+                llm_output_tokens_per_s=output_rate,
             )
         )
     return rows

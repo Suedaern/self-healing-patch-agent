@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import logging
 import time
+import uuid
 from collections.abc import Callable
+from datetime import UTC, datetime
 from typing import Any
 
 import httpx
@@ -43,7 +45,27 @@ def build_http_client(
     )
 
 
+HttpAttemptObserver = Callable[[dict[str, Any]], None]
+
+
+def _token_counts(data: Any) -> dict[str, int | None]:
+    """Provider-reported token counts of a successful response (Ollama field names)."""
+    if not isinstance(data, dict):
+        return {"input_tokens": None, "output_tokens": None}
+    counts = {
+        "input_tokens": data.get("prompt_eval_count"),
+        "output_tokens": data.get("eval_count"),
+    }
+    return {
+        k: v if isinstance(v, int) and not isinstance(v, bool) else None for k, v in counts.items()
+    }
+
+
 class HttpProviderBase:
+    """``set_attempt_observer`` (FAZ 7D-1): the observer receives one record per PHYSICAL HTTP
+    request, including requests that are retried, so retries are visible next to the logical
+    call. Observation never changes the retry policy or the result."""
+
     provider_name = "http"
 
     def __init__(
@@ -70,6 +92,18 @@ class HttpProviderBase:
         self._client = client or build_http_client(
             base_url, config.timeout_seconds, headers=headers, transport=transport
         )
+        self._attempt_observer: HttpAttemptObserver | None = None
+
+    def set_attempt_observer(self, observer: HttpAttemptObserver | None) -> None:
+        self._attempt_observer = observer
+
+    def _observe(self, record: dict[str, Any]) -> None:
+        if self._attempt_observer is None:
+            return
+        try:
+            self._attempt_observer(record)
+        except Exception:  # observation must never change a call's outcome
+            logger.exception("http attempt observer failed")
 
     @property
     def name(self) -> str:
@@ -92,9 +126,20 @@ class HttpProviderBase:
         a timed-out generation is expensive and likely to time out again."""
         for attempt in range(self._max_retries + 1):
             started = self._clock()
+            record: dict[str, Any] = {
+                "request_id": uuid.uuid4().hex,
+                "attempt": attempt + 1,
+                "path": path,
+                "started_at": datetime.now(UTC).isoformat(),
+                "status_code": None,
+                "input_tokens": None,
+                "output_tokens": None,
+            }
+
             try:
                 response = self._client.post(path, json=payload)
             except httpx.TimeoutException as exc:
+                self._finish_attempt(record, started, LLMTimeoutError.code, retry=False)
                 raise LLMTimeoutError(
                     f"{self.provider_name} request timed out after {self._config.timeout_seconds}s"
                 ) from exc
@@ -104,21 +149,48 @@ class HttpProviderBase:
                 )
             else:
                 latency_ms = int((self._clock() - started) * 1000)
+                record["status_code"] = response.status_code
                 if response.status_code == 200:
                     try:
-                        return response.json(), latency_ms
+                        data = response.json()
                     except ValueError as exc:
+                        self._finish_attempt(record, started, LLMResponseError.code, retry=False)
                         raise LLMResponseError("provider response is not valid JSON") from exc
+                    record.update(_token_counts(data))
+                    self._finish_attempt(record, started, "ok", retry=False)
+                    return data, latency_ms
                 error = self._map_status(response)
             if not error.retryable or attempt >= self._max_retries:
+                self._finish_attempt(record, started, error.code, retry=False)
                 raise error
             delay = float(min(10, 2**attempt))
+            self._finish_attempt(record, started, error.code, retry=True, delay=delay)
             logger.warning(
                 "llm request failed, retrying",
                 extra={"provider": self.provider_name, "error": error.code, "delay_s": delay},
             )
             self._sleep(delay)
         raise AssertionError("unreachable")  # pragma: no cover
+
+    def _finish_attempt(
+        self,
+        record: dict[str, Any],
+        started: float,
+        outcome: str,
+        *,
+        retry: bool,
+        delay: float | None = None,
+    ) -> None:
+        """Complete one physical request's record and hand it to the observer."""
+        record.update(
+            finished_at=datetime.now(UTC).isoformat(),
+            duration_ms=round((self._clock() - started) * 1000),
+            outcome=outcome,
+            retried=retry,
+            retry_reason=outcome if retry else None,
+            retry_delay_s=delay,
+        )
+        self._observe(record)
 
     def _map_status(self, response: httpx.Response) -> LLMError:
         status = response.status_code

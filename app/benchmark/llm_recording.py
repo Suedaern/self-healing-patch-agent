@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 import time
+import uuid
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any
@@ -51,6 +52,14 @@ class CallRecord:
     # identical request was the immediately preceding call (prompt-cache covariate).
     global_sequence: int | None = None
     same_input_as_previous_call: bool | None = None
+    # FAZ 7D-1: identity of the logical call and every PHYSICAL HTTP request made for it
+    # (retries included). ``None`` = the provider does not expose HTTP requests (e.g. mocks).
+    call_id: str | None = None
+    http_attempts: list[dict[str, Any]] | None = None
+
+    @property
+    def http_requests(self) -> int | None:
+        return len(self.http_attempts) if self.http_attempts is not None else None
 
     @property
     def client_overhead_ms(self) -> int | None:
@@ -74,6 +83,9 @@ class CallRecord:
             "client_overhead_ms": self.client_overhead_ms,
             "global_sequence": self.global_sequence,
             "same_input_as_previous_call": self.same_input_as_previous_call,
+            "call_id": self.call_id,
+            "http_requests": self.http_requests,
+            "http_attempts": self.http_attempts,
         }
 
 
@@ -127,9 +139,19 @@ class CallLog:
                 return None
             return sum(v for v in values if v is not None)
 
+        observed = [c for c in self.calls if c.http_attempts is not None]
+        http_known = bool(self.calls) and len(observed) == len(self.calls)
         return {
             "calls": len(self.calls),
             "failed_calls": len(self.calls) - len(ok),
+            # FAZ 7D-1: logical calls vs physical HTTP requests (None if not observable)
+            "http_requests": sum(c.http_requests or 0 for c in observed) if http_known else None,
+            "http_retries": sum((c.http_requests or 1) - 1 for c in observed) if http_known else None,
+            "calls_retried_then_ok": sum(
+                1 for c in ok if c.http_attempts is not None and len(c.http_attempts) > 1
+            )
+            if http_known
+            else None,
             "errors": dict(sorted(errors.items())),
             "timeouts": errors.get("llm_timeout", 0),
             "latency_ms": sum(c.latency_ms or 0 for c in self.calls) if self.calls else None,
@@ -178,6 +200,17 @@ class RecordingProvider:
         started_at = datetime.now(UTC).isoformat()
         input_sha = request_sha256(request, self._inner.config, self._inner.model)
         position, same = self._sequence.next(input_sha) if self._sequence else (None, None)
+        call_id = uuid.uuid4().hex
+        attempts: list[dict[str, Any]] | None = None
+        observe = getattr(self._inner, "set_attempt_observer", None)
+        if callable(observe):
+            attempts = []
+            sink = attempts
+
+            def collect(record: dict[str, Any]) -> None:
+                sink.append({"call_id": call_id, **record})
+
+            observe(collect)
         started = time.monotonic()
         try:
             response = self._inner.generate(request)
@@ -190,9 +223,14 @@ class RecordingProvider:
                     input_sha256=input_sha,
                     global_sequence=position,
                     same_input_as_previous_call=same,
+                    call_id=call_id,
+                    http_attempts=attempts,
                 )
             )
             raise
+        finally:
+            if callable(observe):
+                observe(None)
         self._log.calls.append(
             CallRecord(
                 latency_ms=response.latency_ms,
@@ -204,6 +242,8 @@ class RecordingProvider:
                 output_sha256=hashlib.sha256(response.text.encode("utf-8")).hexdigest(),
                 global_sequence=position,
                 same_input_as_previous_call=same,
+                call_id=call_id,
+                http_attempts=attempts,
             )
         )
         return response
@@ -235,4 +275,6 @@ def warm_up(
         "provider_total_ms": (call.timings_ms or {}).get("total"),
         "client_overhead_ms": call.client_overhead_ms,
         "error_code": call.error_code,
+        "http_requests": call.http_requests,
+        "http_attempts": call.http_attempts,
     }

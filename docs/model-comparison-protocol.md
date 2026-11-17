@@ -1,7 +1,11 @@
 # FAZ 7D: Model karşılaştırma protokolü (3B ve 7B)
 
-**Durum:** taslak protokol (FAZ 7D-0). Tam karşılaştırma **çalıştırılmadı**; ayrı onay gerekir.
-Sıralama algoritması ve donmuş plan, onaydan sonra ve çalıştırmadan önce hazırlanacaktır (§9).
+**Durum:** FAZ 7D-1 son hazırlık tamamlandı.
+- Sıralama (`model-blocks-v1`), model izolasyonu, HTTP istek kaydı, kaynak ölçümü ve bellek
+  koruması uygulandı ve test edildi.
+- Plan `experiments/plans/model-comparison-v1/` altında donduruldu; analiz planı
+  `model-analysis-v1` (§8).
+- Tam karşılaştırma (294 deneme) **çalıştırılmadı**; ayrı onay gerekir.
 
 ## 1. Araştırma sorusu
 
@@ -38,8 +42,10 @@ sonuçları yalnızca model kapasitesini değil, bu makinedeki dağıtımı da y
 | Kuantizasyon | Q4_K_M | Q4_K_M |
 | Bellekteki boyut (`/api/ps`, `num_ctx` 8192) | 2 211 MiB, tamamı GPU'da (FAZ 7C-2) | 5 158 MiB, 2 153 MiB'ı GPU'da (%41,7; pilot) |
 
-Yapılandırma farkı yalnızca `models[].key` ve `models[].model` alanlarıdır. Ana deney
-yapılandırması bu protokolün onayından sonra yazılır ve dondurulur.
+İki model arasındaki yapılandırma farkı yalnızca `models[].key`, `models[].model` ve
+`models[].digest` alanlarıdır (`experiments/configs/model-comparison-v1.yaml`). Beklenen digest
+yapılandırmanın bir parçasıdır: kurulu ya da yüklü model farklı digest'e sahipse hiçbir deneme
+başlamaz (§9.2).
 
 ## 4. Strateji seçimi ve seçim yanlılığı
 
@@ -83,20 +89,30 @@ yapılandırması bu protokolün onayından sonra yazılır ve dondurulur.
 **Kaynak (aynı araçlarla, iki modelde aynı şekilde ölçülür):**
 - `/api/ps` → `size` ve `size_vram`: GPU'daki pay;
 - nvidia-smi: GPU belleği ve kullanım oranı (deneme penceresinde tepe ve ortalama);
-- `scripts/sample_host_resources.ps1`:
+- `scripts/sample_host_resources.ps1` (1 s aralık; FAZ 7D-1 ön kontrolünde ölçülen medyan aralık
+  1,006–1,014 s):
   - `ollama.exe` ve `llama-server.exe` için CPU (meşgul çekirdek sayısı), çalışma kümesi ve özel
-    bellek;
-  - sistemde boş ve kullanılan fiziksel bellek;
+    bellek. Ollama 0.40 her yüklemede birkaç kısa ömürlü yardımcı `llama-server` süreci de
+    başlatır; özet, pencere içinde sonlanan süreçlerin CPU süresini de sayar;
+  - kullanılabilir fiziksel bellek, commit ve commit sınırı;
+  - **takas:** sayfa dosyası kullanımı (`Win32_PageFileUsage`) ve diskten sayfa okuma hızı
+    (`Memory\Pages Input/sec`);
 - test konteyneri: cgroup CPU ve bellek (değişmedi);
 - katman dağılımı: Ollama 0.40.15 bunu API'de raporlamaz. Sunucu log'u bu kurulumda
   güncellenmediği için katman sayısı **ölçülemiyor**; GPU payı yalnızca `size_vram / size`
   ile verilir.
 
+**Takas ölçümünün sınırı:** Windows'ta takas sayfa dosyasıdır. Sayfa dosyasının toplam kullanımı
+ve diskten sayfa okuma hızı ölçülür; belirli bir sürecin ne kadarının diske atıldığı **ölçülmez**.
+`Pages Input/sec` model dosyasının belleğe eşlenerek okunmasını da sayar (ön kontrolde 7B
+yüklenirken saniyede 400 bine kadar çıktı). Bu yüzden tek başına takas göstergesi değildir; asıl
+takas sinyali sayfa dosyası kullanımındaki artıştır.
+
 **Karşılaştırılabilir kaynak ölçümü planı:**
 1. **Örnekleyici:** tüm oturum boyunca 1 s aralıkla çalışır; iki model aynı süreçte ve aynı
    araçla ölçülür.
-2. **Boşta referans:** ilk denemeden önce 60 s boşta ölçüm alınır. Model blok sınırlarında
-   yükleme pencereleri ayrıca işaretlenir.
+2. **Boşta referans:** ilk denemeden önce 60 s boşta ölçüm alınır. Model blok sınırlarındaki
+   yükleme pencereleri, `model_switches` olaylarının zamanlarıyla ayrıca işaretlenir.
 3. **Deneme düzeyi:** `executions.csv` zamanlarıyla deneme penceresi özetleri çıkarılır. Model
    başına medyan ve P90 raporlanır.
 4. **3B CPU ölçümü:** 3B'nin LLM süreci CPU'su henüz hiç ölçülmedi (FAZ 7C-2'de örnekleyici
@@ -184,51 +200,185 @@ içermeyebilir. Bu yüzden prompt hızı yaklaşık değerdir; üretim hızı bu
 **Sonuç:** 7B bu makinede kararlı çalışıyor. Ancak her deneme yaklaşık 4–5 kat daha uzun
 sürüyor ve sistem belleği dolmaya yakın (en az 1,3 GiB boş).
 
-## 8. İstatistiksel tasarım
+## 8. İstatistiksel analiz planı (dondurulmuş: `model-analysis-v1`)
 
-- **Eşleştirme:** iki model aynı 49 vakada, aynı 3 tekrarda (seed 42/43/44) çalışır. Birim =
-  (vaka, tekrar); çıkarım birimi vakadır.
-- **Birincil test:** vaka ortalamalarının farkı (7B − 3B) için kesin işaret çevirme permütasyon
-  testi ve vaka kümesi bootstrap %95 GA (`strategy-analysis-v2` ile aynı fonksiyonlar). Tek
-  birincil karşılaştırma vardır, çoklu karşılaştırma düzeltmesi gerekmez. İkinciller
-  düzeltmesiz ve "ikincil" olarak raporlanır.
-- **Gecikme:**
-  - Vaka düzeyinde eşleştirilmiş fark ve oran: çağrı başına sıcak çıkarım süresi, deneme
-    süresi.
-  - Token hızları model düzeyinde betimsel verilir.
-  - Yükleme süreleri ayrı tabloda verilir.
-- **Vaka ve tekrar sayısı:**
+Uygulama `app/benchmark/model_analysis.py` dosyasındadır. Deney bittiğinde rapor yazıcısı
+`model_analysis.json` dosyasını üretir. Plan, deney çalıştırılmadan önce bu commit ile
+dondurulmuştur.
+
+- **Eşleştirme:** iki model aynı 49 vakada ve aynı 3 tekrarda çalışır (seed 42/43/44, iki modelde
+  aynı). Analiz birimi (vaka, tekrar) çiftidir; **çıkarım birimi vakadır**.
+- **Tekrarların durumu:** 3 tekrar bağımsız vaka sayılmaz. Her ölçüt önce vaka içinde
+  ortalanır, karşılaştırma vaka ortalamalarının farkı üzerinden yapılır.
+- **Karşılaştırma:** `qwen2.5-7b − qwen2.5-3b`.
+  - Tahmin: vaka farklarının ortalaması.
+  - %95 GA: vaka kümesi bootstrap (vakalar tekrarlarıyla birlikte yeniden örneklenir).
+  - Test: vaka farkları üzerinde eşleştirilmiş işaret çevirme permütasyon testi. Sıfır olmayan
+    vaka sayısı 20 veya altındaysa test kesindir.
+  - Fonksiyonlar `strategy-analysis-v2` ile aynıdır.
+- **Birincil ölçüt (tek doğrulayıcı test, çoklu karşılaştırma düzeltmesi yok):** E2E RSR.
+- **İkincil ölçütler (düzeltmesiz, "ikincil" etiketiyle raporlanır):**
+  - Strict RSR: yalnızca iki modelde de Strict paydasına giren birimler;
+  - 1. deneme başarısı;
+  - ortalama ve medyan onarım süresi, P90 gecikme (onarım ve deneme süresi);
+  - token/s: prompt değerlendirme ve üretim, denemenin başarılı çağrıları üzerinden;
+  - başarılı onarım başına süre ve token;
+  - CPU, RAM ve VRAM tüketimi (§5; örnekleyici ve `/api/ps`).
+- **Betimsel raporlananlar:**
+  - mantıksal LLM çağrısı sayısı ile fiziksel HTTP istek sayısı ve yeniden denemeler, ayrı
+    ayrı (§9.3);
+  - model yükleme ve ısınma süreleri (izolasyon olaylarından). Bunlar deneme sürelerine
+    karıştırılmaz.
+- **Kullanılmayan veri:** FAZ 7C-2'deki 3B sonuçları bu karşılaştırmanın istatistiksel
+  örneklemine **girmez**. 3B, aynı deneyde yeniden çalıştırılır. FAZ 7C-2 sayıları en fazla
+  betimsel bir tekrarlanabilirlik notu olarak anılır.
+- **Eksik denemeler:** çalıştırılmayan veya `ERROR` ile biten birimler listelenir, asla
+  doldurulmaz. Karşılaştırma yalnızca iki modelde de bulunan birimleri kullanır.
+- **Vaka ve tekrar sayısının gerekçesi:**
   - **Vaka:** 49 desteklenen vakanın tamamı. Yeni benchmark oluşturulmayacağı için gücü artıran
     tek yol budur.
   - **Tekrar:** 3. FAZ 7C-2'de vaka ortalamalarının varyansının yalnızca %5–9'u vaka içi tekrar
     değişkenliğinden geliyor.
     - 1'den 3 tekrara geçiş vaka ortalaması varyansını yaklaşık %15 azaltır.
     - 3'ten 5'e geçiş ancak yaklaşık %4 azaltır, maliyeti ise %67 artırır.
-    - 3 tekrar ayrıca çağrı geçmişi değişkenliğini ölçmeyi sağlar ve FAZ 7C-2 ile uyumludur.
   - **Saptanabilir en küçük fark (α 0,05 iki yönlü, güç 0,80, normal yaklaşım, n = 49):**
     - Vaka farkı SD'si 0,20 ise 0,08; 0,30 ise 0,12; 0,40 ise 0,16.
-    - FAZ 7C-2'de stratejiler arası vaka farkı SD'si 0,22–0,28 idi. Model farkının SD'si
-      büyük olasılıkla daha yüksektir.
-    - Yani 7B − 3B farkı yaklaşık 0,10–0,15'in altındaysa bu tasarım onu güvenilir biçimde
-      saptayamayabilir.
-- **Önerilen matris:** 49 vaka × 2 model × 1 strateji (B) × 3 tekrar = **294 deneme**.
+    - 7B − 3B farkı yaklaşık 0,10–0,15'in altındaysa güvenilir biçimde saptanamayabilir.
+- **Matris:** 49 vaka × 2 model × 1 strateji (B) × 3 tekrar = **294 deneme**.
 
-## 9. Sıralama (önerilen tasarım; henüz uygulanmadı)
+## 9. Deney altyapısı (FAZ 7D-1'de uygulandı)
 
-- **Sorun:** mevcut `interleaved-v1` modelleri art arda bloklar halinde çalıştırır (önce
-  tümüyle 3B, sonra 7B). Bu, model farkını zamanla karıştırır (ısı, arka plan yükü, sürüklenme).
-- **Deneme başına model değiştirme uygun değil:** 4 GiB VRAM'e iki model birlikte sığmaz. Her
-  değişim yeniden yükleme demektir, bu da çağrı geçmişini değiştirir ve süreyi artırır.
-- **Öneri: `model-blocks-v1`.**
-  - Her modelin 147 denemesi 3 dilime (erken, orta, geç) bölünür.
-  - Dilim içinde `interleaved-v1` kuralları geçerlidir: aynı vaka art arda gelmez, en az 3
-    deneme aralık olur, Latin kare ile tekrar dengesi sağlanır.
-  - Bloklar ABBA düzeninde yürütülür: 3B-e, 7B-e, 7B-o, 3B-o, 3B-g, 7B-g. Her model erken,
-    orta ve geç zamanda eşit yer alır; 5 model değişimi olur.
-  - Her değişimden sonraki yükleme ve ilk çağrı ayrıca işaretlenir. Bunlar sıcak çıkarım
-    ölçüsünden çıkarılır.
-- **Uygulama:** sıralama kodu, testleri ve donmuş plan (`schedule_sha256`) tam deney onayından
-  sonra hazırlanacaktır.
+### 9.1 Sıralama: `model-blocks-v1`
+
+- **Blok düzeni:** 3B → 7B → 7B → 3B → 3B → 7B (`MODEL_BLOCK_PATTERN`).
+  - Her blok tek bir modelin tek bir tekrarıdır ve 49 vakanın hepsini bir kez içerir.
+  - Bir modelin j. bloğu o modelin j. tekrarıdır.
+  - Böylece her (model, vaka, tekrar) birleşimi tam bir blokta yer alır ve her modelin bir
+    erken, bir orta, bir geç bloğu olur.
+- **Blok içi sıra:** `order_seed` (20261117) ile rastgele belirlenir. Aynı vakanın iki denemesi
+  arasında en az 3 başka deneme bulunur; bu kural blok sınırlarında da geçerlidir.
+- **Sıra tekrarı yasağı:** aynı modelin ardışık iki bloğunun vaka sırası birebir aynı olamaz;
+  aynı çıkarsa sıra yeniden çekilir.
+  - Bu kural bir mutasyon testiyle doğrulandı: kural kapatıldığında testler başarısız oluyor.
+- **Plan denetimi:** `schedule.json` her deneme için `block` alanını ve `model_block_check`
+  denetimini içerir: düzen, blok başına tek model ve tek tekrar, blok başına 49 vaka, blokların
+  kesintisiz olması, sıra tekrarı olmaması.
+- **Önemli sınırlama:** blok düzeni **tamamen rastgeleleştirilmemiştir**; sabit, ABBA tarzı
+  dengelenmiş bir düzendir.
+  - Zamana bağlı etkileri (ısınma, arka plan yükü, sürüklenme) azaltır ama **tamamen ortadan
+    kaldırmaz**.
+  - Model ve blok konumu tam olarak ayrışmaz. Örneğin ilk blok her zaman 3B'dir, son blok her
+    zaman 7B'dir.
+  - Tekrar indeksi bloğun konumuyla birlikte değişir. Tekrarlar yalnızca seed'leriyle ayrıştığı
+    için bu kabul edildi.
+
+### 9.2 Model izolasyonu (`model_isolation: true`)
+
+**Her model değişiminde ve her yürütme oturumunun başında (resume dahil):**
+1. Ollama'da yüklü tüm modeller boşaltılır (`keep_alive: 0`) ve `/api/ps`'in boş olduğu
+   doğrulanır.
+2. Bir sonraki modelin kurulu digest'i (`/api/tags`), yapılandırmadaki digest ile
+   karşılaştırılır. Model kurulu değilse ya da digest farklıysa deneme başlamaz. Model asla
+   otomatik indirilmez.
+3. Model, ısınma isteğiyle yüklenir. Yükleme süresi ve ısınma gecikmesi ayrı kaydedilir.
+4. Yalnızca bu modelin, bu digest ile yüklü olduğu doğrulanır.
+5. Bellek ve GPU belleği boşaltmadan sonra ve yüklemeden sonra kaydedilir
+   (`model_switches` olayı).
+
+**Her denemeden önce:**
+- Başka bir modelin yüklü olmadığı kontrol edilir. Beklenen model yüklüyse digest'i de kontrol
+  edilir.
+- Model süresi dolduğu için boşalmışsa bu kaydedilir; çağrının `load` süresinde yeniden yükleme
+  görünür.
+
+**İhlal durumunda:** ihlal, deneme başlamadan yakalanır; deney durur (`stop_reason:
+model_isolation`, çıkış kodu 3) ve `--resume` ile devam ettirilebilir.
+
+**Blok içinde:** model kasıtlı olarak boşaltılmaz.
+
+**Ön kontrol bulgusu:** `/api/ps` modeli listeden düşürdükten hemen sonra ana çalıştırıcı süreç
+bir sonraki örnekte kaybolur ve boş bellek geri gelir. Yani modeller arasında bellek çakışması
+gözlenmedi.
+
+### 9.3 HTTP istek kaydı (FAZ 7C-2 errata E1 düzeltmesi)
+
+- **Kaydedilenler:** her fiziksel HTTP isteği için istek kimliği, bağlı olduğu mantıksal
+  çağrının kimliği (`call_id`), deneme numarası, HTTP durum kodu, başlangıç ve bitiş zamanı,
+  gerçek süre, sonuç ya da hata kodu, yeniden deneme nedeni ve bekleme süresi, sağlayıcının
+  bildirdiği token sayıları.
+- **Nerede:** `llm_metrics.per_call[i].http_attempts`.
+- **Deneme özeti:** mantıksal çağrı sayısı (`calls`), fiziksel istek sayısı (`http_requests`),
+  yeniden denemeler (`http_retries`) ve yeniden denendikten sonra başarılı olan çağrılar
+  (`calls_retried_then_ok`).
+- **Yeniden deneme politikası değişmedi:** bağlantı hatası, 429 ve 5xx için 1 yeniden deneme,
+  1 s bekleme; zaman aşımları yeniden denenmez. Testler politikanın aynı kaldığını doğrular.
+- **Gözlemcinin güvenliği:** kayıt gözlemcisindeki bir hata çağrının sonucunu değiştirmez.
+
+### 9.4 Bellek koruması (`memory_guard`; eşikler önceden kayıtlı)
+
+| Parametre | Değer |
+|---|---|
+| `min_available_mib` | 768 |
+| `recheck_seconds` | 15 |
+| `rechecks` | 4 (yani en çok 60 s bekleme) |
+
+**Kural:**
+- Her denemeden önce kullanılabilir fiziksel bellek okunur (`GlobalMemoryStatusEx`).
+- 768 MiB'ın altındaysa 15 s arayla 4 kez daha okunur. Hiçbirinde eşiğe dönmezse yeni deneme
+  **başlatılmaz**.
+- Bu durumda deney temiz biçimde durur (`stop_reason: memory_guard`, çıkış kodu 3). Deneme
+  `PENDING` kalır, `--resume` ile devam edilebilir.
+- Bellek ölçülemiyorsa da durur (güvenli taraf).
+- Çalışan bir deneme asla kesilmez; koruma yalnızca denemeler arasında çalışır.
+
+**Eşiklerin gerekçesi:**
+- 7B pilotunda deneme sırasında en az **boş** bellek 1 336 MiB idi.
+- FAZ 7D-1 ön kontrolünde 7B yüklü ve boştayken en az **kullanılabilir** bellek 1 816 MiB idi.
+- 768 MiB, normal çalışmada tetiklenmeyecek ama 16 GiB'lık makinede ciddi bellek baskısına
+  (yaklaşık %5'in altı) girildiğinde yeni denemeyi önleyecek bir değerdir.
+
+**Değişmezlik:** eşikler yapılandırma hash'inin parçasıdır. Deney sırasında değiştirilirse resume
+reddedilir. Sonuçlara bakılarak değiştirilmeyecektir.
+
+**Test:**
+- Birim testler: hemen geçme, toparlanma, toparlanmama, ölçülemezlik.
+- Entegrasyon testleri: deneme öncesi durma ve resume; bekleyip devam etme.
+- CLI testi: çıkış kodu 3.
+- Gerçek bellek okumasıyla imkânsız bir eşik denemesi: durması bekleniyor ve durdu.
+
+### 9.5 Gerçek modellerle teknik ön kontrol (model başına bir LLM çağrısı)
+
+**Kayıt:** `experiments/precheck/model-comparison-v1/`. Betik: `scripts/model_precheck.py`.
+- **Çağrılar:** toplam **2 LLM çağrısı**, model başına bir. Bu çağrı, izolasyon prosedüründeki
+  ısınma isteğidir (sabit JSON prompt'u).
+- **Kapsam dışı:** benchmark vakası çalıştırılmadı; bu çağrılar başarı değerlendirmesine girmez.
+- **Örnekleyici:** aynı anda çalıştı.
+
+| | 3B | 7B |
+|---|---|---|
+| Önceden yüklü model | yok | 3B (boşaltma 103 ms, `/api/ps` boş doğrulandı) |
+| Kurulu digest = beklenen | evet (`357c53fb…`) | evet (`845dbda0…`) |
+| Yükleme (`load_duration`) / ısınma gecikmesi | 3,59 s / 4,06 s | 8,04 s / 9,91 s |
+| Yüklü model (`/api/ps`) | 2 211 MiB, tamamı GPU'da | 5 158 MiB, 2 153 MiB'ı GPU'da (%41,7) |
+| Yüklü digest = kurulu digest | evet | evet |
+| Kullanılabilir bellek: boşaltma sonrası → yükleme sonrası | 5 082 → 4 415 MiB | 5 110 → 2 086 MiB |
+| GPU belleği (yükleme sonrası) | 2 281 MiB | 2 211 MiB |
+| Sayfa dosyası (pencere içinde) | 1 808 MiB (değişmedi) | 1 808 → **2 025 MiB** |
+| Ana `llama-server` süreci / çalışma kümesi tepe | PID 14728 / 657 MiB | PID 11184 / 3 397 MiB |
+| Pencere içinde LLM süreci CPU'su | 0,49 meşgul çekirdek | 1,35 meşgul çekirdek |
+| HTTP istekleri | 1 (200, `ok`, 44/7 token; tüm alanlar dolu) | 1 (200, `ok`, 44/7 token; tüm alanlar dolu) |
+| `verify_before_trial` | geçti | geçti |
+
+**Diğer sonuçlar:**
+- **Son boşaltma:** 378 ms; ardından `/api/ps` boş. Sonraki örneklerde hiçbir `llama-server`
+  süreci kalmadı; kullanılabilir bellek 5 576 MiB'a döndü, GPU belleği 0 MiB.
+- **Bellek koruması:**
+  - Gerçek okuma 5 078 MiB (eşik 768, geçti).
+  - İmkânsız eşikle yapılan öz test durdu (`below_threshold`).
+- **Örnekleyici:** her iki modelin penceresinde doğru süreci (yüklenen modelin
+  `llama-server`'ı) izledi. Medyan örnekleme aralığı 1,006–1,014 s, en büyük aralık 1,144 s.
+- **Takas sinyali:** 7B yüklenince sayfa dosyası kullanımı 217 MiB arttı. Windows, 7B'yi
+  yerleştirmek için bir miktar belleği diske attı.
 
 ## 10. Tam deneyin tahmini süresi
 
@@ -239,36 +389,58 @@ sürüyor ve sistem belleği dolmaya yakın (en az 1,3 GiB boş).
 | 3B, 147 deneme | FAZ 7C-2 B ortalaması 31,1 s × 147 | 1,27 sa |
 | 7B, 147 deneme (merkezi tahmin) | 31,1 s × 4,75 (pilottaki vaka başına oran) × 147 | 6,03 sa |
 | 7B (aralık) | oran 2,58–7,72 | 3,3–9,8 sa |
-| Model değişimleri (5) ve ısınmalar | 3 × 10,4 s + 3 × 4,0 s | < 1 dk |
+| Model geçişleri (oturum başı + 5 geçiş; boşaltma, yükleme, ısınma) | ön kontrol: 3B ≈ 4,6 s, 7B ≈ 10,2 s; 3 + 3 geçiş | < 1 dk |
+| Bellek koruması beklemeleri | tetiklenirse geçiş başına en çok 60 s | normalde 0 |
 | **Toplam** | | **yaklaşık 7,3 sa (aralık 4,6–11,1 sa)** |
 
 - **Tahminin sınırları:**
   - Pilotta yalnızca 6 deneme vardır; vakalar arası farkı tam yansıtmayabilir.
   - Uzun çıktılı vakalar (örneğin 2048 token sınırı) 7B'de 6 dakikayı aşabilir; zaman aşımı
     600 s'dir.
-  - Tek oturumda çalıştırılması öneriliyor. Gerekirse yeniden başlatma (`--resume`) desteklidir.
-- **Seçenek:** her iki modele `single` stratejisi de eklenirse, +147 × 23,3 s × ~4,7 (7B) ve
-  +147 × 23,3 s (3B) gelir; yaklaşık +5,4 sa. Önerilmez; B'nin 1. denemesi zaten `single`
-  ile eşdeğerdir (§4).
+  - Tek oturumda çalıştırılması öneriliyor. Gerekirse `--resume` ile devam edilebilir; resume
+    oturumu da izolasyonla başlar.
+- **Seçenek:** her iki modele `single` stratejisi de eklenirse yaklaşık +5,4 sa gelir. Önerilmez;
+  B'nin 1. denemesi zaten `single` ile eşdeğerdir (§4).
+
+**Bellek riski (güncel değerlendirme):**
+- **7B yüklüyken:** boşta kullanılabilir bellek yaklaşık 1,8–2,1 GiB (ön kontrol). Pilotta deneme
+  sırasında en az boş bellek 1,3 GiB idi. Denemeler sırasında Docker test konteynerleri ve
+  bağımlılık kurulumları (`dep-*` vakaları) belleği ayrıca azaltır.
+- **Takas:** 7B yüklenirken sayfa dosyası kullanımı 217 MiB arttı. Yani bellek sınırda ve bir
+  miktar takas oluyor; gecikme ölçümleri bundan etkilenebilir. Sayfa dosyası kullanımı ve sayfa
+  okuma hızı her saniye kaydedilir.
+- **Risk düzeyi:** orta. 768 MiB eşiği normal çalışmada tetiklenmemeli. Tetiklenirse deney
+  durur, `--resume` ile devam edilir ve olay raporlanır. Eşik değiştirilmez.
+- **Öneri:** tam deney sırasında tarayıcı ve IDE gibi bellek tüketen uygulamaların kapalı ve iki
+  model için aynı durumda tutulması. Başlangıçtaki kullanılabilir bellek kaydedilir.
 
 ## 11. Metodolojik sınırlamalar
 
 1. **Tek donanım, tek kuantizasyon.** Q4_K_M ve GTX 1650 dışına genellenemez. 7B'nin bir kısmı
    CPU'da çalışır; gecikme farkı dağıtıma bağlıdır.
 2. **Tek model ailesi.** Qwen2.5 içinde boyut farkı ölçülür; başka ailelere genellenemez.
-3. **Strateji seçimi gözleme dayalı** (§4). Model farkı yalnızca B stratejisi içinde geçerlidir.
-4. **Benchmark sınırlı.** 49 sentetik vaka; 4 vaka sonradan eklendi. Saptanabilir en küçük fark
+3. **Strateji seçimi gözleme dayalı.** `retry_no_feedback`, FAZ 7C-2'nin gözlenen sonuçlarına
+   göre seçildi (§4). Bu bir seçim yanlılığı riskidir; model farkı yalnızca B stratejisi içinde
+   geçerlidir.
+4. **Geliştirme benchmark'ı.** 49 vaka, sistemin geliştirilmesi sırasında kullanılan
+   benchmark'tan geliyor (`shpa-bench` 1.0.0; 4 vaka sonradan eklendi). Bağımsız bir doğrulama
+   kümesi değildir; sonuçlar bu kümeye aşırı uyumu yansıtabilir. Saptanabilir en küçük fark
    0,08–0,16 düzeyindedir.
 5. **T = 0 belirlenimci değil.** Çıktılar çağrı geçmişine bağlıdır (FAZ 7C-1.5, 7C-2). Tekrarlar
    örnekleme varyansını değil geçmiş varyansını ölçer.
-6. **Sıralama gerekli.** Model blokları zamanla karışmayı azaltır ama tümüyle kaldırmaz.
-7. **Sessiz HTTP yeniden denemeleri** çağrı kaydında görünmüyor (FAZ 7C-2 errata E1). Tam
-   deneyden önce kayıt eklenmezse, `generation_ms − llm_latency_ms` farkıyla dolaylı tespit
-   edilecek.
-8. **Bellek baskısı.** 7B ile sistem RAM'i dolmaya yakın. Takas (swap) gecikmeyi artırabilir; boş
-   bellek kaydedilir ama takas doğrudan ölçülmüyor.
-9. **Ölçülemeyenler:** katman dağılımı (log yok); LLM sürecinin GPU payı yalnızca toplam olarak
-   (nvidia-smi süreç başına bellek WDDM altında raporlanmıyor).
+6. **Sabit blok düzeni.** ABBA tarzı düzen tamamen rastgeleleştirilmemiştir. Zaman etkilerini
+   azaltır ama ortadan kaldırmaz; ilk blok her zaman 3B, son blok her zaman 7B'dir (§9.1).
+7. **FAZ 7C-2'nin 3B verisi kullanılmaz.** 3B yeniden çalıştırılır. Bu nedenle 3B'nin bu
+   deneydeki oranı FAZ 7C-2'den farklı çıkabilir (çağrı geçmişi farklı: yalnızca B stratejisi,
+   model blokları).
+8. **Bellek baskısı ve takas.** 7B ile sistem RAM'i sınırda; sayfa dosyası kullanımı ve sayfa
+   okuma hızı ölçülür, ama süreç düzeyinde takas ölçülmez. Takas, 7B gecikmesini artırabilir.
+9. **Ölçülemeyenler:**
+   - katman dağılımı (log yok);
+   - LLM sürecinin GPU payı yalnızca toplam olarak ölçülür (nvidia-smi süreç başına belleği
+     WDDM altında raporlamıyor);
+   - örnekleyici, bir sürecin son örneğinden sonra harcadığı en çok bir aralıklık CPU'yu
+     göremez.
 
 ## 12. Tam deneyden önceki kabul kriterleri
 

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import itertools
 import json
 import os
 from datetime import datetime
@@ -49,8 +50,21 @@ def load_samples(path: Path) -> list[dict[str, Any]]:
     return samples
 
 
-def _cpu_seconds(sample: dict[str, Any]) -> dict[int, float]:
-    return {p["pid"]: p["cpu_s"] for p in sample["ollama"] if p.get("cpu_s") is not None}
+def window_cpu_seconds(window: list[dict[str, Any]]) -> float:
+    """Processor time of the Ollama processes inside the window, per process: last seen value
+    minus the value at the window's first sample (0 for a process that started inside the
+    window). Processes that exit inside the window keep the time up to their last sample, so a
+    runner unloaded before the window ends is not lost (Ollama 0.40 also starts short-lived
+    helper runners). CPU after a process's last sample is not seen (at most one interval)."""
+    first: dict[int, float] = {
+        p["pid"]: float(p["cpu_s"]) for p in window[0]["ollama"] if p.get("cpu_s") is not None
+    }
+    last: dict[int, float] = {}
+    for sample in window:
+        for p in sample["ollama"]:
+            if p.get("cpu_s") is not None:
+                last[p["pid"]] = float(p["cpu_s"])
+    return float(sum(value - first.get(pid, 0.0) for pid, value in last.items()))
 
 
 def summarize_window(
@@ -61,14 +75,18 @@ def summarize_window(
         return {"samples": len(window), "available": False}
     first, last = window[0], window[-1]
     elapsed = last["t"] - first["t"]
-    cpu_first, cpu_last = _cpu_seconds(first), _cpu_seconds(last)
-    # Processes present at both ends; a process that started inside the window counts from 0.
-    busy = sum(cpu_last[p] - cpu_first.get(p, 0.0) for p in cpu_last)
+    busy = window_cpu_seconds(window)
     ws = [sum(p.get("working_set") or 0 for p in s["ollama"]) for s in window]
     private = [sum(p.get("private_bytes") or 0 for p in s["ollama"]) for s in window]
     free = [s["mem_free_kb"] for s in window if s.get("mem_free_kb") is not None]
+    avail = [s["mem_available_kb"] for s in window if s.get("mem_available_kb") is not None]
+    low = avail or free  # FAZ 7D-1 samples: available memory; FAZ 7D-0 pilot: free memory
     total = next((s["mem_total_kb"] for s in window if s.get("mem_total_kb")), None)
     gpus = [s["gpu"] for s in window if s.get("gpu")]
+    pagefile = [s["pagefile_usage_mib"] for s in window if s.get("pagefile_usage_mib") is not None]
+    paging = [s["pages_input_per_s"] for s in window if s.get("pages_input_per_s") is not None]
+    commit = [s["commit_bytes"] for s in window if s.get("commit_bytes") is not None]
+    gaps = sorted(b["t"] - a["t"] for a, b in itertools.pairwise(window))
     return {
         "samples": len(window),
         "available": True,
@@ -79,10 +97,16 @@ def summarize_window(
         else None,
         "ollama_working_set_peak_mib": round(max(ws) / MIB),
         "ollama_private_bytes_peak_mib": round(max(private) / MIB),
-        "system_memory_used_peak_mib": round((total - min(free)) / 1024)
-        if free and total
-        else None,
+        "system_memory_used_peak_mib": round((total - min(low)) / 1024) if low and total else None,
         "system_memory_free_min_mib": round(min(free) / 1024) if free else None,
+        "system_memory_available_min_mib": round(min(avail) / 1024) if avail else None,
+        "pagefile_usage_peak_mib": max(pagefile) if pagefile else None,
+        "pagefile_usage_start_mib": pagefile[0] if pagefile else None,
+        "pages_input_per_s_mean": round(mean(paging), 1) if paging else None,
+        "pages_input_per_s_max": max(paging) if paging else None,
+        "commit_peak_mib": round(max(commit) / MIB) if commit else None,
+        "sample_interval_s_median": round(gaps[len(gaps) // 2], 3),
+        "sample_interval_s_max": round(gaps[-1], 3),
         "gpu_memory_used_peak_mib": max(g["memory_used_mib"] for g in gpus) if gpus else None,
         "gpu_memory_total_mib": gpus[0]["memory_total_mib"] if gpus else None,
         "gpu_utilization_mean_pct": round(mean(g["utilization_pct"] for g in gpus), 1)

@@ -33,9 +33,20 @@ from app.benchmark.config import (
     ModelSpec,
     PlannedTrial,
     expand,
+    model_block_check,
     plan_check,
     schedule,
     schedule_sha256,
+)
+from app.benchmark.model_isolation import (
+    MemorySnapshot,
+    ModelIsolationError,
+    ModelManager,
+    OllamaModelManager,
+    check_memory,
+    memory_snapshot,
+    switch_model,
+    verify_before_trial,
 )
 from app.benchmark.connection_probe import probe_connection, unload_model
 from app.benchmark.dataset import Benchmark, BenchmarkCase, load_benchmark
@@ -195,6 +206,8 @@ class ExecutionSummary:
     executed_now: int = 0
     status_counts: dict[str, int] = field(default_factory=dict)
     interrupted: bool = False
+    # FAZ 7D-1: why the run stopped before the end ("memory_guard" / "model_isolation")
+    stop_reason: str | None = None
 
 
 class BenchmarkExecutor:
@@ -211,6 +224,9 @@ class BenchmarkExecutor:
         gpu_probe: Callable[[], tuple[int | None, str]] | None = None,
         connection_probe: Callable[[str], dict[str, Any]] | None = None,
         model_reset: Callable[[ModelSpec], dict[str, Any]] | None = None,
+        model_manager: ModelManager | None = None,
+        memory_probe: Callable[[], MemorySnapshot | None] = memory_snapshot,
+        sleep: Callable[[float], None] = time.sleep,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         self.config = config
@@ -236,6 +252,9 @@ class BenchmarkExecutor:
         self._gpu = gpu_probe or (
             lambda: (r.used_bytes, r.status) if (r := gpu_reading()) else (None, "unavailable")
         )
+        self._manager: ModelManager = model_manager or OllamaModelManager(config.ollama_url)
+        self._memory_probe = memory_probe
+        self._sleep = sleep
         self._now = now
 
     def _default_runner(self) -> ProjectTestRunner:
@@ -378,10 +397,15 @@ class BenchmarkExecutor:
                         "algorithm": ORDER_ALGORITHMS[self.config.order],
                         "order_seed": self.config.order_seed,
                         "min_case_gap": self.config.min_case_gap
-                        if self.config.order == "interleaved"
+                        if self.config.order in ("interleaved", "model_blocks")
                         else None,
                         "schedule_sha256": planned_sha,
                         "plan_check": plan_check(plan, self.config, len(cases)),
+                        **(
+                            {"model_block_check": model_block_check(plan, self.config)}
+                            if self.config.order == "model_blocks"
+                            else {}
+                        ),
                         "trials": rows,
                     },
                     indent=2,
@@ -405,6 +429,7 @@ class BenchmarkExecutor:
                             model_digest=digests[t.model.model],
                         )
             warmed: set[str] = set()
+            current_model: str | None = None  # model isolation: the model loaded and verified
             for trial in plan:
                 if max_trials is not None and summary.executed_now >= max_trials:
                     summary.interrupted = True
@@ -414,10 +439,37 @@ class BenchmarkExecutor:
                 assert stored is not None  # noqa: S101
                 if stored.status not in (TrialStatus.PENDING, TrialStatus.RUNNING):
                     continue
-                if trial.model.key not in warmed:
+                pre_trial: dict[str, Any] = {}
+                if self.config.memory_guard is not None:
+                    check = check_memory(self.config.memory_guard, self._memory_probe, self._sleep)
+                    pre_trial["memory_guard"] = check
+                    if not check["ok"]:
+                        self._record_event(
+                            database, run_id, "memory_guard_stops", trial, check=check
+                        )
+                        summary.interrupted = True
+                        summary.stop_reason = "memory_guard"
+                        break
+                if self.config.model_isolation:
+                    try:
+                        if trial.model.key != current_model:
+                            self._switch_model(database, run_id, trial)
+                            current_model = trial.model.key
+                        if trial.model.provider == "ollama":
+                            pre_trial["model_check"] = verify_before_trial(
+                                self._manager, trial.model
+                            )
+                    except ModelIsolationError as exc:
+                        self._record_event(
+                            database, run_id, "model_isolation_failures", trial, error=str(exc)
+                        )
+                        summary.interrupted = True
+                        summary.stop_reason = "model_isolation"
+                        break
+                elif trial.model.key not in warmed:
                     warmed.add(trial.model.key)
                     self._warm_up(database, run_id, trial.model)
-                self._execute(database, directory, trial, stored, run_id)
+                self._execute(database, directory, trial, stored, run_id, pre_trial)
                 summary.executed_now += 1
         except KeyboardInterrupt:
             summary.interrupted = True
@@ -458,6 +510,11 @@ class BenchmarkExecutor:
         if factory is None:
             return
         record = warm_up(factory(), now_iso=self._now().isoformat(), sequence=self._sequence)
+        self._store_warmup(database, run_id, model, record)
+
+    def _store_warmup(
+        self, database: Database, run_id: str, model: ModelSpec, record: dict[str, Any]
+    ) -> None:
         with database.session() as session:
             repo = ExperimentRunRepository(session)
             current = repo.get(run_id)
@@ -468,6 +525,57 @@ class BenchmarkExecutor:
             env["warmup"] = warmups
             repo.update(run_id, environment=env, updated_at=self._now())
 
+    def _append_env(self, database: Database, run_id: str, key: str, item: dict[str, Any]) -> None:
+        with database.session() as session:
+            repo = ExperimentRunRepository(session)
+            current = repo.get(run_id)
+            assert current is not None  # noqa: S101
+            env = dict(current.environment or {})
+            env[key] = [*env.get(key, []), item]
+            repo.update(run_id, environment=env, updated_at=self._now())
+
+    def _record_event(
+        self, database: Database, run_id: str, key: str, trial: PlannedTrial, **details: Any
+    ) -> None:
+        self._append_env(
+            database,
+            run_id,
+            key,
+            {
+                "at": self._now().isoformat(),
+                "session": self._session,
+                "position": trial.position,
+                "block": trial.block,
+                "model_key": trial.model.key,
+                **details,
+            },
+        )
+
+    def _switch_model(self, database: Database, run_id: str, trial: PlannedTrial) -> None:
+        """Model isolation at a model change / session start (see ``model_isolation``)."""
+        model = trial.model
+        if model.provider != "ollama":
+            event: dict[str, Any] = {
+                "model_key": model.key,
+                "provider": model.provider,
+                "isolation": "not_applicable",
+            }
+        else:
+            factory = self._provider_factory(model, model.seed)
+            assert factory is not None  # noqa: S101 - ollama models always have a provider
+
+            def warm() -> dict[str, Any]:
+                record = warm_up(factory(), now_iso=self._now().isoformat(), sequence=self._sequence)
+                self._sequence.reset()  # a fresh load: no prompt cache from the previous model
+                return record
+
+            event = switch_model(
+                self._manager, model, warm_up=warm, memory_probe=self._memory_probe,
+                gpu_probe=self._gpu,
+            )
+            self._store_warmup(database, run_id, model, event["warmup"])
+        self._record_event(database, run_id, "model_switches", trial, **event)
+
     def _execute(
         self,
         database: Database,
@@ -475,6 +583,7 @@ class BenchmarkExecutor:
         trial: PlannedTrial,
         stored: BenchmarkTrial,
         run_id: str,
+        pre_trial: dict[str, Any] | None = None,
     ) -> None:
         reset: dict[str, Any] | None = None
         if self.config.llm_reset == "unload_before_trial" and trial.model.provider == "ollama":
@@ -560,7 +669,13 @@ class BenchmarkExecutor:
         values.update(
             finished_at=self._now(),
             duration_ms=round((time.monotonic() - started) * 1000),
-            llm_metrics=({**calls.summary(), "reset": reset} if reset else calls.summary())
+            llm_metrics=(
+                {
+                    **calls.summary(),
+                    **({"reset": reset} if reset else {}),
+                    **({"pre_trial": pre_trial} if pre_trial else {}),
+                }
+            )
             if factory is not None
             else None,
         )

@@ -24,6 +24,7 @@ from app.benchmark.metrics import (
     rows_as_dicts,
     trial_rows,
 )
+from app.benchmark.model_analysis import analyse_models
 from app.benchmark.strategy_analysis import STRATEGY_ALIASES, STRATEGY_ORDER, analyse_strategies
 from app.domain.models import (
     AnalysisRecord,
@@ -180,6 +181,10 @@ def write_reports(directory: Path, experiment_run_id: str, benchmark: Benchmark)
     if len(strategies & set(STRATEGY_ORDER)) >= 2:
         per_call = {t.id: list((t.llm_metrics or {}).get("per_call") or []) for t in records.trials}
         _write_json(directory / "strategy_analysis.json", analyse_strategies(rows, per_call))
+    model_keys = list(dict.fromkeys(m.get("key") for m in (run.config or {}).get("models", [])))
+    if len({r.model_key for r in rows}) >= 2 and len(model_keys) == 2:
+        switches = list((run.environment or {}).get("model_switches") or [])
+        _write_json(directory / "model_analysis.json", analyse_models(rows, model_keys, switches))
     _write_executions(directory, executions)
     _write_diagnostics(directory, diagnostics)
     for table, (items, model) in tables.items():

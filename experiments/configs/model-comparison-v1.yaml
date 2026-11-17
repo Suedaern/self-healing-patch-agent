@@ -1,0 +1,60 @@
+# FAZ 7D model comparison (NOT run; requires separate approval).
+# 49 supported cases x 2 models (qwen2.5 3B, 7B) x retry_no_feedback x 3 repetitions = 294 trials.
+# Order: model-blocks-v1 = six blocks 3B, 7B, 7B, 3B, 3B, 7B; block = one repetition of one model
+# with all 49 cases in a seeded order (min_case_gap 3, also across block boundaries; two blocks
+# of the same model never share the identical case order). The block pattern is fixed (ABBA
+# style), not randomised. Seeds per repetition 42 / 43 / 44, identical for both models (paired).
+# Model isolation: at every model change all Ollama models are unloaded and verified, the next
+# model is loaded by the warm-up and its name + digest verified; before every trial no other
+# model may be loaded. Memory guard: no new trial below 768 MiB available physical memory
+# (re-read 4 x 15 s); thresholds pre-registered in docs/model-comparison-protocol.md.
+# Everything else is identical to strategy-ablation-v1 / model-pilot-7b-v1.
+name: model-comparison-v1
+description: >-
+  RQ3 model comparison, qwen2.5 3B vs 7B (Q4_K_M), retry_no_feedback, block replacement,
+  context builder v2, 3 repetitions, model-blocks-v1 order, model isolation, memory guard.
+benchmark: benchmark/v1
+cases:
+  include_unsupported: false
+models:
+  - key: qwen2.5-3b
+    provider: ollama
+    model: qwen2.5:3b-instruct-q4_K_M
+    digest: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 600
+  - key: qwen2.5-7b
+    provider: ollama
+    model: qwen2.5:7b-instruct-q4_K_M
+    digest: 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 600
+feedback: [retry_no_feedback]
+patch_formats: [block_replacement]
+repetitions: 3
+seed_strategy: per_repetition
+runner: docker
+docker_image: self-healing-test-runner:py3.13
+test_timeout_seconds: 120
+ollama_url: http://127.0.0.1:11434
+context_builder: v2
+warmup: true
+order: model_blocks
+order_seed: 20261117
+min_case_gap: 3
+llm_reset: none
+retry_notice: retry-neutral-v1
+llm_connection: per_request
+connection_probe: true
+model_isolation: true
+memory_guard:
+  min_available_mib: 768
+  recheck_seconds: 15
+  rechecks: 4
+output_dir: data/benchmarks

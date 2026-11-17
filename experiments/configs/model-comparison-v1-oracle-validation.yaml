@@ -1,0 +1,36 @@
+# FAZ 7D-1 harness validation of model-comparison-v1 with the fake (oracle) model: the same
+# 294-trial matrix, order algorithm, seed, gap, isolation flag and memory guard; only the two
+# models are oracle replays (two keys, so the block switching is exercised) and the runner is
+# local. NOT a research result.
+name: model-comparison-v1-oracle-validation
+description: >-
+  FAZ 7D-1 harness validation (oracle models, local runner) of the model-comparison-v1 matrix,
+  order and resume.
+benchmark: benchmark/v1
+cases:
+  include_unsupported: false
+models:
+  - key: oracle-a
+    provider: oracle
+    model: reference
+  - key: oracle-b
+    provider: oracle
+    model: reference
+feedback: [retry_no_feedback]
+patch_formats: [block_replacement]
+repetitions: 3
+seed_strategy: per_repetition
+runner: local
+test_timeout_seconds: 120
+context_builder: v2
+order: model_blocks
+order_seed: 20261117
+min_case_gap: 3
+llm_reset: none
+retry_notice: retry-neutral-v1
+model_isolation: true
+memory_guard:
+  min_available_mib: 768
+  recheck_seconds: 15
+  rechecks: 4
+output_dir: data/benchmarks

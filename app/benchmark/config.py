@@ -24,6 +24,8 @@ Order (``order``): ``blocked`` (FAZ 7A: model -> strategy -> format -> repetitio
 ``counterbalanced``: per model and repetition, the (case) blocks are shuffled with
 ``order_seed`` and inside every block all conditions run back to back in a permutation drawn
 from an equally balanced pool, so each condition is equally often first, second, ...
+``interleaved`` (FAZ 7C-1.5) and ``model_blocks`` (FAZ 7D-1, model comparison): see the
+functions ``_interleaved`` and ``_model_blocks``.
 """
 
 from __future__ import annotations
@@ -68,11 +70,13 @@ POST_V1_DEFAULTS: dict[str, Any] = {
     "llm_connection": "per_request",
     "connection_probe": False,
     "llm_reset": "none",
+    "model_isolation": False,
+    "memory_guard": None,
 }
 # Only meaningful together with another setting; omitted from the identity otherwise.
 DEPENDENT_FIELDS: dict[str, Any] = {
     "order_seed": lambda c: c.order != "blocked",
-    "min_case_gap": lambda c: c.order == "interleaved",
+    "min_case_gap": lambda c: c.order in ("interleaved", "model_blocks"),
     "retry_notice": lambda c: "retry_no_feedback" in c.feedback,
 }
 CLASSIFIER_VERSION = "v1"  # the log classifier is unchanged since FAZ 7A
@@ -81,9 +85,14 @@ ORDER_ALGORITHMS = {
     "blocked": "blocked",
     "counterbalanced": "counterbalanced-v1",
     "interleaved": "interleaved-v1",
+    "model_blocks": "model-blocks-v1",
 }
 ORDER_ALGORITHM = ORDER_ALGORITHMS["counterbalanced"]  # FAZ 7C-0 name, kept for imports
 SEGMENTS = ("early", "middle", "late")
+# model-blocks-v1: block k runs model MODEL_BLOCK_PATTERN[k] (index into ``models``):
+# A B B A A B. Each model runs once early, once in the middle and once late (ABBA-style
+# counterbalancing; NOT randomised, so time effects are reduced but not removed).
+MODEL_BLOCK_PATTERN = (0, 1, 1, 0, 0, 1)
 
 
 class ModelSpec(BaseModel):
@@ -98,6 +107,25 @@ class ModelSpec(BaseModel):
     num_ctx: int | None = Field(default=None, ge=512, le=1_048_576)
     max_output_tokens: int = Field(default=2048, ge=128, le=65_536)
     timeout_seconds: float = Field(default=600, gt=0, le=7200)
+    # Expected Ollama digest (FAZ 7D-1). With ``model_isolation`` the executor refuses to start a
+    # trial unless the installed and the loaded model have exactly this digest.
+    digest: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+
+
+class MemoryGuard(BaseModel):
+    """Pre-registered stop rule against memory pressure (FAZ 7D-1).
+
+    Before every trial the available physical memory is read. Below ``min_available_mib`` it is
+    re-read every ``recheck_seconds`` up to ``rechecks`` times; if it never recovers, no further
+    trial is started (the experiment stops cleanly and stays resumable). A running trial is
+    never interrupted. Thresholds are part of the configuration hash: changing them during an
+    experiment is refused on resume."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    min_available_mib: int = Field(ge=64, le=1_048_576)
+    recheck_seconds: float = Field(default=15.0, ge=0, le=600)
+    rechecks: int = Field(default=4, ge=0, le=100)
 
 
 class CaseSelection(BaseModel):
@@ -146,7 +174,7 @@ class ExperimentConfig(BaseModel):
     # One unmeasured request per Ollama model before its first trial (cold load recorded).
     warmup: bool = False
     # Execution order of the trials (see module docstring) and the seed of counterbalancing.
-    order: Literal["blocked", "counterbalanced", "interleaved"] = "blocked"
+    order: Literal["blocked", "counterbalanced", "interleaved", "model_blocks"] = "blocked"
     order_seed: int = Field(default=20261116, ge=0)
     # interleaved: at least this many other trials between two trials of the same case, so a
     # case's analysis prompt is never sent again right after itself (prompt-cache state).
@@ -162,6 +190,11 @@ class ExperimentConfig(BaseModel):
     # unload_before_trial: unload the Ollama model (keep_alive=0) before every trial, so each
     # trial starts from the same cold model state (no prompt cache carried between trials).
     llm_reset: Literal["none", "unload_before_trial"] = "none"
+    # FAZ 7D-1: at every model change (and at the start of each execution session) unload all
+    # loaded Ollama models, verify, load the next model, verify name + digest; before every trial
+    # check that no other model is loaded. A violation stops the experiment before the trial.
+    model_isolation: bool = False
+    memory_guard: MemoryGuard | None = None
 
     @model_validator(mode="after")
     def _checks(self) -> ExperimentConfig:
@@ -181,10 +214,21 @@ class ExperimentConfig(BaseModel):
         if self.runner == "local" and any(m.provider != "oracle" for m in self.models):
             # The local runner has no isolation: model-generated code must run in Docker.
             raise ValueError("runner 'local' is only allowed with oracle models (trusted code)")
+        if self.order == "model_blocks":
+            conditions = len(self.feedback) * len(self.patch_formats)
+            per_model = MODEL_BLOCK_PATTERN.count(0)
+            if len(self.models) != 2 or conditions != 1 or self.repetitions != per_model:
+                raise ValueError(
+                    "order 'model_blocks' needs exactly 2 models, 1 strategy x 1 patch format and "
+                    f"{per_model} repetitions (one block per model and repetition)"
+                )
         return self
 
     def identity(self) -> dict[str, Any]:
         data = self.model_dump(mode="json", exclude={"output_dir"})
+        for model in data["models"]:
+            if model.get("digest") is None:  # FAZ 7D-1 field; earlier configurations unchanged
+                model.pop("digest", None)
         for name, default in POST_V1_DEFAULTS.items():
             if data.get(name) == default:
                 del data[name]
@@ -233,6 +277,7 @@ class PlannedTrial:
     seed: int | None
     retry_feedback: RetryFeedback = "test_feedback"
     position: int = 0  # 0-based position in the planned execution order
+    block: int | None = None  # model-blocks-v1: 0-based block index (None for other orders)
 
 
 def trial_id(
@@ -364,6 +409,108 @@ def _interleaved(config: ExperimentConfig, trials: list[PlannedTrial]) -> list[P
     return ordered
 
 
+def _model_blocks(config: ExperimentConfig, trials: list[PlannedTrial]) -> list[PlannedTrial]:
+    """``model-blocks-v1`` (FAZ 7D-1): six blocks A B B A A B (``MODEL_BLOCK_PATTERN``).
+
+    * Block k runs model ``models[MODEL_BLOCK_PATTERN[k]]``; the j-th block of a model holds that
+      model's repetition j, i.e. all cases exactly once. So every (model, case, repetition) is in
+      exactly one block and each model has one early, one middle and one late block.
+    * Inside a block the case order is drawn with the seeded generator (``order_seed``) under the
+      ``min_case_gap`` constraint, which also holds across block boundaries.
+    * Two blocks of the same model never have the identical case order (redrawn if so; the
+      previous block of the same model is compared, also when another model's block lies in
+      between).
+
+    The block pattern itself is fixed, not randomised. Deterministic for (configuration, seed);
+    ``ValueError`` if the gap is infeasible.
+    """
+    rng = random.Random(config.order_seed)  # noqa: S311 - experimental design, not security
+    gap = config.min_case_gap
+    by_model_rep: dict[tuple[str, int], list[PlannedTrial]] = {}
+    for t in trials:
+        by_model_rep.setdefault((t.model.key, t.repetition), []).append(t)
+    seen: dict[str, int] = {}
+    last_order: dict[str, list[str]] = {}
+    ordered: list[PlannedTrial] = []
+    for block, model_index in enumerate(MODEL_BLOCK_PATTERN):
+        model = config.models[model_index]
+        rep = seen.get(model.key, 0)
+        seen[model.key] = rep + 1
+        members = sorted(by_model_rep[(model.key, rep)], key=lambda t: t.case.case_id)
+        for _attempt in range(1000):
+            pool = list(members)
+            rng.shuffle(pool)
+            placed: list[PlannedTrial] = []
+            recent = [t.case.case_id for t in ordered[-gap:]]
+            while pool:
+                choice = next((t for t in pool if t.case.case_id not in recent), None)
+                if choice is None:
+                    break
+                pool.remove(choice)
+                placed.append(choice)
+                recent = [*recent, choice.case.case_id][-gap:]
+            order = [t.case.case_id for t in placed]
+            if pool or (len(order) > 1 and order == last_order.get(model.key)):
+                continue
+            last_order[model.key] = order
+            ordered += [_with_block(t, block) for t in placed]
+            break
+        else:
+            raise ValueError(f"min_case_gap={gap} is infeasible for this matrix")
+    return ordered
+
+
+def _with_block(t: PlannedTrial, block: int) -> PlannedTrial:
+    return PlannedTrial(
+        trial_id=t.trial_id,
+        case=t.case,
+        model=t.model,
+        feedback=t.feedback,
+        max_attempts=t.max_attempts,
+        patch_format=t.patch_format,
+        repetition=t.repetition,
+        seed=t.seed,
+        retry_feedback=t.retry_feedback,
+        position=t.position,
+        block=block,
+    )
+
+
+def model_block_check(plan: list[PlannedTrial], config: ExperimentConfig) -> dict[str, Any]:
+    """Checks of a model-blocks-v1 plan (empty dict for other orders)."""
+    if config.order != "model_blocks":
+        return {}
+    blocks: dict[int, list[PlannedTrial]] = {}
+    for t in plan:
+        blocks.setdefault(t.block if t.block is not None else -1, []).append(t)
+    keys = [m.key for m in config.models]
+    sequence = [keys[i] for i in MODEL_BLOCK_PATTERN]
+    runs = [t.block for t in plan]
+    contiguous = all(a is not None and b is not None and a <= b for a, b in itertools.pairwise(runs))
+    orders: dict[str, list[list[str]]] = {}
+    for index in sorted(blocks):
+        orders.setdefault(blocks[index][0].model.key, []).append(
+            [t.case.case_id for t in blocks[index]]
+        )
+    return {
+        "pattern": [sequence[i] for i in range(len(sequence))],
+        "blocks": len(blocks),
+        "block_models": [blocks[i][0].model.key for i in sorted(blocks)],
+        "pattern_matches": [blocks[i][0].model.key for i in sorted(blocks)] == sequence,
+        "single_model_per_block": all(len({t.model.key for t in b}) == 1 for b in blocks.values()),
+        "single_repetition_per_block": all(len({t.repetition for t in b}) == 1 for b in blocks.values()),
+        "cases_per_block": sorted({len({t.case.case_id for t in b}) for b in blocks.values()}),
+        "blocks_contiguous": contiguous,
+        "repeated_case_order_within_model": any(
+            a == b for o in orders.values() for a, b in itertools.pairwise(o)
+        ),
+        "unique_case_repetitions_per_model": {
+            k: len({(t.case.case_id, t.repetition) for t in plan if t.model.key == k})
+            for k in keys
+        },
+    }
+
+
 def expand(
     config: ExperimentConfig, cases: list[BenchmarkCase], experiment_run_id: str
 ) -> list[PlannedTrial]:
@@ -373,6 +520,8 @@ def expand(
         trials = _counterbalanced(config, trials)
     elif config.order == "interleaved":
         trials = _interleaved(config, trials)
+    elif config.order == "model_blocks":
+        trials = _model_blocks(config, trials)
     return [
         PlannedTrial(
             trial_id=t.trial_id,
@@ -385,6 +534,7 @@ def expand(
             seed=t.seed,
             retry_feedback=t.retry_feedback,
             position=i,
+            block=t.block,
         )
         for i, t in enumerate(trials)
     ]
@@ -467,6 +617,8 @@ def schedule(plan: list[PlannedTrial]) -> list[dict[str, Any]]:
             "retry_feedback": t.retry_feedback,
             "segment": segment_of(t.position, len(plan)),
             "case_gap": gaps[i],
+            # model-blocks-v1 only, so the rows (and hashes) of earlier plans are unchanged
+            **({"block": t.block} if t.block is not None else {}),
         }
         for i, t in enumerate(plan)
     ]

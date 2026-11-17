@@ -21,6 +21,7 @@ from app.benchmark.config import (
     expand,
     load_config,
     matrix_size,
+    model_block_check,
     order_balance,
     plan_check,
     position_balance,
@@ -30,6 +31,7 @@ from app.benchmark.config import (
 from app.benchmark.dataset import BenchmarkError
 from app.benchmark.environment import ollama_models
 from app.benchmark.executor import BenchmarkExecutor, ExperimentConfigMismatchError
+from app.benchmark.model_analysis import ANALYSIS_VERSION as MODEL_ANALYSIS_VERSION
 from app.benchmark.report import write_reports
 from app.benchmark.strategy_analysis import ANALYSIS_VERSION
 from app.benchmark.taxonomy import TAXONOMY_VERSION
@@ -56,7 +58,12 @@ def write_plan(
         )
     }
     frozen["order_algorithm"] = ORDER_ALGORITHMS[order]
-    frozen["analysis_version"] = ANALYSIS_VERSION
+    if order == "model_blocks":  # FAZ 7D-1: model comparison
+        frozen["model_block_check"] = plan["model_block_check"]
+        frozen["model_digests"] = plan["model_digests"]
+        frozen["analysis_version"] = MODEL_ANALYSIS_VERSION
+    else:
+        frozen["analysis_version"] = ANALYSIS_VERSION
     frozen["taxonomy_version"] = TAXONOMY_VERSION
     (directory / "plan.json").write_bytes((json.dumps(frozen, indent=2) + "\n").encode())
     (directory / "schedule.json").write_bytes((json.dumps(rows, indent=2) + "\n").encode())
@@ -120,6 +127,9 @@ def main(argv: list[str] | None = None) -> int:
         plan["plan_check"] = plan_check(planned, config, len(cases))
         plan["position_balance"] = position_balance(planned)
         plan["order_balance"] = order_balance(planned)
+        if config.order == "model_blocks":
+            plan["model_block_check"] = model_block_check(planned, config)
+            plan["model_digests"] = {m.key: m.digest for m in config.models}
         plan["first_trials"] = [
             f"{t.position}:{t.feedback}/r{t.repetition}/{t.case.case_id}" for t in planned[:6]
         ]
@@ -130,6 +140,11 @@ def main(argv: list[str] | None = None) -> int:
                 m.key: (m.model in installed) if installed else "unknown (Ollama unreachable)"
                 for m in config.models
                 if m.provider == "ollama"
+            }
+            plan["digest_matches"] = {
+                m.key: installed.get(m.model) == m.digest
+                for m in config.models
+                if m.provider == "ollama" and m.digest is not None and installed
             }
     print(json.dumps(plan, indent=2))
     if args.dry_run:
@@ -154,11 +169,15 @@ def main(argv: list[str] | None = None) -> int:
                 "directory": str(summary.directory),
                 "trial_status": report["trial_status"],
                 "overall_supported": report["overall_supported"],
+                "stop_reason": summary.stop_reason,
             },
             indent=2,
             default=str,
         )
     )
+    if summary.stop_reason is not None:  # memory guard / model isolation stopped the run
+        print(f"STOPPED {summary.stop_reason}; resume with --resume", file=sys.stderr)
+        return 3
     return 0
 
 
