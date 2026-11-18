@@ -1,0 +1,109 @@
+# FAZ 8A: Bağımsız doğrulama kümesi protokolü (`shpa-validation-v1`)
+
+Bu belge iki aşamada yazıldı:
+
+- **Bölüm A (seçim kuralı):** commit taraması ve vaka incelemesinden **önce** yazıldı ve ayrı
+  bir commit ile sabitlendi.
+- **Bölüm B (sonuçlar):** seçim tamamlandıktan sonra eklendi.
+
+Seçim sırasında hiçbir model çalıştırılmaz; 3B ve 7B'nin önceki sonuçları seçimde kullanılmaz.
+
+## A. Önceden kayıtlı seçim kuralı
+
+### A.1 Amaç ve vaka tanımı
+
+- **Amaç:** geliştirme kümesinden (49 sentetik vaka) bağımsız, gerçek açık kaynak Python
+  projelerinden alınmış test başarısızlıklarıyla dondurulmuş sistemi değerlendirmek.
+- **Vaka:** gerçek bir düzeltme commit'i ve onun ebeveyni.
+  - **Hatalı sürüm:** ebeveyn commit'in kodu ile düzeltme commit'inin test dosyaları.
+  - **Referans düzeltme:** düzeltme commit'inin test olmayan Python değişiklikleri.
+  - Bu, BugsInPy ve Defects4J'nin yöntemidir.
+- **CI logu:** yukarıdaki hatalı sürüm, dondurulmuş Docker çalıştırıcısında çalıştırılarak
+  üretilir.
+  - Upstream CI'da tam olarak bu durum çoğu zaman hiç çalışmamıştır.
+  - Gerçek CI logları da genellikle süresi dolduğu için indirilemez.
+  - Bu sınırlama her vakada `source_kind` alanıyla açıkça kaydedilir.
+
+### A.2 Proje uygunluğu (yalnızca yapı; hatalara bakılmadan)
+
+| # | Kural |
+|---|---|
+| E1 | Herkese açık GitHub deposu; izin verici OSI lisansı (MIT, BSD-2/3, Apache-2.0, ISC, PSF) |
+| E2 | Python 3.13'te çalışma zamanı bağımlılığı yok (yalnızca standart kütüphane) |
+| E3 | Paket depo kökünden içe aktarılabilir (düz yerleşim; `src/` yerleşimi uygun değil) |
+| E4 | Testler pytest ile çalışır; test dosyaları `test_*.py` veya `*_test.py` |
+| E5 | Geliştirme kümesinde veya prompt geliştirmede kullanılmamış |
+
+**Aday proje listesi** (tarama öncesinde sabit, alfabetik): backoff, boltons,
+charset_normalizer, construct, docstring_parser, dpath, emoji, fastjsonschema, funcy, h11,
+mpmath, parse, pycodestyle, python-multipart, schema, sqlparse, tabulate, tomlkit, toolz,
+uncertainties, voluptuous, vulture, w3lib, wcwidth.
+
+Uygunluk her proje için `pyproject.toml`/`setup.*` ve dizin yapısından kontrol edilir ve
+kaydedilir. Uygun olmayan proje gerekçesiyle dışlanır.
+
+### A.3 Mekanik commit taraması (betik)
+
+| # | Kural |
+|---|---|
+| C1 | Varsayılan dalın first-parent geçmişinde; committer tarihi 2024-10-01 veya sonrası |
+| C2 | Commit mesajı hata düzeltme kalıbına uyar (`fix`, `bug`, `regression`, `crash`, `incorrect`, `wrong`, `error`) |
+| C3 | Paket içinde en az bir test olmayan `.py` dosyasını değiştirir ve en az bir üst düzey `def test_…` fonksiyonunu ekler veya değiştirir |
+| C4 | Test olmayan Python değişikliği en fazla 2 dosya ve en fazla 40 değişen satır |
+
+- **Neden 2024-10-01:** Qwen2.5 2024-09-19'da yayımlandı. Bu sınır, modellerin düzeltmeyi
+  eğitim verisinde görmüş olma olasılığını azaltır ama ortadan kaldırmaz.
+- **Aday sınırı:** C1–C4'ü geçen commit'lerden proje başına **en erken 3 tanesi** (kronolojik)
+  aday olur.
+
+### A.4 Yürütme doğrulaması (dondurulmuş Docker çalıştırıcısı, ağ yok)
+
+| # | Kural |
+|---|---|
+| X1 | **Snapshot:** ebeveyn commit'te paket dizini, test dizini ve test yapılandırması (`pyproject.toml`, `setup.cfg`, `pytest.ini`, `tox.ini`, `conftest.py`). Dokümantasyon, CI ve ajan talimat dosyaları alınmaz. Düzeltme commit'inin değiştirdiği test dosyaları ebeveyndekilerin yerine konur. |
+| X2 | Hatalı sürüm `FAILED` olur; düzeltmenin eklediği veya değiştirdiği testlerden en az biri başarısızdır; başarısız testlerin hepsi bu hedef testlerdir |
+| X3 | Referans düzeltme uygulanınca bütün testler geçer (`PASSED`) ve hiçbir test kaybolmaz |
+| X4 | Dosya kuralları: en fazla 200 KB, UTF-8, LF |
+| X5 | Hatalı ve düzeltilmiş sürümler ikinci kez çalıştırıldığında aynı sonuç alınır |
+
+Pytest yapılandırması eksik bir eklenti gerektiriyorsa (örneğin `--cov`), yalnızca o seçenek
+kaldırılır ve kaydedilir.
+
+### A.5 Elle inceleme
+
+| # | Kural |
+|---|---|
+| M1 | Değişiklik bir hata düzeltmesidir, yeni özellik değildir. Kanıt: bağlı issue, commit mesajı veya belgelenmiş davranış. |
+| M2 | Test ağ, gizli anahtar veya harici servis gerektirmez |
+| M3 | Düzeltme yalnızca var olan, test olmayan `.py` dosyalarını değiştirir |
+| M4 | Lisans dosyası snapshot'ta bulunur ve E1'e uyar |
+
+- **Sistem dışı vakalar:** M3'ü karşılamayan vakalar (yeni dosya veya Python dışı değişiklik
+  gerektirenler) `supported: false` olarak ayrı sınıflandırılır. Birincil kümeye karışmazlar.
+- **Dışlama gerekçesi:** her dışlama gerekçesiyle kaydedilir.
+
+### A.6 Son seçim
+
+- **Kabul:** X ve M kurallarını geçen bütün desteklenen adaylar kabul edilir.
+- **Fazlası:** 15'ten fazla kabul varsa proje başına en fazla 2 vaka sınırıyla, seed `20261118`
+  kullanılarak rastgele 15 vaka seçilir.
+- **Azı:** hedefi tutturmak için kural gevşetilmez; daha az vaka kabul edilir.
+
+### A.7 Veri sızıntısı kontrolleri
+
+| # | Kontrol |
+|---|---|
+| L1 | Geliştirme vakalarının hiçbiri bu projelerden türetilmemiş (`source` alanları) |
+| L2 | Kaynak metin benzerliği: her aday ile 49 geliştirme vakası arasında `near_duplicates` (eşik 0,85) ve en yüksek oran |
+| L3 | Yama benzerliği: referans diff'leri arasındaki en yüksek difflib oranı |
+| L4 | Hata yapısı: kategori ve kök neden ailesi örtüşmesi raporlanır |
+| L5 | Hiçbir LLM çıktısı vaka üretiminde veya seçiminde kullanılmaz; seçim sırasında model çalıştırılmaz |
+
+### A.8 Dondurma
+
+- **Konum:** kabul edilen vakalar `benchmark/validation-v1/` altına mevcut şemayla yazılır
+  (`source.type: open_source`, url, commit, lisans).
+- **Manifest:** mevcut araçla üretilir; manifest SHA-256 değeri kaydedilir.
+- **Benchmark v1:** `benchmark/v1/` değiştirilmez.
+- **Değişiklik yasağı:** dondurmadan sonra vaka eklemek, çıkarmak veya değiştirmek için yeni
+  bir sürüm (`validation-v2`) ve gerekçe gerekir.
