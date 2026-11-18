@@ -67,6 +67,7 @@ from app.services.pull_requests.content import (
 )
 from app.services.run_service import RunService
 from app.services.stage_support import finish
+from app.services.verification import check_outcome_evidence
 
 logger = logging.getLogger(__name__)
 
@@ -381,11 +382,14 @@ class PullRequestStage:
         with self._db.session() as session:
             outcome = RepairOutcomeRepository(session).get_for_run(run.id)
             tests = TestRecordRepository(session).list_records(run_id=run.id)
-        if outcome is None or outcome.outcome not in (
-            RepairOutcomeKind.VERIFIED,
-            RepairOutcomeKind.PASSED_UNVERIFIED_BASELINE,
-        ):
-            raise _Permanent("repair_not_verified", "no successful repair outcome recorded")
+            patches = PatchRecordRepository(session).list_records(run_id=run.id)
+        # Fail-closed (FAZ 8C-1A): only a VERIFIED outcome whose stored evidence still proves
+        # the repair may be pushed; PASSED_UNVERIFIED_BASELINE is never published.
+        if outcome is None or outcome.outcome is not RepairOutcomeKind.VERIFIED:
+            raise _Permanent("repair_not_verified", "no verified repair outcome recorded")
+        check = check_outcome_evidence(run, outcome, patches, tests)
+        if not check.ok:
+            raise _Permanent("verification_evidence_invalid", f"{check.code}: {check.detail}"[:500])
         sha = outcome.verified_commit_sha
         if not sha or len(sha) != 40:
             raise _Permanent("verified_commit_missing", "no verified commit recorded")

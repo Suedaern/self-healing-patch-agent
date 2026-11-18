@@ -4,15 +4,24 @@ Flow (per run, after a successful analysis):
 
 1. **Baseline**: run the tests on the unpatched base commit. If the failure is not reproduced
    (tests pass / no tests) the run ends ``UNSUPPORTED (failure_not_reproduced)`` without any
-   patch generation. If the baseline cannot run (infrastructure, timeout) the loop continues but
-   a passing result can only be ``PASSED_UNVERIFIED_BASELINE``.
+   patch generation. Verification policy ``fail-closed-v1`` (FAZ 8C-1A): if the baseline cannot
+   be evaluated (infrastructure error, timeout, failed install, incomplete or foreign result)
+   the run ends ``FAILED (baseline_<code>)`` with outcome ``INFRA_ERROR`` before any patch is
+   generated; it is never treated as a test failure. (Earlier runs, policy ``verify-v1``,
+   continued the loop and could end ``PASSED_UNVERIFIED_BASELINE``.)
 2. **Attempts** (``max_attempts``, default 3; invalid, rejected and failed patches all consume the
    budget). Every attempt starts from a clean workspace at the verified base commit (the previous
    attempt's commit is discarded); earlier attempts only reach the model as structured feedback.
 3. **Testing**: the committed patch is exported with ``git archive`` and tested in Docker. The
    verdict compares against the baseline (targets fixed, no new failures, no removed or newly
    skipped tests, >=1 test). Infrastructure failures stop the run without blaming the patch.
-4. Success -> ``VERIFIED``; budget exhausted -> ``FAILED (repair_failed: ...)``.
+4. Success -> ``VERIFIED`` only if the stored records pass the evidence check of
+   ``app.services.verification`` (baseline, patched test run, patch identity); the outcome
+   stores that evidence, and crash recovery and the PR stage re-check it, so a VERIFIED run
+   without evidence is never published or restored. A passing patch without a verified
+   baseline (``run_baseline=False``) ends ``FAILED (verification_unavailable)`` with outcome
+   ``PASSED_UNVERIFIED_BASELINE`` and is never published. Budget exhausted ->
+   ``FAILED (repair_failed: ...)``.
 
 Exactly one ``repair_outcomes`` row is written per run that enters the loop.
 """
@@ -67,7 +76,8 @@ from app.services.repair_feedback import (
 )
 from app.services.run_service import RunService
 from app.services.stage_support import RunNoLongerActive, advance, ensure_active, finish
-from app.services.testing.results import baseline_reproduced, compare, decide, failure_categories
+from app.services.testing.results import compare, decide, failure_categories
+from app.services.verification import VERIFICATION_POLICY, assess_baseline, check_evidence
 
 logger = logging.getLogger(__name__)
 
@@ -272,12 +282,19 @@ class RepairController:
             self._finish_attempt(attempt, AttemptOutcome.INCOMPLETE, "run cancelled")
             raise RunNoLongerActive
         state.baseline = result
-        state.reproduced = baseline_reproduced(result)
+        assessment = assess_baseline(result, expected_ref=workspace.base_sha)
+        state.reproduced = (
+            True
+            if assessment.reproduced
+            else False
+            if assessment.decision == "not_reproduced"
+            else None
+        )
         state.baseline_record_id = self._record_test(
             run, None, None, TestKind.BASELINE, result, None, None
         )
         self._artifacts.write_json(run.id, "baseline-tests.json", result.model_dump(mode="json"))
-        if state.reproduced is False:
+        if assessment.decision == "not_reproduced":
             reason = (
                 f"failure_not_reproduced: baseline tests {result.status.value.lower()} "
                 f"({result.passed} passed, {result.total} total) in the test environment"
@@ -286,15 +303,15 @@ class RepairController:
             finish(self._runs, run.id, RunStatus.UNSUPPORTED, reason)
             self._outcome(run, state, RepairOutcomeKind.NOT_REPRODUCED, reason)
             return False
-        if state.reproduced is None:
+        if not assessment.reproduced:
+            # Fail closed: no repair attempt (and no LLM patch call) on an unverifiable baseline.
+            code = assessment.code or "baseline_unverifiable"
             logger.warning(
-                "baseline could not be evaluated; a passing patch will be unverified",
-                extra={
-                    "run_id": run.id,
-                    "status": result.status.value,
-                    "code": result.infra_error_code,
-                },
+                "baseline could not be evaluated; repair not started",
+                extra={"run_id": run.id, "status": result.status.value, "code": code},
             )
+            self._fail_infra(run, attempt, state, code, assessment.detail)
+            return False
         return True
 
     # ------------------------------------------------------------------ testing
@@ -310,7 +327,18 @@ class RepairController:
         assert patch.commit_sha is not None  # noqa: S101
         advance(self._runs, run.id, RunStatus.TESTING)
         try:
-            archive = workspace.archive("HEAD")
+            # The tested tree must be exactly the committed patch on top of the verified base.
+            head = workspace.head_sha()
+            if head != patch.commit_sha:
+                self._fail_infra(
+                    run,
+                    attempt,
+                    state,
+                    "workspace_identity_mismatch",
+                    f"workspace HEAD {head[:12]} is not the patch commit {patch.commit_sha[:12]}",
+                )
+                return RepairVerdict.INFRA_ERROR, AttemptFeedback(attempt.number, "APPLIED")
+            archive = workspace.archive(patch.commit_sha)
         except GitError as exc:
             self._fail_infra(run, attempt, state, exc.code, exc.message)
             return RepairVerdict.INFRA_ERROR, AttemptFeedback(attempt.number, "APPLIED")
@@ -323,6 +351,18 @@ class RepairController:
         if result.status is TestRunStatus.CANCELLED:
             self._finish_attempt(attempt, AttemptOutcome.INCOMPLETE, "run cancelled during tests")
             raise RunNoLongerActive
+        if result.source_ref != patch.commit_sha:
+            # A result that cannot be tied to the tested commit is not evidence of anything.
+            result = result.model_copy(
+                update={
+                    "status": TestRunStatus.INFRA_ERROR,
+                    "infra_error_code": "test_result_identity_mismatch",
+                    "infra_error_detail": (
+                        f"result is for {result.source_ref[:12]!r}, "
+                        f"tested commit {patch.commit_sha[:12]!r}"
+                    ),
+                }
+            )
         comparison = compare(state.baseline if state.reproduced else None, result)
         verdict = decide(result, comparison)
         record_id = self._record_test(
@@ -387,14 +427,34 @@ class RepairController:
     ) -> None:
         self._finish_attempt(attempt, AttemptOutcome.TESTS_PASSED, None)
         state.final_patch_sha = patch.proposal.patch_sha256 if patch.proposal else None
-        state.verified_commit = patch.commit_sha
-        advance(self._runs, run.id, RunStatus.VERIFIED)
-        kind = (
-            RepairOutcomeKind.VERIFIED
-            if verdict is RepairVerdict.VERIFIED
-            else RepairOutcomeKind.PASSED_UNVERIFIED_BASELINE
+        if verdict is not RepairVerdict.VERIFIED:
+            # Tests pass but the baseline was never verified (only possible with
+            # run_baseline=False): recorded, never VERIFIED, never published.
+            reason = "verification_unavailable: tests pass but no verified baseline exists"
+            finish(self._runs, run.id, RunStatus.FAILED, reason)
+            self._outcome(run, state, RepairOutcomeKind.PASSED_UNVERIFIED_BASELINE, reason)
+            return
+        with self._db.session() as session:
+            patches = PatchRecordRepository(session).list_records(run_id=run.id)
+            tests = TestRecordRepository(session).list_records(run_id=run.id)
+        check = check_evidence(
+            self._runs.get_run(run.id),
+            patches,
+            tests,
+            commit_sha=patch.commit_sha,
+            patch_sha256=state.final_patch_sha,
         )
-        self._outcome(run, state, kind, None)
+        if not check.ok:
+            code = f"verification_evidence_invalid:{check.code}"
+            self._fail_infra(run, attempt, state, code, check.detail)
+            return
+        state.verified_commit = patch.commit_sha
+        # Status first (a concurrent cancel wins and raises here, so a cancelled run never gets
+        # a VERIFIED outcome), then the outcome with its evidence. A crash in between leaves a
+        # VERIFIED run without outcome: crash recovery fails it and the PR stage refuses it,
+        # because both re-check the stored evidence.
+        advance(self._runs, run.id, RunStatus.VERIFIED)
+        self._outcome(run, state, RepairOutcomeKind.VERIFIED, None, evidence=check.evidence)
         logger.info(
             "repair verified by tests",
             extra={"run_id": run.id, "attempt": attempt.number, "verdict": verdict.value},
@@ -508,6 +568,7 @@ class RepairController:
         reason: str | None,
         *,
         infra_code: str | None = None,
+        evidence: dict[str, Any] | None = None,
     ) -> None:
         with self._db.session() as session:
             repo = RepairOutcomeRepository(session)
@@ -573,6 +634,8 @@ class RepairController:
                     failure_reason=redact_secrets(reason)[:1000] if reason else None,
                     infra_error_code=infra_code,
                     attempt_summaries=state.summaries,
+                    verification_policy=VERIFICATION_POLICY,
+                    verification_evidence=evidence,
                 )
             )
         logger.info("repair outcome recorded", extra={"run_id": run.id, "outcome": kind.value})

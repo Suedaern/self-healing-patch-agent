@@ -61,7 +61,7 @@ from app.benchmark.llm_recording import CallLog, CallSequence, RecordingProvider
 from app.benchmark.local_runner import LocalPytestRunner
 from app.domain.enums import ErrorType, PatchFormat, TrialStatus
 from app.domain.models import BenchmarkTrial, ExperimentRun, TrialExecution
-from app.domain.testing import ProjectTestRunner
+from app.domain.testing import ProjectTestRunner, check_runner_health
 from app.experiments.runner import run_scenario
 from app.experiments.scenarios import Scenario
 from app.infrastructure.database.engine import Database
@@ -206,7 +206,8 @@ class ExecutionSummary:
     executed_now: int = 0
     status_counts: dict[str, int] = field(default_factory=dict)
     interrupted: bool = False
-    # FAZ 7D-1: why the run stopped before the end ("memory_guard" / "model_isolation")
+    # FAZ 7D-1: why the run stopped before the end ("memory_guard" / "model_isolation";
+    # FAZ 8C-1A adds "infra_guard")
     stop_reason: str | None = None
 
 
@@ -440,6 +441,25 @@ class BenchmarkExecutor:
                 if stored.status not in (TrialStatus.PENDING, TrialStatus.RUNNING):
                     continue
                 pre_trial: dict[str, Any] = {}
+                # FAZ 8C-1A infrastructure guard: like the memory guard, an unhealthy test
+                # infrastructure stops the session before the trial starts (it stays PENDING
+                # and --resume continues with the same configuration). No LLM call is made.
+                try:
+                    guard_runner: ProjectTestRunner | None = self._runner_factory()
+                except Exception:  # recorded as a harness error by the trial itself (unchanged)
+                    guard_runner = None
+                health = check_runner_health(guard_runner) if guard_runner is not None else None
+                if health is not None and not health.ok:
+                    self._record_event(
+                        database,
+                        run_id,
+                        "infra_guard_stops",
+                        trial,
+                        check=health.model_dump(mode="json"),
+                    )
+                    summary.interrupted = True
+                    summary.stop_reason = "infra_guard"
+                    break
                 if self.config.memory_guard is not None:
                     check = check_memory(self.config.memory_guard, self._memory_probe, self._sleep)
                     pre_trial["memory_guard"] = check
@@ -565,12 +585,17 @@ class BenchmarkExecutor:
             assert factory is not None  # noqa: S101 - ollama models always have a provider
 
             def warm() -> dict[str, Any]:
-                record = warm_up(factory(), now_iso=self._now().isoformat(), sequence=self._sequence)
+                record = warm_up(
+                    factory(), now_iso=self._now().isoformat(), sequence=self._sequence
+                )
                 self._sequence.reset()  # a fresh load: no prompt cache from the previous model
                 return record
 
             event = switch_model(
-                self._manager, model, warm_up=warm, memory_probe=self._memory_probe,
+                self._manager,
+                model,
+                warm_up=warm,
+                memory_probe=self._memory_probe,
                 gpu_probe=self._gpu,
             )
             self._store_warmup(database, run_id, model, event["warmup"])

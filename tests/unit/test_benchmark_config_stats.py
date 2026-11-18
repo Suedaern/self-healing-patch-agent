@@ -211,6 +211,7 @@ def test_system_version() -> None:
         "classifier": "v1",
         "patch_prompt": "patch-v2",
         "patch_diagnostics": "patch-diag-v1",
+        "verification": "fail-closed-v1",
     }
 
 

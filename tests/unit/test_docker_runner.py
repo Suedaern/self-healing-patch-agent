@@ -387,6 +387,45 @@ def test_daemon_or_image_problems_are_infra_errors(cli: FakeCLI, code: str) -> N
     assert not cli.of("run")
 
 
+@pytest.mark.parametrize(
+    ("cli", "code"),
+    [
+        (FakeCLI(daemon_down=True), "docker_unavailable"),
+        (FakeCLI(image_missing=True), "image_not_available"),
+    ],
+)
+def test_health_check_reports_daemon_and_image_problems(cli: FakeCLI, code: str) -> None:
+    """FAZ 8C-1A preflight: never starts a container, never runs tests."""
+    runner, _ = _runner(cli)
+    health = runner.health_check()
+    assert (health.ok, health.code) == (False, code)
+    assert not cli.of("run")
+    assert not cli.of("volume")
+
+
+def test_health_check_ok_records_image_id() -> None:
+    cli = FakeCLI()
+    runner, _ = _runner(cli)
+    health = runner.health_check()
+    assert health.ok
+    assert health.image_id
+    assert [c[0] for c in cli.calls] == ["version", "image"]
+
+
+def test_corrupt_report_is_infra_error_not_a_test_result() -> None:
+    class CorruptReport(FakeCLI):
+        def run(self, args, *, check=True, timeout=None, input_bytes=None):  # type: ignore[no-untyped-def]
+            command = list(args)
+            if command[0] == "cp" and str(command[1]).endswith("report.json"):
+                self.calls.append(list(args))
+                return DockerResult(0, _tar({"report.json": b"{not json"}), "")
+            return super().run(args, check=check, timeout=timeout, input_bytes=input_bytes)
+
+    runner, _ = _runner(CorruptReport())
+    result = runner.run(SOURCE, ref="abc", label="r")
+    assert (result.status, result.infra_error_code) == (S.INFRA_ERROR, "report_missing")
+
+
 def test_docker_error_mid_run_is_infra_and_cleans_up() -> None:
     cli = FakeCLI(fail_on="run")
     runner, _ = _runner(cli)

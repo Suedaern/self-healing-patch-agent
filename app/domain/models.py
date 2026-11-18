@@ -368,6 +368,11 @@ class RepairOutcome(BaseModel):
     failure_reason: str | None = None
     infra_error_code: str | None = None
     attempt_summaries: list[dict[str, Any]] | None = None
+    # FAZ 8C-1A: verification policy under which the outcome was decided (None = rows written
+    # before the field existed, implicit policy ``verify-v1``) and, for VERIFIED outcomes, the
+    # evidence that was checked (record ids, commits, patch hash).
+    verification_policy: str | None = None
+    verification_evidence: dict[str, Any] | None = None
 
 
 class PullRequestOperation(BaseModel):

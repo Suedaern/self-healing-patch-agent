@@ -195,7 +195,8 @@ def test_test_infrastructure_error_stops_without_blaming_the_patch(
     assert result.outcome.infra_error_code == "fake_infra"
 
 
-def test_baseline_infra_error_gives_unverified_pass(tmp_path: Path, db: Database) -> None:
+def test_baseline_infra_error_fails_closed(tmp_path: Path, db: Database) -> None:
+    """FAZ 8C-1A (``fail-closed-v1``): before, this ended VERIFIED/PASSED_UNVERIFIED_BASELINE."""
     scenario = SCENARIOS["name_error"]
     seen = {"n": 0}
     from app.services.testing.fake_runner import OracleRule
@@ -206,11 +207,15 @@ def test_baseline_infra_error_gives_unverified_pass(tmp_path: Path, db: Database
             return OracleRule(TestRunStatus.INFRA_ERROR)
         return next(r for r in scenario.rules if r.matches(files))
 
-    result = run_scenario(scenario, workdir=tmp_path, database=db, test_runner=FakeTestRunner(pick))
-    assert result.status is RunStatus.VERIFIED
-    assert result.outcome_kind is K.PASSED_UNVERIFIED_BASELINE
+    runner = FakeTestRunner(pick)
+    result = run_scenario(scenario, workdir=tmp_path, database=db, test_runner=runner)
+    assert result.status is RunStatus.FAILED
+    assert result.outcome_kind is K.INFRA_ERROR
     assert result.outcome is not None
     assert result.outcome.baseline_reproduced is None
+    assert result.outcome.infra_error_code == "baseline_infra_error"
+    assert result.outcome.verification_policy == "fail-closed-v1"
+    assert len(runner.calls) == 1  # baseline only: no patch was generated or tested
 
 
 class _CancellingRunner(FakeTestRunner):

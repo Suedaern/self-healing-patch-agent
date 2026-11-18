@@ -22,7 +22,7 @@ from app.domain.ci import WorkflowJob, WorkflowRunInfo
 from app.domain.enums import AttemptOutcome, PatchFormat, RepairOutcomeKind, RunStatus
 from app.domain.interfaces import BranchPublisher
 from app.domain.models import NewRun, PullRequestOperation, RepairOutcome, Run
-from app.domain.testing import ProjectTestRunner
+from app.domain.testing import ProjectTestRunner, check_runner_health
 from app.experiments.fake_github import FakeGitHub
 from app.experiments.scenarios import Scenario
 from app.infrastructure.database.engine import Database
@@ -162,6 +162,7 @@ def run_scenario(
     context_builder_version: ContextBuilderVersion = "v1",
     retry_feedback: RetryFeedback = "test_feedback",
     retry_notice_version: str = DEFAULT_RETRY_NOTICE,
+    run_baseline: bool = True,
 ) -> ScenarioResult:
     """``pull_requests``: ``fake`` = in-memory GitHub double; ``git`` = the same double backed
     by a local bare repository that receives a REAL ``git push`` (never a real GitHub)."""
@@ -241,6 +242,7 @@ def run_scenario(
         test_runner=runner,
         workspace_provider=workspace,
         settings=RepairSettings(
+            run_baseline=run_baseline,
             experiment_id=experiment_id,
             retry_feedback=retry_feedback,
             retry_notice_version=retry_notice_version,
@@ -256,6 +258,7 @@ def run_scenario(
         context_builder=ContextBuilder(version=context_builder_version),
         settings=AnalysisSettings(experiment_id=experiment_id, patch_format=patch_format),
         patch_stage=controller,
+        preflight=lambda: check_runner_health(runner),
     )
     workflow_run_id = workflow_run_id or 10_000 + number
     pipeline = RepairPipeline(

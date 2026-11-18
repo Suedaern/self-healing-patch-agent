@@ -423,6 +423,8 @@ class RepairOutcomeRow(Base):
     failure_reason: Mapped[str | None] = mapped_column(Text)
     infra_error_code: Mapped[str | None] = mapped_column(String(100))
     attempt_summaries: Mapped[list[dict[str, Any]] | None] = mapped_column(JSON)
+    verification_policy: Mapped[str | None] = mapped_column(String(32))  # FAZ 8C-1A (0010)
+    verification_evidence: Mapped[dict[str, Any] | None] = mapped_column(JSON)
 
 
 class PullRequestOperationRow(Base):

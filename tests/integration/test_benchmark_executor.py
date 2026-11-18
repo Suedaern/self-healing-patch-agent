@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+import sqlalchemy as sa
 
 from app.benchmark.config import ExperimentConfig
 from app.benchmark.dataset import BenchmarkError, load_benchmark
@@ -204,6 +205,47 @@ def test_harness_errors_are_recorded_not_dropped(tmp_path: Path) -> None:
         "ci95": [0.0, 0.6576],
     }
     assert group["failure_taxonomy"]["infrastructure"] == 2
+
+
+def test_infra_guard_stops_before_the_trial_and_resume_runs_it_once(tmp_path: Path) -> None:
+    """FAZ 8C-1A: an unhealthy test infrastructure stops the session like the memory guard;
+    the trial stays PENDING (no LLM call, no run) and --resume executes it exactly once."""
+    from app.benchmark.local_runner import LocalPytestRunner
+    from app.domain.testing import InfraHealth
+
+    class DownRunner(LocalPytestRunner):
+        def health_check(self) -> InfraHealth:
+            return InfraHealth(ok=False, code="docker_unavailable", detail="daemon not reachable")
+
+    config = _config(cases={"ids": CASES[:2]})
+    stopped = BenchmarkExecutor(
+        config,
+        output_dir=tmp_path,
+        gpu_probe=_gpu_unavailable,
+        runner_factory=lambda: DownRunner(timeout_seconds=60),
+    ).run(experiment_run_id="guard")
+    assert stopped.interrupted
+    assert stopped.stop_reason == "infra_guard"
+    assert stopped.executed_now == 0
+    assert stopped.status_counts == {"PENDING": 2}
+    db = Database(f"sqlite:///{(tmp_path / 'guard' / 'experiment.db').as_posix()}")
+    from app.infrastructure.database.repositories import ExperimentRunRepository
+
+    with db.session() as session:
+        env = ExperimentRunRepository(session).get("guard").environment  # type: ignore[union-attr]
+        assert session.execute(sa.text("SELECT COUNT(*) FROM runs")).scalar() == 0
+    db.dispose()
+    [stop] = env["infra_guard_stops"]
+    assert stop["position"] == 0
+    assert stop["check"]["code"] == "docker_unavailable"
+
+    resumed = BenchmarkExecutor(config, output_dir=tmp_path, gpu_probe=_gpu_unavailable).run(
+        experiment_run_id="guard", resume=True
+    )
+    assert resumed.stop_reason is None
+    assert resumed.executed_now == 2
+    assert resumed.status_counts == {"COMPLETED": 2}
+    assert all(t.executions == 1 for t in _trials(tmp_path / "guard", "guard"))
 
 
 def test_modified_benchmark_is_refused(tmp_path: Path) -> None:

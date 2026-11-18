@@ -301,23 +301,34 @@ def test_pull_request_endpoint_and_startup_reconciliation(
         branch_publisher=github,
     )
     with TestClient(app) as c:
-        # restart: VERIFIED runs are re-queued for the idempotent PR stage, nothing else
-        assert queue.jobs == [RepairJob(verified.id, kind="pull_request")]
-        assert c.post(f"/runs/{verified.id}/pull-request", headers=KEY).status_code == 202
-        assert queue.jobs[-1] == RepairJob(verified.id, kind="pull_request")
+        # FAZ 8C-1A: a VERIFIED run without stored verification evidence (here: forced through
+        # bare transitions) is failed by startup recovery, so it is neither re-queued for the
+        # PR stage nor publishable. Proven VERIFIED runs are kept (test_verification_safety).
+        assert queue.jobs == []
+        run = app.state.run_service.get_run(verified.id)
+        assert run.status is S.FAILED
+        assert run.failure_reason is not None
+        assert run.failure_reason.startswith("verification_evidence_missing: outcome_missing")
+        assert c.post(f"/runs/{verified.id}/pull-request", headers=KEY).status_code == 409
         assert c.post(f"/runs/{failed.id}/pull-request", headers=KEY).status_code == 409
-        assert app.state.run_service.get_run(verified.id).status is S.VERIFIED  # not failed
+        assert queue.jobs == []
 
 
-def test_recovery_never_fails_verified_runs(
+def test_recovery_fails_stuck_and_unproven_verified_runs(
     settings: Settings, make_new_run: Callable[..., NewRun]
 ) -> None:
+    """FAZ 8C-1A: before, any VERIFIED run was kept; now only one whose evidence still proves
+    the repair (kept-run case: test_verification_safety::test_12_*)."""
     database = Database(settings.database_url)
     upgrade_database(database.engine)
     runs = RunService(database)
-    verified = _make(runs, make_new_run(), TO_VERIFIED)
+    verified = _make(runs, make_new_run(), TO_VERIFIED)  # no outcome, no test records
     stuck = _make(runs, make_new_run(), [S.VALIDATING])
-    assert runs.recover_interrupted_runs() == 1
-    assert runs.get_run(verified.id).status is S.VERIFIED
+    assert runs.recover_interrupted_runs() == 2
+    unproven = runs.get_run(verified.id)
+    assert unproven.status is S.FAILED
+    assert unproven.failure_reason is not None
+    assert unproven.failure_reason.startswith("verification_evidence_missing")
     assert runs.get_run(stuck.id).status is S.FAILED
+    assert runs.recover_interrupted_runs() == 0
     database.dispose()

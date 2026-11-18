@@ -149,6 +149,32 @@ class TestComparison(BaseModel):
 CancelCheck = Callable[[], bool]
 
 
+class InfraHealth(BaseModel):
+    """Result of a test-infrastructure preflight check (FAZ 8C-1A): no tests are run."""
+
+    model_config = ConfigDict(frozen=True)
+
+    ok: bool
+    code: str | None = None  # e.g. docker_unavailable, image_not_available
+    detail: str = ""
+    image_id: str | None = None
+
+
+def check_runner_health(runner: object) -> InfraHealth:
+    """Preflight of ``runner`` if it offers ``health_check()``; runners without one (pure
+    in-memory fakes) have no infrastructure to check and are reported healthy."""
+    probe = getattr(runner, "health_check", None)
+    if probe is None:
+        return InfraHealth(ok=True, detail="runner has no infrastructure preflight")
+    try:
+        result = probe()
+    except Exception as exc:  # a crashing probe is an unhealthy infrastructure (fail closed)
+        return InfraHealth(ok=False, code="health_check_failed", detail=f"{type(exc).__name__}")
+    if not isinstance(result, InfraHealth):
+        return InfraHealth(ok=False, code="health_check_invalid", detail=type(result).__name__)
+    return result
+
+
 class ProjectTestRunner(Protocol):
     """Port for executing a repository's test suite (Docker in production, fakes in tests)."""
 

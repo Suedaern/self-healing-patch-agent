@@ -32,6 +32,7 @@ from app.domain.ci import WorkflowLogs
 from app.domain.enums import AnalysisOutcome, AttemptOutcome, ErrorType, PatchFormat, RunStatus
 from app.domain.models import AnalysisRecord, Attempt, AttemptUpdate, Run, RunUpdate
 from app.domain.source import SourceProvider
+from app.domain.testing import InfraHealth
 from app.infrastructure.database.engine import Database
 from app.infrastructure.database.repositories import AnalysisRecordRepository
 from app.infrastructure.storage.artifacts import ArtifactStore
@@ -99,10 +100,14 @@ class AnalysisStage:
         context_builder: ContextBuilder | None = None,
         settings: AnalysisSettings | None = None,
         patch_stage: PatchStage | None = None,
+        preflight: Callable[[], InfraHealth] | None = None,
         clock: Callable[[], float] = time.perf_counter,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         self._runs = run_service
+        # FAZ 8C-1A: test-infrastructure preflight before any LLM call. An unhealthy
+        # infrastructure ends the run FAILED (infra_preflight_failed) without contacting a model.
+        self._preflight = preflight
         self._db = database
         self._artifacts = artifacts
         self._source_factory = source_factory
@@ -144,6 +149,17 @@ class AnalysisStage:
         built = self._clock()
         base.update(self._context_fields(context, _ms(classified, built)))
         ensure_active(self._runs, run.id)
+
+        if self._preflight is not None:
+            health = self._preflight()
+            if not health.ok:
+                finish(
+                    self._runs,
+                    run.id,
+                    RunStatus.FAILED,
+                    f"infra_preflight_failed: {health.code or 'unknown'}: {health.detail}",
+                )
+                return
 
         advance(self._runs, run.id, RunStatus.ANALYZING)
         attempt = self._runs.start_attempt(run.id, patch_format=self._settings.patch_format)

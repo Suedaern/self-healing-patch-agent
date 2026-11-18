@@ -26,7 +26,14 @@ from app.domain.models import (
     StatusTransition,
 )
 from app.infrastructure.database.engine import Database
-from app.infrastructure.database.repositories import AttemptRepository, RunRepository
+from app.infrastructure.database.repositories import (
+    AttemptRepository,
+    PatchRecordRepository,
+    RepairOutcomeRepository,
+    RunRepository,
+    TestRecordRepository,
+)
+from app.services.verification import check_outcome_evidence
 
 logger = logging.getLogger(__name__)
 
@@ -279,6 +286,36 @@ class RunService:
                 recovered += 1
             except (ConcurrentModificationError, ConflictError):
                 logger.warning("could not recover run", extra={"run_id": run_id})
+        recovered += self._fail_unproven_verified_runs()
         if recovered:
             logger.warning("recovered interrupted runs", extra={"count": recovered})
         return recovered
+
+    def _fail_unproven_verified_runs(self) -> int:
+        """Fail-closed restore (FAZ 8C-1A): a VERIFIED run is kept only if its stored evidence
+        still proves the repair (e.g. a crash between the status change and the outcome write
+        leaves a VERIFIED run without outcome). Such runs are never published."""
+        with self._db.session() as session:
+            verified = RunRepository(session).list_ids_by_status([RunStatus.VERIFIED])
+        failed = 0
+        for run_id in verified:
+            with self._db.session() as session:
+                run = RunRepository(session).get(run_id)
+                outcome = RepairOutcomeRepository(session).get_for_run(run_id)
+                patches = PatchRecordRepository(session).list_records(run_id=run_id)
+                tests = TestRecordRepository(session).list_records(run_id=run_id)
+            if run is None:
+                continue
+            check = check_outcome_evidence(run, outcome, patches, tests)
+            if check.ok:
+                continue
+            try:
+                self.transition(
+                    run_id,
+                    RunStatus.FAILED,
+                    reason=f"verification_evidence_missing: {check.code}: {check.detail}"[:900],
+                )
+                failed += 1
+            except (ConcurrentModificationError, ConflictError):
+                logger.warning("could not fail unproven verified run", extra={"run_id": run_id})
+        return failed

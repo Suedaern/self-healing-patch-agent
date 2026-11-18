@@ -37,6 +37,7 @@ from typing import Any
 
 from app.domain.testing import (
     CancelCheck,
+    InfraHealth,
     PhaseResult,
     TestEnvironment,
     TestRunResult,
@@ -291,6 +292,18 @@ class DockerTestRunner:
             return self._infra(ref, environment, "container_failed", exc.message)
         finally:
             self._cleanup(containers, volumes)
+
+    def health_check(self) -> InfraHealth:
+        """Preflight (FAZ 8C-1A): daemon reachable and test image present; runs no container."""
+        try:
+            self.cli.run(["version", "--format", "{{.Server.Version}}"], timeout=30)
+            image_id, _ = self._inspect_image()
+        except DockerError as exc:
+            code = "image_not_available" if "No such image" in exc.message else exc.code
+            return InfraHealth(ok=False, code=code, detail=exc.message[:300])
+        if not image_id:
+            return InfraHealth(ok=False, code="image_not_available", detail=self.config.image)
+        return InfraHealth(ok=True, image_id=image_id)
 
     def cleanup_orphans(self) -> int:
         """Remove containers/volumes left by a crashed process (call at startup)."""

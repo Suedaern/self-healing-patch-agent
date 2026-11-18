@@ -52,6 +52,7 @@ from app.services.context_builder import ContextBuilderVersion
 from app.services.patch_diagnostics import DIAGNOSTICS_VERSION
 from app.services.repair_controller import RetryFeedback
 from app.services.repair_feedback import FEEDBACK_RENDER_VERSION
+from app.services.verification import VERIFICATION_POLICY
 
 Strategy = Literal["single", "feedback", "retry_no_feedback", "retry_with_feedback"]
 # strategy -> (patch attempt budget, what the model receives about earlier attempts)
@@ -251,6 +252,7 @@ class ExperimentConfig(BaseModel):
             version["retry_notice"] = notice.version
             version["retry_notice_sha256"] = notice.sha256
         version["patch_diagnostics"] = DIAGNOSTICS_VERSION
+        version["verification"] = VERIFICATION_POLICY  # FAZ 8C-1A fail-closed verification
         return version
 
     def sha256(self) -> str:

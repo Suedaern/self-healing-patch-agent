@@ -490,12 +490,13 @@ def test_recorded_commit_differing_from_tested_commit_is_refused(
     calls = len(result.github.calls)
     outcome = result.pr_stage(result.run_id)
     assert outcome.state is S.FAILED
-    assert outcome.code == "verified_commit_mismatch"
+    # FAZ 8C-1A: the stored evidence no longer proves the recorded commit (no test run of it)
+    assert outcome.code == "verification_evidence_invalid"
     assert len(result.github.calls) == calls  # refused before contacting GitHub
     run = RunService(db).get_run(result.run_id)
     assert run.status is RunStatus.FAILED
     assert run.failure_reason is not None
-    assert "verified_commit_mismatch" in run.failure_reason
+    assert "verification_evidence_invalid: patched_record_missing" in run.failure_reason
 
 
 # ------------------------------------------------------------------ repository / base policy

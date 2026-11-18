@@ -22,7 +22,7 @@ from app.domain.enums import RunStatus
 from app.domain.interfaces import BranchPublisher, PullRequestGateway
 from app.domain.models import Run
 from app.domain.source import SourceProvider
-from app.domain.testing import ProjectTestRunner
+from app.domain.testing import ProjectTestRunner, check_runner_health
 from app.infrastructure.database.engine import Database
 from app.infrastructure.database.migrator import upgrade_database
 from app.infrastructure.docker.test_runner import DockerRunnerConfig, DockerTestRunner
@@ -262,6 +262,7 @@ def build_analysis_stage(
     source_factory: SourceFactory,
     llm_provider_factory: LLMProviderFactory | None = None,
     patch_stage: PatchStageCallable | None = None,
+    test_runner: ProjectTestRunner | None = None,
 ) -> AnalysisStage:
     return AnalysisStage(
         run_service=run_service,
@@ -290,6 +291,7 @@ def build_analysis_stage(
             experiment_id=settings.experiment_id,
         ),
         patch_stage=patch_stage,
+        preflight=(lambda: check_runner_health(test_runner)) if test_runner is not None else None,
     )
 
 
@@ -354,6 +356,7 @@ def create_app(
         source_factory=source_factory or workspace_source_factory(manager, settings),
         llm_provider_factory=llm_provider_factory,
         patch_stage=repair_stage,
+        test_runner=runner,
     )
     pipeline = RepairPipeline(
         run_service=run_service,

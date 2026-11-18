@@ -76,6 +76,11 @@ def detect_legacy_revision(engine: Engine) -> str | None:
                                     and "planned_position" in trial_columns
                                 ):
                                     revision = "0009"
+                                    outcome_columns = {
+                                        c["name"] for c in inspector.get_columns("repair_outcomes")
+                                    }
+                                    if "verification_policy" in outcome_columns:
+                                        revision = "0010"
     return revision
 
 

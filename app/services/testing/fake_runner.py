@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 
 from app.domain.testing import (
     CancelCheck,
+    InfraHealth,
     PhaseResult,
     TestCaseResult,
     TestEnvironment,
@@ -108,14 +109,23 @@ class FakeTestRunner:
     def __init__(
         self,
         rules: list[OracleRule] | Callable[[dict[str, str]], OracleRule],
+        *,
+        health: InfraHealth | None = None,
     ) -> None:
         self._rules = rules
         self.calls: list[tuple[str, str]] = []  # (label, ref)
         self.archives: list[dict[str, str]] = []
+        # Simulated infrastructure preflight (healthy unless a test says otherwise).
+        self.health = health or InfraHealth(ok=True)
+        self.health_checks = 0
 
     @property
     def name(self) -> str:
         return "fake"
+
+    def health_check(self) -> InfraHealth:
+        self.health_checks += 1
+        return self.health
 
     def run(
         self,
