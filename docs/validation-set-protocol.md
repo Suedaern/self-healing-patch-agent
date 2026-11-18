@@ -381,7 +381,8 @@ Arşiv: `experiments/archive/validation-v1-1/` (`PROVENANCE.md`, `SHA256SUMS`). 
   yürütüldü. Yapılandırma, model, prompt, zaman aşımı ve yeniden deneme politikası değişmedi.
 - **Kesintiler:** bellek koruması pozisyon 67'de iki kez durdurdu (oturum 1 sonu ve deneme
   yürütmeyen oturum 2). Kullanıcı uygulama kapattıktan sonra oturum 3 kalan 5 denemeyi tamamladı.
-- **Altyapı hatası:** Docker Desktop son deneme başlamadan önce kontrollü biçimde kapandı.
+- **Altyapı hatası:** Docker Desktop son deneme başlamadan önce kullanıcı tarafından kapatıldı
+  (kontrollü kapanma; errata `experiments/errata/validation-v1-1/ERRATA.md`, E1).
   Pozisyon 71 (7B, `docstring-google-union-returns`, tekrar 2) `infra_error` ile bitti.
   Önceden kayıtlı kurala göre E2E'de başarısızlık sayıldı, Strict paydasından çıkarıldı,
   yeniden çalıştırılmadı.
