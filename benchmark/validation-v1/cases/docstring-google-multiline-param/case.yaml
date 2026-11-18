@@ -1,0 +1,26 @@
+case_id: docstring-google-multiline-param
+title: Google parser mishandles multi-line parameter definitions
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: docstring_parser.google_multiline_param
+description: When a Google-style parameter specification spans several lines, the parser keeps the continuation
+  lines in the argument name/type instead of joining them.
+expected_behavior: Multi-line parameter specifications are joined and parsed into name and type.
+target_tests:
+- docstring_parser/tests/test_google.py::test_google_parser_multi_line_parameter_type
+expected_baseline: FAILED
+snapshot:
+  repository: rr-/docstring_parser
+source:
+  type: open_source
+  author: docstring_parser contributors
+  license: MIT
+  url: https://github.com/rr-/docstring_parser/commit/fbe533672a4bc980edb607598d0b407b4990fed5
+  derived_from: parent 80034b89a819285cec731a541f4621dd8dd2dbdc with the regression tests of the fix commit
+  commit: fbe533672a4bc980edb607598d0b407b4990fed5
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

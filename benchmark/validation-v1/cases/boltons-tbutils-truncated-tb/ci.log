@@ -1,0 +1,101 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [ 16%]
+........................................................................ [ 33%]
+........................................................................ [ 50%]
+........................................................................ [ 66%]
+............F........................................................... [ 83%]
+........................................................................ [100%]
+=================================== FAILURES ===================================
+__________________________ test_parsed_exc_truncated ___________________________
+
+    def test_parsed_exc_truncated():
+        """a traceback whose last frame has a source line but no following
+        exception line should parse without raising IndexError"""
+        _tb_str = """\
+    Traceback (most recent call last):
+      File "main.py", line 3, in <module>
+        print(add(1, 2))"""
+    
+>       parsed_tb = ParsedException.from_string(_tb_str)
+
+tests/test_tbutils_parsed_exc.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'boltons.tbutils.ParsedException'>
+tb_str = 'Traceback (most recent call last):\n  File "main.py", line 3, in <module>\n    print(add(1, 2))'
+
+    @classmethod
+    def from_string(cls, tb_str):
+        """Parse a traceback and exception from the text *tb_str*. This text
+        is expected to have been decoded, otherwise it will be
+        interpreted as UTF-8.
+    
+        This method does not search a larger body of text for
+        tracebacks. If the first line of the text passed does not
+        match one of the known patterns, a :exc:`ValueError` will be
+        raised. This method will ignore trailing text after the end of
+        the first traceback.
+    
+        Args:
+            tb_str (str): The traceback text (:class:`unicode` or UTF-8 bytes)
+        """
+        if not isinstance(tb_str, str):
+            tb_str = tb_str.decode('utf-8')
+        tb_lines = tb_str.lstrip().splitlines()
+    
+        # First off, handle some ignored exceptions. These can be the
+        # result of exceptions raised by __del__ during garbage
+        # collection
+        while tb_lines:
+            cl = tb_lines[-1]
+            if cl.startswith('Exception ') and cl.endswith('ignored'):
+                tb_lines.pop()
+            else:
+                break
+        if tb_lines and tb_lines[0].strip() == 'Traceback (most recent call last):':
+            start_line = 1
+            frame_re = _frame_re
+        elif len(tb_lines) > 1 and tb_lines[-2].lstrip().startswith('^'):
+            # This is to handle the slight formatting difference
+            # associated with SyntaxErrors, which also don't really
+            # have tracebacks
+            start_line = 0
+            frame_re = _se_frame_re
+        else:
+            raise ValueError('unrecognized traceback string format')
+    
+        frames = []
+        line_no = start_line
+        while True:
+            frame_line = tb_lines[line_no].strip()
+            frame_match = frame_re.match(frame_line)
+            if frame_match:
+                frame_dict = frame_match.groupdict()
+                try:
+                    next_line = tb_lines[line_no + 1]
+                except IndexError:
+                    # We read what we could
+                    next_line = ''
+                next_line_stripped = next_line.strip()
+                if (
+                        frame_re.match(next_line_stripped) or
+                        # The exception message will not be indented
+                        # This check is to avoid overrunning on eval-like
+                        # tracebacks where the last frame doesn't have source
+                        # code in the traceback
+                        not next_line.startswith(' ')
+                ):
+                    frame_dict['source_line'] = ''
+                else:
+                    frame_dict['source_line'] = next_line_stripped
+                    line_no += 1
+>               if _underline_re.match(tb_lines[line_no + 1]):
+E               IndexError: list index out of range
+
+boltons/tbutils.py:803: IndexError
+=========================== short test summary info ============================
+FAILED tests/test_tbutils_parsed_exc.py::test_parsed_exc_truncated - IndexErr...
+1 failed, 431 passed in 3.04s
+##[error]Process completed with exit code 1.

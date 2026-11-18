@@ -1,0 +1,120 @@
+"""FAZ 8A decision table for every scanned candidate (protocol A.3-A.6, A1/A1b/A2).
+
+Inputs (all produced by the read-only selection scripts): scan_all.json, scan.json,
+validation_runs_final.json (single final X run of all 75 candidates), categories.json.
+M1 judgements are recorded below with their evidence; they were made in chronological order
+per project and only until the project cap (A2: 4 supported cases) was reached.
+
+Usage: python decisions.py <val_dir> <out_dir>
+"""
+import csv
+import re
+import json
+import sys
+from pathlib import Path
+
+VAL, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+runs = {r["candidate"]: r for r in json.loads((VAL / "validation_runs_final.json").read_text("utf-8"))}
+cats = json.loads((VAL / "categories.json").read_text("utf-8"))
+scan_all = json.loads((VAL / "scan_all.json").read_text("utf-8"))
+first = json.loads((VAL / "scan.json").read_text("utf-8"))
+INITIAL = {f"{p}-{c['sha'][:7]}" for p, v in first["projects"].items() for c in v["candidates"]}
+CAP_PROJECTS = {"boltons", "docstring_parser", "parse", "schema"}
+CAP = 4
+# M1 judgements (bug fix vs feature) with evidence, for every candidate that reached M1
+M1 = {
+    "boltons-f9c4f30": "bug fix: 'Fix barrellist sort with multiple lists' (IndexError)",
+    "boltons-1737473": "bug fix: research() missed values; commit message documents the defect",
+    "boltons-8a2a93d": "bug fix: IndexError on truncated tracebacks",
+    "boltons-766b554": "bug fix: bytes2human(1024) returned '1024B'",
+    "boltons-c463d16": "bug fix: OrderedMultiDict.__eq__ discarded value comparison",
+    "boltons-609cabe": "bug fix: IndexedSet slicing wrong after removals",
+    "boltons-d0a284f": "bug fix: out-of-range negative index wrapped around",
+    "docstring_parser-fbe5336": "bug fix: PR #98 multi-line parameter definitions",
+    "docstring_parser-8347d8f": "bug fix: issue #112 PEP 604 union return types",
+    "docstring_parser-065b0b2": "bug fix: issue #115 docstrings opening with a title",
+    "docstring_parser-f9be8e3": "bug fix: issue #86 trailing block absorbed into last field",
+    "docstring_parser-40de0a3": "bug fix: issue #117 field patterns matched anywhere",
+    "parse-cd6bf20": "bug fix: PR #223 / issue 162 microsecond precision loss",
+    "schema-c3aea90": "bug fix: PR #331 JSON Schema type null",
+    "schema-3e06d37": "bug fix: PR #332 JSON Schema missing title in sub-schemas",
+    "schema-27e268d": "bug fix: PR #347 / issue #253 TypeError for tuple keys",
+    "schema-310a123": "bug fix: PR #348 / issue #345 custom key error lost",
+}
+CASE_IDS = {
+    "boltons-1737473": "boltons-research-shared-subtrees", "boltons-766b554": "boltons-bytes2human-boundary",
+    "boltons-c463d16": "boltons-omd-eq-plain-mapping", "boltons-d0a284f": "boltons-iset-negative-index",
+    "docstring_parser-fbe5336": "docstring-google-multiline-param",
+    "docstring_parser-8347d8f": "docstring-google-union-returns",
+    "docstring_parser-f9be8e3": "docstring-rest-trailing-block",
+    "docstring_parser-40de0a3": "docstring-epydoc-field-header",
+    "parse-cd6bf20": "parse-microsecond-precision", "schema-c3aea90": "schema-json-null-type",
+    "schema-3e06d37": "schema-json-subschema-title", "schema-310a123": "schema-wrong-key-custom-error",
+    "boltons-f9c4f30": "boltons-barrellist-sort-multi", "boltons-8a2a93d": "boltons-tbutils-truncated-tb",
+    "boltons-609cabe": "boltons-iset-slice-removals", "docstring_parser-065b0b2": "docstring-google-title-first",
+    "schema-27e268d": "schema-tuple-key-message",
+}
+
+
+def x_reason(problems: list[str], run: dict | None = None) -> str:
+    text = "; ".join(problems)
+    tail = (run or {}).get("runs", {}).get("baseline_1", {}).get("output_tail", "")
+    missing = sorted(set(re.findall(r"No module named '([\w.]+)'", tail)))
+    if "COLLECTION_ERROR" in text and missing:
+        return f"X2/X3 third-party test dependency not installed ({', '.join(missing)})"
+    if "COLLECTION_ERROR" in text and "cannot import name" in tail:
+        return "X2 baseline is a collection error (ImportError), not FAILED"
+    if "X4" in text and ("bytes >" in text or "not UTF-8" in text or "CRLF" in text):
+        return "X4 file rules (size > 200 KB / non-UTF-8 / CRLF test data)"
+    if "whatever" in text:
+        return "X2/X3 third-party test dependency"
+    if "baseline status PASSED" in text:
+        return "X2 baseline does not fail"
+    if "COLLECTION_ERROR" in text:
+        return "X2/X3 collection error"
+    if "non-target tests fail" in text:
+        return "X2/X3 non-target tests fail (environment)"
+    if text.startswith("ERROR"):
+        return "X1 snapshot could not be built (git object path error)"
+    return text[:120]
+
+
+rows = []
+for project, data in scan_all["projects"].items():
+    supported = 0
+    for cand in data["candidates"]:
+        cid = f"{project}-{cand['sha'][:7]}"
+        if cid not in INITIAL and project not in CAP_PROJECTS:
+            continue  # not a candidate: beyond the first 3 and not an A2 project
+        run = runs.get(cid)
+        row = {"candidate": cid, "project": project, "fix_commit": cand["sha"],
+               "date": cand["date"][:10], "subject": cand["subject"],
+               "round": "initial (A.3, first 3 per project)" if cid in INITIAL else "A2",
+               "x_result": "pass" if run and not run["problems"] else "fail",
+               "x_reason": "" if run and not run["problems"] else x_reason(run["problems"] if run else ["not run"], run),
+               "category": "", "m1": "", "status": "", "case_id": ""}
+        if row["x_result"] == "fail":
+            row["status"] = "excluded"
+        elif project in CAP_PROJECTS and supported >= CAP:
+            row["status"] = "not evaluated (project cap of 4 supported cases reached, A2)"
+        else:
+            category = cats[cid]["category"]
+            row["category"] = category
+            row["m1"] = M1[cid]
+            row["case_id"] = CASE_IDS[cid]
+            if category == "UNKNOWN":
+                row["status"] = "accepted, unsupported (error type outside the supported categories: " + ", ".join(cats[cid]["exception_types"]) + ")"
+            else:
+                row["status"] = "accepted, supported"
+                supported += 1
+        rows.append(row)
+OUT.mkdir(parents=True, exist_ok=True)
+(OUT / "decisions.json").write_bytes((json.dumps(rows, indent=1) + "\n").encode())
+with (OUT / "decisions.csv").open("w", encoding="utf-8", newline="\n") as fh:
+    writer = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+from collections import Counter
+print(len(rows), Counter(r["status"].split(" (")[0] for r in rows))
+print(Counter((r["project"], r["status"].split(" (")[0]) for r in rows))
+print(Counter(r["x_reason"] for r in rows if r["x_result"] == "fail"))

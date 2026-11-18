@@ -1,0 +1,191 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+.......................................................FFFF.FFF..FF..... [ 24%]
+........................................................................ [ 49%]
+........................................................................ [ 74%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+____ test_epydoc_description_does_not_override_header[param value: detail] _____
+
+description = 'param value: detail'
+
+    @pytest.mark.parametrize(
+        "description",
+        [
+            "param value: detail",
+            "ivar value: detail",
+            "raise Error: detail",
+            "return: detail",
+            "custom arg: detail",
+        ],
+    )
+    def test_epydoc_description_does_not_override_header(description: str) -> None:
+        """Field-like text in a description is not another field header."""
+        result = parse("Summary.\n\n@note: " + description)
+        assert len(result.meta) == 1
+>       assert result.meta[0].args == ["note"]
+E       AssertionError: assert ['param', 'value'] == ['note']
+E         
+E         At index 0 diff: 'param' != 'note'
+E         Left contains one more item: 'value'
+E         Use -v to get more diff
+
+docstring_parser/tests/test_epydoc.py:790: AssertionError
+_____ test_epydoc_description_does_not_override_header[ivar value: detail] _____
+
+description = 'ivar value: detail'
+
+    @pytest.mark.parametrize(
+        "description",
+        [
+            "param value: detail",
+            "ivar value: detail",
+            "raise Error: detail",
+            "return: detail",
+            "custom arg: detail",
+        ],
+    )
+    def test_epydoc_description_does_not_override_header(description: str) -> None:
+        """Field-like text in a description is not another field header."""
+        result = parse("Summary.\n\n@note: " + description)
+        assert len(result.meta) == 1
+>       assert result.meta[0].args == ["note"]
+E       AssertionError: assert ['ivar', 'value'] == ['note']
+E         
+E         At index 0 diff: 'ivar' != 'note'
+E         Left contains one more item: 'value'
+E         Use -v to get more diff
+
+docstring_parser/tests/test_epydoc.py:790: AssertionError
+____ test_epydoc_description_does_not_override_header[raise Error: detail] _____
+
+description = 'raise Error: detail'
+
+    @pytest.mark.parametrize(
+        "description",
+        [
+            "param value: detail",
+            "ivar value: detail",
+            "raise Error: detail",
+            "return: detail",
+            "custom arg: detail",
+        ],
+    )
+    def test_epydoc_description_does_not_override_header(description: str) -> None:
+        """Field-like text in a description is not another field header."""
+        result = parse("Summary.\n\n@note: " + description)
+        assert len(result.meta) == 1
+>       assert result.meta[0].args == ["note"]
+E       AssertionError: assert ['raise', 'Error'] == ['note']
+E         
+E         At index 0 diff: 'raise' != 'note'
+E         Left contains one more item: 'Error'
+E         Use -v to get more diff
+
+docstring_parser/tests/test_epydoc.py:790: AssertionError
+_______ test_epydoc_description_does_not_override_header[return: detail] _______
+
+description = 'return: detail'
+
+    @pytest.mark.parametrize(
+        "description",
+        [
+            "param value: detail",
+            "ivar value: detail",
+            "raise Error: detail",
+            "return: detail",
+            "custom arg: detail",
+        ],
+    )
+    def test_epydoc_description_does_not_override_header(description: str) -> None:
+        """Field-like text in a description is not another field header."""
+        result = parse("Summary.\n\n@note: " + description)
+        assert len(result.meta) == 1
+>       assert result.meta[0].args == ["note"]
+E       AssertionError: assert ['return'] == ['note']
+E         
+E         At index 0 diff: 'return' != 'note'
+E         Use -v to get more diff
+
+docstring_parser/tests/test_epydoc.py:790: AssertionError
+_______________ test_epydoc_custom_field_keyword_suffix[myparam] _______________
+
+field = 'myparam'
+
+    @pytest.mark.parametrize("field", ["myparam", "myivar", "myraise", "myreturn"])
+    def test_epydoc_custom_field_keyword_suffix(field: str) -> None:
+        """A known keyword suffix does not change a custom field's identity."""
+        result = parse("Summary.\n\n@" + field + " value: detail")
+>       assert result.meta[0].args == [field, "value"]
+E       AssertionError: assert ['param', 'value'] == ['myparam', 'value']
+E         
+E         At index 0 diff: 'param' != 'myparam'
+E         Use -v to get more diff
+
+docstring_parser/tests/test_epydoc.py:801: AssertionError
+_______________ test_epydoc_custom_field_keyword_suffix[myivar] ________________
+
+field = 'myivar'
+
+    @pytest.mark.parametrize("field", ["myparam", "myivar", "myraise", "myreturn"])
+    def test_epydoc_custom_field_keyword_suffix(field: str) -> None:
+        """A known keyword suffix does not change a custom field's identity."""
+        result = parse("Summary.\n\n@" + field + " value: detail")
+>       assert result.meta[0].args == [field, "value"]
+E       AssertionError: assert ['ivar', 'value'] == ['myivar', 'value']
+E         
+E         At index 0 diff: 'ivar' != 'myivar'
+E         Use -v to get more diff
+
+docstring_parser/tests/test_epydoc.py:801: AssertionError
+_______________ test_epydoc_custom_field_keyword_suffix[myraise] _______________
+
+field = 'myraise'
+
+    @pytest.mark.parametrize("field", ["myparam", "myivar", "myraise", "myreturn"])
+    def test_epydoc_custom_field_keyword_suffix(field: str) -> None:
+        """A known keyword suffix does not change a custom field's identity."""
+        result = parse("Summary.\n\n@" + field + " value: detail")
+>       assert result.meta[0].args == [field, "value"]
+E       AssertionError: assert ['raise', 'value'] == ['myraise', 'value']
+E         
+E         At index 0 diff: 'raise' != 'myraise'
+E         Use -v to get more diff
+
+docstring_parser/tests/test_epydoc.py:801: AssertionError
+__________ test_epydoc_rejects_text_before_field_name[@ param value:] __________
+
+header = '@ param value:'
+
+    @pytest.mark.parametrize("header", ["@ param value:", "@!param value:"])
+    def test_epydoc_rejects_text_before_field_name(header: str) -> None:
+        """A field name must immediately follow its opening marker."""
+>       with pytest.raises(ParseError):
+E       Failed: DID NOT RAISE <class 'docstring_parser.common.ParseError'>
+
+docstring_parser/tests/test_epydoc.py:816: Failed
+__________ test_epydoc_rejects_text_before_field_name[@!param value:] __________
+
+header = '@!param value:'
+
+    @pytest.mark.parametrize("header", ["@ param value:", "@!param value:"])
+    def test_epydoc_rejects_text_before_field_name(header: str) -> None:
+        """A field name must immediately follow its opening marker."""
+>       with pytest.raises(ParseError):
+E       Failed: DID NOT RAISE <class 'docstring_parser.common.ParseError'>
+
+docstring_parser/tests/test_epydoc.py:816: Failed
+=========================== short test summary info ============================
+FAILED docstring_parser/tests/test_epydoc.py::test_epydoc_description_does_not_override_header[param value: detail]
+FAILED docstring_parser/tests/test_epydoc.py::test_epydoc_description_does_not_override_header[ivar value: detail]
+FAILED docstring_parser/tests/test_epydoc.py::test_epydoc_description_does_not_override_header[raise Error: detail]
+FAILED docstring_parser/tests/test_epydoc.py::test_epydoc_description_does_not_override_header[return: detail]
+FAILED docstring_parser/tests/test_epydoc.py::test_epydoc_custom_field_keyword_suffix[myparam]
+FAILED docstring_parser/tests/test_epydoc.py::test_epydoc_custom_field_keyword_suffix[myivar]
+FAILED docstring_parser/tests/test_epydoc.py::test_epydoc_custom_field_keyword_suffix[myraise]
+FAILED docstring_parser/tests/test_epydoc.py::test_epydoc_rejects_text_before_field_name[@ param value:]
+FAILED docstring_parser/tests/test_epydoc.py::test_epydoc_rejects_text_before_field_name[@!param value:]
+9 failed, 281 passed in 58.15s
+##[error]Process completed with exit code 1.

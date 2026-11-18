@@ -1,0 +1,95 @@
+"""FAZ 8A leakage checks L1-L4 between benchmark/validation-v1 and the 49+5 development cases.
+
+L1 provenance: no development case is open_source / derived from these projects; the project
+   names do not occur in development cases, prompts or agent code.
+L2 source similarity: each validation case's buggy file(s) (the files the reference edits)
+   against every non-test source file of every development case (difflib ratio, whitespace
+   collapsed); max reported, threshold 0.85 as in near_duplicates.
+L3 patch similarity: reference diff (changed lines only) against every development reference
+   diff; max ratio.
+L4 error structure: category and family overlap.
+
+Usage: python l.py <out.json>   (run from the project root with PYTHONPATH=.)
+"""
+import difflib
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+from app.benchmark.dataset import load_unverified_cases
+
+OUT = Path(sys.argv[1])
+dev = load_unverified_cases("benchmark/v1")
+val = load_unverified_cases("benchmark/validation-v1")
+TEST_RE = re.compile(r"(^|/)test_[^/]+\.py$|_test\.py$")
+PROJECTS = ["boltons", "docstring_parser", "docstring-parser", "r1chardj0n3s", "keleshev",
+            "mahmoud/boltons", "rr-/docstring_parser"]
+
+
+def norm(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def diff_lines(old: str, new: str) -> str:
+    return "\n".join(line for line in difflib.unified_diff(old.splitlines(), new.splitlines(),
+                                                           lineterm="", n=0)
+                     if line[:1] in "+-" and not line.startswith(("+++", "---")))
+
+
+def ratio(a: str, b: str) -> float:
+    m = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    return round(m.ratio(), 3) if m.real_quick_ratio() >= 0.3 and m.quick_ratio() >= 0.3 else round(m.quick_ratio(), 3)
+
+
+dev_sources = {(c.case_id, p): norm(t) for c in dev for p, t in c.repo_files.items()
+               if p.endswith(".py") and not TEST_RE.search(p)}
+dev_diffs = {c.case_id: diff_lines(c.repo_files[p], t) for c in dev
+             for p, t in c.reference_files.items()}
+# L1
+l1 = {
+    "dev_open_source_cases": [c.case_id for c in dev if c.meta.source.type == "open_source"],
+    "dev_derived_from": sorted({c.meta.source.derived_from for c in dev if c.meta.source.derived_from}),
+    "project_names_in_dev_cases": [],
+    "project_names_in_prompts_or_agents": [],
+}
+for c in dev:
+    blob = json.dumps(c.repo_files) + (c.ci_log or "")
+    for name in PROJECTS:
+        if re.search(rf"\b{re.escape(name)}\b", blob):
+            l1["project_names_in_dev_cases"].append((c.case_id, name))
+for path in list(Path("app/agents").rglob("*.md")) + list(Path("app/agents").rglob("*.py")):
+    text = path.read_text("utf-8", errors="replace")
+    for name in PROJECTS:
+        if re.search(rf"\b{re.escape(name)}\b", text):
+            l1["project_names_in_prompts_or_agents"].append((path.as_posix(), name))
+rows = []
+for c in val:
+    buggy = {p: norm(c.repo_files[p]) for p in c.reference_files}
+    best_src = max(((ratio(b, s), dev_id, dp) for b in buggy.values()
+                    for (dev_id, dp), s in dev_sources.items()), default=(0, None, None))
+    vdiff = "\n".join(diff_lines(c.repo_files[p], t) for p, t in c.reference_files.items())
+    best_diff = max(((ratio(vdiff, d), dev_id) for dev_id, d in dev_diffs.items()), default=(0, None))
+    rows.append({"case": c.case_id, "supported": c.meta.supported, "category": c.meta.category.value,
+                 "family": c.meta.family, "max_source_ratio": best_src[0],
+                 "max_source_dev_case": best_src[1], "max_patch_ratio": best_diff[0],
+                 "max_patch_dev_case": best_diff[1]})
+result = {
+    "L1": l1,
+    "L2_threshold": 0.85,
+    "L2_max_source_ratio": max(r["max_source_ratio"] for r in rows),
+    "L3_max_patch_ratio": max(r["max_patch_ratio"] for r in rows),
+    "L4": {
+        "validation_categories": Counter((c.meta.category.value, c.meta.supported) for c in val),
+        "family_overlap": sorted({c.meta.family for c in val} & {c.meta.family for c in dev}),
+        "case_id_overlap": sorted({c.case_id for c in val} & {c.case_id for c in dev}),
+    },
+    "cases": rows,
+}
+result["L4"]["validation_categories"] = {f"{k[0]}{'' if k[1] else ' (unsupported)'}": v
+                                         for k, v in result["L4"]["validation_categories"].items()}
+OUT.write_text(json.dumps(result, indent=1, default=list) + "\n", "utf-8")
+print(json.dumps({k: v for k, v in result.items() if k != "cases"}, indent=1, default=list))
+for r in rows:
+    print(r)

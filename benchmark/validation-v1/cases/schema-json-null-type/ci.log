@@ -1,0 +1,36 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+...............................................................F........ [ 61%]
+.............................................                            [100%]
+=================================== FAILURES ===================================
+________________________ test_json_schema_const_is_none ________________________
+
+    def test_json_schema_const_is_none():
+        s = Schema({"test": None})
+>       assert s.json_schema("my-id") == {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "$id": "my-id",
+            "properties": {"test": {"type": "null"}},
+            "required": ["test"],
+            "additionalProperties": False,
+            "type": "object",
+        }
+E       AssertionError: assert {'$id': 'my-i...: None}}, ...} == {'$id': 'my-i...'null'}}, ...}
+E         
+E         Omitting 5 identical items, use -vv to show
+E         Differing items:
+E         {'properties': {'test': {'type': None}}} != {'properties': {'test': {'type': 'null'}}}
+E         Use -v to get more diff
+
+test_schema.py:1146: AssertionError
+=============================== warnings summary ===============================
+test_schema.py:1087
+  /home/runner/work/schema/schema/test_schema.py:1087: SyntaxWarning: invalid escape sequence '\/'
+    "username": {"type": "string", "pattern": "^([a-zA-Z_][a-zA-Z0-9_]*)\/$"}
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_schema.py::test_json_schema_const_is_none - AssertionError: asser...
+1 failed, 116 passed, 1 warning in 0.43s
+##[error]Process completed with exit code 1.

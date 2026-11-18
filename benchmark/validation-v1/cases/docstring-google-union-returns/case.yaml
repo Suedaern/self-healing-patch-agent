@@ -1,0 +1,26 @@
+case_id: docstring-google-union-returns
+title: Google parser does not recognise PEP 604 union return types
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: docstring_parser.google_union_returns
+description: MULTIPLE_PATTERN requires a type without whitespace, so 'int | str:' in a Returns section
+  is not recognised as a type specification.
+expected_behavior: Return types such as 'int | str' are parsed as the type name.
+target_tests:
+- docstring_parser/tests/test_google.py::test_returns
+expected_baseline: FAILED
+snapshot:
+  repository: rr-/docstring_parser
+source:
+  type: open_source
+  author: docstring_parser contributors
+  license: MIT
+  url: https://github.com/rr-/docstring_parser/commit/8347d8fb347bd66e4bf5711d3df586357166944a
+  derived_from: parent 87dca55a7b5bdc854ad1d190f1c461015ba5f008 with the regression tests of the fix commit
+  commit: 8347d8fb347bd66e4bf5711d3df586357166944a
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

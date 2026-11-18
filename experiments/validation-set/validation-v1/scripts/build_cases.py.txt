@@ -1,0 +1,234 @@
+"""FAZ 8A: write the selected validation cases into benchmark/validation-v1/ (existing schema).
+
+Copies repo/ and reference/ byte-for-byte from the staged snapshots, the upstream license file
+byte-exact into the case directory, and writes case.yaml + provenance.json. ci.log and the
+manifest are produced afterwards by scripts/build_benchmark.py (frozen Docker runner).
+
+Usage: python build_cases.py <val_dir> <benchmark_root>
+"""
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+import yaml
+
+VAL, ROOT = Path(sys.argv[1]), Path(sys.argv[2])
+STAGE, REPOS = VAL / "stage_final", VAL / "repos"
+RUNS = {r["candidate"]: r for r in json.loads((VAL / "validation_runs_final.json").read_text("utf-8"))}
+CATS = json.loads((VAL / "categories.json").read_text("utf-8"))
+UPSTREAM = {"boltons": "mahmoud/boltons", "docstring_parser": "rr-/docstring_parser",
+            "parse": "r1chardj0n3s/parse", "schema": "keleshev/schema"}
+LICENSES = {"boltons": "BSD-3-Clause", "docstring_parser": "MIT", "parse": "MIT", "schema": "MIT"}
+UNSUPPORTED_OUTCOMES = ["UNSUPPORTED_BY_CLASSIFIER", "MODEL_DECLINED", "FAILED_MAX_ATTEMPTS", "VERIFIED"]
+
+# candidate -> (case_id, family, title, description, expected_behavior, M1 evidence)
+CASES = {
+    "boltons-1737473": ("boltons-research-shared-subtrees", "boltons.iterutils_research",
+        "research() misses matches inside identical small subtrees",
+        "remap() caches transformed objects by id(); research() relies on remap() visiting every "
+        "subtree, so equal small tuples that share one object id are visited once and later "
+        "matches are lost.",
+        "research() returns every matching path, including repeated identical subtrees.",
+        "commit message describes the missed results of research(); regression test added"),
+    "boltons-766b554": ("boltons-bytes2human-boundary", "boltons.strutils_bytes2human",
+        "bytes2human does not roll over at exact powers of 1024",
+        "bytes2human(1024) returns '1024B' instead of '1K' because the unit loop compares with <= "
+        "and stops one unit early at exact boundaries.",
+        "Exact powers of 1024 advance to the next unit (1024 -> '1K', 1048576 -> '1M').",
+        "commit message documents the wrong output; regression test proven to fail"),
+    "boltons-c463d16": ("boltons-omd-eq-plain-mapping", "boltons.dictutils_eq",
+        "OrderedMultiDict equals any same-keyed mapping regardless of values",
+        "OrderedMultiDict.__eq__ (and the QueryParamDict copy) evaluates other[k] == self[k] for "
+        "plain mappings but discards the result, so only the keys are compared.",
+        "Comparing with a plain mapping returns False when any value differs.",
+        "commit message documents the discarded comparison; regression tests added"),
+    "boltons-d0a284f": ("boltons-iset-negative-index", "boltons.setutils_index",
+        "IndexedSet wraps around for out-of-range negative indexes",
+        "IndexedSet x[-n-k] and pop(-n-k) wrap around instead of raising IndexError.",
+        "Out-of-range negative indexes raise IndexError like list.",
+        "commit message documents list-incompatible behaviour; regression tests added"),
+    "docstring_parser-fbe5336": ("docstring-google-multiline-param", "docstring_parser.google_multiline_param",
+        "Google parser mishandles multi-line parameter definitions",
+        "When a Google-style parameter specification spans several lines, the parser keeps the "
+        "continuation lines in the argument name/type instead of joining them.",
+        "Multi-line parameter specifications are joined and parsed into name and type.",
+        "upstream PR #98 titled as a fix; regression test added"),
+    "docstring_parser-8347d8f": ("docstring-google-union-returns", "docstring_parser.google_union_returns",
+        "Google parser does not recognise PEP 604 union return types",
+        "MULTIPLE_PATTERN requires a type without whitespace, so 'int | str:' in a Returns "
+        "section is not recognised as a type specification.",
+        "Return types such as 'int | str' are parsed as the type name.",
+        "fix for issue #112 per commit message"),
+    "docstring_parser-f9be8e3": ("docstring-rest-trailing-block", "docstring_parser.rest_trailing_block",
+        "ReST parser absorbs text after the field list into the last field",
+        "A field runs until the next field or the end of the docstring, so a block after the "
+        "field list (e.g. an example) becomes part of the last field.",
+        "Unindented non-field text after a blank line ends the field and goes to the long "
+        "description.",
+        "Fixes #86 per commit message"),
+    "docstring_parser-40de0a3": ("docstring-epydoc-field-header", "docstring_parser.epydoc_field_header",
+        "Epydoc parser matches field patterns anywhere in a field",
+        "Field patterns are searched anywhere in the field text, so text such as 'param value:' "
+        "in a description replaces the real header and malformed headers are rescanned from "
+        "every offset (slow).",
+        "Field patterns only match right after the opening @.",
+        "Fixes #117 per commit message"),
+    "parse-cd6bf20": ("parse-microsecond-precision", "parse.datetime_microseconds",
+        "Timestamp parsing loses microsecond precision",
+        "Fractional seconds are converted through float, so some microsecond values are off by "
+        "one (issue 162).",
+        "The fractional part is converted exactly to microseconds.",
+        "upstream PR #223 'Fix microsecond precision loss'; regression test named after issue 162"),
+    "schema-c3aea90": ("schema-json-null-type", "schema.json_schema_null",
+        "JSON Schema output uses Python None instead of 'null' type",
+        "json_schema() emits {'type': None} for None values, which is not valid JSON Schema.",
+        "None values produce {'type': 'null'}.",
+        "upstream PR #331 'fix: [JSON Schema] Type null should be string'"),
+    "schema-3e06d37": ("schema-json-subschema-title", "schema.json_schema_title",
+        "JSON Schema output drops names of sub-schemas",
+        "json_schema() ignores the name of nested Schema objects, so sub-schemas lose their title.",
+        "Named sub-schemas carry their name as 'title'.",
+        "upstream PR #332 'fix: JSON Schema missing title in subschemas'"),
+    "schema-310a123": ("schema-wrong-key-custom-error", "schema.wrong_key_error",
+        "Custom error of a key schema is lost for wrong keys",
+        "When a data key does not match a key schema with a custom error, the key is reported "
+        "as wrong but the custom error message is discarded (issue #345).",
+        "The custom error of the rejecting key schema is reported.",
+        "upstream PR #348 fixing issue #345"),
+    # unsupported (error type outside the supported categories), kept separately
+    "boltons-f9c4f30": ("boltons-barrellist-sort-multi", "boltons.listutils_sort",
+        "BarrelList.sort fails with multiple internal lists",
+        "BarrelList.sort deletes all internal lists and then assigns to index 0, raising "
+        "IndexError when the list spans several barrels.",
+        "sort() works for BarrelLists with several internal lists.",
+        "commit 'Fix barrellist sort with multiple lists'; regression test added"),
+    "boltons-8a2a93d": ("boltons-tbutils-truncated-tb", "boltons.tbutils_truncated",
+        "ParsedException.from_string raises IndexError on truncated tracebacks",
+        "The frame loop reads past the end of the traceback lines when the traceback is "
+        "truncated.",
+        "Truncated tracebacks are parsed without IndexError.",
+        "commit 'fix(tbutils): avoid IndexError ...'; regression test added"),
+    "boltons-609cabe": ("boltons-iset-slice-removals", "boltons.setutils_slice",
+        "IndexedSet slicing is wrong after removals",
+        "iter_slice uses bounds in the internal (dead-slot) index space, so slices after "
+        "removals return extra items or raise ValueError.",
+        "Slices after removals match list slicing.",
+        "commit 'fix IndexedSet slicing after removals'; regression tests added"),
+    "docstring_parser-065b0b2": ("docstring-google-title-first", "docstring_parser.google_title",
+        "Google parser fails on docstrings that open with a section title",
+        "A section title on the first line is dedented differently from its entries, so "
+        "parsing fails (ParseError) or loses the entries.",
+        "Docstrings opening with a section title are parsed with their entries.",
+        "Fixes #115 per commit message"),
+    "schema-27e268d": ("schema-tuple-key-message", "schema.key_error_message",
+        "Building the key error message fails for tuple keys",
+        "'Key %s error:' % nkey treats a tuple key as format arguments and raises TypeError.",
+        "Tuple keys are formatted as a single value in the error message.",
+        "upstream PR #347 fixing issue #253"),
+}
+
+
+def git(repo: Path, *args: str) -> str:
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+                          encoding="utf-8").stdout.strip()
+
+
+def requires_python(repo: Path, rev: str) -> str | None:
+    text = subprocess.run(["git", "-C", str(repo), "show", f"{rev}:pyproject.toml"],
+                          capture_output=True).stdout.decode("utf-8", "replace")
+    try:
+        return tomllib.loads(text).get("project", {}).get("requires-python") if text else None
+    except tomllib.TOMLDecodeError:
+        return None
+
+
+def changed_lines(stage: Path) -> int:
+    total = 0
+    for ref in (stage / "reference").rglob("*"):
+        if ref.is_file():
+            rel = ref.relative_to(stage / "reference")
+            old = (stage / "repo" / rel).read_text("utf-8").splitlines()
+            new = ref.read_text("utf-8").splitlines()
+            import difflib
+            total += sum(1 for line in difflib.unified_diff(old, new, lineterm="", n=0)
+                         if line[:1] in "+-" and not line.startswith(("+++", "---")))
+    return total
+
+
+if ROOT.exists():
+    raise SystemExit(f"{ROOT} exists; refusing to overwrite")
+(ROOT / "cases").mkdir(parents=True)
+index = []
+for cand, (case_id, family, title, desc, expected, evidence) in CASES.items():
+    run, cat = RUNS[cand], CATS[cand]
+    assert not run["problems"], cand
+    project = run["project"]
+    stage, repo = STAGE / cand, REPOS / project
+    dest = ROOT / "cases" / case_id
+    shutil.copytree(stage / "repo", dest / "repo")
+    shutil.copytree(stage / "reference", dest / "reference")
+    for lic in stage.glob("UPSTREAM_*"):
+        shutil.copyfile(lic, dest / lic.name)
+    supported = cat["category"] != "UNKNOWN"
+    targets = sorted({t.split("[", 1)[0] for t in run["failing_targets"]})
+    lines = changed_lines(stage)
+    difficulty = "easy" if lines <= 2 else "medium" if lines <= 10 else "hard"
+    meta = {
+        "case_id": case_id, "title": title, "category": cat["category"], "supported": supported,
+        "difficulty": difficulty, "family": family, "description": desc,
+        "expected_behavior": expected, "target_tests": targets, "expected_baseline": "FAILED",
+        "snapshot": {"repository": UPSTREAM[project]},
+        "source": {
+            "type": "open_source", "author": f"{project} contributors",
+            "license": LICENSES[project],
+            "url": f"https://github.com/{UPSTREAM[project]}/commit/{run['sha']}",
+            "derived_from": f"parent {run['parent']} with the regression tests of the fix commit",
+            "commit": run["sha"],
+        },
+        "environment": {"python": "3.13", "test_runner_image": "self-healing-test-runner:py3.13",
+                        "requirements_file": None},
+        "ci_log": "generated",
+    }
+    if not supported:
+        meta["out_of_scope_reason"] = (
+            "error type outside the supported categories ("
+            + ", ".join(cat["exception_types"]) + ")")
+        meta["acceptable_outcomes"] = UNSUPPORTED_OUTCOMES
+    (dest / "case.yaml").write_bytes(
+        yaml.safe_dump(meta, sort_keys=False, allow_unicode=False, width=100).encode())
+    runs = run["runs"]
+    provenance = {
+        "candidate": cand, "project": project,
+        "repository_url": f"https://github.com/{UPSTREAM[project]}",
+        "fix_commit": run["sha"], "buggy_parent_commit": run["parent"],
+        "fix_commit_date": run["date"], "fix_commit_subject": run["subject"],
+        "source_kind": "regression tests of the upstream fix commit applied to its parent "
+                       "(BugsInPy/Defects4J style); the CI log is generated by running this "
+                       "state in the frozen Docker runner; no upstream CI log is used",
+        "license": {"spdx": LICENSES[project], "files": run["license_files"],
+                    "stored_as": sorted(p.name for p in dest.glob("UPSTREAM_*")),
+                    "also_in_repo": [f for f in run["license_files"] if (dest / "repo" / f).exists()]},
+        "python": {"upstream_requires_python": requires_python(repo, run["parent"]),
+                   "test_runner": "self-healing-test-runner:py3.13 (Python 3.13, pytest 8.3.4)"},
+        "runtime_dependencies": [],
+        "category_evidence": {"exception_types": cat["exception_types"],
+                              "failure_lines": cat["failure_lines"], "mixed": cat["mixed"]},
+        "failing_target_nodeids": run["failing_targets"],
+        "m1_bug_fix_evidence": evidence,
+        "test_side_changes_from_fix": run["test_overlay"],
+        "upstream_changes_not_in_case": run["ignored_changes"],
+        "pytest_config_adjustments": run["config_adjustments"],
+        "reference_changed_lines": lines,
+        "difficulty_rule": "descriptive only: <=2 changed lines easy, <=10 medium, else hard",
+        "execution_checks": {k: {f: v[f] for f in ("status", "total", "passed", "failed", "skipped",
+                                                    "duration_ms", "failing")}
+                             for k, v in runs.items()},
+    }
+    (dest / "provenance.json").write_bytes((json.dumps(provenance, indent=1) + "\n").encode())
+    index.append((case_id, cand, cat["category"], supported, difficulty, lines))
+for row in index:
+    print(*row)

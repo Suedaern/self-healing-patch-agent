@@ -1,0 +1,296 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [ 61%]
+......................F......F...FFFF.........                           [100%]
+=================================== FAILURES ===================================
+_________________________ test_json_schema_title_in_or _________________________
+
+    def test_json_schema_title_in_or():
+        s = Schema(
+            {
+                "test": Or(
+                    Schema(
+                        "option1", name="Option 1", description="This is the first option"
+                    ),
+                    Schema(
+                        "option2",
+                        name="Option 2",
+                        description="This is the second option",
+                    ),
+                )
+            }
+        )
+>       assert s.json_schema("my-id") == {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "$id": "my-id",
+            "properties": {
+                "test": {
+                    "anyOf": [
+                        {
+                            "const": "option1",
+                            "title": "Option 1",
+                            "description": "This is the first option",
+                        },
+                        {
+                            "const": "option2",
+                            "title": "Option 2",
+                            "description": "This is the second option",
+                        },
+                    ]
+                }
+            },
+            "required": ["test"],
+            "additionalProperties": False,
+            "type": "object",
+        }
+E       AssertionError: assert {'$id': 'my-i...ion'}]}}, ...} == {'$id': 'my-i...n 2'}]}}, ...}
+E         
+E         Omitting 5 identical items, use -vv to show
+E         Differing items:
+E         {'properties': {'test': {'anyOf': [{'const': 'option1', 'description': 'This is the first option'}, {'const': 'option2', 'description': 'This is the second option'}]}}} != {'properties': {'test': {'anyOf': [{'const': 'option1', 'description': 'This is the first option', 'title': 'Option 1'}, {'const': 'option2', 'description': 'This is the second option', 'title': 'Option 2'}]}}}
+E         Use -v to get more diff
+
+test_schema.py:1461: AssertionError
+_________________________ test_json_schema_ref_in_list _________________________
+
+    def test_json_schema_ref_in_list():
+        s = Schema(
+            Or(
+                Schema([str], name="Inner test", as_reference=True),
+                Schema([str], name="Inner test2", as_reference=True),
+            )
+        )
+        generated_json_schema = s.json_schema("my-id")
+    
+>       assert generated_json_schema == {
+            "definitions": {
+                "Inner test": {
+                    "items": {"type": "string"},
+                    "type": "array",
+                    "title": "Inner test",
+                },
+                "Inner test2": {
+                    "items": {"type": "string"},
+                    "type": "array",
+                    "title": "Inner test2",
+                },
+            },
+            "anyOf": [
+                {"$ref": "#/definitions/Inner test"},
+                {"$ref": "#/definitions/Inner test2"},
+            ],
+            "$id": "my-id",
+            "$schema": "http://json-schema.org/draft-07/schema#",
+        }
+E       AssertionError: assert {'$id': 'my-i...e': 'array'}}} == {'$id': 'my-i...e': 'array'}}}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'definitions': {'Inner test': {'items': {'type': 'string'}, 'type': 'array'}, 'Inner test2': {'items': {'type': 'string'}, 'type': 'array'}}} != {'definitions': {'Inner test': {'items': {'type': 'string'}, 'title': 'Inner test', 'type': 'array'}, 'Inner test2': {'items': {'type': 'string'}, 'title': 'Inner test2', 'type': 'array'}}}
+E         Use -v to get more diff
+
+test_schema.py:1629: AssertionError
+_________________________ test_json_schema_definitions _________________________
+
+    def test_json_schema_definitions():
+        sub_schema = Schema({"sub_key1": int}, name="sub_schema", as_reference=True)
+        main_schema = Schema({"main_key1": str, "main_key2": sub_schema})
+    
+        json_schema = main_schema.json_schema("my-id")
+>       assert sorted_dict(json_schema) == {
+            "type": "object",
+            "properties": {
+                "main_key1": {"type": "string"},
+                "main_key2": {"$ref": "#/definitions/sub_schema"},
+            },
+            "required": ["main_key1", "main_key2"],
+            "additionalProperties": False,
+            "$id": "my-id",
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "definitions": {
+                "sub_schema": {
+                    "type": "object",
+                    "title": "sub_schema",
+                    "properties": {"sub_key1": {"type": "integer"}},
+                    "required": ["sub_key1"],
+                    "additionalProperties": False,
+                }
+            },
+        }
+E       AssertionError: assert {'$id': 'my-i...bject'}}, ...} == {'$id': 'my-i...', ...}}, ...}
+E         
+E         Omitting 6 identical items, use -vv to show
+E         Differing items:
+E         {'definitions': {'sub_schema': {'additionalProperties': False, 'properties': {'sub_key1': {'type': 'integer'}}, 'required': ['sub_key1'], 'type': 'object'}}} != {'definitions': {'sub_schema': {'additionalProperties': False, 'properties': {'sub_key1': {'type': 'integer'}}, 'required': ['sub_key1'], 'title': 'sub_schema', ...}}}
+E         Use -v to get more diff
+
+test_schema.py:1813: AssertionError
+__________________ test_json_schema_definitions_and_literals ___________________
+
+    def test_json_schema_definitions_and_literals():
+        sub_schema = Schema(
+            {Literal("sub_key1", description="Sub key 1"): int},
+            name="sub_schema",
+            as_reference=True,
+            description="Sub Schema",
+        )
+        main_schema = Schema(
+            {
+                Literal("main_key1", description="Main Key 1"): str,
+                Literal("main_key2", description="Main Key 2"): sub_schema,
+                Literal("main_key3", description="Main Key 3"): sub_schema,
+            }
+        )
+    
+        json_schema = main_schema.json_schema("my-id")
+>       assert sorted_dict(json_schema) == {
+            "type": "object",
+            "properties": {
+                "main_key1": {"description": "Main Key 1", "type": "string"},
+                "main_key2": {
+                    "$ref": "#/definitions/sub_schema",
+                    "description": "Main Key 2",
+                },
+                "main_key3": {
+                    "$ref": "#/definitions/sub_schema",
+                    "description": "Main Key 3",
+                },
+            },
+            "required": ["main_key1", "main_key2", "main_key3"],
+            "additionalProperties": False,
+            "$id": "my-id",
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "definitions": {
+                "sub_schema": {
+                    "description": "Sub Schema",
+                    "type": "object",
+                    "properties": {
+                        "sub_key1": {"description": "Sub key 1", "type": "integer"}
+                    },
+                    "required": ["sub_key1"],
+                    "title": "sub_schema",
+                    "additionalProperties": False,
+                }
+            },
+        }
+E       AssertionError: assert {'$id': 'my-i...], ...}}, ...} == {'$id': 'my-i...], ...}}, ...}
+E         
+E         Omitting 6 identical items, use -vv to show
+E         Differing items:
+E         {'definitions': {'sub_schema': {'additionalProperties': False, 'description': 'Sub Schema', 'properties': {'sub_key1': {'description': 'Sub key 1', 'type': 'integer'}}, 'required': ['sub_key1'], ...}}} != {'definitions': {'sub_schema': {'additionalProperties': False, 'description': 'Sub Schema', 'properties': {'sub_key1': {'description': 'Sub key 1', 'type': 'integer'}}, 'required': ['sub_key1'], ...}}}
+E         Use -v to get more diff
+
+test_schema.py:1851: AssertionError
+_____________________ test_json_schema_definitions_nested ______________________
+
+    def test_json_schema_definitions_nested():
+        sub_sub_schema = Schema(
+            {"sub_sub_key1": int}, name="sub_sub_schema", as_reference=True
+        )
+        sub_schema = Schema(
+            {"sub_key1": int, "sub_key2": sub_sub_schema},
+            name="sub_schema",
+            as_reference=True,
+        )
+        main_schema = Schema({"main_key1": str, "main_key2": sub_schema})
+    
+        json_schema = main_schema.json_schema("my-id")
+>       assert sorted_dict(json_schema) == {
+            "type": "object",
+            "properties": {
+                "main_key1": {"type": "string"},
+                "main_key2": {"$ref": "#/definitions/sub_schema"},
+            },
+            "required": ["main_key1", "main_key2"],
+            "additionalProperties": False,
+            "$id": "my-id",
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "definitions": {
+                "sub_schema": {
+                    "type": "object",
+                    "title": "sub_schema",
+                    "properties": {
+                        "sub_key1": {"type": "integer"},
+                        "sub_key2": {"$ref": "#/definitions/sub_sub_schema"},
+                    },
+                    "required": ["sub_key1", "sub_key2"],
+                    "additionalProperties": False,
+                },
+                "sub_sub_schema": {
+                    "type": "object",
+                    "title": "sub_sub_schema",
+                    "properties": {"sub_sub_key1": {"type": "integer"}},
+                    "required": ["sub_sub_key1"],
+                    "additionalProperties": False,
+                },
+            },
+        }
+E       AssertionError: assert {'$id': 'my-i...bject'}}, ...} == {'$id': 'my-i...', ...}}, ...}
+E         
+E         Omitting 6 identical items, use -vv to show
+E         Differing items:
+E         {'definitions': {'sub_schema': {'additionalProperties': False, 'properties': {'sub_key1': {'type': 'integer'}, 'sub_ke...perties': False, 'properties': {'sub_sub_key1': {'type': 'integer'}}, 'required': ['sub_sub_key1'], 'type': 'object'}}} != {'definitions': {'sub_schema': {'additionalProperties': False, 'properties': {'sub_key1': {'type': 'integer'}, 'sub_ke...e, 'properties': {'sub_sub_key1': {'type': 'integer'}}, 'required': ['sub_sub_key1'], 'title': 'sub_sub_schema', ...}}}
+E         Use -v to get more diff
+
+test_schema.py:1895: AssertionError
+____________________ test_json_schema_definitions_recursive ____________________
+
+    def test_json_schema_definitions_recursive():
+        """Create a JSON schema with an object that refers to itself
+    
+        This is the example from here: https://json-schema.org/understanding-json-schema/structuring.html#recursion
+        """
+        children = []
+        person = Schema(
+            {Optional("name"): str, Optional("children"): children},
+            name="person",
+            as_reference=True,
+        )
+        children.append(person)
+    
+        json_schema = person.json_schema("my-id")
+>       assert json_schema == {
+            "$ref": "#/definitions/person",
+            "$id": "my-id",
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "title": "person",
+            "definitions": {
+                "person": {
+                    "type": "object",
+                    "title": "person",
+                    "properties": {
+                        "name": {"type": "string"},
+                        "children": {
+                            "type": "array",
+                            "items": {"$ref": "#/definitions/person"},
+                        },
+                    },
+                    "required": [],
+                    "additionalProperties": False,
+                }
+            },
+        }
+E       AssertionError: assert {'$id': 'my-i...bject'}}, ...} == {'$id': 'my-i...', ...}}, ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'definitions': {'person': {'additionalProperties': False, 'properties': {'children': {'items': {'$ref': '#/definitions/person'}, 'type': 'array'}, 'name': {'type': 'string'}}, 'required': [], 'type': 'object'}}} != {'definitions': {'person': {'additionalProperties': False, 'properties': {'children': {'items': {'$ref': '#/definitions/person'}, 'type': 'array'}, 'name': {'type': 'string'}}, 'required': [], 'title': 'person', ...}}}
+E         Use -v to get more diff
+
+test_schema.py:1941: AssertionError
+=============================== warnings summary ===============================
+test_schema.py:1087
+  /home/runner/work/schema/schema/test_schema.py:1087: SyntaxWarning: invalid escape sequence '\/'
+    "username": {"type": "string", "pattern": "^([a-zA-Z_][a-zA-Z0-9_]*)\/$"}
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_schema.py::test_json_schema_title_in_or - AssertionError: assert ...
+FAILED test_schema.py::test_json_schema_ref_in_list - AssertionError: assert ...
+FAILED test_schema.py::test_json_schema_definitions - AssertionError: assert ...
+FAILED test_schema.py::test_json_schema_definitions_and_literals - AssertionE...
+FAILED test_schema.py::test_json_schema_definitions_nested - AssertionError: ...
+FAILED test_schema.py::test_json_schema_definitions_recursive - AssertionErro...
+6 failed, 112 passed, 1 warning in 0.56s
+##[error]Process completed with exit code 1.

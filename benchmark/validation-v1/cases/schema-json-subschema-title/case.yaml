@@ -1,0 +1,30 @@
+case_id: schema-json-subschema-title
+title: JSON Schema output drops names of sub-schemas
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: schema.json_schema_title
+description: json_schema() ignores the name of nested Schema objects, so sub-schemas lose their title.
+expected_behavior: Named sub-schemas carry their name as 'title'.
+target_tests:
+- test_schema.py::test_json_schema_definitions
+- test_schema.py::test_json_schema_definitions_and_literals
+- test_schema.py::test_json_schema_definitions_nested
+- test_schema.py::test_json_schema_definitions_recursive
+- test_schema.py::test_json_schema_ref_in_list
+- test_schema.py::test_json_schema_title_in_or
+expected_baseline: FAILED
+snapshot:
+  repository: keleshev/schema
+source:
+  type: open_source
+  author: schema contributors
+  license: MIT
+  url: https://github.com/keleshev/schema/commit/3e06d37994442ef3ae5b9a1f8564d5ad598c9a68
+  derived_from: parent c3aea90689f7adbc14f6eec8a39bc653d3f7ae41 with the regression tests of the fix commit
+  commit: 3e06d37994442ef3ae5b9a1f8564d5ad598c9a68
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

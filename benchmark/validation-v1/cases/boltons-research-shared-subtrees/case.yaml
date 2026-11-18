@@ -1,0 +1,26 @@
+case_id: boltons-research-shared-subtrees
+title: research() misses matches inside identical small subtrees
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: boltons.iterutils_research
+description: remap() caches transformed objects by id(); research() relies on remap() visiting every subtree,
+  so equal small tuples that share one object id are visited once and later matches are lost.
+expected_behavior: research() returns every matching path, including repeated identical subtrees.
+target_tests:
+- tests/test_iterutils.py::test_research
+expected_baseline: FAILED
+snapshot:
+  repository: mahmoud/boltons
+source:
+  type: open_source
+  author: boltons contributors
+  license: BSD-3-Clause
+  url: https://github.com/mahmoud/boltons/commit/17374731bcc404908726a65734f941d789f23a78
+  derived_from: parent ce7c7d2b15ea189c1284a48d742a7862bfae8606 with the regression tests of the fix commit
+  commit: 17374731bcc404908726a65734f941d789f23a78
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

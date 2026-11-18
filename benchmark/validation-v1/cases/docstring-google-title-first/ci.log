@@ -1,0 +1,151 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [ 26%]
+..........FF............................................................ [ 52%]
+........................................................................ [ 78%]
+........................F.................................               [100%]
+=================================== FAILURES ===================================
+_________________________ test_params_without_summary __________________________
+
+    def test_params_without_summary() -> None:
+        """Test parsing params when the docstring opens with the section title."""
+>       docstring = parse(
+            """Args:
+                name: description 1.
+                priority (int): description 2.
+            """
+        )
+
+docstring_parser/tests/test_google.py:477: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docstring_parser/google.py:329: in parse
+    return GoogleParser().parse(text)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <docstring_parser.google.GoogleParser object at 0x736194a51250>
+text = 'Args:\nname: description 1.\npriority (int): description 2.'
+
+    def parse(self, text: T.Optional[str]) -> Docstring:
+        """Parse the Google-style docstring into its components.
+    
+        :returns: parsed docstring
+        """
+        ret = Docstring(style=DocstringStyle.GOOGLE)
+        if not text:
+            return ret
+    
+        # Clean according to PEP-0257
+        text = inspect.cleandoc(text)
+    
+        # Find first title and split on its position
+        match = self.titles_re.search(text)
+        if match:
+            desc_chunk = text[: match.start()]
+            meta_chunk = text[match.start() :]
+        else:
+            desc_chunk = text
+            meta_chunk = ""
+    
+        # Break description into short and long parts
+        parts = desc_chunk.split("\n", 1)
+        ret.short_description = parts[0] or None
+        if len(parts) > 1:
+            long_desc_chunk = parts[1] or ""
+            ret.blank_after_short_description = long_desc_chunk.startswith(
+                "\n"
+            )
+            ret.blank_after_long_description = long_desc_chunk.endswith("\n\n")
+            ret.long_description = long_desc_chunk.strip() or None
+    
+        # Split by sections determined by titles
+        matches = list(self.titles_re.finditer(meta_chunk))
+        if not matches:
+            return ret
+        splits = []
+        for j in range(len(matches) - 1):
+            splits.append((matches[j].end(), matches[j + 1].start()))
+        splits.append((matches[-1].end(), len(meta_chunk)))
+    
+        chunks = OrderedDict()  # type: T.Mapping[str,str]
+        for j, (start, end) in enumerate(splits):
+            title = matches[j].group(1)
+            if title not in self.sections:
+                continue
+    
+            # Clear Any Unknown Meta
+            # Ref: https://github.com/rr-/docstring_parser/issues/29
+            meta_details = meta_chunk[start:end]
+            unknown_meta = re.search(r"\n\S", meta_details)
+            if unknown_meta is not None:
+                meta_details = meta_details[: unknown_meta.start()]
+    
+            chunks[title] = meta_details.strip("\n")
+        if not chunks:
+            return ret
+    
+        # Add elements from each chunk
+        for title, chunk in chunks.items():
+            # Determine indent
+            indent_match = re.search(r"^\s*", chunk)
+            if not indent_match:
+                raise ParseError(f'Can\'t infer indent from "{chunk}"')
+            indent = indent_match.group()
+    
+            # Check for singular elements
+            if self.sections[title].type in [
+                SectionType.SINGULAR,
+                SectionType.SINGULAR_OR_MULTIPLE,
+            ]:
+                part = inspect.cleandoc(chunk)
+                ret.meta.append(self._build_meta(part, title))
+                continue
+    
+            # Split based on lines which have exactly that indent
+            _re = "^" + indent + r"(?=\S)"
+            c_matches = list(re.finditer(_re, chunk, flags=re.M))
+            if not c_matches:
+>               raise ParseError(f'No specification for "{title}": "{chunk}"')
+E               docstring_parser.common.ParseError: No specification for "Args": ""
+
+docstring_parser/google.py:312: ParseError
+_________________________ test_returns_without_summary _________________________
+
+    def test_returns_without_summary() -> None:
+        """Test parsing returns when the docstring opens with the section title."""
+        docstring = parse(
+            """Returns:
+                int: description
+            """
+        )
+        assert docstring.short_description is None
+        assert docstring.returns is not None
+>       assert docstring.returns.type_name == "int"
+E       AssertionError: assert None == 'int'
+E        +  where None = <docstring_parser.common.DocstringReturns object at 0x736194e16360>.type_name
+E        +    where <docstring_parser.common.DocstringReturns object at 0x736194e16360> = <docstring_parser.common.Docstring object at 0x736194fd5a50>.returns
+
+docstring_parser/tests/test_google.py:502: AssertionError
+___________________ test_google_without_summary_is_detected ____________________
+
+    def test_google_without_summary_is_detected() -> None:
+        """A Google docstring that opens with a section title must not fall
+        back to a REST parse with no params.
+        """
+        docstring = parse(
+            """Args:
+                spam: description
+            """
+        )
+>       assert docstring.style == DocstringStyle.GOOGLE
+E       assert <DocstringStyle.REST: 1> == <DocstringStyle.GOOGLE: 2>
+E        +  where <DocstringStyle.REST: 1> = <docstring_parser.common.Docstring object at 0x736194d20ad0>.style
+E        +  and   <DocstringStyle.GOOGLE: 2> = DocstringStyle.GOOGLE
+
+docstring_parser/tests/test_parser.py:260: AssertionError
+=========================== short test summary info ============================
+FAILED docstring_parser/tests/test_google.py::test_params_without_summary - d...
+FAILED docstring_parser/tests/test_google.py::test_returns_without_summary - ...
+FAILED docstring_parser/tests/test_parser.py::test_google_without_summary_is_detected
+3 failed, 271 passed in 0.83s
+##[error]Process completed with exit code 1.

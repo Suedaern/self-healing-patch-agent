@@ -1,0 +1,26 @@
+case_id: boltons-bytes2human-boundary
+title: bytes2human does not roll over at exact powers of 1024
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: boltons.strutils_bytes2human
+description: bytes2human(1024) returns '1024B' instead of '1K' because the unit loop compares with <=
+  and stops one unit early at exact boundaries.
+expected_behavior: Exact powers of 1024 advance to the next unit (1024 -> '1K', 1048576 -> '1M').
+target_tests:
+- tests/test_strutils.py::test_bytes2human
+expected_baseline: FAILED
+snapshot:
+  repository: mahmoud/boltons
+source:
+  type: open_source
+  author: boltons contributors
+  license: BSD-3-Clause
+  url: https://github.com/mahmoud/boltons/commit/766b5547392fe8d54c1e000098499dc556bb5cb7
+  derived_from: parent 8a2a93d8213e1fa4da30c8167ab1a18caad17a17 with the regression tests of the fix commit
+  commit: 766b5547392fe8d54c1e000098499dc556bb5cb7
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

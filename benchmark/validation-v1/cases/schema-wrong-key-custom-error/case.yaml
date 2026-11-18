@@ -1,0 +1,26 @@
+case_id: schema-wrong-key-custom-error
+title: Custom error of a key schema is lost for wrong keys
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: schema.wrong_key_error
+description: 'When a data key does not match a key schema with a custom error, the key is reported as
+  wrong but the custom error message is discarded (issue #345).'
+expected_behavior: The custom error of the rejecting key schema is reported.
+target_tests:
+- test_schema.py::test_wrong_key_reports_key_schema_error
+expected_baseline: FAILED
+snapshot:
+  repository: keleshev/schema
+source:
+  type: open_source
+  author: schema contributors
+  license: MIT
+  url: https://github.com/keleshev/schema/commit/310a1239b62f500284ce3bd91b7dabf70467f23e
+  derived_from: parent 27e268d4fc36a169b9a3296fe03d3b897fc0bf2f with the regression tests of the fix commit
+  commit: 310a1239b62f500284ce3bd91b7dabf70467f23e
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

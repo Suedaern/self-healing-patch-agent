@@ -1,0 +1,31 @@
+case_id: boltons-tbutils-truncated-tb
+title: ParsedException.from_string raises IndexError on truncated tracebacks
+category: UNKNOWN
+supported: false
+difficulty: medium
+family: boltons.tbutils_truncated
+description: The frame loop reads past the end of the traceback lines when the traceback is truncated.
+expected_behavior: Truncated tracebacks are parsed without IndexError.
+target_tests:
+- tests/test_tbutils_parsed_exc.py::test_parsed_exc_truncated
+expected_baseline: FAILED
+snapshot:
+  repository: mahmoud/boltons
+source:
+  type: open_source
+  author: boltons contributors
+  license: BSD-3-Clause
+  url: https://github.com/mahmoud/boltons/commit/8a2a93d8213e1fa4da30c8167ab1a18caad17a17
+  derived_from: parent 80f9eb4296daadad85db5ef6c0fd14e2f3602fa4 with the regression tests of the fix commit
+  commit: 8a2a93d8213e1fa4da30c8167ab1a18caad17a17
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (IndexError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

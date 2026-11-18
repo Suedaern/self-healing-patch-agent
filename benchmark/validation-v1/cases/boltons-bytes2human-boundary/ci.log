@@ -1,0 +1,28 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [ 16%]
+........................................................................ [ 33%]
+........................................................................ [ 49%]
+........................................................................ [ 66%]
+....F................................................................... [ 83%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_bytes2human _______________________________
+
+    def test_bytes2human():
+        b2h = strutils.bytes2human
+        # Exact powers of 1024 must roll over to the next unit, not show the
+        # previous unit times 1024.
+>       assert b2h(1024) == '1K'
+E       AssertionError: assert '1024B' == '1K'
+E         
+E         - 1K
+E         + 1024B
+
+tests/test_strutils.py:261: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_strutils.py::test_bytes2human - AssertionError: assert '102...
+1 failed, 432 passed in 3.21s
+##[error]Process completed with exit code 1.

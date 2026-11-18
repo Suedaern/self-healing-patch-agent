@@ -3,3 +3,7 @@
 
 # Frozen experiment results are archived byte-for-byte (checksummed); never normalize them.
 experiments/archive/** -text
+
+# Independent validation set: upstream files (e.g. CRLF license texts) are kept byte-exact;
+# the manifest hashes every case directory.
+benchmark/validation-v1/** -text

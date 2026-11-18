@@ -1,0 +1,80 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [ 28%]
+...........F............................................................ [ 56%]
+........................................................................ [ 85%]
+......................................                                   [100%]
+=================================== FAILURES ===================================
+_________________________________ test_returns _________________________________
+
+    def test_returns() -> None:
+        """Test parsing returns."""
+        docstring = parse(
+            """
+            Short description
+            """
+        )
+        assert docstring.returns is None
+        assert docstring.many_returns is not None
+        assert len(docstring.many_returns) == 0
+    
+        docstring = parse(
+            """
+            Short description
+            Returns:
+                description
+            """
+        )
+        assert docstring.returns is not None
+        assert docstring.returns.type_name is None
+        assert docstring.returns.description == "description"
+        assert docstring.many_returns is not None
+        assert len(docstring.many_returns) == 1
+        assert docstring.many_returns[0] == docstring.returns
+    
+        docstring = parse(
+            """
+            Short description
+            Returns:
+                description with: a colon!
+            """
+        )
+        assert docstring.returns is not None
+        assert docstring.returns.type_name is None
+        assert docstring.returns.description == "description with: a colon!"
+        assert docstring.many_returns is not None
+        assert len(docstring.many_returns) == 1
+        assert docstring.many_returns[0] == docstring.returns
+    
+        docstring = parse(
+            """
+            Short description
+            Returns:
+                int: description
+            """
+        )
+        assert docstring.returns is not None
+        assert docstring.returns.type_name == "int"
+        assert docstring.returns.description == "description"
+        assert docstring.many_returns is not None
+        assert len(docstring.many_returns) == 1
+        assert docstring.many_returns[0] == docstring.returns
+    
+        docstring = parse(
+            """
+            Returns:
+                int | str: multi-type return
+            """
+        )
+        assert docstring.returns is not None
+>       assert docstring.returns.type_name == "int | str"
+E       AssertionError: assert None == 'int | str'
+E        +  where None = <docstring_parser.common.DocstringReturns object at 0x703a7dcab110>.type_name
+E        +    where <docstring_parser.common.DocstringReturns object at 0x703a7dcab110> = <docstring_parser.common.Docstring object at 0x703a7dc4fd50>.returns
+
+docstring_parser/tests/test_google.py:587: AssertionError
+=========================== short test summary info ============================
+FAILED docstring_parser/tests/test_google.py::test_returns - AssertionError: ...
+1 failed, 253 passed in 0.64s
+##[error]Process completed with exit code 1.

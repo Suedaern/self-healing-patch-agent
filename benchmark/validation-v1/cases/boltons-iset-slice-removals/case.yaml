@@ -1,0 +1,33 @@
+case_id: boltons-iset-slice-removals
+title: IndexedSet slicing is wrong after removals
+category: UNKNOWN
+supported: false
+difficulty: hard
+family: boltons.setutils_slice
+description: iter_slice uses bounds in the internal (dead-slot) index space, so slices after removals
+  return extra items or raise ValueError.
+expected_behavior: Slices after removals match list slicing.
+target_tests:
+- tests/test_setutils.py::test_iset_slice_after_removal
+- tests/test_setutils.py::test_iset_slice_agreement
+expected_baseline: FAILED
+snapshot:
+  repository: mahmoud/boltons
+source:
+  type: open_source
+  author: boltons contributors
+  license: BSD-3-Clause
+  url: https://github.com/mahmoud/boltons/commit/609cabe932a1ea1423b24568644945abb1b8bb84
+  derived_from: parent 979fa9b613fa8c0a455ae16ea6f2ec91c11ecafe with the regression tests of the fix commit
+  commit: 609cabe932a1ea1423b24568644945abb1b8bb84
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (AssertionError, ValueError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

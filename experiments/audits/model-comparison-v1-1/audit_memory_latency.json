@@ -1,0 +1,85 @@
+{
+ "threshold_mib": 768,
+ "7b_trials": 147,
+ "7b_trials_with_samples_below_threshold": 2,
+ "3b_trials_with_samples_below_threshold": 0,
+ "pressured_trials": [
+  {
+   "position": 49,
+   "case": "mnf-02-module-renamed",
+   "repetition": 0,
+   "outcome": "FAILED_MAX_ATTEMPTS",
+   "available_min_mib": 648,
+   "samples_below_threshold": 73,
+   "pages_input_mean": 412.8,
+   "ms_per_output_token": 189.0,
+   "same_case_other_reps_ms_per_output_token": [
+    175.4,
+    169.7
+   ],
+   "trial_s": 193.6,
+   "same_case_other_reps_trial_s": [
+    176.8,
+    171.4
+   ],
+   "output_tokens": 682,
+   "same_case_other_reps_output_tokens": [
+    824,
+    824
+   ],
+   "same_case_other_reps_outcomes": [
+    "FAILED_MAX_ATTEMPTS",
+    "FAILED_MAX_ATTEMPTS"
+   ]
+  },
+  {
+   "position": 50,
+   "case": "ast-04-reversed-sort",
+   "repetition": 0,
+   "outcome": "VERIFIED",
+   "available_min_mib": 522,
+   "samples_below_threshold": 101,
+   "pages_input_mean": 467.3,
+   "ms_per_output_token": 192.7,
+   "same_case_other_reps_ms_per_output_token": [
+    181.1,
+    179.2
+   ],
+   "trial_s": 112.5,
+   "same_case_other_reps_trial_s": [
+    104.8,
+    104.5
+   ],
+   "output_tokens": 448,
+   "same_case_other_reps_output_tokens": [
+    448,
+    448
+   ],
+   "same_case_other_reps_outcomes": [
+    "VERIFIED",
+    "VERIFIED"
+   ]
+  }
+ ],
+ "other_7b_trials": {
+  "n": 145,
+  "ms_per_output_token_median": 174.3,
+  "ms_per_output_token_range": [
+   163.3,
+   192.6
+  ],
+  "prompt_tokens_per_s_median": 288.1
+ },
+ "pressured_prompt_tokens_per_s": [
+  147.8,
+  229.8
+ ],
+ "sensitivity_excluding_pressured": {
+  "7b_trial_s_median_all": 104.8,
+  "7b_trial_s_median_excluding": 104.8,
+  "7b_trial_s_mean_all": 117.66,
+  "7b_trial_s_mean_excluding": 117.18,
+  "7b_ms_per_output_token_mean_all": 175.2,
+  "7b_ms_per_output_token_mean_excluding": 175.0
+ }
+}

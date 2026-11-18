@@ -1,0 +1,357 @@
+{
+ "boltons-f9c4f30": {
+  "status": "FAILED",
+  "failing": [
+   "tests/test_listutils.py::test_sort_barrel_list"
+  ],
+  "exception_types": [
+   "IndexError"
+  ],
+  "category": "UNKNOWN",
+  "mixed": false,
+  "failure_lines": [
+   "/work/boltons/listutils.py:311: IndexError: list assignment index out of range"
+  ]
+ },
+ "boltons-1737473": {
+  "status": "FAILED",
+  "failing": [
+   "tests/test_iterutils.py::test_research"
+  ],
+  "exception_types": [
+   "AssertionError"
+  ],
+  "category": "PYTEST_ASSERTION_FAILURE",
+  "mixed": false,
+  "failure_lines": [
+   "/work/tests/test_iterutils.py:406: AssertionError: assert [((None,), {'... 0), 'hello')] == [((None,), {'... 0), 'hello')]"
+  ]
+ },
+ "boltons-8a2a93d": {
+  "status": "FAILED",
+  "failing": [
+   "tests/test_tbutils_parsed_exc.py::test_parsed_exc_truncated"
+  ],
+  "exception_types": [
+   "IndexError"
+  ],
+  "category": "UNKNOWN",
+  "mixed": false,
+  "failure_lines": [
+   "/work/boltons/tbutils.py:803: IndexError: list index out of range"
+  ]
+ },
+ "boltons-766b554": {
+  "status": "FAILED",
+  "failing": [
+   "tests/test_strutils.py::test_bytes2human"
+  ],
+  "exception_types": [
+   "AssertionError"
+  ],
+  "category": "PYTEST_ASSERTION_FAILURE",
+  "mixed": false,
+  "failure_lines": [
+   "/work/tests/test_strutils.py:261: AssertionError: assert '1024B' == '1K'"
+  ]
+ },
+ "boltons-c463d16": {
+  "status": "FAILED",
+  "failing": [
+   "tests/test_dictutils.py::test_eq_with_dict",
+   "tests/test_urlutils.py::test_query_param_dict_eq_with_dict"
+  ],
+  "exception_types": [
+   "AssertionError"
+  ],
+  "category": "PYTEST_ASSERTION_FAILURE",
+  "mixed": false,
+  "failure_lines": [
+   "/work/tests/test_dictutils.py:71: AssertionError: assert OrderedMultiDict([('a', 1), ('b', 2)]) != {'a': 999, 'b': 2}",
+   "/work/tests/test_urlutils.py:101: AssertionError: assert QueryParamDict([('a', '1'), ('b', '2')]) != {'a': '999', 'b': '2'}"
+  ]
+ },
+ "boltons-609cabe": {
+  "status": "FAILED",
+  "failing": [
+   "tests/test_setutils.py::test_iset_slice_after_removal",
+   "tests/test_setutils.py::test_iset_slice_agreement"
+  ],
+  "exception_types": [
+   "AssertionError",
+   "ValueError"
+  ],
+  "category": "UNKNOWN",
+  "mixed": true,
+  "failure_lines": [
+   "/work/tests/test_setutils.py:214: assert [1, 3, 4, 5] == [1, 3, 4]",
+   "/work/boltons/setutils.py:402: ValueError: Indices for islice() must be None or an integer: 0 <= x <= sys.maxsize."
+  ]
+ },
+ "boltons-d0a284f": {
+  "status": "FAILED",
+  "failing": [
+   "tests/test_setutils.py::test_iset_scalar_index_bounds",
+   "tests/test_setutils.py::test_iset_scalar_index_multiple_dead_intervals"
+  ],
+  "exception_types": [
+   "Failed"
+  ],
+  "category": "PYTEST_ASSERTION_FAILURE",
+  "mixed": false,
+  "failure_lines": [
+   "/work/tests/test_setutils.py:252: Failed: DID NOT RAISE <class 'IndexError'>",
+   "/work/tests/test_setutils.py:272: Failed: DID NOT RAISE <class 'IndexError'>"
+  ]
+ },
+ "docstring_parser-fbe5336": {
+  "status": "FAILED",
+  "failing": [
+   "docstring_parser/tests/test_google.py::test_google_parser_multi_line_parameter_type"
+  ],
+  "exception_types": [
+   "AssertionError"
+  ],
+  "category": "PYTEST_ASSERTION_FAILURE",
+  "mixed": false,
+  "failure_lines": [
+   "/work/docstring_parser/tests/test_google.py:51: assert 'output_type ...structured\"])' == 'output_type'"
+  ]
+ },
+ "docstring_parser-8347d8f": {
+  "status": "FAILED",
+  "failing": [
+   "docstring_parser/tests/test_google.py::test_returns"
+  ],
+  "exception_types": [
+   "AssertionError"
+  ],
+  "category": "PYTEST_ASSERTION_FAILURE",
+  "mixed": false,
+  "failure_lines": [
+   "/work/docstring_parser/tests/test_google.py:587: AssertionError: assert None == 'int | str'"
+  ]
+ },
+ "docstring_parser-065b0b2": {
+  "status": "FAILED",
+  "failing": [
+   "docstring_parser/tests/test_google.py::test_params_without_summary",
+   "docstring_parser/tests/test_google.py::test_returns_without_summary",
+   "docstring_parser/tests/test_parser.py::test_google_without_summary_is_detected"
+  ],
+  "exception_types": [
+   "AssertionError",
+   "ParseError"
+  ],
+  "category": "UNKNOWN",
+  "mixed": true,
+  "failure_lines": [
+   "/work/docstring_parser/google.py:312: docstring_parser.common.ParseError: No specification for \"Args\": \"\"",
+   "/work/docstring_parser/tests/test_google.py:502: AssertionError: assert None == 'int'",
+   "/work/docstring_parser/tests/test_parser.py:260: assert <DocstringStyle.REST: 1> == <DocstringStyle.GOOGLE: 2>"
+  ]
+ },
+ "docstring_parser-f9be8e3": {
+  "status": "FAILED",
+  "failing": [
+   "docstring_parser/tests/test_rest.py::test_returns_does_not_absorb_trailing_block",
+   "docstring_parser/tests/test_rest.py::test_text_outside_fields[CRLF line endings]",
+   "docstring_parser/tests/test_rest.py::test_text_outside_fields[text between fields]"
+  ],
+  "exception_types": [
+   "AssertionError"
+  ],
+  "category": "PYTEST_ASSERTION_FAILURE",
+  "mixed": false,
+  "failure_lines": [
+   "/work/docstring_parser/tests/test_rest.py:405: assert \"dict\\nExampl...me': 'Alice'}\" == 'dict'",
+   "/work/docstring_parser/tests/test_rest.py:445: AssertionError: assert 'Long.' == 'Long.\\n\\nNote.'",
+   "/work/docstring_parser/tests/test_rest.py:445: AssertionError: assert None == 'Example:\\r\\n\\r\\n>>> f()'"
+  ]
+ },
+ "docstring_parser-40de0a3": {
+  "status": "FAILED",
+  "failing": [
+   "docstring_parser/tests/test_epydoc.py::test_epydoc_custom_field_keyword_suffix[myivar]",
+   "docstring_parser/tests/test_epydoc.py::test_epydoc_custom_field_keyword_suffix[myparam]",
+   "docstring_parser/tests/test_epydoc.py::test_epydoc_custom_field_keyword_suffix[myraise]",
+   "docstring_parser/tests/test_epydoc.py::test_epydoc_description_does_not_override_header[ivar value: detail]",
+   "docstring_parser/tests/test_epydoc.py::test_epydoc_description_does_not_override_header[param value: detail]",
+   "docstring_parser/tests/test_epydoc.py::test_epydoc_description_does_not_override_header[raise Error: detail]",
+   "docstring_parser/tests/test_epydoc.py::test_epydoc_description_does_not_override_header[return: detail]",
+   "docstring_parser/tests/test_epydoc.py::test_epydoc_rejects_text_before_field_name[@ param value:]",
+   "docstring_parser/tests/test_epydoc.py::test_epydoc_rejects_text_before_field_name[@!param value:]"
+  ],
+  "exception_types": [
+   "AssertionError",
+   "Failed"
+  ],
+  "category": "PYTEST_ASSERTION_FAILURE",
+  "mixed": false,
+  "failure_lines": [
+   "/work/docstring_parser/tests/test_epydoc.py:790: AssertionError: assert ['param', 'value'] == ['note']",
+   "/work/docstring_parser/tests/test_epydoc.py:790: AssertionError: assert ['ivar', 'value'] == ['note']",
+   "/work/docstring_parser/tests/test_epydoc.py:790: AssertionError: assert ['raise', 'Error'] == ['note']",
+   "/work/docstring_parser/tests/test_epydoc.py:790: AssertionError: assert ['return'] == ['note']",
+   "/work/docstring_parser/tests/test_epydoc.py:801: AssertionError: assert ['param', 'value'] == ['myparam', 'value']",
+   "/work/docstring_parser/tests/test_epydoc.py:801: AssertionError: assert ['ivar', 'value'] == ['myivar', 'value']",
+   "/work/docstring_parser/tests/test_epydoc.py:801: AssertionError: assert ['raise', 'value'] == ['myraise', 'value']",
+   "/work/docstring_parser/tests/test_epydoc.py:816: Failed: DID NOT RAISE <class 'docstring_parser.common.ParseError'>",
+   "/work/docstring_parser/tests/test_epydoc.py:816: Failed: DID NOT RAISE <class 'docstring_parser.common.ParseError'>"
+  ]
+ },
+ "docstring_parser-4e17d30": {
+  "status": "FAILED",
+  "failing": [
+   "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n\\n            Meta1\\n            -----\\n            asd\\n            1\\n                2\\n            3\\n            Meta2\\n            -----\\n            herp\\n            Meta3\\n            -----\\n            derp\\n            -Short description\\n\\nMeta1\\n-----\\nasd\\n1\\n    2\\n3\\n\\nMeta2\\n-----\\nherp\\n\\nMeta3\\n-----\\nderp-3]",
+   "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n\\n            Meta\\n            ----\\n            asd\\n                1\\n                    2\\n                3\\n            -Short description\\n\\nMeta\\n----\\nasd\\n    1\\n        2\\n    3-1]",
+   "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n\\n            Parameters\\n            ----------\\n            name\\n                description 1\\n            priority: int\\n                description 2\\n            sender: str, optional\\n                description 3\\n            message: str, optional\\n                description 4, defaults to 'hello'\\n            multiline: str, optional\\n                long description 5,\\n                    default",
+   "docstring_parser/tests/test_numpydoc.py::test_compose_deprecation_layout",
+   "docstring_parser/tests/test_numpydoc.py::test_compose_does_not_end_with_blank_line",
+   "docstring_parser/tests/test_numpydoc.py::test_compose_is_stable[Short.\\n\\nLong.\\n\\nSee Also\\n--------\\nother\\n\\nNotes\\n-----\\nA note.]",
+   "docstring_parser/tests/test_numpydoc.py::test_compose_is_stable[Short.\\n\\nParameters\\n----------\\na\\n    x]",
+   "docstring_parser/tests/test_numpydoc.py::test_compose_section_title[Notes-notes]",
+   "docstring_parser/tests/test_numpydoc.py::test_compose_section_title[References-references]",
+   "docstring_parser/tests/test_numpydoc.py::test_compose_section_title[See Also-see_also]",
+   "docstring_parser/tests/test_numpydoc.py::test_compose_section_title[Warnings-warnings]"
+  ],
+  "exception_types": [
+   "AssertionError"
+  ],
+  "category": "PYTEST_ASSERTION_FAILURE",
+  "mixed": false,
+  "failure_lines": [
+   "/work/docstring_parser/tests/test_numpydoc.py:1231: AssertionError: assert 'Short descri...     2\\n    3' == 'Short descri...     2\\n    3'",
+   "/work/docstring_parser/tests/test_numpydoc.py:1231: AssertionError: assert 'Short descri...\\n-----\\nderp' == 'Short descri...\\n-----\\nderp'",
+   "/work/docstring_parser/tests/test_numpydoc.py:1231: AssertionError: assert 'Short descri...efaults to 10' == 'Short descri...efaults to 10'",
+   "/work/docstring_parser/tests/test_numpydoc.py:1270: AssertionError: assert 'Short.\\n\\n\\n...-\\nSome text.' == 'Short.\\n\\nSe...-\\nSome text.'",
+   "/work/docstring_parser/tests/test_numpydoc.py:1270: AssertionError: assert 'Short.\\n\\n\\n...-\\nSome text.' == 'Short.\\n\\nNo...-\\nSome text.'",
+   "/work/docstring_parser/tests/test_numpydoc.py:1270: AssertionError: assert 'Short.\\n\\n\\n...-\\nSome text.' == 'Short.\\n\\nWa...-\\nSome text.'",
+   "/work/docstring_parser/tests/test_numpydoc.py:1270: AssertionError: assert 'Short.\\n\\n\\n...-\\nSome text.' == 'Short.\\n\\nRe...-\\nSome text.'",
+   "/work/docstring_parser/tests/test_numpydoc.py:1284: AssertionError: assert 'Short.\\n\\n\\n...---\\na\\n    x' == 'Short.\\n\\n\\n...---\\na\\n    x'",
+   "/work/docstring_parser/tests/test_numpydoc.py:1284: AssertionError: assert 'Short.\\n\\nLo...----\\nA note.' == 'Short.\\n\\nLo...----\\nA note.'",
+   "/work/docstring_parser/tests/test_numpydoc.py:1293: AssertionError: assert 'Short.\\n\\n..... More.\\nLong.' == 'Short.\\n\\n.....ore.\\n\\nLong.'",
+   "/work/docstring_parser/tests/test_numpydoc.py:1302: AssertionError: assert 'Short.\\n\\nLong.\\n' == 'Short.\\n\\nLong.'"
+  ]
+ },
+ "docstring_parser-3b83cfd": {
+  "status": "FAILED",
+  "failing": [
+   "docstring_parser/tests/test_parser.py::test_auto_field_with_no_name",
+   "docstring_parser/tests/test_rest.py::test_broken_meta"
+  ],
+  "exception_types": [
+   "IndexError"
+  ],
+  "category": "UNKNOWN",
+  "mixed": false,
+  "failure_lines": [
+   "/work/docstring_parser/rest.py:27: IndexError: list index out of range",
+   "/work/docstring_parser/rest.py:27: IndexError: list index out of range"
+  ]
+ },
+ "docstring_parser-d616a15": {
+  "status": "FAILED",
+  "failing": [
+   "docstring_parser/tests/test_google.py::test_section_title_is_literal[Args (old)]",
+   "docstring_parser/tests/test_google.py::test_section_title_is_literal[C++ Notes]",
+   "docstring_parser/tests/test_google.py::test_section_title_is_literal[Notes?]",
+   "docstring_parser/tests/test_numpydoc.py::test_section_title_is_literal[Args (old)]",
+   "docstring_parser/tests/test_numpydoc.py::test_section_title_is_literal[C++ Notes]",
+   "docstring_parser/tests/test_numpydoc.py::test_section_title_is_literal[Notes?]"
+  ],
+  "exception_types": [
+   "AssertionError"
+  ],
+  "category": "PYTEST_ASSERTION_FAILURE",
+  "mixed": false,
+  "failure_lines": [
+   "/work/docstring_parser/tests/test_google.py:1161: AssertionError: assert [] == [(['custom'], 'text')]",
+   "/work/docstring_parser/tests/test_google.py:1161: AssertionError: assert [] == [(['custom'], 'text')]",
+   "/work/docstring_parser/tests/test_google.py:1161: AssertionError: assert [] == [(['custom'], 'text')]",
+   "/work/docstring_parser/tests/test_numpydoc.py:1373: AssertionError: assert [] == [(['custom'], 'text')]",
+   "/work/docstring_parser/tests/test_numpydoc.py:1373: AssertionError: assert [] == [(['custom'], 'text')]",
+   "/work/docstring_parser/tests/test_numpydoc.py:1373: AssertionError: assert [] == [(['custom'], 'text')]"
+  ]
+ },
+ "parse-cd6bf20": {
+  "status": "FAILED",
+  "failing": [
+   "tests/test_bugs.py::test_microsecond_precision_issue162"
+  ],
+  "exception_types": [
+   "AssertionError"
+  ],
+  "category": "PYTEST_ASSERTION_FAILURE",
+  "mixed": false,
+  "failure_lines": [
+   "/work/tests/test_bugs.py:109: assert 501901 == 501902"
+  ]
+ },
+ "schema-c3aea90": {
+  "status": "FAILED",
+  "failing": [
+   "test_schema.py::test_json_schema_const_is_none"
+  ],
+  "exception_types": [
+   "AssertionError"
+  ],
+  "category": "PYTEST_ASSERTION_FAILURE",
+  "mixed": false,
+  "failure_lines": [
+   "/work/test_schema.py:1146: AssertionError: assert {'$id': 'my-i...: None}}, ...} == {'$id': 'my-i...'null'}}, ...}"
+  ]
+ },
+ "schema-3e06d37": {
+  "status": "FAILED",
+  "failing": [
+   "test_schema.py::test_json_schema_definitions",
+   "test_schema.py::test_json_schema_definitions_and_literals",
+   "test_schema.py::test_json_schema_definitions_nested",
+   "test_schema.py::test_json_schema_definitions_recursive",
+   "test_schema.py::test_json_schema_ref_in_list",
+   "test_schema.py::test_json_schema_title_in_or"
+  ],
+  "exception_types": [
+   "AssertionError"
+  ],
+  "category": "PYTEST_ASSERTION_FAILURE",
+  "mixed": false,
+  "failure_lines": [
+   "/work/test_schema.py:1461: AssertionError: assert {'$id': 'my-i...ion'}]}}, ...} == {'$id': 'my-i...n 2'}]}}, ...}",
+   "/work/test_schema.py:1629: AssertionError: assert {'$id': 'my-i...e': 'array'}}} == {'$id': 'my-i...e': 'array'}}}",
+   "/work/test_schema.py:1813: AssertionError: assert {'$id': 'my-i...bject'}}, ...} == {'$id': 'my-i...', ...}}, ...}",
+   "/work/test_schema.py:1851: AssertionError: assert {'$id': 'my-i...], ...}}, ...} == {'$id': 'my-i...], ...}}, ...}",
+   "/work/test_schema.py:1895: AssertionError: assert {'$id': 'my-i...bject'}}, ...} == {'$id': 'my-i...', ...}}, ...}",
+   "/work/test_schema.py:1941: AssertionError: assert {'$id': 'my-i...bject'}}, ...} == {'$id': 'my-i...', ...}}, ...}"
+  ]
+ },
+ "schema-27e268d": {
+  "status": "FAILED",
+  "failing": [
+   "test_schema.py::test_tuple_key_error_message_does_not_crash"
+  ],
+  "exception_types": [
+   "TypeError"
+  ],
+  "category": "UNKNOWN",
+  "mixed": false,
+  "failure_lines": [
+   "/work/schema/__init__.py:497: TypeError: not enough arguments for format string"
+  ]
+ },
+ "schema-310a123": {
+  "status": "FAILED",
+  "failing": [
+   "test_schema.py::test_wrong_key_reports_key_schema_error"
+  ],
+  "exception_types": [
+   "AssertionError"
+  ],
+  "category": "PYTEST_ASSERTION_FAILURE",
+  "mixed": false,
+  "failure_lines": [
+   "/work/test_schema.py:457: assert \"Wrong key 'b...}, 'bar': {}}\" == 'Invalid profile name'"
+  ]
+ }
+}

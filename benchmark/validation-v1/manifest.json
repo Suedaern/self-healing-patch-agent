@@ -1,0 +1,160 @@
+{
+  "name": "shpa-validation",
+  "version": "1.0.0",
+  "schema_version": 1,
+  "cases": [
+    {
+      "case_id": "boltons-barrellist-sort-multi",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "easy",
+      "family": "boltons.listutils_sort",
+      "sha256": "0347c9253971a4f07158c37b0effb2a3a3ddc6b69977df0948dd427e639548d1",
+      "commit_sha": "fe4d7fc24327142680ae37c3f5ca59716f4db795"
+    },
+    {
+      "case_id": "boltons-bytes2human-boundary",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "boltons.strutils_bytes2human",
+      "sha256": "5d3614bd361de67c8875fc18b386f1e4bd4eb4084aa86dd983f5b3dd62a547c0",
+      "commit_sha": "ef9f9d5b8b4ea758a909ff51c56b175a7b6f9cf3"
+    },
+    {
+      "case_id": "boltons-iset-negative-index",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "boltons.setutils_index",
+      "sha256": "6e6f24fa745510b1c1a45df59e6438b03a53e0ea7108557286741cc0dee58272",
+      "commit_sha": "38a72ae3d016c6de3fa234ed63213669a19c53a2"
+    },
+    {
+      "case_id": "boltons-iset-slice-removals",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "hard",
+      "family": "boltons.setutils_slice",
+      "sha256": "aec3bd23a9a9e74ec8656494da89ea922ffff96469c851c6ad679293ead4702a",
+      "commit_sha": "a5c071da34111324710da0e8ec29a16391a5b96f"
+    },
+    {
+      "case_id": "boltons-omd-eq-plain-mapping",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "boltons.dictutils_eq",
+      "sha256": "a4ceb7f580949d3f15e9cce917809cabdc3773bc8ec6bb8ea18c7bc49fe5ce4a",
+      "commit_sha": "6f5407722c9f8a84ad728d89826fe95f42f2f693"
+    },
+    {
+      "case_id": "boltons-research-shared-subtrees",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "boltons.iterutils_research",
+      "sha256": "7a1d83cdd56598d8ce97f854031b029a3192e4655baff55f51d45c4f6062201a",
+      "commit_sha": "bb21f36b14e1a978bf0e20061ab2a4ff77ca5b8b"
+    },
+    {
+      "case_id": "boltons-tbutils-truncated-tb",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "medium",
+      "family": "boltons.tbutils_truncated",
+      "sha256": "3f754465ef8b4389b458cc4fa2774bab54bf1791821ff8430ca85e9aee60be55",
+      "commit_sha": "ebd7e47383384167e128a8c612291e4bfe606e29"
+    },
+    {
+      "case_id": "docstring-epydoc-field-header",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "docstring_parser.epydoc_field_header",
+      "sha256": "70b7454ffadd612bd61741263980a287faa7e8d7dac2d898e8ac972586ed86f9",
+      "commit_sha": "2ccc22c24eed8843f166b25ffef7a10d22f82724"
+    },
+    {
+      "case_id": "docstring-google-multiline-param",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "docstring_parser.google_multiline_param",
+      "sha256": "bc7d67d8b6ff259bc54fb9c85e4ff08b25ea158c5c05d70ca769d6fa33671e3b",
+      "commit_sha": "804823250941fc9d7c2d55dafb0e48845fa670c5"
+    },
+    {
+      "case_id": "docstring-google-title-first",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "medium",
+      "family": "docstring_parser.google_title",
+      "sha256": "eaf78ec025de2945ec4af990323b275dbc09369cd09fbf0d864b219afc96111a",
+      "commit_sha": "0c4c945183e234fc4109b95d6d363ef0079d68d7"
+    },
+    {
+      "case_id": "docstring-google-union-returns",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "docstring_parser.google_union_returns",
+      "sha256": "d3dd9dc9851bd96895da13b98edad75f38de441f78b57d3396b284a0f4717ee5",
+      "commit_sha": "86a5b1e07162ffa41b85b7352e14fc5244de2f75"
+    },
+    {
+      "case_id": "docstring-rest-trailing-block",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "docstring_parser.rest_trailing_block",
+      "sha256": "9666b5e9a355b2c3ce9defa51c39a62b0235215ff3c4e885ba96a911c9021532",
+      "commit_sha": "063a0a411fd0044cf792052c5c013512b32a3303"
+    },
+    {
+      "case_id": "parse-microsecond-precision",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "parse.datetime_microseconds",
+      "sha256": "31a1325fb03cda9e7a5e30a798acf9a5c37f598799bed3b7701d3e387a5fab2d",
+      "commit_sha": "0c99d168d76688544cddeaa4301df50916ef842f"
+    },
+    {
+      "case_id": "schema-json-null-type",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "schema.json_schema_null",
+      "sha256": "6f3f77085b8b188eddf53402ab2efd4bb808cc4babd1cbd9a458b203ef910b93",
+      "commit_sha": "00b43f34a14a48f7e01da30da2c9e693b9c9e834"
+    },
+    {
+      "case_id": "schema-json-subschema-title",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "schema.json_schema_title",
+      "sha256": "130f9de2dac81c0d14dc20d9b333d1c9d457de4886a95d0a837fec41a533d434",
+      "commit_sha": "09d79ca4ea47147b3745737dcf78bf5f2e43d5df"
+    },
+    {
+      "case_id": "schema-tuple-key-message",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "easy",
+      "family": "schema.key_error_message",
+      "sha256": "badd177f307c4b20d44dbcccd034eb7714a0a014aa82cb869520bd311292d73b",
+      "commit_sha": "66a3f03282b2cb664f1e4d5098979da9e27a2fc9"
+    },
+    {
+      "case_id": "schema-wrong-key-custom-error",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "schema.wrong_key_error",
+      "sha256": "493697f8f98e12d199a3986669889fb6fb47d78e9c256929b5e43e7e8c05c381",
+      "commit_sha": "91f6061f011343f909c66b577fd14a21ca7bca85"
+    }
+  ]
+}

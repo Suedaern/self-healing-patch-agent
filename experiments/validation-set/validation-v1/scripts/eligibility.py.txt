@@ -1,0 +1,99 @@
+"""FAZ 8A project eligibility facts (E1-E4) read from each clone's default-branch HEAD.
+
+Reads files via `git show HEAD:<path>` only; never executes repository code.
+Usage: python -I eligibility.py <repos_dir> <out.json>
+"""
+import json
+import re
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+
+
+def git(repo: Path, *args: str) -> str:
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+                          encoding="utf-8", errors="replace").stdout
+
+
+def show(repo: Path, path: str) -> str | None:
+    r = subprocess.run(["git", "-C", str(repo), "show", f"HEAD:{path}"], capture_output=True,
+                       text=True, encoding="utf-8", errors="replace")
+    return r.stdout if r.returncode == 0 else None
+
+
+def license_kind(text: str | None) -> str:
+    if not text:
+        return "missing"
+    t = text.lower()
+    if "apache license" in t:
+        return "Apache-2.0"
+    if "permission is hereby granted, free of charge" in t:
+        return "MIT"
+    if "redistribution and use in source and binary forms" in t:
+        return "BSD-3-Clause" if "neither the name" in t or "endorse" in t else "BSD-2-Clause"
+    if "python software foundation" in t:
+        return "PSF"
+    if "permission to use, copy, modify, and/or distribute" in t:
+        return "ISC"
+    if "gnu general public license" in t or "gnu lesser" in t:
+        return "GPL/LGPL"
+    return "other"
+
+
+facts = {}
+for repo in sorted(p for p in ROOT.iterdir() if p.is_dir()):
+    top = git(repo, "ls-tree", "--name-only", "HEAD").split()
+    lic_name = next((n for n in top if re.match(r"(LICEN[CS]E|COPYING)", n, re.I)), None)
+    pyproject = show(repo, "pyproject.toml")
+    deps, requires_python, classifiers = None, None, []
+    if pyproject:
+        try:
+            data = tomllib.loads(pyproject)
+            project = data.get("project", {})
+            deps = project.get("dependencies")
+            requires_python = project.get("requires-python")
+            classifiers = [c for c in project.get("classifiers", []) if "Python :: 3." in c]
+            poetry = data.get("tool", {}).get("poetry", {})
+            if deps is None and poetry.get("dependencies"):
+                deps = {k: v for k, v in poetry["dependencies"].items() if k != "python"}
+        except tomllib.TOMLDecodeError as exc:
+            deps = f"unparsable: {exc}"
+    setup_py = show(repo, "setup.py")
+    setup_cfg = show(repo, "setup.cfg")
+    install_requires = None
+    for text in (setup_py, setup_cfg):
+        if text and "install_requires" in text:
+            m = re.search(r"install_requires\s*[=:]\s*(\[[^\]]*\]|[^\n]+(\n\s+[^\n]+)*)", text)
+            install_requires = m.group(1)[:200] if m else "present"
+    packages = [n for n in top if show(repo, f"{n}/__init__.py") is not None]
+    modules = [n for n in top if n.endswith(".py") and n not in ("setup.py", "conftest.py")]
+    tests = [n for n in git(repo, "ls-tree", "-r", "--name-only", "HEAD").split()
+             if re.search(r"(^|/)test_[^/]+\.py$|_test\.py$", n)]
+    facts[repo.name] = {
+        "head": git(repo, "rev-parse", "HEAD").strip(),
+        "license_file": lic_name,
+        "license_kind": license_kind(show(repo, lic_name) if lic_name else None),
+        "src_layout": "src" in top,
+        "top_level_packages": packages,
+        "top_level_modules": modules,
+        "dependencies": deps,
+        "install_requires": install_requires,
+        "requires_python": requires_python,
+        "py313_classifier": any("3.13" in c for c in classifiers),
+        "test_files": len(tests),
+        "test_dirs": sorted({t.split("/")[0] for t in tests})[:5],
+        "unittest_class_share": None,
+    }
+    # share of test files that define unittest.TestCase classes (E4 hint only)
+    sample = tests[:40]
+    uc = sum(1 for t in sample if (show(repo, t) or "").count("unittest.TestCase") > 0)
+    facts[repo.name]["unittest_class_share"] = f"{uc}/{len(sample)}"
+OUT.write_text(json.dumps(facts, indent=1) + "\n", "utf-8")
+for name, f in facts.items():
+    print(f"{name:22} lic={f['license_kind']:12} src={f['src_layout']!s:5} pkgs={f['top_level_packages']} "
+          f"mods={f['top_level_modules'][:3]} deps={str(f['dependencies'])[:80]} "
+          f"ireq={str(f['install_requires'])[:60]} py313={f['py313_classifier']} "
+          f"tests={f['test_files']} unittest={f['unittest_class_share']}")

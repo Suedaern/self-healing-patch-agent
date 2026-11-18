@@ -1,0 +1,31 @@
+case_id: schema-tuple-key-message
+title: Building the key error message fails for tuple keys
+category: UNKNOWN
+supported: false
+difficulty: easy
+family: schema.key_error_message
+description: '''Key %s error:'' % nkey treats a tuple key as format arguments and raises TypeError.'
+expected_behavior: Tuple keys are formatted as a single value in the error message.
+target_tests:
+- test_schema.py::test_tuple_key_error_message_does_not_crash
+expected_baseline: FAILED
+snapshot:
+  repository: keleshev/schema
+source:
+  type: open_source
+  author: schema contributors
+  license: MIT
+  url: https://github.com/keleshev/schema/commit/27e268d4fc36a169b9a3296fe03d3b897fc0bf2f
+  derived_from: parent 340d3f0596b985db9e7c81a1233f784648d7c101 with the regression tests of the fix commit
+  commit: 27e268d4fc36a169b9a3296fe03d3b897fc0bf2f
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (TypeError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

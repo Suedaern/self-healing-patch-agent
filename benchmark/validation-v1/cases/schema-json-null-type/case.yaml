@@ -1,0 +1,25 @@
+case_id: schema-json-null-type
+title: JSON Schema output uses Python None instead of 'null' type
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: schema.json_schema_null
+description: 'json_schema() emits {''type'': None} for None values, which is not valid JSON Schema.'
+expected_behavior: 'None values produce {''type'': ''null''}.'
+target_tests:
+- test_schema.py::test_json_schema_const_is_none
+expected_baseline: FAILED
+snapshot:
+  repository: keleshev/schema
+source:
+  type: open_source
+  author: schema contributors
+  license: MIT
+  url: https://github.com/keleshev/schema/commit/c3aea90689f7adbc14f6eec8a39bc653d3f7ae41
+  derived_from: parent 8f132c42b14f494d2b222597946049f3da1bca98 with the regression tests of the fix commit
+  commit: c3aea90689f7adbc14f6eec8a39bc653d3f7ae41
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

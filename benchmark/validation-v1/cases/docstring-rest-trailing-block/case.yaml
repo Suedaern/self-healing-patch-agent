@@ -1,0 +1,27 @@
+case_id: docstring-rest-trailing-block
+title: ReST parser absorbs text after the field list into the last field
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: docstring_parser.rest_trailing_block
+description: A field runs until the next field or the end of the docstring, so a block after the field
+  list (e.g. an example) becomes part of the last field.
+expected_behavior: Unindented non-field text after a blank line ends the field and goes to the long description.
+target_tests:
+- docstring_parser/tests/test_rest.py::test_returns_does_not_absorb_trailing_block
+- docstring_parser/tests/test_rest.py::test_text_outside_fields
+expected_baseline: FAILED
+snapshot:
+  repository: rr-/docstring_parser
+source:
+  type: open_source
+  author: docstring_parser contributors
+  license: MIT
+  url: https://github.com/rr-/docstring_parser/commit/f9be8e33f6b2c686f29cdd42ed247710e18fc86c
+  derived_from: parent 26ee5989935fc0f654f59fc2989404ee69828746 with the regression tests of the fix commit
+  commit: f9be8e33f6b2c686f29cdd42ed247710e18fc86c
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

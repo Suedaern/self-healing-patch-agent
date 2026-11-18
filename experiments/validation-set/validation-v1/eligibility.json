@@ -1,0 +1,495 @@
+{
+ "backoff": {
+  "head": "d82b23c42d7a7e2402903e71e7a7f03014a00076",
+  "license_file": "LICENSE",
+  "license_kind": "MIT",
+  "src_layout": false,
+  "top_level_packages": [
+   "backoff",
+   "tests"
+  ],
+  "top_level_modules": [],
+  "dependencies": {},
+  "install_requires": null,
+  "requires_python": null,
+  "py313_classifier": false,
+  "test_files": 7,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "0/7"
+ },
+ "boltons": {
+  "head": "d31d821d56c8f7756af9c30a864077f2e5855321",
+  "license_file": "LICENSE",
+  "license_kind": "BSD-3-Clause",
+  "src_layout": false,
+  "top_level_packages": [
+   "boltons",
+   "tests"
+  ],
+  "top_level_modules": [],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": ">=3.7",
+  "py313_classifier": true,
+  "test_files": 30,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "0/30"
+ },
+ "charset_normalizer": {
+  "head": "7d74fe4a8341ae27a8f42c759793301dbd304e10",
+  "license_file": "LICENSE",
+  "license_kind": "MIT",
+  "src_layout": true,
+  "top_level_packages": [
+   "_build_hook",
+   "tests"
+  ],
+  "top_level_modules": [
+   "noxfile.py"
+  ],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": ">=3.7",
+  "py313_classifier": true,
+  "test_files": 14,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "2/14"
+ },
+ "construct": {
+  "head": "28c6e5779f2b76d55474914607291a3821502000",
+  "license_file": "LICENSE",
+  "license_kind": "MIT",
+  "src_layout": false,
+  "top_level_packages": [
+   "construct",
+   "deprecated_gallery",
+   "gallery",
+   "tests"
+  ],
+  "top_level_modules": [],
+  "dependencies": null,
+  "install_requires": "[]",
+  "requires_python": null,
+  "py313_classifier": false,
+  "test_files": 15,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "0/15"
+ },
+ "docstring_parser": {
+  "head": "a8e2a3ba5a4cdd906830735cb41a6a22c9346bf4",
+  "license_file": "LICENSE.md",
+  "license_kind": "MIT",
+  "src_layout": false,
+  "top_level_packages": [
+   "docstring_parser"
+  ],
+  "top_level_modules": [],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": ">=3.8",
+  "py313_classifier": true,
+  "test_files": 14,
+  "test_dirs": [
+   "docstring_parser"
+  ],
+  "unittest_class_share": "0/14"
+ },
+ "dpath-python": {
+  "head": "15759d96a006fef5278de731cd263b4d839094c3",
+  "license_file": "LICENSE.txt",
+  "license_kind": "MIT",
+  "src_layout": false,
+  "top_level_packages": [
+   "dpath",
+   "tests"
+  ],
+  "top_level_modules": [],
+  "dependencies": null,
+  "install_requires": "[]",
+  "requires_python": null,
+  "py313_classifier": false,
+  "test_files": 13,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "0/13"
+ },
+ "emoji": {
+  "head": "d5d59d591f8590ada989f0bdf31603b3fe84e103",
+  "license_file": "LICENSE.txt",
+  "license_kind": "BSD-3-Clause",
+  "src_layout": false,
+  "top_level_packages": [
+   "emoji"
+  ],
+  "top_level_modules": [],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": ">=3.8",
+  "py313_classifier": true,
+  "test_files": 10,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "0/10"
+ },
+ "funcy": {
+  "head": "a876c7e1cf11e7c746e91fce4632ebfa93865428",
+  "license_file": "LICENSE",
+  "license_kind": "BSD-3-Clause",
+  "src_layout": false,
+  "top_level_packages": [
+   "funcy",
+   "tests"
+  ],
+  "top_level_modules": [
+   "translate_pyih.py"
+  ],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": null,
+  "py313_classifier": false,
+  "test_files": 29,
+  "test_dirs": [
+   "tests",
+   "type_tests"
+  ],
+  "unittest_class_share": "0/29"
+ },
+ "h11": {
+  "head": "62c5068c971579d61fa1b55373390e12f25fd856",
+  "license_file": "LICENSE.txt",
+  "license_kind": "MIT",
+  "src_layout": false,
+  "top_level_packages": [
+   "h11"
+  ],
+  "top_level_modules": [],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": null,
+  "py313_classifier": false,
+  "test_files": 9,
+  "test_dirs": [
+   "h11"
+  ],
+  "unittest_class_share": "0/9"
+ },
+ "mpmath": {
+  "head": "c5ce6bebebd7a17295f4d8f49379d2e57cd5eabe",
+  "license_file": "LICENSE",
+  "license_kind": "BSD-3-Clause",
+  "src_layout": false,
+  "top_level_packages": [
+   "mpmath"
+  ],
+  "top_level_modules": [],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": ">=3.10",
+  "py313_classifier": true,
+  "test_files": 41,
+  "test_dirs": [
+   "mpmath"
+  ],
+  "unittest_class_share": "0/40"
+ },
+ "parse": {
+  "head": "23ee37e87fced1d59d9e12d75cc6d934ed89b72e",
+  "license_file": "LICENSE",
+  "license_kind": "MIT",
+  "src_layout": false,
+  "top_level_packages": [
+   "parse"
+  ],
+  "top_level_modules": [],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": null,
+  "py313_classifier": false,
+  "test_files": 7,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "0/7"
+ },
+ "pycodestyle": {
+  "head": "b157cc3b7e73870a87d59151001b9687395c73a2",
+  "license_file": "LICENSE",
+  "license_kind": "MIT",
+  "src_layout": false,
+  "top_level_packages": [
+   "testing",
+   "tests"
+  ],
+  "top_level_modules": [
+   "pycodestyle.py"
+  ],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": null,
+  "py313_classifier": false,
+  "test_files": 11,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "7/11"
+ },
+ "python-fastjsonschema": {
+  "head": "ac21f4c4889839c9ccea7aab13f01278cb5e5f63",
+  "license_file": "LICENSE",
+  "license_kind": "BSD-3-Clause",
+  "src_layout": false,
+  "top_level_packages": [
+   "fastjsonschema"
+  ],
+  "top_level_modules": [
+   "performance.py"
+  ],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": null,
+  "py313_classifier": false,
+  "test_files": 25,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "0/25"
+ },
+ "python-multipart": {
+  "head": "c511ff0a76fa4dd4282b00730b92ac9708a81314",
+  "license_file": "LICENSE.txt",
+  "license_kind": "Apache-2.0",
+  "src_layout": false,
+  "top_level_packages": [
+   "multipart",
+   "python_multipart",
+   "tests"
+  ],
+  "top_level_modules": [
+   "noxfile.py"
+  ],
+  "dependencies": [],
+  "install_requires": null,
+  "requires_python": ">=3.11",
+  "py313_classifier": true,
+  "test_files": 3,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "1/3"
+ },
+ "python-tabulate": {
+  "head": "268615a5c27dc40e5c22454c07b44d5c50410da0",
+  "license_file": "LICENSE",
+  "license_kind": "MIT",
+  "src_layout": false,
+  "top_level_packages": [
+   "tabulate"
+  ],
+  "top_level_modules": [],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": ">=3.10",
+  "py313_classifier": true,
+  "test_files": 8,
+  "test_dirs": [
+   "test"
+  ],
+  "unittest_class_share": "0/8"
+ },
+ "schema": {
+  "head": "310a1239b62f500284ce3bd91b7dabf70467f23e",
+  "license_file": "LICENSE-MIT",
+  "license_kind": "MIT",
+  "src_layout": false,
+  "top_level_packages": [
+   "schema"
+  ],
+  "top_level_modules": [
+   "test_mypy_use_callable.py",
+   "test_schema.py"
+  ],
+  "dependencies": null,
+  "install_requires": "open(\"requirements.txt\", \"r\").read().split(\"\\n\"),\n    classifiers=[\n        \"Development Status :: 3 - Alpha\",\n        \"Topic :: Utilities\",\n        \"Programming Language :: Python :: 3.6\",\n        \"P",
+  "requires_python": null,
+  "py313_classifier": false,
+  "test_files": 2,
+  "test_dirs": [
+   "test_mypy_use_callable.py",
+   "test_schema.py"
+  ],
+  "unittest_class_share": "0/2"
+ },
+ "sqlparse": {
+  "head": "09dbe1eec31ed1b3cd05366748865f11ba427d32",
+  "license_file": "LICENSE",
+  "license_kind": "BSD-3-Clause",
+  "src_layout": false,
+  "top_level_packages": [
+   "sqlparse",
+   "tests"
+  ],
+  "top_level_modules": [],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": ">=3.10",
+  "py313_classifier": true,
+  "test_files": 10,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "0/10"
+ },
+ "tomlkit": {
+  "head": "7bf7284dbd622557d9909f8fee017a4cb169a139",
+  "license_file": "LICENSE",
+  "license_kind": "MIT",
+  "src_layout": false,
+  "top_level_packages": [
+   "tests",
+   "tomlkit"
+  ],
+  "top_level_modules": [],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": ">=3.9",
+  "py313_classifier": false,
+  "test_files": 12,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "0/12"
+ },
+ "toolz": {
+  "head": "451af60dec590a6010e2babdbf391ea8f815122f",
+  "license_file": "LICENSE.txt",
+  "license_kind": "BSD-3-Clause",
+  "src_layout": false,
+  "top_level_packages": [
+   "tlz",
+   "toolz"
+  ],
+  "top_level_modules": [],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": ">=3.9",
+  "py313_classifier": true,
+  "test_files": 29,
+  "test_dirs": [
+   "bench",
+   "toolz"
+  ],
+  "unittest_class_share": "0/29"
+ },
+ "uncertainties": {
+  "head": "5aa91631b196cd4df9efd63487f52ad47f7f6767",
+  "license_file": "LICENSE.txt",
+  "license_kind": "BSD-3-Clause",
+  "src_layout": false,
+  "top_level_packages": [
+   "uncertainties"
+  ],
+  "top_level_modules": [],
+  "dependencies": [],
+  "install_requires": null,
+  "requires_python": ">=3.8",
+  "py313_classifier": true,
+  "test_files": 7,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "0/7"
+ },
+ "voluptuous": {
+  "head": "92c6bafbfe1dbad2ad0f95a104e2c680bc440252",
+  "license_file": "COPYING",
+  "license_kind": "BSD-3-Clause",
+  "src_layout": false,
+  "top_level_packages": [
+   "voluptuous"
+  ],
+  "top_level_modules": [],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": null,
+  "py313_classifier": false,
+  "test_files": 1,
+  "test_dirs": [
+   "voluptuous"
+  ],
+  "unittest_class_share": "0/1"
+ },
+ "vulture": {
+  "head": "445de2cb41303b8f09c2dbb10b97f08040f43bff",
+  "license_file": "LICENSE.txt",
+  "license_kind": "MIT",
+  "src_layout": false,
+  "top_level_packages": [
+   "tests",
+   "vulture"
+  ],
+  "top_level_modules": [],
+  "dependencies": [
+   "tomli >= 1.1.0; python_version < '3.11'"
+  ],
+  "install_requires": null,
+  "requires_python": ">=3.10",
+  "py313_classifier": true,
+  "test_files": 18,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "0/18"
+ },
+ "w3lib": {
+  "head": "88bf1c0bba7b1b102a00b63ac202bd28f4d47fe0",
+  "license_file": "LICENSE",
+  "license_kind": "BSD-3-Clause",
+  "src_layout": false,
+  "top_level_packages": [
+   "tests",
+   "w3lib"
+  ],
+  "top_level_modules": [],
+  "dependencies": [
+   "frostwork>=0.2.2"
+  ],
+  "install_requires": null,
+  "requires_python": ">=3.11",
+  "py313_classifier": true,
+  "test_files": 10,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "0/10"
+ },
+ "wcwidth": {
+  "head": "cd984fb579b2dc07a1c0a72d1aabd74291263c90",
+  "license_file": "LICENSE",
+  "license_kind": "MIT",
+  "src_layout": false,
+  "top_level_packages": [
+   "tests",
+   "wcwidth"
+  ],
+  "top_level_modules": [],
+  "dependencies": null,
+  "install_requires": null,
+  "requires_python": ">=3.9",
+  "py313_classifier": true,
+  "test_files": 20,
+  "test_dirs": [
+   "tests"
+  ],
+  "unittest_class_share": "0/20"
+ }
+}

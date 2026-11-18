@@ -1,0 +1,3930 @@
+{
+ "since": "2024-10-01",
+ "rules": "C1-C4",
+ "excluded_projects": {
+  "backoff": "E5/C1: no commit on or after 2024-10-01",
+  "charset_normalizer": "E3: src/ layout",
+  "w3lib": "E2: runtime dependency frostwork at HEAD"
+ },
+ "projects": {
+  "boltons": {
+   "commits_scanned": 100,
+   "passing_c1_c4": 23,
+   "candidates": [
+    {
+     "sha": "b4697c18731e18ac7e9dcd328dce6dc3e605382c",
+     "parent": "6a8ac764bb218036258deb771bb73e171f31e395",
+     "date": "2024-12-31T11:59:09-08:00",
+     "subject": "Add removeprefix to strutils for older python versions & fix test on windows",
+     "library_files": {
+      "boltons/strutils.py": 16
+     },
+     "test_files": [
+      "tests/test_fileutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_fileutils.py::test_iter_find_files"
+     ]
+    },
+    {
+     "sha": "f9c4f30511b58c543bda7e4c04193fd480f68b24",
+     "parent": "0c88f25323de3ff85bcca844b9ce6cd171a80392",
+     "date": "2025-10-04T11:21:30-07:00",
+     "subject": "Fix barrellist sort with multiple lists",
+     "library_files": {
+      "boltons/listutils.py": 2
+     },
+     "test_files": [
+      "tests/test_listutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_listutils.py::test_sort_barrel_list"
+     ]
+    },
+    {
+     "sha": "17374731bcc404908726a65734f941d789f23a78",
+     "parent": "ce7c7d2b15ea189c1284a48d742a7862bfae8606",
+     "date": "2026-01-27T22:29:51-08:00",
+     "subject": "Adds cache option to remap and use in research",
+     "library_files": {
+      "boltons/iterutils.py": 18
+     },
+     "test_files": [
+      "tests/test_iterutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_iterutils.py::test_research"
+     ]
+    },
+    {
+     "sha": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+     "parent": "80f9eb4296daadad85db5ef6c0fd14e2f3602fa4",
+     "date": "2026-06-17T13:53:45-07:00",
+     "subject": "fix(tbutils): avoid IndexError in ParsedException.from_string on truncated tracebacks",
+     "library_files": {
+      "boltons/tbutils.py": 9
+     },
+     "test_files": [
+      "tests/test_tbutils_parsed_exc.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_tbutils_parsed_exc.py::test_parsed_exc_truncated"
+     ]
+    },
+    {
+     "sha": "766b5547392fe8d54c1e000098499dc556bb5cb7",
+     "parent": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+     "date": "2026-06-17T13:55:45-07:00",
+     "subject": "fix(strutils): bytes2human rolls over at exact powers of 1024",
+     "library_files": {
+      "boltons/strutils.py": 4
+     },
+     "test_files": [
+      "tests/test_strutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_strutils.py::test_bytes2human"
+     ]
+    },
+    {
+     "sha": "c463d1633a075c398d6ffad7d8653064a615b696",
+     "parent": "766b5547392fe8d54c1e000098499dc556bb5cb7",
+     "date": "2026-06-17T13:57:14-07:00",
+     "subject": "Fix OrderedMultiDict equality to compare values against plain mappings",
+     "library_files": {
+      "boltons/dictutils.py": 3,
+      "boltons/urlutils.py": 3
+     },
+     "test_files": [
+      "tests/test_dictutils.py",
+      "tests/test_urlutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_dictutils.py::test_eq_with_dict",
+      "tests/test_urlutils.py::test_query_param_dict_eq_with_dict"
+     ]
+    },
+    {
+     "sha": "609cabe932a1ea1423b24568644945abb1b8bb84",
+     "parent": "979fa9b613fa8c0a455ae16ea6f2ec91c11ecafe",
+     "date": "2026-07-16T23:36:33-07:00",
+     "subject": "fix IndexedSet slicing after removals: keep iter_slice bounds in apparent index space (#423)",
+     "library_files": {
+      "boltons/setutils.py": 14
+     },
+     "test_files": [
+      "tests/test_setutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_setutils.py::test_iset_slice_after_removal",
+      "tests/test_setutils.py::test_iset_slice_agreement"
+     ]
+    },
+    {
+     "sha": "d0a284fc7ef1aebceb54798600d73be4eeb76ed8",
+     "parent": "609cabe932a1ea1423b24568644945abb1b8bb84",
+     "date": "2026-07-16T23:36:33-07:00",
+     "subject": "fix IndexedSet out-of-range negative indexing wrapping around (x[-n-k], pop(-n-k))",
+     "library_files": {
+      "boltons/setutils.py": 10
+     },
+     "test_files": [
+      "tests/test_setutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_setutils.py::test_iset_scalar_index_bounds",
+      "tests/test_setutils.py::test_iset_scalar_index_multiple_dead_intervals"
+     ]
+    },
+    {
+     "sha": "ebc7a8f776debfa33f0b380b57a444bca75a251b",
+     "parent": "bba729bf4539afc993a6410bdf8074b28707004a",
+     "date": "2026-07-17T01:11:06-07:00",
+     "subject": "Fix copy.copy/copy.deepcopy collapsing OrderedMultiDict values",
+     "library_files": {
+      "boltons/dictutils.py": 8
+     },
+     "test_files": [
+      "tests/test_dictutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_dictutils.py::test_omd_pickle",
+      "tests/test_dictutils.py::test_omd_copy_module"
+     ]
+    },
+    {
+     "sha": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+     "parent": "ebc7a8f776debfa33f0b380b57a444bca75a251b",
+     "date": "2026-07-17T01:11:18-07:00",
+     "subject": "fix(fileutils): accept os.PathLike in AtomicSaver",
+     "library_files": {
+      "boltons/fileutils.py": 5
+     },
+     "test_files": [
+      "tests/test_fileutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_fileutils.py::test_atomicsaver_pathlike",
+      "tests/test_fileutils.py::test_iter_find_files_pathlike"
+     ]
+    },
+    {
+     "sha": "1e61524a798ea73632029a013a7686036d5c126f",
+     "parent": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+     "date": "2026-07-17T01:11:29-07:00",
+     "subject": "fix(strutils): stop singularize() mangling words ending in 'ss'",
+     "library_files": {
+      "boltons/strutils.py": 7
+     },
+     "test_files": [
+      "tests/test_strutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_strutils.py::test_singularize_double_s"
+     ]
+    },
+    {
+     "sha": "ead236e278ca0466bf468de746b5960fb12d7e5b",
+     "parent": "57cb026b7f47cd2765a0d5acdc83849ed5f1f6a3",
+     "date": "2026-07-17T17:43:22-07:00",
+     "subject": "fix: backoff_iter with factor=1.0 and no count raised ZeroDivisionError",
+     "library_files": {
+      "boltons/iterutils.py": 10
+     },
+     "test_files": [
+      "tests/test_iterutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_iterutils.py::test_backoff_constant_factor"
+     ]
+    },
+    {
+     "sha": "c1c25da365cf14878cf5317147e7a09b5d124df5",
+     "parent": "e66cade323f5c11cebb4bd0f099e634b245adccd",
+     "date": "2026-08-06T13:35:47-07:00",
+     "subject": "Fix off-by-one in Bits length check",
+     "library_files": {
+      "boltons/mathutils.py": 2
+     },
+     "test_files": [
+      "tests/test_mathutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_mathutils.py::test_bits_len_bound"
+     ]
+    },
+    {
+     "sha": "b5c495bec206741ec25cd82ecc869e0b59bb0d10",
+     "parent": "78e8638e695d78ccc2dc641ef87e38fa51185840",
+     "date": "2026-08-07T14:10:06-07:00",
+     "subject": "funcutils: forward target-keyword-only args as keywords in wraps invocations (#445)",
+     "library_files": {
+      "boltons/funcutils.py": 28
+     },
+     "test_files": [
+      "tests/test_funcutils_fb_py3.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_funcutils_fb_py3.py::test_wraps_target_kwonly_arg",
+      "tests/test_funcutils_fb_py3.py::test_wraps_target_kwonly_arg_no_default",
+      "tests/test_funcutils_fb_py3.py::test_wraps_target_kwonly_arg_with_varargs",
+      "tests/test_funcutils_fb_py3.py::test_wraps_uninspectable_target"
+     ]
+    },
+    {
+     "sha": "ec1ff9f6728f5f857402b294c218be731c62af5f",
+     "parent": "b5c495bec206741ec25cd82ecc869e0b59bb0d10",
+     "date": "2026-08-07T14:20:20-07:00",
+     "subject": "Fix issupserset typo in _ComplementSet comparisons (#438)",
+     "library_files": {
+      "boltons/setutils.py": 4
+     },
+     "test_files": [
+      "tests/test_setutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_setutils.py::test_complement_set"
+     ]
+    },
+    {
+     "sha": "580a9c2d12755d472e534ca3e277e8f7e3ada49e",
+     "parent": "ec1ff9f6728f5f857402b294c218be731c62af5f",
+     "date": "2026-08-07T15:06:31-07:00",
+     "subject": "setutils: cover _ComplementSet __ge__'s double-complement branch, drop duplicated NotImplemented checks (#446)",
+     "library_files": {
+      "boltons/setutils.py": 4
+     },
+     "test_files": [
+      "tests/test_setutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_setutils.py::test_complement_set"
+     ]
+    },
+    {
+     "sha": "a1ea1030ed85137e999c0bd9b11d16368d3ab241",
+     "parent": "d45cc414e33aa4e08a73e0993574df4397e2e9db",
+     "date": "2026-09-07T01:41:34-07:00",
+     "subject": "dictutils: preserve iterator values in addlist (#458)",
+     "library_files": {
+      "boltons/dictutils.py": 3,
+      "boltons/urlutils.py": 3
+     },
+     "test_files": [
+      "tests/test_dictutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_dictutils.py::test_addlist_iterator"
+     ]
+    },
+    {
+     "sha": "efff866a3b66fdafc817894390742e1d8bc025e5",
+     "parent": "5eb6cc045560abf320712f262346ae95fb66d448",
+     "date": "2026-09-07T02:00:24-07:00",
+     "subject": "mathutils: preserve empty Bits through conversions (#468)",
+     "library_files": {
+      "boltons/mathutils.py": 6
+     },
+     "test_files": [
+      "tests/test_mathutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_mathutils.py::test_empty_bits_conversions",
+      "tests/test_mathutils.py::test_empty_bits_rejects_non_hex_inputs"
+     ]
+    },
+    {
+     "sha": "a180020c760b532e8889f161d97d05647adfee8c",
+     "parent": "e00c10a809525027b8167fbb7ac233cfc25a01f5",
+     "date": "2026-09-07T02:01:25-07:00",
+     "subject": "setutils: flatten inputs to IndexedSet.update (#474)",
+     "library_files": {
+      "boltons/setutils.py": 2
+     },
+     "test_files": [
+      "tests/test_setutils.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_setutils.py::test_indexed_set_update_multiple_iterables",
+      "tests/test_setutils.py::test_indexed_set_update_multiple_iterables_with_tuple_items"
+     ]
+    },
+    {
+     "sha": "56161fec0ac7a1e5ba0577cc33c20bbdbb331728",
+     "parent": "a180020c760b532e8889f161d97d05647adfee8c",
+     "date": "2026-09-07T02:17:15-07:00",
+     "subject": "listutils: normalize forward and reverse slice bounds (#471)",
+     "library_files": {
+      "boltons/listutils.py": 22
+     },
+     "test_files": [
+      "tests/test_listutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_listutils.py::test_barrellist_slicing_matches_list"
+     ]
+    },
+    {
+     "sha": "574393a4c349d5b81ee328a9e450c34dd0614635",
+     "parent": "56161fec0ac7a1e5ba0577cc33c20bbdbb331728",
+     "date": "2026-09-07T02:33:05-07:00",
+     "subject": "listutils: preserve barrel endpoints during slice deletion (#472)",
+     "library_files": {
+      "boltons/listutils.py": 11
+     },
+     "test_files": [
+      "tests/test_listutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_listutils.py::test_barrellist_delete_across_multiple_barrels",
+      "tests/test_listutils.py::test_barrel_list_delete_to_end"
+     ]
+    },
+    {
+     "sha": "805c803ca71da28f09cb7ec521f7ea14d1a4048b",
+     "parent": "5150802911edbf8ade1e7d1bfb346fed52c88d05",
+     "date": "2026-09-07T02:49:23-07:00",
+     "subject": "jsonutils: align binary streams to binary newlines (#464)",
+     "library_files": {
+      "boltons/jsonutils.py": 7
+     },
+     "test_files": [
+      "tests/test_jsonutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_jsonutils.py::test_jsonl_relative_seek_binary_matches_text"
+     ]
+    },
+    {
+     "sha": "45a251181fba4c5a4ecc05e838da1c394e1ed0e4",
+     "parent": "1cdc0e9d36f3eb32608f3b34885717697643e9b8",
+     "date": "2026-09-07T03:05:59-07:00",
+     "subject": "strutils: recognize Unicode line separators without splitting dates (#475)",
+     "library_files": {
+      "boltons/strutils.py": 2
+     },
+     "test_files": [
+      "tests/test_strutils.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_strutils.py::test_iter_splitlines_unicode_line_endings",
+      "tests/test_strutils.py::test_iter_splitlines_preserves_numbers_after_spaces",
+      "tests/test_strutils.py::test_indent_unicode_line_endings"
+     ]
+    }
+   ],
+   "not_selected_later": []
+  },
+  "construct": {
+   "commits_scanned": 1,
+   "passing_c1_c4": 0,
+   "candidates": [],
+   "not_selected_later": []
+  },
+  "docstring_parser": {
+   "commits_scanned": 170,
+   "passing_c1_c4": 9,
+   "candidates": [
+    {
+     "sha": "fbe533672a4bc980edb607598d0b407b4990fed5",
+     "parent": "80034b89a819285cec731a541f4621dd8dd2dbdc",
+     "date": "2025-07-08T08:22:54+02:00",
+     "subject": "Fix: Handle multi-line parameter definitions in GoogleParser (#98)",
+     "library_files": {
+      "docstring_parser/google.py": 6
+     },
+     "test_files": [
+      "docstring_parser/tests/test_google.py"
+     ],
+     "other_files": [
+      ".gitignore",
+      "pyproject.toml"
+     ],
+     "target_tests": [
+      "docstring_parser/tests/test_google.py::test_google_parser_multi_line_parameter_type"
+     ]
+    },
+    {
+     "sha": "8347d8fb347bd66e4bf5711d3df586357166944a",
+     "parent": "87dca55a7b5bdc854ad1d190f1c461015ba5f008",
+     "date": "2026-06-30T07:43:30+02:00",
+     "subject": "fix: parse PEP 604 union simple types (int | str) in Google-style returns (#112)",
+     "library_files": {
+      "docstring_parser/google.py": 6
+     },
+     "test_files": [
+      "docstring_parser/tests/test_google.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "docstring_parser/tests/test_google.py::test_returns"
+     ]
+    },
+    {
+     "sha": "065b0b29ad372436a65c646da42199d76f66d364",
+     "parent": "c1fda259baa87499c583cea88c2251531c748f55",
+     "date": "2026-10-27T23:09:21+01:00",
+     "subject": "google: parse docstrings opening with a title",
+     "library_files": {
+      "docstring_parser/google.py": 6
+     },
+     "test_files": [
+      "docstring_parser/tests/test_google.py",
+      "docstring_parser/tests/test_parser.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "docstring_parser/tests/test_google.py::test_params_without_summary",
+      "docstring_parser/tests/test_google.py::test_returns_without_summary",
+      "docstring_parser/tests/test_parser.py::test_google_without_summary_is_detected"
+     ]
+    },
+    {
+     "sha": "f9be8e33f6b2c686f29cdd42ed247710e18fc86c",
+     "parent": "26ee5989935fc0f654f59fc2989404ee69828746",
+     "date": "2026-10-27T23:17:56+01:00",
+     "subject": "rest: keep text after fields out of the last field",
+     "library_files": {
+      "docstring_parser/rest.py": 27
+     },
+     "test_files": [
+      "docstring_parser/tests/test_rest.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "docstring_parser/tests/test_rest.py::test_returns_does_not_absorb_trailing_block",
+      "docstring_parser/tests/test_rest.py::test_text_outside_fields"
+     ]
+    },
+    {
+     "sha": "40de0a3cfe9e8bfacfc8aeba73f57fc2f94aa680",
+     "parent": "f9be8e33f6b2c686f29cdd42ed247710e18fc86c",
+     "date": "2026-10-27T23:24:25+01:00",
+     "subject": "epydoc: match fields only at their header",
+     "library_files": {
+      "docstring_parser/epydoc.py": 11
+     },
+     "test_files": [
+      "docstring_parser/tests/test_epydoc.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "docstring_parser/tests/test_epydoc.py::test_epydoc_description_does_not_override_header",
+      "docstring_parser/tests/test_epydoc.py::test_epydoc_custom_field_keyword_suffix",
+      "docstring_parser/tests/test_epydoc.py::test_epydoc_incomplete_field_finishes_promptly",
+      "docstring_parser/tests/test_epydoc.py::test_epydoc_rejects_text_before_field_name"
+     ]
+    },
+    {
+     "sha": "4e17d30be7132f121c7309e513abad417a2ec8f6",
+     "parent": "c117421b6506e8bd0efed7f4505eee22eb76a857",
+     "date": "2026-11-02T10:45:18+01:00",
+     "subject": "numpydoc: fix titles and blank lines in compose",
+     "library_files": {
+      "docstring_parser/numpydoc.py": 39
+     },
+     "test_files": [
+      "docstring_parser/tests/test_numpydoc.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "docstring_parser/tests/test_numpydoc.py::test_compose",
+      "docstring_parser/tests/test_numpydoc.py::test_compose_section_title",
+      "docstring_parser/tests/test_numpydoc.py::test_compose_is_stable",
+      "docstring_parser/tests/test_numpydoc.py::test_compose_deprecation_layout",
+      "docstring_parser/tests/test_numpydoc.py::test_compose_does_not_end_with_blank_line"
+     ]
+    },
+    {
+     "sha": "3b83cfdbdc469af6aa31ac410001182a1113e76f",
+     "parent": "33e25509733636b90393ea8e88d898faa7352d7c",
+     "date": "2026-11-02T10:45:55+01:00",
+     "subject": "rest: reject fields with no name",
+     "library_files": {
+      "docstring_parser/rest.py": 2
+     },
+     "test_files": [
+      "docstring_parser/tests/test_parser.py",
+      "docstring_parser/tests/test_rest.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "docstring_parser/tests/test_parser.py::test_auto_field_with_no_name",
+      "docstring_parser/tests/test_rest.py::test_broken_meta"
+     ]
+    },
+    {
+     "sha": "d616a1585e997eb438a70fbcc23209ae35bae8f3",
+     "parent": "f669e01af2deaad0eb041f0344d495dc506a122f",
+     "date": "2026-11-02T10:47:55+01:00",
+     "subject": "google+numpydoc: match section titles literally",
+     "library_files": {
+      "docstring_parser/google.py": 2,
+      "docstring_parser/numpydoc.py": 4
+     },
+     "test_files": [
+      "docstring_parser/tests/test_google.py",
+      "docstring_parser/tests/test_numpydoc.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "docstring_parser/tests/test_google.py::test_section_title_is_literal",
+      "docstring_parser/tests/test_numpydoc.py::test_section_title_is_literal"
+     ]
+    },
+    {
+     "sha": "b81ef97cbcd941b90c3f5f79781dd87ed4e50898",
+     "parent": "1e9089d17861dbc620e42383119639e75c1e3684",
+     "date": "2026-11-07T11:13:07+01:00",
+     "subject": "rest+epydoc: fix keyword fields and blank lines",
+     "library_files": {
+      "docstring_parser/epydoc.py": 9,
+      "docstring_parser/rest.py": 6
+     },
+     "test_files": [
+      "docstring_parser/tests/test_parsers.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md",
+      "docstring_parser/tests/cases/auto/whitespace_blank_line/form-feed.txt",
+      "docstring_parser/tests/cases/auto/whitespace_blank_line/tab.txt",
+      "docstring_parser/tests/cases/rest/compose_keeps_param_kind_01.txt"
+     ],
+     "target_tests": [
+      "docstring_parser/tests/test_parsers.py::test_rest_param_and_keyword_fields",
+      "docstring_parser/tests/test_parsers.py::test_rest_empty_return_type_is_ignored",
+      "docstring_parser/tests/test_parsers.py::test_epydoc_keeps_blank_lines_in_a_field"
+     ]
+    }
+   ],
+   "not_selected_later": []
+  },
+  "dpath-python": {
+   "commits_scanned": 2,
+   "passing_c1_c4": 0,
+   "candidates": [],
+   "not_selected_later": []
+  },
+  "emoji": {
+   "commits_scanned": 5,
+   "passing_c1_c4": 0,
+   "candidates": [],
+   "not_selected_later": []
+  },
+  "python-fastjsonschema": {
+   "commits_scanned": 66,
+   "passing_c1_c4": 22,
+   "candidates": [
+    {
+     "sha": "cd4622c9ec11b50b40a5e484d1d0c863f993a4f8",
+     "parent": "3e0075ce829a503505a89ed463e250a102b198f5",
+     "date": "2024-12-02T11:52:25+01:00",
+     "subject": "Merge pull request #191 from Yarin78/yarin/date_pattern_fix",
+     "library_files": {
+      "fastjsonschema/draft07.py": 2
+     },
+     "test_files": [
+      "tests/test_format.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_format.py::test_date"
+     ]
+    },
+    {
+     "sha": "982abcfa5da9b49f3f319ee74926d8c593afcb84",
+     "parent": "720e489b9da40448a5c78052d80f4f729d45a57f",
+     "date": "2025-08-11T09:35:41+02:00",
+     "subject": "Merge pull request #196 from ladybird12/ipv6-regex-fix",
+     "library_files": {
+      "fastjsonschema/draft04.py": 2
+     },
+     "test_files": [
+      "tests/test_format.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_format.py::test_ipv4",
+      "tests/test_format.py::test_ipv6"
+     ]
+    },
+    {
+     "sha": "263ecadd961c85788e6e53216d410424efb4e62c",
+     "parent": "dc8101e6ce1e8772bb1ece10cf61f348f2a843d7",
+     "date": "2026-05-23T14:58:42+02:00",
+     "subject": "Fixed empty if",
+     "library_files": {
+      "fastjsonschema/draft07.py": 3
+     },
+     "test_files": [
+      "tests/test_composition.py"
+     ],
+     "other_files": [
+      "CHANGELOG.txt"
+     ],
+     "target_tests": [
+      "tests/test_composition.py::test_one_of_with_if_then_empty_if",
+      "tests/test_composition.py::test_if_then_empty_if"
+     ]
+    },
+    {
+     "sha": "03908422c04eb2d375f0847d1ade803035464853",
+     "parent": "263ecadd961c85788e6e53216d410424efb4e62c",
+     "date": "2026-05-23T15:02:27+02:00",
+     "subject": "Fixed empty object",
+     "library_files": {
+      "fastjsonschema/draft06.py": 4
+     },
+     "test_files": [
+      "tests/test_object.py"
+     ],
+     "other_files": [
+      "CHANGELOG.txt"
+     ],
+     "target_tests": [
+      "tests/test_object.py::test_property_names_description_only"
+     ]
+    },
+    {
+     "sha": "9c385ea8055e326045a329acb1d3a4ce37137c5f",
+     "parent": "2a8955c19a6dfcd0ea76e10141fd42ca441f509d",
+     "date": "2026-07-25T22:11:27+02:00",
+     "subject": "Merge pull request #207 from chuenchen309/fix/ipv4-format-reject-leading-zeros",
+     "library_files": {
+      "fastjsonschema/draft04.py": 2
+     },
+     "test_files": [
+      "tests/test_format.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_format.py::test_ipv4"
+     ]
+    },
+    {
+     "sha": "1fa88347ba0413d4e0e2b33ca00553fafdaa23a0",
+     "parent": "9c385ea8055e326045a329acb1d3a4ce37137c5f",
+     "date": "2026-07-25T22:20:04+02:00",
+     "subject": "Merge pull request #209 from henryiii/fix-not-variable-leak",
+     "library_files": {
+      "fastjsonschema/draft04.py": 2
+     },
+     "test_files": [
+      "tests/test_common.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_common.py::test_not_with_object_and_additional_properties"
+     ]
+    },
+    {
+     "sha": "c13e5241b6cd87f49140bd070460c4652e9b0ace",
+     "parent": "8a7cde990f1fa5404e4d750cc4ebde28ea398f5c",
+     "date": "2026-08-09T21:57:05+02:00",
+     "subject": "Merge pull request #212 from Sanjays2402/fix/non-finite-float-defaults",
+     "library_files": {
+      "fastjsonschema/draft04.py": 6,
+      "fastjsonschema/generator.py": 23
+     },
+     "test_files": [
+      "tests/test_default.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_default.py::test_default_non_finite_float",
+      "tests/test_default.py::test_default_non_finite_float_in_array",
+      "tests/test_default.py::test_default_nested_non_finite_float"
+     ]
+    },
+    {
+     "sha": "a491757535e4764cf3108063c77ce18b1bb70b7e",
+     "parent": "1224dc451b5dc2b000c6181e87e6c6b2d45a03f4",
+     "date": "2026-08-15T13:18:36+02:00",
+     "subject": "Fixed escaping property name in boolean dependencies validation",
+     "library_files": {
+      "fastjsonschema/draft04.py": 2
+     },
+     "test_files": [
+      "tests/test_security.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_security.py::test_dependencies_false_escapes_property_name"
+     ]
+    },
+    {
+     "sha": "02bde116258b8ff92375b484be39f4d5e98cdba1",
+     "parent": "b88fa37cd46bb81e8d9dce91a7e1bc4debedd3a2",
+     "date": "2026-08-24T14:26:27+02:00",
+     "subject": "Merge pull request #219 from shadchin/fix-relative-ref-resolution",
+     "library_files": {
+      "fastjsonschema/ref_resolver.py": 13
+     },
+     "test_files": [
+      "tests/test_integration.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_integration.py::test_relative_ref_in_remote_schema_is_resolved_once"
+     ]
+    },
+    {
+     "sha": "b39ac9e6679eb6cab92b9debe710b3f5cdbb22f3",
+     "parent": "02bde116258b8ff92375b484be39f4d5e98cdba1",
+     "date": "2026-09-24T16:40:41+02:00",
+     "subject": "Fix property names being evaluated as format string in error messages",
+     "library_files": {
+      "fastjsonschema/draft04.py": 2,
+      "fastjsonschema/generator.py": 4
+     },
+     "test_files": [
+      "tests/test_security.py"
+     ],
+     "other_files": [
+      "CHANGELOG.txt"
+     ],
+     "target_tests": [
+      "tests/test_security.py::test_property_name_with_braces_is_not_formatted"
+     ]
+    },
+    {
+     "sha": "3926b2e33d68e965ce0faba3f824fcd161c6f101",
+     "parent": "b39ac9e6679eb6cab92b9debe710b3f5cdbb22f3",
+     "date": "2026-09-24T17:00:55+02:00",
+     "subject": "Fix numeric keywords being applied to booleans",
+     "library_files": {
+      "fastjsonschema/draft04.py": 6,
+      "fastjsonschema/draft06.py": 4
+     },
+     "test_files": [
+      "tests/test_number.py"
+     ],
+     "other_files": [
+      "CHANGELOG.txt"
+     ],
+     "target_tests": [
+      "tests/test_number.py::test_numeric_keywords_ignore_boolean",
+      "tests/test_number.py::test_exclusive_numeric_keywords_ignore_boolean"
+     ]
+    },
+    {
+     "sha": "68c2ad4f1e7b19e46b1a1088e8e1ddbfc6e25295",
+     "parent": "bf33a380586f4be4fa84cdb37e62116d69bcc3ca",
+     "date": "2026-10-20T15:39:09+02:00",
+     "subject": "Merge pull request #223 from pcbeingused333/fix/ipv6-one-group-before-double-colon",
+     "library_files": {
+      "fastjsonschema/draft04.py": 2
+     },
+     "test_files": [
+      "tests/test_format.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_format.py::test_ipv6"
+     ]
+    },
+    {
+     "sha": "c91ff749ca6d2033c30c01bddb1e49e1e5f4c329",
+     "parent": "68c2ad4f1e7b19e46b1a1088e8e1ddbfc6e25295",
+     "date": "2026-10-20T15:40:54+02:00",
+     "subject": "Merge pull request #225 from pcbeingused333/fix/datetime-field-ranges",
+     "library_files": {
+      "fastjsonschema/draft04.py": 2
+     },
+     "test_files": [
+      "tests/test_format.py"
+     ],
+     "other_files": [
+      "CHANGELOG.txt"
+     ],
+     "target_tests": [
+      "tests/test_format.py::test_datetime"
+     ]
+    },
+    {
+     "sha": "738da70db810d6b3c18800778f7ab24d37c2f681",
+     "parent": "c91ff749ca6d2033c30c01bddb1e49e1e5f4c329",
+     "date": "2026-10-21T07:38:54+02:00",
+     "subject": "Merge pull request #227 from pcbeingused333/fix/time-field-ranges",
+     "library_files": {
+      "fastjsonschema/draft07.py": 6
+     },
+     "test_files": [
+      "tests/test_format.py"
+     ],
+     "other_files": [
+      "CHANGELOG.txt"
+     ],
+     "target_tests": [
+      "tests/test_format.py::test_time"
+     ]
+    },
+    {
+     "sha": "ba3354a0ab6306f224b035ea8a93b591fce0b5ad",
+     "parent": "738da70db810d6b3c18800778f7ab24d37c2f681",
+     "date": "2026-11-01T21:49:28+01:00",
+     "subject": "Merge pull request #228 from pcbeingused333/fix/calendar-days-date-formats",
+     "library_files": {
+      "fastjsonschema/draft04.py": 9,
+      "fastjsonschema/draft07.py": 3
+     },
+     "test_files": [
+      "tests/test_format.py"
+     ],
+     "other_files": [
+      "CHANGELOG.txt"
+     ],
+     "target_tests": [
+      "tests/test_format.py::test_datetime",
+      "tests/test_format.py::test_date"
+     ]
+    },
+    {
+     "sha": "b4fe2b9f3ac2d8465b5ce7b9e403b72e96aacd7a",
+     "parent": "ba3354a0ab6306f224b035ea8a93b591fce0b5ad",
+     "date": "2026-11-01T21:49:51+01:00",
+     "subject": "Merge pull request #226 from Doyoubelieveinfate/fix/null-character-pattern",
+     "library_files": {
+      "fastjsonschema/draft04.py": 2
+     },
+     "test_files": [
+      "tests/test_string.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_string.py::test_pattern_with_null_character"
+     ]
+    },
+    {
+     "sha": "ecbc53078f4fca9812400317f1db9b2a80ebc430",
+     "parent": "b4fe2b9f3ac2d8465b5ce7b9e403b72e96aacd7a",
+     "date": "2026-11-01T22:00:20+01:00",
+     "subject": "Merge pull request #229 from mayankdhingra02/fix-integer-multiple-of",
+     "library_files": {
+      "fastjsonschema/draft04.py": 27
+     },
+     "test_files": [
+      "tests/test_number.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_number.py::test_multiple_of_large_integers",
+      "tests/test_number.py::test_multiple_of_non_integer_operands"
+     ]
+    },
+    {
+     "sha": "001080dfcc15ee537003eda1540d8b155982c0bd",
+     "parent": "ecbc53078f4fca9812400317f1db9b2a80ebc430",
+     "date": "2026-11-01T22:00:42+01:00",
+     "subject": "Merge pull request #231 from wleeaf/fix-draft06-inclusive-min-max",
+     "library_files": {
+      "fastjsonschema/draft06.py": 22
+     },
+     "test_files": [
+      "tests/test_number.py"
+     ],
+     "other_files": [
+      "CHANGELOG.txt"
+     ],
+     "target_tests": [
+      "tests/test_number.py::test_minimum_and_maximum_stay_inclusive_next_to_exclusive_keywords"
+     ]
+    },
+    {
+     "sha": "17dd13cf8e6a93bf3cb1fac10624f662d8ceff4c",
+     "parent": "001080dfcc15ee537003eda1540d8b155982c0bd",
+     "date": "2026-11-01T22:07:13+01:00",
+     "subject": "Merge pull request #222 from muneikh/fix-boolean-string-unique-items",
+     "library_files": {
+      "fastjsonschema/draft04.py": 2
+     },
+     "test_files": [
+      "tests/test_array.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_array.py::test_unique_items_distinguishes_booleans"
+     ]
+    },
+    {
+     "sha": "6c70989cb8ad31999883dd1f7f9a4a98e41ce7f4",
+     "parent": "4999d6b7923921274c4cdfe326e62e8c78f5a19c",
+     "date": "2026-11-17T21:09:40+01:00",
+     "subject": "Merge pull request #230 from CLCK0622/fix/const-compact-exceptions",
+     "library_files": {
+      "fastjsonschema/generator.py": 8
+     },
+     "test_files": [
+      "tests/test_const.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_const.py::test_const_exception_options",
+      "tests/test_const.py::test_const_compile_to_code_exception_options",
+      "tests/test_const.py::test_compact_exceptions_ignore_refs_in_examples"
+     ]
+    },
+    {
+     "sha": "deff36e64afc10ad41c16f086acad88f3869251b",
+     "parent": "7e167ff073ebfe453c244cfaee7ee0a266737c80",
+     "date": "2026-11-17T21:18:23+01:00",
+     "subject": "Merge pull request #235 from chinmayajha/fix-ref-in-schema-arrays",
+     "library_files": {
+      "fastjsonschema/generator.py": 4,
+      "fastjsonschema/ref_resolver.py": 25
+     },
+     "test_files": [
+      "tests/json_schema/test_draft04.py",
+      "tests/json_schema/test_draft06.py",
+      "tests/json_schema/test_draft07.py",
+      "tests/test_integration.py"
+     ],
+     "other_files": [
+      "CHANGELOG.txt"
+     ],
+     "target_tests": [
+      "tests/test_integration.py::test_ref_inside_const_is_data"
+     ]
+    },
+    {
+     "sha": "1329798960bd6cb09e50f24dd96b4e6f321bb2d3",
+     "parent": "a07c05883487f631d45b3535b72a0aaa305c52c7",
+     "date": "2026-11-17T21:27:48+01:00",
+     "subject": "Merge pull request #237 from anishpentyala/fix/exact-decimal-multiples",
+     "library_files": {
+      "fastjsonschema/draft04.py": 15
+     },
+     "test_files": [
+      "tests/test_number.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_number.py::test_multiple_of_decimal_precision",
+      "tests/test_number.py::test_multiple_of_default_decimal_context",
+      "tests/test_number.py::test_multiple_of_extreme_divisor_compilation",
+      "tests/test_number.py::test_multiple_of_preserves_precise_decimal_divisor",
+      "tests/test_number.py::test_multiple_of_decimal_exponents_beyond_float_range"
+     ]
+    }
+   ],
+   "not_selected_later": []
+  },
+  "funcy": {
+   "commits_scanned": 97,
+   "passing_c1_c4": 9,
+   "candidates": [
+    {
+     "sha": "c72bfae84581458ac17fa3da3d9b92a8962ba682",
+     "parent": "19e9617383cd48dfbc4074dab11df9157ece98b0",
+     "date": "2026-09-09T10:22:42+07:00",
+     "subject": "Fix once_per handling of unhashable arguments (#178)",
+     "library_files": {
+      "funcy/flow.py": 9
+     },
+     "test_files": [
+      "tests/test_flow.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_flow.py::test_once_per_unhashable_arguments"
+     ]
+    },
+    {
+     "sha": "848dd6dd2b13f86a6c414d8834c781185f398450",
+     "parent": "46a1fc44da97eae8d6382427c59508dcb88c52ae",
+     "date": "2026-09-10T11:42:44+07:00",
+     "subject": "fix: _cut_iter yields wrong-length parts when step > n (#177)",
+     "library_files": {
+      "funcy/seqs.py": 8
+     },
+     "test_files": [
+      "tests/test_seqs.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_seqs.py::test_partition_step_gt_n",
+      "tests/test_seqs.py::test_chunks_step_gt_n"
+     ]
+    },
+    {
+     "sha": "980f0279a094e1a12e28313dbee3117a068ac65a",
+     "parent": "26b1650f233de922bb664de56e9a4cf3bcdec25f",
+     "date": "2026-09-19T10:46:04+07:00",
+     "subject": "Handle fractional-second error rate timeouts (#187)",
+     "library_files": {
+      "funcy/flow.py": 2
+     },
+     "test_files": [
+      "tests/test_flow.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_flow.py::test_limit_error_rate_fractional_timeout"
+     ]
+    },
+    {
+     "sha": "e0ecd3a5927051e1a90514eac64763aeeb6b5a35",
+     "parent": "40011cc3b9344d2c4e6ad2e3cff54b41ac7015f7",
+     "date": "2026-10-12T11:48:50+07:00",
+     "subject": "Merge pull request #197 from himanshu748/fix/wrapped-property-deletion",
+     "library_files": {
+      "funcy/objects.py": 6
+     },
+     "test_files": [
+      "tests/test_objects.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_objects.py::test_wrap_prop_delete",
+      "tests/test_objects.py::test_wrap_prop_delete_cached_property"
+     ]
+    },
+    {
+     "sha": "355accecf779425fbcfa59134d7ea7b46e1f22df",
+     "parent": "e0ecd3a5927051e1a90514eac64763aeeb6b5a35",
+     "date": "2026-10-12T12:06:34+07:00",
+     "subject": "Merge pull request #204 from Gambit-Checkmate/fix/cache-monotonic-expiry",
+     "library_files": {
+      "funcy/calc.py": 6
+     },
+     "test_files": [
+      "tests/test_calc.py"
+     ],
+     "other_files": [
+      "docs/calc.rst"
+     ],
+     "target_tests": [
+      "tests/test_calc.py::test_cache_expiration_ignores_wall_clock_jumps",
+      "tests/test_calc.py::test_cache_expiration_preserves_refilled_key"
+     ]
+    },
+    {
+     "sha": "29053ffbd29d331b742e1e54ba1beaf917f2e7ba",
+     "parent": "355accecf779425fbcfa59134d7ea7b46e1f22df",
+     "date": "2026-10-12T12:06:39+07:00",
+     "subject": "Merge pull request #207 from Gambit-Checkmate/fix/throttle-monotonic-period",
+     "library_files": {
+      "funcy/flow.py": 4
+     },
+     "test_files": [
+      "tests/test_flow.py"
+     ],
+     "other_files": [
+      "docs/flow.rst"
+     ],
+     "target_tests": [
+      "tests/test_flow.py::test_throttle",
+      "tests/test_flow.py::test_throttle_ignores_wall_clock_jumps",
+      "tests/test_flow.py::test_throttle_negative_monotonic_origin"
+     ]
+    },
+    {
+     "sha": "c1d56484226b365c84184ac01eb1bc069c175ead",
+     "parent": "29053ffbd29d331b742e1e54ba1beaf917f2e7ba",
+     "date": "2026-10-12T12:06:45+07:00",
+     "subject": "Merge pull request #203 from Gambit-Checkmate/fix/once-per-all-arguments",
+     "library_files": {
+      "funcy/decorators.py": 6
+     },
+     "test_files": [
+      "tests/test_flow.py"
+     ],
+     "other_files": [
+      "docs/flow.rst"
+     ],
+     "target_tests": [
+      "tests/test_flow.py::test_once_per_args_keyword_only",
+      "tests/test_flow.py::test_once_per_args_variadic",
+      "tests/test_flow.py::test_once_per_args_mixed_parameters"
+     ]
+    },
+    {
+     "sha": "1e623d6f7ddc8fb84cbfcc7c6a89bcbca9a76136",
+     "parent": "c1d56484226b365c84184ac01eb1bc069c175ead",
+     "date": "2026-10-12T12:06:50+07:00",
+     "subject": "Merge pull request #209 from xiehuanyi/fix/bound-method-currying",
+     "library_files": {
+      "funcy/_inspect.py": 12
+     },
+     "test_files": [
+      "tests/test_funcs.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_funcs.py::test_curry_bound_methods",
+      "tests/test_funcs.py::test_autocurry_bound_method_defaults",
+      "tests/test_funcs.py::test_autocurry_bound_method_default_receiver",
+      "tests/test_funcs.py::test_autocurry_bound_method_variadic",
+      "tests/test_funcs.py::test_curry_staticmethod"
+     ]
+    },
+    {
+     "sha": "fc6bdb157b3ea7ea93a76ba27d6a173e2e99cb24",
+     "parent": "dfa2b3aa7662e5c594c64f4c152240aaed506db2",
+     "date": "2026-10-12T13:44:40+07:00",
+     "subject": "Merge pull request #211 from muneikh/fix-bound-decorator-arguments",
+     "library_files": {
+      "funcy/decorators.py": 10
+     },
+     "test_files": [
+      "tests/test_decorators.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_decorators.py::test_decorator_access_bound_method_args",
+      "tests/test_decorators.py::test_arggetter_bound_method_positional_only"
+     ]
+    }
+   ],
+   "not_selected_later": []
+  },
+  "h11": {
+   "commits_scanned": 11,
+   "passing_c1_c4": 0,
+   "candidates": [],
+   "not_selected_later": []
+  },
+  "mpmath": {
+   "commits_scanned": 229,
+   "passing_c1_c4": 47,
+   "candidates": [
+    {
+     "sha": "5235f441db594a8c9c9f54c24a7bb446edf9ca68",
+     "parent": "99e3b464afb883e5088d56d34909a11765da9c8e",
+     "date": "2024-10-21T09:04:04+03:00",
+     "subject": "Merge pull request #881 from skirpichev/fix-880",
+     "library_files": {
+      "mpmath/libmp/libmpf.py": 13
+     },
+     "test_files": [
+      "mpmath/tests/test_format.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_format.py::test_mpf_floats_bulk",
+      "mpmath/tests/test_format.py::test_mpc_complexes"
+     ]
+    },
+    {
+     "sha": "b600dbcabf4b7406a61e82b9e607f754a9f12ff9",
+     "parent": "5235f441db594a8c9c9f54c24a7bb446edf9ca68",
+     "date": "2024-11-06T07:36:25+03:00",
+     "subject": "Merge pull request #886 from skirpichev/fix-885",
+     "library_files": {
+      "mpmath/libmp/libmpf.py": 4
+     },
+     "test_files": [
+      "mpmath/tests/test_convert.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_convert.py::test_to_str"
+     ]
+    },
+    {
+     "sha": "7c55d87ca9ea9b2b7c808137f4d8d87c7cd706c2",
+     "parent": "4c9a2ef9cdaee5b27b3f50b7e390edaa02d1fedb",
+     "date": "2025-03-01T04:55:09+03:00",
+     "subject": "Merge pull request #916 from skirpichev/misc",
+     "library_files": {
+      "mpmath/libmp/libmpf.py": 16
+     },
+     "test_files": [
+      "mpmath/tests/test_format.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_format.py::test_mpf_floats_bulk",
+      "mpmath/tests/test_format.py::test_errors"
+     ]
+    },
+    {
+     "sha": "ac5dc65288657cf195749f78bff398d3b08c3692",
+     "parent": "f816f92923c623d070438dd566a4bb86594ac629",
+     "date": "2025-03-03T04:22:03+03:00",
+     "subject": "Merge pull request #922 from skirpichev/fix-917",
+     "library_files": {
+      "mpmath/libmp/libmpf.py": 37
+     },
+     "test_files": [
+      "mpmath/tests/test_format.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_format.py::test_mpf_floats_bulk"
+     ]
+    },
+    {
+     "sha": "e6c5041498d1081fb57023e7800b30cc53aaec08",
+     "parent": "ac5dc65288657cf195749f78bff398d3b08c3692",
+     "date": "2025-03-04T03:19:10+03:00",
+     "subject": "Merge pull request #923 from skirpichev/misc",
+     "library_files": {
+      "mpmath/__main__.py": 4
+     },
+     "test_files": [
+      "mpmath/tests/test_cli.py"
+     ],
+     "other_files": [
+      ".github/workflows/test.yml"
+     ],
+     "target_tests": [
+      "mpmath/tests/test_cli.py::test_ipython_console_wrap_floats",
+      "mpmath/tests/test_cli.py::test_bare_console_wrap_floats",
+      "mpmath/tests/test_cli.py::test_bare_console_pretty"
+     ]
+    },
+    {
+     "sha": "9ea52503dd085ff8a15e17b1fc4f2d0cc36c2bb1",
+     "parent": "18b83d144d9e0b26c7b1d62c83adf5d5991a9b69",
+     "date": "2025-03-09T02:24:50+03:00",
+     "subject": "Merge pull request #926 from skirpichev/fix-637",
+     "library_files": {
+      "mpmath/functions/bessel.py": 10
+     },
+     "test_files": [
+      "mpmath/tests/test_functions2.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_functions2.py::test_issue_637"
+     ]
+    },
+    {
+     "sha": "8c6f6603ad0f99074bd0743a9a5e1454da57bc88",
+     "parent": "9ea52503dd085ff8a15e17b1fc4f2d0cc36c2bb1",
+     "date": "2025-03-19T04:34:14+03:00",
+     "subject": "Merge pull request #931 from skirpichev/fix-repl",
+     "library_files": {
+      "mpmath/__main__.py": 32
+     },
+     "test_files": [
+      "mpmath/tests/test_cli.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_cli.py::test_bare_console_pretty"
+     ]
+    },
+    {
+     "sha": "7a8b98c6b3b827d07f4dc7206341f04c9fbbf339",
+     "parent": "fcf6e9650c9aaffbb1ad23d2ddb1452f2a7b92fa",
+     "date": "2025-04-24T13:48:32+03:00",
+     "subject": "Merge pull request #944 from skirpichev/fix-nospec-fmt/943",
+     "library_files": {
+      "mpmath/ctx_mp_python.py": 6,
+      "mpmath/libmp/libmpf.py": 14
+     },
+     "test_files": [
+      "mpmath/tests/test_format.py"
+     ],
+     "other_files": [
+      "docs/basics.rst"
+     ],
+     "target_tests": [
+      "mpmath/tests/test_format.py::test_mpf_fmt_cpython",
+      "mpmath/tests/test_format.py::test_mpf_floats_bulk",
+      "mpmath/tests/test_format.py::test_mpc_complexes"
+     ]
+    },
+    {
+     "sha": "75b52a3aeac3ac8e95013539cb2d46549e89bbe4",
+     "parent": "8d487d15c85a101e7e1ecde5faa5f3e0b23f0fa2",
+     "date": "2025-06-03T09:41:45+03:00",
+     "subject": "Fix two small bugs. (#964)",
+     "library_files": {
+      "mpmath/functions/zeta.py": 1,
+      "mpmath/libmp/libmpc.py": 2
+     },
+     "test_files": [
+      "mpmath/tests/test_extra_zeta.py",
+      "mpmath/tests/test_str.py"
+     ],
+     "other_files": [
+      "CHANGES"
+     ],
+     "target_tests": [
+      "mpmath/tests/test_extra_zeta.py::test_zeta_param",
+      "mpmath/tests/test_str.py::test_nstr"
+     ]
+    },
+    {
+     "sha": "47917f0d905e79da108cbe6a7ae19951b7a1fc86",
+     "parent": "23b8bbfd798dedce1f5d408c126406d8fdff9763",
+     "date": "2025-10-05T05:06:56+03:00",
+     "subject": "Merge pull request #1005 from baranwalayush/fix/matrix_ValueError",
+     "library_files": {
+      "mpmath/matrices/matrices.py": 4
+     },
+     "test_files": [
+      "mpmath/tests/test_matrices.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_matrices.py::test_matrix_basic"
+     ]
+    },
+    {
+     "sha": "0d8b0e0b8c7ec1ba3253444a5c7f815cbfb4161f",
+     "parent": "47917f0d905e79da108cbe6a7ae19951b7a1fc86",
+     "date": "2025-10-08T11:04:34+03:00",
+     "subject": "Fix #1003: sinm and cosm can accept list as arguments, similar to expm and other functions (#1006)",
+     "library_files": {
+      "mpmath/matrices/calculus.py": 7
+     },
+     "test_files": [
+      "mpmath/tests/test_calculus.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_calculus.py::test_expm",
+      "mpmath/tests/test_calculus.py::test_cosm_sinm"
+     ]
+    },
+    {
+     "sha": "bb6cf209f489658da12ed925bcb472647c65a5af",
+     "parent": "6dbea12523212cf3e1bbf650dab9796cf50fd5e7",
+     "date": "2026-02-08T07:02:14+03:00",
+     "subject": "Merge pull request #1026 from skirpichev/misc",
+     "library_files": {
+      "mpmath/ctx_mp_python.py": 9,
+      "mpmath/libmp/libmpf.py": 8
+     },
+     "test_files": [
+      "mpmath/tests/test_format.py"
+     ],
+     "other_files": [
+      "docs/setup.rst",
+      "pyproject.toml"
+     ],
+     "target_tests": [
+      "mpmath/tests/test_format.py::test_binary_fmt"
+     ]
+    },
+    {
+     "sha": "a1addfbc59eb36aebd92f8ff5bcb29740da608ec",
+     "parent": "dc207275a8bf5affa7b8510df4f38166e6098ff2",
+     "date": "2026-02-21T02:10:24+03:00",
+     "subject": "Merge pull request #1036 from skirpichev/fix-1035",
+     "library_files": {
+      "mpmath/libmp/libelefun.py": 13
+     },
+     "test_files": [
+      "mpmath/tests/test_functions.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_functions.py::test_issue_1035"
+     ]
+    },
+    {
+     "sha": "34f6e5700a500b799b31d27b37020ef626acc867",
+     "parent": "a1addfbc59eb36aebd92f8ff5bcb29740da608ec",
+     "date": "2026-02-21T04:01:31+03:00",
+     "subject": "Merge pull request #1037 from skirpichev/fix-1033",
+     "library_files": {
+      "mpmath/functions/zeta.py": 4
+     },
+     "test_files": [
+      "mpmath/tests/test_functions2.py"
+     ],
+     "other_files": [
+      "CHANGES"
+     ],
+     "target_tests": [
+      "mpmath/tests/test_functions2.py::test_issue_1033"
+     ]
+    },
+    {
+     "sha": "c8e1d276c79730e7d31de4bfcf045de37128a66d",
+     "parent": "34f6e5700a500b799b31d27b37020ef626acc867",
+     "date": "2026-02-21T06:14:46+03:00",
+     "subject": "Merge pull request #1017 from baranwalayush/fix/logm_zero_matrix_bug",
+     "library_files": {
+      "mpmath/matrices/calculus.py": 2
+     },
+     "test_files": [
+      "mpmath/tests/test_calculus.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_calculus.py::test_logm"
+     ]
+    },
+    {
+     "sha": "ccb21aa6b42c7db30068348d92ab992e337649fb",
+     "parent": "c8e1d276c79730e7d31de4bfcf045de37128a66d",
+     "date": "2026-02-21T06:16:37+03:00",
+     "subject": "Merge pull request #1038 from skirpichev/fix-486",
+     "library_files": {
+      "mpmath/functions/elliptic.py": 2
+     },
+     "test_files": [
+      "mpmath/tests/test_elliptic.py"
+     ],
+     "other_files": [
+      "CHANGES"
+     ],
+     "target_tests": [
+      "mpmath/tests/test_elliptic.py::test_issue_486"
+     ]
+    },
+    {
+     "sha": "e631d38cd5bb63e54c5713389228a0956859b248",
+     "parent": "3af3a60584d3c7ab9584c5b5eb163893c544c923",
+     "date": "2026-02-22T03:19:53+03:00",
+     "subject": "Merge pull request #1039 from skirpichev/fix-545",
+     "library_files": {
+      "mpmath/functions/expintegrals.py": 20
+     },
+     "test_files": [
+      "mpmath/tests/test_functions2.py"
+     ],
+     "other_files": [
+      "CHANGES"
+     ],
+     "target_tests": [
+      "mpmath/tests/test_functions2.py::test_issue_545"
+     ]
+    },
+    {
+     "sha": "c7128a6ac5268cc0f7a71e06e67a81f92f1c0ed0",
+     "parent": "81034e8648264a7d6a34cb1d28b0a34b2a18e8df",
+     "date": "2026-02-22T13:55:04+03:00",
+     "subject": "Merge pull request #1041 from skirpichev/fix-459",
+     "library_files": {
+      "mpmath/functions/zeta.py": 4
+     },
+     "test_files": [
+      "mpmath/tests/test_functions2.py"
+     ],
+     "other_files": [
+      "CHANGES"
+     ],
+     "target_tests": [
+      "mpmath/tests/test_functions2.py::test_issue_459"
+     ]
+    },
+    {
+     "sha": "fbf61435bfd1cd0ed860c0bb8190bc19c8b029f7",
+     "parent": "d84dc68b9d8db88bc736f64dade0791f1501b087",
+     "date": "2026-05-15T03:43:59+03:00",
+     "subject": "Merge pull request #1081 from skirpichev/fix-frexp/1080",
+     "library_files": {
+      "mpmath/libmp/libmpf.py": 5
+     },
+     "test_files": [
+      "mpmath/tests/test_functions.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_functions.py::test_frexp"
+     ]
+    },
+    {
+     "sha": "b5a075fa534992efe138ff5c61aa405df2fa998a",
+     "parent": "fbf61435bfd1cd0ed860c0bb8190bc19c8b029f7",
+     "date": "2026-05-19T03:02:53+03:00",
+     "subject": "Fix qr_solve() failure on well-conditioned matrices with zero pivot (#1083)",
+     "library_files": {
+      "mpmath/matrices/linalg.py": 5
+     },
+     "test_files": [
+      "mpmath/tests/test_linalg.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_linalg.py::test_qr_solve_issue_983"
+     ]
+    },
+    {
+     "sha": "939efcdd88c455380ac12b1b688f9160d85c3bf1",
+     "parent": "e90a592c7aa8a7caf6bb8e1936615cfeecbb456d",
+     "date": "2026-05-25T14:51:54+03:00",
+     "subject": "Merge pull request #1088 from skirpichev/fix-mpf_hypot/1011",
+     "library_files": {
+      "mpmath/libmp/libmpf.py": 2,
+      "mpmath/matrices/eigen.py": 6
+     },
+     "test_files": [
+      "mpmath/tests/test_functions.py"
+     ],
+     "other_files": [
+      "docs/matrices.rst"
+     ],
+     "target_tests": [
+      "mpmath/tests/test_functions.py::test_hypot"
+     ]
+    },
+    {
+     "sha": "e3dbcd0dd550761a68be83fe360908b11e4e5ab9",
+     "parent": "44ad9908cca8aa6d48e54dbb00b2e7caacbe9823",
+     "date": "2026-06-08T05:28:47+03:00",
+     "subject": "Merge pull request #1096 from skirpichev/misc",
+     "library_files": {
+      "mpmath/calculus/optimization.py": 19
+     },
+     "test_files": [
+      "mpmath/tests/test_rootfinding.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_rootfinding.py::test_findroot",
+      "mpmath/tests/test_rootfinding.py::test_bisection",
+      "mpmath/tests/test_rootfinding.py::test_ridder"
+     ]
+    },
+    {
+     "sha": "29c496bf1419f74902bfbc597b28c01897af50b6",
+     "parent": "e45f046a02e3ec92a3ee38512253b37f89546cf8",
+     "date": "2026-06-18T17:37:29+03:00",
+     "subject": "Fix gegenbauer() failing to converge for odd integer n at z=0",
+     "library_files": {
+      "mpmath/functions/orthogonal.py": 2
+     },
+     "test_files": [
+      "mpmath/tests/test_functions2.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_functions2.py::test_gegenbauer"
+     ]
+    },
+    {
+     "sha": "1626936ccadc9bd66faa8ce01c70b6752df873f5",
+     "parent": "92f61841bf00fe149705b9d842a63528e7ebf196",
+     "date": "2026-06-25T03:06:45+03:00",
+     "subject": "Merge pull request #1112 from skirpichev/misc",
+     "library_files": {
+      "mpmath/ctx_fp.py": 3
+     },
+     "test_files": [
+      "mpmath/tests/test_functions2.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_functions2.py::test_hyper_2f1_hard",
+      "mpmath/tests/test_functions2.py::test_issue_496"
+     ]
+    },
+    {
+     "sha": "ba2a0da3a18ee9f16b3705ea6e5bcca7daa0dbd2",
+     "parent": "c4f9187805d2f984e7ca438d194fba3c3ed1507f",
+     "date": "2026-06-26T05:13:49+03:00",
+     "subject": "Fix chebyfit IndexError when N <= 0 (#1114)",
+     "library_files": {
+      "mpmath/calculus/approximation.py": 2
+     },
+     "test_files": [
+      "mpmath/tests/test_calculus.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_calculus.py::test_chebyfit_nonpositive_N"
+     ]
+    },
+    {
+     "sha": "86978167e17f5c3203ea47f14fad49295f66292f",
+     "parent": "8d21910bba7c53ab486232165ea7a2088944b1e9",
+     "date": "2026-07-10T04:57:23+03:00",
+     "subject": "Close leftover figure in plot/cplot/splot on error (#1123)",
+     "library_files": {
+      "mpmath/visualization.py": 12
+     },
+     "test_files": [
+      "mpmath/tests/test_visualization.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_visualization.py::test_issue_1007"
+     ]
+    },
+    {
+     "sha": "7eb6f23063994a7bd5f8814a17c76de2e20741c9",
+     "parent": "6309ea0550ab78cba3885eec18826b4029b175a0",
+     "date": "2026-07-19T15:06:33+03:00",
+     "subject": "Merge pull request #1138 from skirpichev/fix-1135",
+     "library_files": {
+      "mpmath/libmp/libelefun.py": 16
+     },
+     "test_files": [
+      "mpmath/tests/test_basic_ops.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_basic_ops.py::test_issue_1135"
+     ]
+    },
+    {
+     "sha": "2de2d509ec890dd3d8d2b139967202616dec54f0",
+     "parent": "7eb6f23063994a7bd5f8814a17c76de2e20741c9",
+     "date": "2026-07-22T00:05:32+03:00",
+     "subject": "Widen to_str's digit window so str/nstr rounds near-boundary values correctly (#1139)",
+     "library_files": {
+      "mpmath/libmp/libmpf.py": 6
+     },
+     "test_files": [
+      "mpmath/tests/test_convert.py",
+      "mpmath/tests/test_format.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_convert.py::test_from_str",
+      "mpmath/tests/test_convert.py::test_to_str",
+      "mpmath/tests/test_format.py::test_str_rounding_near_boundary"
+     ]
+    },
+    {
+     "sha": "8d0190ad6d8efada4efcb060a1c010c9acc2e9d0",
+     "parent": "2de2d509ec890dd3d8d2b139967202616dec54f0",
+     "date": "2026-07-23T04:04:44+03:00",
+     "subject": "Merge pull request #1143 from skirpichev/fix-1142",
+     "library_files": {
+      "mpmath/functions/bessel.py": 16
+     },
+     "test_files": [
+      "mpmath/tests/test_functions2.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_functions2.py::test_issue_1142"
+     ]
+    },
+    {
+     "sha": "bf6459d6be702acd36abfa737c6dfd430db50f24",
+     "parent": "017cc473fb22f1fc1f7477d7ec1ce19a1b50d61e",
+     "date": "2026-08-16T02:30:58+03:00",
+     "subject": "Merge pull request #1155 from userfypp/codex/fix-cplot-points-379",
+     "library_files": {
+      "mpmath/visualization.py": 16
+     },
+     "test_files": [
+      "mpmath/tests/test_visualization.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_visualization.py::test_issue_379"
+     ]
+    },
+    {
+     "sha": "5fa2b9c7936c17f6d73beb5e9074ef64cb2cd0b5",
+     "parent": "d8c4597a7d1ee53d6848f47b3409145d2bc6973a",
+     "date": "2026-08-22T03:23:58+03:00",
+     "subject": "Merge pull request #1160 from skirpichev/misc",
+     "library_files": {
+      "mpmath/libmp/libmpf.py": 5
+     },
+     "test_files": [
+      "mpmath/tests/test_format.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_format.py::test_mpf_fmt_cpython"
+     ]
+    },
+    {
+     "sha": "c74b37d37794576b50dc04023e8f02adc497af26",
+     "parent": "4ea9afe067980ef06078dbf92b2b9e0a4f3cf9da",
+     "date": "2026-09-10T03:23:37+03:00",
+     "subject": "Ensure `acos(h)`/`asin(h)` respect special cases from applicable standards (#1173)",
+     "library_files": {
+      "mpmath/libmp/libmpc.py": 22
+     },
+     "test_files": [
+      "mpmath/tests/test_functions.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_functions.py::test_asin",
+      "mpmath/tests/test_functions.py::test_acos",
+      "mpmath/tests/test_functions.py::test_asinh",
+      "mpmath/tests/test_functions.py::test_acosh"
+     ]
+    },
+    {
+     "sha": "2b27163e6751f2daad2fbcb64b7513213062e247",
+     "parent": "c74b37d37794576b50dc04023e8f02adc497af26",
+     "date": "2026-09-13T07:48:18+03:00",
+     "subject": "Ensure `exp`/`expm1` respect special cases from applicable standards (#1177)",
+     "library_files": {
+      "mpmath/libmp/libmpc.py": 2
+     },
+     "test_files": [
+      "mpmath/tests/test_functions.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_functions.py::test_exp",
+      "mpmath/tests/test_functions.py::test_expm1"
+     ]
+    },
+    {
+     "sha": "ffa16d0d01ecfd81a8140d99cf7bc458a738d073",
+     "parent": "0be598fef010d51909e645bf627c5dbed78a6cf0",
+     "date": "2026-09-24T05:06:39+03:00",
+     "subject": "Speed up bin_to_radix for power-of-two bases (#1187)",
+     "library_files": {
+      "mpmath/libmp/libintmath.py": 8
+     },
+     "test_files": [
+      "mpmath/tests/test_convert.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_convert.py::test_bin_to_radix_power_of_two"
+     ]
+    },
+    {
+     "sha": "568d9a00f3bffff116afe717f7a6718a17dc154f",
+     "parent": "266381769bf4b3e54689bd865c328743ffec450d",
+     "date": "2026-09-24T09:13:47+03:00",
+     "subject": " Ensure `cos(h)`/`sin(h)` respect special cases from applicable standards (#1179)",
+     "library_files": {
+      "mpmath/libmp/libmpc.py": 4
+     },
+     "test_files": [
+      "mpmath/tests/test_functions.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_functions.py::test_sin",
+      "mpmath/tests/test_functions.py::test_cos",
+      "mpmath/tests/test_functions.py::test_sinh",
+      "mpmath/tests/test_functions.py::test_cosh"
+     ]
+    },
+    {
+     "sha": "40e5266e39bb9882bf9098b0c64932534f9730d1",
+     "parent": "568d9a00f3bffff116afe717f7a6718a17dc154f",
+     "date": "2026-09-27T07:30:15+03:00",
+     "subject": "Ensure `sqrt` and `hypot` respect special cases from applicable standards (#1191)",
+     "library_files": {
+      "mpmath/libmp/libmpc.py": 2,
+      "mpmath/libmp/libmpf.py": 2
+     },
+     "test_files": [
+      "mpmath/tests/test_functions.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_functions.py::test_sqrt_special",
+      "mpmath/tests/test_functions.py::test_hypot",
+      "mpmath/tests/test_functions.py::test_hypot_special"
+     ]
+    },
+    {
+     "sha": "338ea9ebf3240fdc57c74644f88a293b416610c0",
+     "parent": "40e5266e39bb9882bf9098b0c64932534f9730d1",
+     "date": "2026-09-27T10:46:43+03:00",
+     "subject": "Ensure `atan(h)` respects special cases from applicable standards (#1192)",
+     "library_files": {
+      "mpmath/libmp/libmpc.py": 37
+     },
+     "test_files": [
+      "mpmath/tests/test_functions.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_functions.py::test_atan",
+      "mpmath/tests/test_functions.py::test_atanh"
+     ]
+    },
+    {
+     "sha": "11638d4fe54acdd7c58fd8fb097caf2f8d179eef",
+     "parent": "bd558f72928d1828cb3cf2032dcde1b6e62a1ee0",
+     "date": "2026-10-19T05:50:21+03:00",
+     "subject": "Fix complex interval conjugation with interval endpoint negation (#1202)",
+     "library_files": {
+      "mpmath/ctx_iv.py": 2
+     },
+     "test_files": [
+      "mpmath/tests/test_interval.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_interval.py::test_interval_complex_conjugate"
+     ]
+    },
+    {
+     "sha": "8e67af565cd14a4a8728a7a0879347f6778399e4",
+     "parent": "11638d4fe54acdd7c58fd8fb097caf2f8d179eef",
+     "date": "2026-10-22T02:39:04+03:00",
+     "subject": "Flip rounding direction when negating in mpf_gamma(type=3) (fixes iv.loggamma) (#1204)",
+     "library_files": {
+      "mpmath/libmp/gammazeta.py": 6
+     },
+     "test_files": [
+      "mpmath/tests/test_interval.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_interval.py::test_interval_loggamma_encloses"
+     ]
+    },
+    {
+     "sha": "2d38e906f638e73a58c24e8db847d64769e99da0",
+     "parent": "8e67af565cd14a4a8728a7a0879347f6778399e4",
+     "date": "2026-10-29T03:25:13+03:00",
+     "subject": "Respect directed rounding in mpf_atan2() (fixes iv.atan2 enclosures) (#1203)",
+     "library_files": {
+      "mpmath/libmp/libelefun.py": 5,
+      "mpmath/libmp/libmpi.py": 4
+     },
+     "test_files": [
+      "mpmath/tests/test_interval.py",
+      "mpmath/tests/test_trig.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_interval.py::test_interval_atan2_encloses",
+      "mpmath/tests/test_interval.py::test_interval_atan2_real_line",
+      "mpmath/tests/test_trig.py::test_atan2_directed_rounding"
+     ]
+    },
+    {
+     "sha": "310bfbd612190b4564d522b3ac2ba2ee53cce4bb",
+     "parent": "8ea77eab5290e0c8d8071a9c9a8b49bb616a94a9",
+     "date": "2026-10-30T03:03:57+03:00",
+     "subject": "Fix fp.degrees/fp.radians: add missing degree constant to FPContext (#1207)",
+     "library_files": {
+      "mpmath/ctx_fp.py": 1
+     },
+     "test_files": [
+      "mpmath/tests/test_functions.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_functions.py::test_issue_1205"
+     ]
+    },
+    {
+     "sha": "71ff38b57db74310b096f97067dc949b0f4c8912",
+     "parent": "c4c7a649420151aa322245011c2bc4267c92b78d",
+     "date": "2026-11-01T02:28:28+03:00",
+     "subject": "Fix the step direction of diff(relative=True) (#1209)",
+     "library_files": {
+      "mpmath/calculus/differentiation.py": 4
+     },
+     "test_files": [
+      "mpmath/tests/test_diff.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_diff.py::test_diff_relative"
+     ]
+    },
+    {
+     "sha": "9924c67f4d80d9b5c35780d7624ebd8fbda0dc66",
+     "parent": "71ff38b57db74310b096f97067dc949b0f4c8912",
+     "date": "2026-11-01T07:39:45+03:00",
+     "subject": "Stop the Hurwitz zeta Euler-Maclaurin tail on a relative tolerance (#1199)",
+     "library_files": {
+      "mpmath/functions/zeta.py": 20
+     },
+     "test_files": [
+      "mpmath/tests/test_gammazeta.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_gammazeta.py::test_issue_1198"
+     ]
+    },
+    {
+     "sha": "9c6c353fe1b3093bdc04795a3634629972c96dd6",
+     "parent": "9924c67f4d80d9b5c35780d7624ebd8fbda0dc66",
+     "date": "2026-11-02T00:45:31+03:00",
+     "subject": "Call lower_gamma() directly in the _gamma3() fallback (#1210)",
+     "library_files": {
+      "mpmath/functions/expintegrals.py": 4
+     },
+     "test_files": [
+      "mpmath/tests/test_functions2.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_functions2.py::test_gammainc"
+     ]
+    },
+    {
+     "sha": "40a0f42dd3365a2d96e0d21f3a009da8323315d3",
+     "parent": "1857d1f4dcccf0b7583595e254007e950eb019d0",
+     "date": "2026-11-04T04:44:10+03:00",
+     "subject": "Merge pull request #1212 from syahra712/fix-fp-besselyzero",
+     "library_files": {
+      "mpmath/functions/bessel.py": 7
+     },
+     "test_files": [
+      "mpmath/tests/test_functions2.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_functions2.py::test_issue_497",
+      "mpmath/tests/test_functions2.py::test_trig_integrals"
+     ]
+    },
+    {
+     "sha": "758e736b9ebacb730febd34940372db6efaedb92",
+     "parent": "32dcbd46e1e2897b97cc23b2499597f787cea805",
+     "date": "2026-11-05T00:45:16+03:00",
+     "subject": "Merge pull request #1217 from skirpichev/fix-551",
+     "library_files": {
+      "mpmath/libmp/gammazeta.py": 2
+     },
+     "test_files": [
+      "mpmath/tests/test_gammazeta.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_gammazeta.py::test_issue_551"
+     ]
+    },
+    {
+     "sha": "d266b7522d38d3894466a33ff302e89ad57030ef",
+     "parent": "758e736b9ebacb730febd34940372db6efaedb92",
+     "date": "2026-11-12T06:23:50+03:00",
+     "subject": "Merge pull request #1226 from skirpichev/fix-1225",
+     "library_files": {
+      "mpmath/libmp/libmpf.py": 2
+     },
+     "test_files": [
+      "mpmath/tests/test_division.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "mpmath/tests/test_division.py::test_issue_1225"
+     ]
+    }
+   ],
+   "not_selected_later": []
+  },
+  "parse": {
+   "commits_scanned": 42,
+   "passing_c1_c4": 14,
+   "candidates": [
+    {
+     "sha": "cd6bf203ab0353c038a0556fbbe0851ff56f539d",
+     "parent": "738447715c76f8ebc460b33320307faccafbc599",
+     "date": "2026-02-18T20:14:54-06:00",
+     "subject": "Merge pull request #223 from karthiksai109/fix-microsecond-precision",
+     "library_files": {
+      "parse.py": 2
+     },
+     "test_files": [
+      "tests/test_bugs.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_bugs.py::test_microsecond_precision_issue162"
+     ]
+    },
+    {
+     "sha": "14dfd66915c70dd48dce016c2a30d8af640c5260",
+     "parent": "71b443f4de2e9c82e117f935e347a1ab7fefdee1",
+     "date": "2026-05-25T22:39:49-05:00",
+     "subject": "fix: parse zero-precision floats formatted without a decimal point (#227)",
+     "library_files": {
+      "parse/__init__.py": 5
+     },
+     "test_files": [
+      "tests/test_parse.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parse.py::test_numbers"
+     ]
+    },
+    {
+     "sha": "529dc2e01a0d882ec55d673304253b40eb4d38b2",
+     "parent": "8059e320eccf40d750843006dd2ef25197bbff74",
+     "date": "2026-09-18T11:42:43-05:00",
+     "subject": "Merge pull request #250 from Sreekant13/fix-249-decimal-sign-naninf",
+     "library_files": {
+      "parse/__init__.py": 20
+     },
+     "test_files": [
+      "tests/test_parse.py",
+      "tests/test_pattern.py"
+     ],
+     "other_files": [
+      "README.rst"
+     ],
+     "target_tests": [
+      "tests/test_parse.py::test_numbers",
+      "tests/test_pattern.py::test_numbered"
+     ]
+    },
+    {
+     "sha": "17b94440c80df12bdb8ed939527ca6f14ad99fce",
+     "parent": "529dc2e01a0d882ec55d673304253b40eb4d38b2",
+     "date": "2026-10-10T12:19:48-05:00",
+     "subject": "Merge pull request #257 from xiehuanyi/fix-preserve-time-only-offsets",
+     "library_files": {
+      "parse/__init__.py": 2
+     },
+     "test_files": [
+      "tests/test_parse.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parse.py::test_flexible_time_preserves_timezone",
+      "tests/test_parse.py::test_flexible_time_without_timezone_stays_naive"
+     ]
+    },
+    {
+     "sha": "4f76a3e2982a7b5c5491651283e718029a2cd6a1",
+     "parent": "0d2d28fbccf023d0485be21aaccc95de88e92eaa",
+     "date": "2026-10-20T15:35:32-05:00",
+     "subject": "Account for the capture groups %z adds to the generated pattern (#263)",
+     "library_files": {
+      "parse/__init__.py": 6
+     },
+     "test_files": [
+      "tests/test_parse.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parse.py::test_datetime_group_count_with_timezone"
+     ]
+    },
+    {
+     "sha": "0abf338be4a685a370f559ab256759f0cb985d64",
+     "parent": "4f76a3e2982a7b5c5491651283e718029a2cd6a1",
+     "date": "2026-10-20T15:36:22-05:00",
+     "subject": "Merge pull request #261 from yuefdev/fix/timezone-minute-range-sol",
+     "library_files": {
+      "parse/__init__.py": 2
+     },
+     "test_files": [
+      "tests/test_parse.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parse.py::test_invalid_timezone_minutes"
+     ]
+    },
+    {
+     "sha": "d843b6b13604a14eba063e31e52dd99c05282d2e",
+     "parent": "a38727d1963151e4c4daff9dceb2faf925e849b6",
+     "date": "2026-10-20T16:03:06-05:00",
+     "subject": "Merge pull request #258 from simpleqt/fix/lowercase-meridiem-zulu",
+     "library_files": {
+      "parse/__init__.py": 6
+     },
+     "test_files": [
+      "tests/test_parse.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parse.py::test_datetimes"
+     ]
+    },
+    {
+     "sha": "175b52d5079dd632332bdc8a075f25867d5a6a17",
+     "parent": "d843b6b13604a14eba063e31e52dd99c05282d2e",
+     "date": "2026-10-20T16:06:08-05:00",
+     "subject": "Merge pull request #256 from TheNetherWatcher/fix-strftime-default-year",
+     "library_files": {
+      "parse/__init__.py": 7
+     },
+     "test_files": [
+      "tests/test_parse.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parse.py::test_flexible_dates_inferred_year_leap_day",
+      "tests/test_parse.py::test_flexible_dates_inferred_year_day_of_year"
+     ]
+    },
+    {
+     "sha": "74d40e31f001e3f1cf05a997d08488d2cf5a1df3",
+     "parent": "175b52d5079dd632332bdc8a075f25867d5a6a17",
+     "date": "2026-10-22T09:51:52-05:00",
+     "subject": "Merge pull request #266 from TheNetherWatcher/fix/tz-sign-regex",
+     "library_files": {
+      "parse/__init__.py": 3
+     },
+     "test_files": [
+      "tests/test_parse.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parse.py::test_strftime_timezone_rejects_what_strptime_rejects",
+      "tests/test_parse.py::test_strftime_timezone_zulu"
+     ]
+    },
+    {
+     "sha": "2825afbe455e192d656b434a3514230560452787",
+     "parent": "74d40e31f001e3f1cf05a997d08488d2cf5a1df3",
+     "date": "2026-10-23T10:20:48-05:00",
+     "subject": "Merge pull request #267 from simpleqt/fix/case-insensitive-month-names",
+     "library_files": {
+      "parse/__init__.py": 4
+     },
+     "test_files": [
+      "tests/test_bugs.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_bugs.py::test_case_insensitive_month_names"
+     ]
+    },
+    {
+     "sha": "7f07b64089338ee7b7db85a752eb45c4816c2657",
+     "parent": "cc86df74f565265a4c03326bbcef06e08f01cec2",
+     "date": "2026-10-27T10:37:54-05:00",
+     "subject": "Merge pull request #272 from simpleqt/fix/tt-empty-match",
+     "library_files": {
+      "parse/__init__.py": 5
+     },
+     "test_files": [
+      "tests/test_bugs.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_bugs.py::test_time_type_requires_an_actual_time"
+     ]
+    },
+    {
+     "sha": "616ac26ca4077266dee2479dc51a8d19feab0ada",
+     "parent": "7f07b64089338ee7b7db85a752eb45c4816c2657",
+     "date": "2026-11-02T13:06:21-06:00",
+     "subject": "Merge pull request #275 from Cyber-Marty/fix/timezone-pickle",
+     "library_files": {
+      "parse/__init__.py": 3
+     },
+     "test_files": [
+      "tests/test_bugs.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_bugs.py::test_copying_datetime_results"
+     ]
+    },
+    {
+     "sha": "1007f18d1eae7638c99af18e5cd022afb28bdb3f",
+     "parent": "398b13043b860c76a7a9a71d18232d7fa2feea9f",
+     "date": "2026-11-14T10:53:27-06:00",
+     "subject": "Merge pull request #283 from safana-source/aligned-field-backtracking",
+     "library_files": {
+      "parse/__init__.py": 17
+     },
+     "test_files": [
+      "tests/test_bugs.py",
+      "tests/test_pattern.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_bugs.py::test_aligned_field_does_not_backtrack_through_padding",
+      "tests/test_pattern.py::test_bird"
+     ]
+    },
+    {
+     "sha": "041ed86f2450c0bd40a92f99a90634d616d6668e",
+     "parent": "1007f18d1eae7638c99af18e5cd022afb28bdb3f",
+     "date": "2026-11-15T11:18:18-06:00",
+     "subject": "Merge pull request #286 from abhishekcpp007/fix/signed-nan-inf-exponent-types",
+     "library_files": {
+      "parse/__init__.py": 4
+     },
+     "test_files": [
+      "tests/test_bugs.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_bugs.py::test_signed_nan_and_inf_exponent_types"
+     ]
+    }
+   ],
+   "not_selected_later": []
+  },
+  "pycodestyle": {
+   "commits_scanned": 34,
+   "passing_c1_c4": 0,
+   "candidates": [],
+   "not_selected_later": []
+  },
+  "python-multipart": {
+   "commits_scanned": 145,
+   "passing_c1_c4": 0,
+   "candidates": [],
+   "not_selected_later": []
+  },
+  "schema": {
+   "commits_scanned": 10,
+   "passing_c1_c4": 5,
+   "candidates": [
+    {
+     "sha": "c3aea90689f7adbc14f6eec8a39bc653d3f7ae41",
+     "parent": "8f132c42b14f494d2b222597946049f3da1bca98",
+     "date": "2025-02-24T18:17:40+02:00",
+     "subject": "Merge pull request #331 from coveord/fix/type-null",
+     "library_files": {
+      "schema/__init__.py": 4
+     },
+     "test_files": [
+      "test_schema.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "test_schema.py::test_json_schema_const_is_none",
+      "test_schema.py::test_json_schema_title_and_description"
+     ]
+    },
+    {
+     "sha": "3e06d37994442ef3ae5b9a1f8564d5ad598c9a68",
+     "parent": "c3aea90689f7adbc14f6eec8a39bc653d3f7ae41",
+     "date": "2025-02-27T22:29:39+02:00",
+     "subject": "Merge pull request #332 from coveord/fix/json-schema-title-in-sub-schemas",
+     "library_files": {
+      "schema/__init__.py": 3
+     },
+     "test_files": [
+      "test_schema.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "test_schema.py::test_json_schema_title_in_or",
+      "test_schema.py::test_json_schema_ref_in_list",
+      "test_schema.py::test_json_schema_definitions",
+      "test_schema.py::test_json_schema_definitions_and_literals",
+      "test_schema.py::test_json_schema_definitions_nested",
+      "test_schema.py::test_json_schema_definitions_recursive"
+     ]
+    },
+    {
+     "sha": "6d3d7bc0b13f177d2e21bea48dd014b80946e6a0",
+     "parent": "7434a6b3c9cd1672f0d491ed45114054750627af",
+     "date": "2025-10-22T02:23:17+03:00",
+     "subject": "fix: Make Use class callable to resolve mypy type errors with And/Or ",
+     "library_files": {
+      "schema/__init__.py": 9
+     },
+     "test_files": [
+      "test_mypy_use_callable.py"
+     ],
+     "other_files": [
+      ".github/workflows/python-test.yml",
+      "tox.ini"
+     ],
+     "target_tests": [
+      "test_mypy_use_callable.py::test_mypy_use_with_and_no_error",
+      "test_mypy_use_callable.py::test_mypy_use_with_or_no_error",
+      "test_mypy_use_callable.py::test_mypy_use_with_and_complex_no_error",
+      "test_mypy_use_callable.py::test_mypy_use_callable_recognized"
+     ]
+    },
+    {
+     "sha": "27e268d4fc36a169b9a3296fe03d3b897fc0bf2f",
+     "parent": "340d3f0596b985db9e7c81a1233f784648d7c101",
+     "date": "2026-06-13T13:19:05+03:00",
+     "subject": "Merge pull request #347 from vineethsaivs/fix/tuple-key-error-format",
+     "library_files": {
+      "schema/__init__.py": 2
+     },
+     "test_files": [
+      "test_schema.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "test_schema.py::test_tuple_key_error_message_does_not_crash"
+     ]
+    },
+    {
+     "sha": "310a1239b62f500284ce3bd91b7dabf70467f23e",
+     "parent": "27e268d4fc36a169b9a3296fe03d3b897fc0bf2f",
+     "date": "2026-06-20T10:39:05+01:00",
+     "subject": "Merge pull request #348 from sarathfrancis90/fix-wrong-key-custom-error",
+     "library_files": {
+      "schema/__init__.py": 24
+     },
+     "test_files": [
+      "test_schema.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "test_schema.py::test_wrong_key_reports_key_schema_error"
+     ]
+    }
+   ],
+   "not_selected_later": []
+  },
+  "sqlparse": {
+   "commits_scanned": 85,
+   "passing_c1_c4": 7,
+   "candidates": [
+    {
+     "sha": "e92a032c81d51a6645b4f8c32470481894818ba0",
+     "parent": "149bebf06c788e93a9b0dbee0e5abbc8e347b8e6",
+     "date": "2025-11-27T21:53:08+01:00",
+     "subject": "Fix handling of IF EXISTS statements in BEGIN...END blocks (fixes #812).",
+     "library_files": {
+      "sqlparse/keywords.py": 1
+     },
+     "test_files": [
+      "tests/test_split.py"
+     ],
+     "other_files": [
+      "CHANGELOG"
+     ],
+     "target_tests": [
+      "tests/test_split.py::test_split_if_exists_in_begin_end"
+     ]
+    },
+    {
+     "sha": "1a3bfbd50b82c05d9adcc51bacba059671dc1bc7",
+     "parent": "e92a032c81d51a6645b4f8c32470481894818ba0",
+     "date": "2025-11-28T07:43:15+01:00",
+     "subject": "Fix handling of semicolons inside BEGIN...END blocks (fixes #809).",
+     "library_files": {
+      "sqlparse/engine/statement_splitter.py": 21
+     },
+     "test_files": [
+      "tests/test_split.py"
+     ],
+     "other_files": [
+      "CHANGELOG"
+     ],
+     "target_tests": [
+      "tests/test_split.py::test_split_begin_end_semicolons",
+      "tests/test_split.py::test_split_begin_end_procedure"
+     ]
+    },
+    {
+     "sha": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+     "parent": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+     "date": "2025-11-29T08:26:28+01:00",
+     "subject": "Fix splitting of BEGIN TRANSACTION statements (fixes #826).",
+     "library_files": {
+      "sqlparse/engine/statement_splitter.py": 13
+     },
+     "test_files": [
+      "tests/test_split.py"
+     ],
+     "other_files": [
+      "CHANGELOG"
+     ],
+     "target_tests": [
+      "tests/test_split.py::test_split_begin_transaction",
+      "tests/test_split.py::test_split_begin_transaction_formatted"
+     ]
+    },
+    {
+     "sha": "df8e28495a87954a9d52de70c33ef7225c53b28f",
+     "parent": "ac3b9e0b25627feb42a7053074b6549df81dcfaf",
+     "date": "2026-07-25T11:37:35+02:00",
+     "subject": "Merge branch 'apoorvdarshan-fix-alter-table-row-format-keyword-773'",
+     "library_files": {
+      "sqlparse/keywords.py": 1
+     },
+     "test_files": [
+      "tests/test_regressions.py"
+     ],
+     "other_files": [
+      "CHANGELOG"
+     ],
+     "target_tests": [
+      "tests/test_regressions.py::test_alter_table_row_format_issue773"
+     ]
+    },
+    {
+     "sha": "f66d12c245412f28c58f045b646eb53c0e691b8b",
+     "parent": "df8e28495a87954a9d52de70c33ef7225c53b28f",
+     "date": "2026-07-25T11:44:58+02:00",
+     "subject": "Fix get_real_name for names with more than two dotted parts (#332)",
+     "library_files": {
+      "sqlparse/sql.py": 7
+     },
+     "test_files": [
+      "tests/test_parse.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parse.py::test_get_real_name_multi_part_dotted"
+     ]
+    },
+    {
+     "sha": "cd4c1b66cb0a148b40f742d435c527f27cf0a9fb",
+     "parent": "4b7de7ac9f9b0960cc109ed79b9a0334862225dd",
+     "date": "2026-07-25T11:50:11+02:00",
+     "subject": "Merge branch 'Osamaali313-fix-ctas-lowercase-as-function-grouping'",
+     "library_files": {
+      "sqlparse/engine/grouping.py": 2
+     },
+     "test_files": [
+      "tests/test_grouping.py"
+     ],
+     "other_files": [
+      "CHANGELOG"
+     ],
+     "target_tests": [
+      "tests/test_grouping.py::test_grouping_alias_ctas_lowercase_as"
+     ]
+    },
+    {
+     "sha": "a194d3187b04b0aed7a935c3401f068236fb6264",
+     "parent": "cd4c1b66cb0a148b40f742d435c527f27cf0a9fb",
+     "date": "2026-07-25T17:08:09+02:00",
+     "subject": "Keep keyword before leading-dot float literal (issue601)",
+     "library_files": {
+      "sqlparse/keywords.py": 6
+     },
+     "test_files": [
+      "tests/test_regressions.py"
+     ],
+     "other_files": [
+      "CHANGELOG"
+     ],
+     "target_tests": [
+      "tests/test_regressions.py::test_between_leading_dot_float_issue601",
+      "tests/test_regressions.py::test_keyword_before_qualified_name_still_grouped"
+     ]
+    }
+   ],
+   "not_selected_later": []
+  },
+  "python-tabulate": {
+   "commits_scanned": 120,
+   "passing_c1_c4": 14,
+   "candidates": [
+    {
+     "sha": "048a22c5fc554745d621c97b55e88d1071f3047f",
+     "parent": "cecb08e9a34d7179a8e952d8d44555637aabe8d0",
+     "date": "2024-10-08T10:57:51+02:00",
+     "subject": "Merge pull request #279 from pjkundert/feature-separating",
+     "library_files": {
+      "tabulate/__init__.py": 13
+     },
+     "test_files": [
+      "test/test_output.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "test/test_output.py::test_orgtbl_with_sep_line",
+      "test/test_output.py::test_orgtbl_multiline_2_with_sep_line"
+     ]
+    },
+    {
+     "sha": "cf45298f3f01ad05264b9ab9a2ad4cbd2c32d9aa",
+     "parent": "ae3d485c734e732d9ace6eefc4fb433ef8ae1005",
+     "date": "2024-10-08T11:56:26+02:00",
+     "subject": "apply black to fix linting errors",
+     "library_files": {
+      "tabulate/__init__.py": 33
+     },
+     "test_files": [
+      "test/test_internal.py",
+      "test/test_output.py"
+     ],
+     "other_files": [
+      "HOWTOPUBLISH"
+     ],
+     "target_tests": [
+      "test/test_internal.py::test_wrap_text_wide_chars",
+      "test/test_internal.py::test_wrap_text_to_colwidths_colors_wide_char",
+      "test/test_output.py::test_floatfmt_thousands"
+     ]
+    },
+    {
+     "sha": "97b6c3786f7d585236ebe0300cfb0ff0e48846b6",
+     "parent": "537d7b03932263062d37a7e747f19a385709b9f7",
+     "date": "2025-07-23T11:12:36+02:00",
+     "subject": "Merge pull request #268 from baolsen/2023-05-23-dataclass-sep-line",
+     "library_files": {
+      "tabulate/__init__.py": 7
+     },
+     "test_files": [
+      "test/test_input.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "test/test_input.py::test_py37orlater_list_of_dataclasses_with_separating_line"
+     ]
+    },
+    {
+     "sha": "3cfb20cd7a9114efab52fea82cad764a57c9fa10",
+     "parent": "b23f8f9b2ecef40d8c1dfff64ebb648d49708240",
+     "date": "2025-07-23T11:40:56+02:00",
+     "subject": "Merge pull request #366 from CodeGenerator/feature/fix_github_format",
+     "library_files": {
+      "tabulate/__init__.py": 1
+     },
+     "test_files": [
+      "test/test_output.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "test/test_output.py::test_github_multiline"
+     ]
+    },
+    {
+     "sha": "4042e61ea48be8621d8c73755703e26aa5e555ca",
+     "parent": "3cfb20cd7a9114efab52fea82cad764a57c9fa10",
+     "date": "2025-07-23T11:59:12+02:00",
+     "subject": "Merge pull request #362 from Hnasar/fix-crash",
+     "library_files": {
+      "tabulate/__init__.py": 8
+     },
+     "test_files": [
+      "test/test_textwrapper.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "test/test_textwrapper.py::test_wrap_optional_bool_strs"
+     ]
+    },
+    {
+     "sha": "4d3809e861841558bc845f9fd433d78be854f276",
+     "parent": "74885be915e2ac611585f5398f23c402532c1059",
+     "date": "2026-03-04T15:59:42+01:00",
+     "subject": "Merge pull request #313 from gschizas/master",
+     "library_files": {
+      "tabulate/__init__.py": 14
+     },
+     "test_files": [
+      "test/test_textwrapper.py"
+     ],
+     "other_files": [
+      "pyproject.toml"
+     ],
+     "target_tests": [
+      "test/test_textwrapper.py::test_wrap_none_value",
+      "test/test_textwrapper.py::test_wrap_none_value_with_missingval"
+     ]
+    },
+    {
+     "sha": "886e2ed87b499e8485882da0ea5f5b122ca1d55a",
+     "parent": "4d3809e861841558bc845f9fd433d78be854f276",
+     "date": "2026-03-04T17:26:37+01:00",
+     "subject": "fix conflicting wrapping behavior for missing (None) values",
+     "library_files": {
+      "tabulate/__init__.py": 2
+     },
+     "test_files": [
+      "test/test_textwrapper.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "test/test_textwrapper.py::test_wrap_optional_bool_strs"
+     ]
+    },
+    {
+     "sha": "87a9a4e07a5efb39b81fdb6ac513b1d345bb21fb",
+     "parent": "e13a4d0dd292cade200e653eb9155a1ca0f1dbea",
+     "date": "2026-03-04T17:26:38+01:00",
+     "subject": "fix #365 - added a regression test and a fix based on pull request #393",
+     "library_files": {
+      "tabulate/__init__.py": 2
+     },
+     "test_files": [
+      "test/test_regression.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "test/test_regression.py::test_empty_table_with_maxheadercolwidths"
+     ]
+    },
+    {
+     "sha": "d54e6eb0a0ef77fa2f393916ebae3089ae631798",
+     "parent": "8ca340f59e079e3b513068c76be9654205350542",
+     "date": "2026-03-04T18:26:04+01:00",
+     "subject": "Merge pull request #386 from DimitriPapadopoulos/fix/asciidoc-align",
+     "library_files": {
+      "tabulate/__init__.py": 8
+     },
+     "test_files": [
+      "test/test_output.py"
+     ],
+     "other_files": [
+      "README.md"
+     ],
+     "target_tests": [
+      "test/test_output.py::test_asciidoc",
+      "test/test_output.py::test_asciidoc_headerless"
+     ]
+    },
+    {
+     "sha": "032dc0d107fedd4ce7921c1a494a76a2910f49ff",
+     "parent": "1818a3b4ce66b69b08e8f76cfd25c32a67dcdd53",
+     "date": "2026-03-05T00:19:11+01:00",
+     "subject": "fix #399 - avoid infinite loop in _CustomTextWrap on wide characters with width=1",
+     "library_files": {
+      "tabulate/__init__.py": 4
+     },
+     "test_files": [
+      "test/test_textwrapper.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "test/test_textwrapper.py::test_wrap_wide_char_no_column_overflow",
+      "test/test_textwrapper.py::test_wrap_wide_char_narrower_than_char_width"
+     ]
+    },
+    {
+     "sha": "5373ebfa9568db65cf6b9a4edfe22662d028ef12",
+     "parent": "8f32086665760bcb2bd729623dc58a8da259a68b",
+     "date": "2026-03-05T01:31:15+01:00",
+     "subject": "fix #176 - implement Decimal fixed-point support",
+     "library_files": {
+      "tabulate/__init__.py": 3
+     },
+     "test_files": [
+      "test/test_output.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "test/test_output.py::test_floatfmt_decimal"
+     ]
+    },
+    {
+     "sha": "3aa568c66987dbc97c079c6a2e4bd0ad362a949f",
+     "parent": "2939dc1d17e13a71c256042d9ad46bfd9d8a07b8",
+     "date": "2026-03-05T14:57:46+01:00",
+     "subject": "fix #408 - remove trailing whitespace from asciidoc output",
+     "library_files": {
+      "tabulate/__init__.py": 11
+     },
+     "test_files": [
+      "test/test_output.py",
+      "test/test_regression.py"
+     ],
+     "other_files": [
+      "README.md"
+     ],
+     "target_tests": [
+      "test/test_output.py::test_asciidoc",
+      "test/test_output.py::test_asciidoc_headerless",
+      "test/test_regression.py::test_asciidoc_without_trailing_whitespace"
+     ]
+    },
+    {
+     "sha": "8014ec66820c89307005b26f878119baa5bf6932",
+     "parent": "7c70bf451bc00ba64c3d8587909fa08d16a958e0",
+     "date": "2026-03-05T14:59:57+01:00",
+     "subject": "Fix alignments in `github` tables",
+     "library_files": {
+      "tabulate/__init__.py": 14
+     },
+     "test_files": [
+      "test/test_output.py"
+     ],
+     "other_files": [
+      "README.md"
+     ],
+     "target_tests": [
+      "test/test_output.py::test_simple_headerless_with_sep_line_with_padding_in_tablefmt",
+      "test/test_output.py::test_github",
+      "test/test_output.py::test_github_multiline",
+      "test/test_output.py::test_github_with_colalign",
+      "test/test_output.py::test_github_no_alignment"
+     ]
+    },
+    {
+     "sha": "e6a24aa6e00ca8ce9a1987f28c11ca08c6f19383",
+     "parent": "46c9fe38d36e1f185271884ace2e80415389216c",
+     "date": "2026-03-05T15:47:22+01:00",
+     "subject": "fix #241 - escape pipe character in github and pipe formats",
+     "library_files": {
+      "tabulate/__init__.py": 18
+     },
+     "test_files": [
+      "test/test_regression.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "test/test_regression.py::test_github_escape_pipe_character"
+     ]
+    }
+   ],
+   "not_selected_later": []
+  },
+  "tomlkit": {
+   "commits_scanned": 188,
+   "passing_c1_c4": 46,
+   "candidates": [
+    {
+     "sha": "b73d19204139949e3a6f4d2e7ffbde4da4b51b86",
+     "parent": "564b5a84981e45a525bd988069a14508c6b194da",
+     "date": "2025-03-05T09:04:49+08:00",
+     "subject": "Fix: Inconsistent newlines on Windows (#402)",
+     "library_files": {
+      "tomlkit/toml_file.py": 1
+     },
+     "test_files": [
+      "tests/test_toml_file.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_toml_file.py::test_readwrite_eol_windows"
+     ]
+    },
+    {
+     "sha": "1a3085c0ac4dbacf1632ba07df6fcbbeaf5911d9",
+     "parent": "c5db0b67847b8ec55e5625a44cea8fe103c9e52b",
+     "date": "2025-03-21T14:46:33+08:00",
+     "subject": "Prevent repeated whitespace items in arrays (#406)",
+     "library_files": {
+      "tomlkit/parser.py": 10
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_items.py::test_removal_of_arrayitem_with_extra_whitespace"
+     ]
+    },
+    {
+     "sha": "8fc73fc60a421e3192a3dba745320ac967de96f2",
+     "parent": "1a3085c0ac4dbacf1632ba07df6fcbbeaf5911d9",
+     "date": "2025-05-12T11:19:41+08:00",
+     "subject": "Aot __setitem__ not implemented fix (#413)",
+     "library_files": {
+      "tomlkit/items.py": 2
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_items.py::test_aot_set_item"
+     ]
+    },
+    {
+     "sha": "df4afc67ac465be42c05621f14306a0befb37104",
+     "parent": "832e85579ea9029aae53ebbb1812c537abf9dd03",
+     "date": "2025-06-05T08:43:06+08:00",
+     "subject": "Fix: reject single keys that aren't strings (#416)",
+     "library_files": {
+      "tomlkit/items.py": 3
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_toml_document.py::test_set_default_int"
+     ]
+    },
+    {
+     "sha": "62a67082374af1c34944aecf917d5fa454a09cd3",
+     "parent": "64064f30bed25c2559ab3e6310cf49323355b3bc",
+     "date": "2025-06-05T10:07:22+08:00",
+     "subject": "fix: Invalid serialization when overwriting out-of-order table key (#417)",
+     "library_files": {
+      "tomlkit/container.py": 38
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md",
+      "poetry.lock",
+      "pyproject.toml"
+     ],
+     "target_tests": [
+      "tests/test_toml_document.py::test_overwriting_out_of_order_table"
+     ]
+    },
+    {
+     "sha": "bd31dbd8e2762c88af534ac72cb5c48644d3b4af",
+     "parent": "62a67082374af1c34944aecf917d5fa454a09cd3",
+     "date": "2025-06-05T10:28:29+08:00",
+     "subject": "fix: Dumping a subelement of a parsed toml fails starting on 4rd level of nesting (#419)",
+     "library_files": {
+      "tomlkit/api.py": 6
+     },
+     "test_files": [
+      "tests/test_api.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_api.py::test_dump_nested_dotted_table"
+     ]
+    },
+    {
+     "sha": "e3b7332de2b5bd7acf56883630a50de65c6b57ce",
+     "parent": "14607a516ed3594bac67f7c520d2fb2430a6ab21",
+     "date": "2025-06-05T10:56:02+08:00",
+     "subject": "fix: ensure unique table indices when adding items to out-of-order tables (#420)",
+     "library_files": {
+      "tomlkit/container.py": 4
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_toml_document.py::test_delete_key_from_out_of_order_table"
+     ]
+    },
+    {
+     "sha": "d4e1ecda48c6b8ae772a46af07d2cb5781d7f2bd",
+     "parent": "e3b7332de2b5bd7acf56883630a50de65c6b57ce",
+     "date": "2025-06-05T11:19:20+08:00",
+     "subject": "fix: add newline indentation after existing items in Container class (#421)",
+     "library_files": {
+      "tomlkit/container.py": 6
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_toml_document.py::test_update_nested_out_of_order_table",
+      "tests/test_toml_document.py::test_replace_table_with_value"
+     ]
+    },
+    {
+     "sha": "fcb82ae1d9bd531e6c7c4a1f7fd6ddea5e41cf7b",
+     "parent": "d4e1ecda48c6b8ae772a46af07d2cb5781d7f2bd",
+     "date": "2025-06-05T15:05:15+08:00",
+     "subject": "fix: Missing newline at end of file with multiple array of tables can corrupt during dumping (#422)",
+     "library_files": {
+      "tomlkit/container.py": 24
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_toml_document.py::test_parse_aot_without_ending_newline"
+     ]
+    },
+    {
+     "sha": "b9d22fb8906b649f6e2d27b7f64f2d368e80c475",
+     "parent": "fe45e51b7d89b14d0587cbe0f45c6576a6585526",
+     "date": "2025-07-07T08:40:04+08:00",
+     "subject": "fix: Add DottedKey to a super table gives wrong output (#431) (#435)",
+     "library_files": {
+      "tomlkit/container.py": 17
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_toml_document.py::test_appending_to_super_table"
+     ]
+    },
+    {
+     "sha": "96a4d22fdd07e25742009a6bcd8a2d23e9b5574a",
+     "parent": "843f79992139ec56266f52161b27a3eadd1f6a35",
+     "date": "2026-04-27T16:22:05+08:00",
+     "subject": "fix: fix a parser hang (#470)",
+     "library_files": {
+      "tomlkit/parser.py": 2
+     },
+     "test_files": [
+      "tests/test_parser.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parser.py::test_parse_multiline_basic_string_with_crlf",
+      "tests/test_parser.py::test_parse_multiline_literal_string_with_crlf"
+     ]
+    },
+    {
+     "sha": "1d499870617c8e55b9322f99a2d64a7670f3b929",
+     "parent": "8694e4d3323df68eb325bf3d5ab7caa66f8c206a",
+     "date": "2026-05-27T09:24:40+08:00",
+     "subject": "Fix inline table separator after append (#477)",
+     "library_files": {
+      "tomlkit/items.py": 13
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_items.py::test_appending_to_parsed_inline_table_preserves_separator"
+     ]
+    },
+    {
+     "sha": "568739658e92b2836c4ead6dc029482f76bbfee8",
+     "parent": "207a2e869b05b4849240937a2c8b333b6422887b",
+     "date": "2026-06-03T15:53:06+08:00",
+     "subject": "Fix duplicated comma when removing a middle inline table element (#486)",
+     "library_files": {
+      "tomlkit/items.py": 11
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_items.py::test_deleting_inline_table_middle_element_does_not_leave_double_separator"
+     ]
+    },
+    {
+     "sha": "f8ce14b39c3bfe57f20f75fbc29cb9e5586811e7",
+     "parent": "ce58a1dbf8692c631bd64826e60f09c45fa7fb25",
+     "date": "2026-06-10T11:59:52+08:00",
+     "subject": "Fix doubled comma when inserting into a comma-first array (#499)",
+     "library_files": {
+      "tomlkit/items.py": 16
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_items.py::test_appending_to_comma_first_array_does_not_double_separator",
+      "tests/test_items.py::test_inserting_into_comma_first_array_does_not_double_separator"
+     ]
+    },
+    {
+     "sha": "a076a6afbe035694bd6b1cfdbd8ad7284e93b862",
+     "parent": "eaa897d6d0300f7ffc78188c8957b98aaa5c8c65",
+     "date": "2026-06-11T17:11:48+08:00",
+     "subject": "Fix corrupt output when adding to a dotted key inside an inline table (#500)",
+     "library_files": {
+      "tomlkit/items.py": 39
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_items.py::test_adding_to_dotted_key_inside_inline_table",
+      "tests/test_items.py::test_adding_to_nested_dotted_key_inside_inline_table"
+     ]
+    },
+    {
+     "sha": "f9b4b227f88ade30c1a95721f40eb19e237fa224",
+     "parent": "fdfbc8a18c5fd5cfdcaaf11bfd59c4151da1f2ca",
+     "date": "2026-06-12T16:39:09+08:00",
+     "subject": "Move a value replacing a table out of the table region (#506)",
+     "library_files": {
+      "tomlkit/container.py": 19
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_toml_document.py::test_replace_middle_table_with_value"
+     ]
+    },
+    {
+     "sha": "5b2b1ffbc1a62df387d7114b733a606933bea17a",
+     "parent": "d94175295a128b671858661e318e7040341acb10",
+     "date": "2026-06-13T16:16:24+08:00",
+     "subject": "Prefix every line of a multiline comment with # (#511)",
+     "library_files": {
+      "tomlkit/api.py": 10
+     },
+     "test_files": [
+      "tests/test_api.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_api.py::test_comment_single_line",
+      "tests/test_api.py::test_comment_multiline_is_valid_toml"
+     ]
+    },
+    {
+     "sha": "281ca004386b83bc12d88d79c15b99c714477dc6",
+     "parent": "82bb211e031dc50ebf4e25465ee6144b23acd9bf",
+     "date": "2026-06-15T11:02:46+08:00",
+     "subject": "Place inline-table separator after the value, not the comment (#514)",
+     "library_files": {
+      "tomlkit/items.py": 14
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_items.py::test_append_key_after_inline_table_trailing_comment"
+     ]
+    },
+    {
+     "sha": "989c1a79787d63806de37934a6c2b041e1f550d8",
+     "parent": "7c978a512b9b99ac02a5abd689c10418448148b6",
+     "date": "2026-06-15T15:58:35+08:00",
+     "subject": "Skip the value attempt when an array closes right after a value (#517)",
+     "library_files": {
+      "tomlkit/parser.py": 8
+     },
+     "test_files": [
+      "tests/test_parser.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_parser.py::test_array_close_after_value_round_trips",
+      "tests/test_parser.py::test_malformed_array_still_raises"
+     ]
+    },
+    {
+     "sha": "483f240ea7d45bd9c82fbd16d8e63270a69770c3",
+     "parent": "ae1b6790d99b21bc0a339a5825e7d5e40e7e6f6a",
+     "date": "2026-06-16T08:19:08+08:00",
+     "subject": "Return a single key from key() for a single-element list (#520)",
+     "library_files": {
+      "tomlkit/api.py": 5
+     },
+     "test_files": [
+      "tests/test_api.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_api.py::test_key_with_single_element_list_is_a_single_key"
+     ]
+    },
+    {
+     "sha": "25ae63abce3181fd376aed7acdc52418d126df04",
+     "parent": "9ac3f98214dbfbca0157b6c370c7986f497c34e4",
+     "date": "2026-06-17T16:20:04+08:00",
+     "subject": "Merge AoT fragments when building an out-of-order table proxy (#507)",
+     "library_files": {
+      "tomlkit/container.py": 39
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_toml_document.py::test_out_of_order_table_merges_aot_fragments",
+      "tests/test_toml_document.py::test_out_of_order_table_merges_three_aot_fragments"
+     ]
+    },
+    {
+     "sha": "de68fd06eef61aab0d50d69fb589a43f00a046bf",
+     "parent": "c46482be9b036c935a193f553c258e4e6e8e3abe",
+     "date": "2026-06-23T15:25:05+08:00",
+     "subject": "Fix ParseError when a sub-table extends an array of tables out of order (#498)",
+     "library_files": {
+      "tomlkit/container.py": 10
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md",
+      "README.md"
+     ],
+     "target_tests": [
+      "tests/test_toml_document.py::test_subtable_of_aot_element_after_other_table"
+     ]
+    },
+    {
+     "sha": "ee4eedbacc8eb72872af050996c7396ecce190b9",
+     "parent": "86f45625bf67b5ae875fec8ced6d9032aef886e1",
+     "date": "2026-06-23T15:39:27+08:00",
+     "subject": "Fix duplicated prefix and captured sibling when replacing a dotted key with a table (#526)",
+     "library_files": {
+      "tomlkit/container.py": 35
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_toml_document.py::test_replace_dotted_key_with_table",
+      "tests/test_toml_document.py::test_replace_dotted_key_with_empty_table_keeps_following_sibling",
+      "tests/test_toml_document.py::test_replace_dotted_key_with_table_keeps_following_sibling",
+      "tests/test_toml_document.py::test_replace_value_with_table_keeps_following_dotted_sibling"
+     ]
+    },
+    {
+     "sha": "11e22aefccd8069a90ae75d20613b9b1068754a1",
+     "parent": "ee4eedbacc8eb72872af050996c7396ecce190b9",
+     "date": "2026-06-23T15:44:27+08:00",
+     "subject": "fix: reject tables inside inline tables (#532)",
+     "library_files": {
+      "tomlkit/items.py": 9
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_items.py::test_append_table_to_inline_table_raises"
+     ]
+    },
+    {
+     "sha": "d3c76f0bbe90af4b12a3b83bd8e59bc9061dfe85",
+     "parent": "f40ae46323992b1cda523424bdfb30de899eb4f6",
+     "date": "2026-06-23T16:23:13+08:00",
+     "subject": "fix: reject out-of-order concrete+super table redefinitions at parse time (#530)",
+     "library_files": {
+      "tomlkit/container.py": 18
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_toml_document.py::test_unwrap_preserves_raise_on_invalid_out_of_order_fragment",
+      "tests/test_toml_document.py::test_reject_out_of_order_dotted_key_redefinition_at_parse",
+      "tests/test_toml_document.py::test_reject_out_of_order_dotted_prefix_at_parse",
+      "tests/test_toml_document.py::test_valid_out_of_order_independent_tables"
+     ]
+    },
+    {
+     "sha": "43668ddebc3f082bf385d328aceed18d26976897",
+     "parent": "d3c76f0bbe90af4b12a3b83bd8e59bc9061dfe85",
+     "date": "2026-06-23T16:36:56+08:00",
+     "subject": "fix: keep newline after dotted inline table (#533)",
+     "library_files": {
+      "tomlkit/container.py": 9
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_toml_document.py::test_add_key_after_dotted_inline_table_without_ending_newline"
+     ]
+    },
+    {
+     "sha": "e23a25438c6cc9b8cc28b6dcf76dc52f9c7a33e3",
+     "parent": "34e51e2d6d09af86970f266a4217cea839fdc347",
+     "date": "2026-07-14T08:52:08+08:00",
+     "subject": "fix: avoid duplicate table header when adding a key to an out-of-order table (#545)",
+     "library_files": {
+      "tomlkit/container.py": 13
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_toml_document.py::test_set_value_on_out_of_order_table_with_empty_concrete_part"
+     ]
+    },
+    {
+     "sha": "67d3e86502706df2a9ed67114ab67e25bcdcbbb7",
+     "parent": "e23a25438c6cc9b8cc28b6dcf76dc52f9c7a33e3",
+     "date": "2026-07-14T08:59:45+08:00",
+     "subject": "Fix array of tables replacing a dotted key swallowing the next sibling (#542) (#549)",
+     "library_files": {
+      "tomlkit/container.py": 12
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_toml_document.py::test_replace_dotted_key_with_aot_keeps_following_sibling"
+     ]
+    },
+    {
+     "sha": "8cd44f58b499da3c80a29bc877a512665a15e0bb",
+     "parent": "67d3e86502706df2a9ed67114ab67e25bcdcbbb7",
+     "date": "2026-07-14T15:28:48+08:00",
+     "subject": "fix: preserve leading newline of multiline string built with string() (#551)",
+     "library_files": {
+      "tomlkit/items.py": 7
+     },
+     "test_files": [
+      "tests/test_api.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_api.py::test_create_string",
+      "tests/test_api.py::test_create_multiline_string_with_leading_newline_round_trips"
+     ]
+    },
+    {
+     "sha": "495a42ecc9119eaaeb895def0fd025a71cd1cf60",
+     "parent": "21a4942ed31e773061c9fc047d55b1bb3c637ee3",
+     "date": "2026-07-15T08:36:12+08:00",
+     "subject": "Fix top-level scalar captured by a table rendered from a dotted key (#550)",
+     "library_files": {
+      "tomlkit/container.py": 24
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_toml_document.py::test_scalar_is_not_captured_by_table_rendered_from_dotted_key"
+     ]
+    },
+    {
+     "sha": "4b38becd75405e0f38ef3e47e9839eb407591c8a",
+     "parent": "7ab7469addd60e03ca3bfbb1287642e8d771e1c0",
+     "date": "2026-09-11T11:19:17+08:00",
+     "subject": "fix: reject array slice assignment before mutation (#600)",
+     "library_files": {
+      "tomlkit/items.py": 4
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_items.py::test_array_slice_assignment_does_not_mutate"
+     ]
+    },
+    {
+     "sha": "8c959b51c7da2734662af759a7c9f95e9a78060a",
+     "parent": "4b38becd75405e0f38ef3e47e9839eb407591c8a",
+     "date": "2026-09-18T18:31:08+08:00",
+     "subject": "chore: Define project metadata via [project] table (PEP 621) (#607)",
+     "library_files": {
+      "tomlkit/container.py": 2
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [
+      "poetry.lock",
+      "pyproject.toml"
+     ],
+     "target_tests": [
+      "tests/test_items.py::test_aot_unwrap"
+     ]
+    },
+    {
+     "sha": "49d6efa980fedb321f16371a4b05abd2a449f775",
+     "parent": "8c959b51c7da2734662af759a7c9f95e9a78060a",
+     "date": "2026-09-30T08:38:53+08:00",
+     "subject": "fix: add the stdlib `fold` argument to Time and DateTime (#619) (#620)",
+     "library_files": {
+      "tomlkit/items.py": 11
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_items.py::test_times_behave_like_times_fold",
+      "tests/test_items.py::test_datetimes_behave_like_datetimes_fold"
+     ]
+    },
+    {
+     "sha": "ac3b04efe9b2e49186a0cdcb69f1fa254d2f0f10",
+     "parent": "49d6efa980fedb321f16371a4b05abd2a449f775",
+     "date": "2026-09-30T08:49:41+08:00",
+     "subject": "Keep unwrap() key order after a value is replaced (#591)",
+     "library_files": {
+      "tomlkit/container.py": 10
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_toml_document.py::test_unwrap_keeps_key_order_after_replacing_a_value",
+      "tests/test_toml_document.py::test_unwrap_follows_the_body_when_a_value_becomes_a_table"
+     ]
+    },
+    {
+     "sha": "f466807e253b7479a3dbd9621f8b0782384ade9e",
+     "parent": "0518af253901e57872c03835db6fe9bacab40ee7",
+     "date": "2026-10-07T20:13:31+08:00",
+     "subject": "fix: preserve underscores when creating integers from strings (#610)",
+     "library_files": {
+      "tomlkit/api.py": 28
+     },
+     "test_files": [
+      "tests/test_api.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_api.py::test_integer_preserves_grouping_underscores",
+      "tests/test_api.py::test_integer_emission_matches_parse",
+      "tests/test_api.py::test_integer_rejects_invalid_strings",
+      "tests/test_api.py::test_integer_from_int_unchanged"
+     ]
+    },
+    {
+     "sha": "1e7053158092a588d1fa744d7d5620a45895bb13",
+     "parent": "72eef9159b497d0867cc9c0495c96d6b7317bce0",
+     "date": "2026-10-12T17:46:58+08:00",
+     "subject": "Use \", \" separator when appending to a spaced inline table (#595)",
+     "library_files": {
+      "tomlkit/items.py": 10
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_items.py::test_appending_to_compact_inline_table_uses_spaced_separator"
+     ]
+    },
+    {
+     "sha": "01b0f45cd43ca6d250e733b2db3a2ac84426c055",
+     "parent": "90365ea1d67cee7aa3bc62e03ba817a6ddb6f67d",
+     "date": "2026-10-12T18:45:07+08:00",
+     "subject": "fix: write ESC as \\u001b instead of TOML 1.1-only \\e (#641)",
+     "library_files": {
+      "tomlkit/_utils.py": 4
+     },
+     "test_files": [
+      "tests/test_write.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_write.py::test_write_escape_char_as_unicode_escape",
+      "tests/test_write.py::test_write_escape_char_readable_by_tomllib",
+      "tests/test_write.py::test_parse_escape_char_shorthand"
+     ]
+    },
+    {
+     "sha": "8c30fc17d91aee7469c0287e509300e78aa15227",
+     "parent": "88aa4b1c1128587b8c8ee92d0db11db7bfbdc0ed",
+     "date": "2026-10-12T18:45:29+08:00",
+     "subject": "Fix Array.__delitem__ corrupting rendered output on slice deletion (#599)",
+     "library_files": {
+      "tomlkit/items.py": 4
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_items.py::test_array_slice_deletion_keeps_render_in_sync"
+     ]
+    },
+    {
+     "sha": "c07c0c15c49a893bb8a4c9f63401822d31e08942",
+     "parent": "8c30fc17d91aee7469c0287e509300e78aa15227",
+     "date": "2026-10-12T18:45:36+08:00",
+     "subject": "fix: report the right line and column for CRLF and mixed line endings (#642)",
+     "library_files": {
+      "tomlkit/source.py": 13
+     },
+     "test_files": [
+      "tests/test_parser.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parser.py::test_parser_reports_the_same_position_regardless_of_line_ending",
+      "tests/test_parser.py::test_parser_reports_the_right_position_for_mixed_line_endings"
+     ]
+    },
+    {
+     "sha": "229ee8660872df482a56c93c83b14ac98fedf864",
+     "parent": "096148f8947adbfbae7b36bce356a3da7fc1dbf1",
+     "date": "2026-10-12T19:45:14+08:00",
+     "subject": "fix: don't reject an out-of-order super-table extended by a dotted key (#565)",
+     "library_files": {
+      "tomlkit/container.py": 4
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_toml_document.py::test_valid_out_of_order_super_table_extended_by_dotted_key"
+     ]
+    },
+    {
+     "sha": "e781ee0418c3713a47807b041887d76f8afcf755",
+     "parent": "eec255e2bdf7719f40a8a01f25085e63b4658893",
+     "date": "2026-10-27T08:59:16+08:00",
+     "subject": "Copy trivia in _new so arithmetic results cannot mutate the original item (#683)",
+     "library_files": {
+      "tomlkit/items.py": 12
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_items.py::test_arithmetic_result_does_not_share_trivia"
+     ]
+    },
+    {
+     "sha": "398c53e84c08859d9a1f75bb1668e32b251ec8b1",
+     "parent": "85d391e1ba90fcf1fd15f6f14fecc774c1e500eb",
+     "date": "2026-11-05T15:59:24+08:00",
+     "subject": "Fix AttributeError on an out-of-order table under an indented header (#663)",
+     "library_files": {
+      "tomlkit/items.py": 4
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_toml_document.py::test_out_of_order_table_after_indented_header"
+     ]
+    },
+    {
+     "sha": "dee4dccd45309ff68f7675edbcfb909c259a5318",
+     "parent": "bb7cdd58acee26a95b647294e1b51e862014eb91",
+     "date": "2026-11-05T16:12:08+08:00",
+     "subject": "Fix integral results when rounding Float without digits (#695)",
+     "library_files": {
+      "tomlkit/items.py": 11
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_items.py::test_float_round_without_digits_returns_integer",
+      "tests/test_items.py::test_float_round_with_digits_remains_float",
+      "tests/test_items.py::test_float_round_nonfinite_raises",
+      "tests/test_items.py::test_float_round_to_integer_preserves_trivia"
+     ]
+    },
+    {
+     "sha": "55d07680cabf023885d511d2bf2000963e4e3dc7",
+     "parent": "3cc03fe34d522becf689bc9a72c1781ce7356115",
+     "date": "2026-11-06T16:43:42+08:00",
+     "subject": "fix: preserve siblings when updating out-of-order tables (#677)",
+     "library_files": {
+      "tomlkit/container.py": 6
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_toml_document.py::test_update_out_of_order_table_preserves_siblings"
+     ]
+    },
+    {
+     "sha": "29c31d2d08f6e6070345e07c8e0a0b9bb8a2ed85",
+     "parent": "669d4d625168998312f733a34bcb93d870a39d5a",
+     "date": "2026-11-07T08:16:52+08:00",
+     "subject": "Fix out-of-order super-table ordering when separated by AoT (#702)",
+     "library_files": {
+      "tomlkit/container.py": 2
+     },
+     "test_files": [
+      "tests/test_toml_document.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_toml_document.py::test_string_output_order_is_preserved_for_out_of_order_tables_separated_by_aot"
+     ]
+    },
+    {
+     "sha": "d41d237103c368c28a760bf57ed5b3d5e6b0c504",
+     "parent": "29c31d2d08f6e6070345e07c8e0a0b9bb8a2ed85",
+     "date": "2026-11-07T09:36:58+08:00",
+     "subject": "Fix array-of-tables slice assignment serialization (#631)",
+     "library_files": {
+      "tomlkit/items.py": 7
+     },
+     "test_files": [
+      "tests/test_items.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_items.py::test_aot_slice_assignment_renders_tables",
+      "tests/test_items.py::test_aot_slice_assignment_accepts_tables",
+      "tests/test_items.py::test_aot_slice_assignment_invalid_length_does_not_mutate",
+      "tests/test_items.py::test_aot_slice_assignment_empty",
+      "tests/test_items.py::test_aot_integer_assignment_updates_list_storage",
+      "tests/test_items.py::test_aot_delete_after_slice_insertion"
+     ]
+    }
+   ],
+   "not_selected_later": []
+  },
+  "toolz": {
+   "commits_scanned": 18,
+   "passing_c1_c4": 3,
+   "candidates": [
+    {
+     "sha": "688a81257243640db5c4099bdd063f1c31810a72",
+     "parent": "08f2604f599847272d801c7f0467451de59fa33a",
+     "date": "2025-06-21T15:12:46-05:00",
+     "subject": "Test against Python 3.14-dev on CI (#592)",
+     "library_files": {
+      "toolz/curried/operator.py": 2
+     },
+     "test_files": [
+      "toolz/tests/test_inspect_args.py"
+     ],
+     "other_files": [
+      ".github/workflows/test.yml"
+     ],
+     "target_tests": [
+      "toolz/tests/test_inspect_args.py::test_has_keywords"
+     ]
+    },
+    {
+     "sha": "5a7e078c941c990dcaca53ac6920e5d5c0b1475f",
+     "parent": "1fb2b9f1b69ab664a264944f4eafc290acce127d",
+     "date": "2025-10-16T17:54:43-05:00",
+     "subject": "Raise in partition_all when length is invalid (#603)",
+     "library_files": {
+      "toolz/itertoolz.py": 7
+     },
+     "test_files": [
+      "toolz/tests/test_itertoolz.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "toolz/tests/test_itertoolz.py::test_partition_all"
+     ]
+    },
+    {
+     "sha": "d2eba0374a452c2b18fe188b04527e22bda3548c",
+     "parent": "55ce42dc3b6f786ed9d4e38633cc5cfe3622a526",
+     "date": "2026-09-18T11:40:29-05:00",
+     "subject": "Fix interpose([]) raising StopIteration (#635)",
+     "library_files": {
+      "toolz/itertoolz.py": 7
+     },
+     "test_files": [
+      "toolz/tests/test_itertoolz.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "toolz/tests/test_itertoolz.py::test_interpose_empty"
+     ]
+    }
+   ],
+   "not_selected_later": []
+  },
+  "uncertainties": {
+   "commits_scanned": 63,
+   "passing_c1_c4": 0,
+   "candidates": [],
+   "not_selected_later": []
+  },
+  "voluptuous": {
+   "commits_scanned": 19,
+   "passing_c1_c4": 0,
+   "candidates": [],
+   "not_selected_later": []
+  },
+  "vulture": {
+   "commits_scanned": 34,
+   "passing_c1_c4": 0,
+   "candidates": [],
+   "not_selected_later": []
+  },
+  "wcwidth": {
+   "commits_scanned": 193,
+   "passing_c1_c4": 12,
+   "candidates": [
+    {
+     "sha": "b9857b5f754a054aa92cb70adbc7ad23f882b812",
+     "parent": "56b4327945b607a45aec5c4aed689fbffbcecbd6",
+     "date": "2025-09-20T09:45:22-04:00",
+     "subject": "Merge pull request #149 from jquast/jq/soft-hyphen-becomes-1",
+     "library_files": {
+      "wcwidth/table_zero.py": 23
+     },
+     "test_files": [
+      "tests/test_core.py"
+     ],
+     "other_files": [
+      "bin/update-tables.py",
+      "docs/intro.rst",
+      "docs/specs.rst",
+      "docs/unicode_version.rst"
+     ],
+     "target_tests": [
+      "tests/test_core.py::test_soft_hyphen"
+     ]
+    },
+    {
+     "sha": "e3bcb1617784728ad8f7a7c825f548baea8f1f95",
+     "parent": "b9857b5f754a054aa92cb70adbc7ad23f882b812",
+     "date": "2025-09-20T09:51:58-04:00",
+     "subject": "Test Python 3.13+3.14 again, and, update dev/ci requirements.txt (#150)",
+     "library_files": {
+      "wcwidth/table_wide.py": 8
+     },
+     "test_files": [
+      "tests/test_emojis.py",
+      "tests/test_table_integrity.py"
+     ],
+     "other_files": [
+      ".readthedocs.yaml",
+      "bin/update-tables.py",
+      "bin/verify-table-integrity.py",
+      "docs/conf.py",
+      "docs/intro.rst",
+      "docs/requirements.txt",
+      "requirements-docs.in",
+      "requirements-tests39.txt",
+      "requirements-update.txt",
+      "tox.ini"
+     ],
+     "target_tests": [
+      "tests/test_emojis.py::test_longer_emoji_zwj_sequence"
+     ]
+    },
+    {
+     "sha": "b8d90c925ae018c63f79e0cc4fafe46c76858eb6",
+     "parent": "fc101beafb8854b380a5dca464e142f7fcb22971",
+     "date": "2026-01-14T16:38:41-05:00",
+     "subject": "Migrate from setup.py + setuptools to pyproject.toml + hatchling (#156)",
+     "library_files": {
+      "wcwidth/wcwidth.py": 13
+     },
+     "test_files": [
+      "tests/test_core.py",
+      "tests/test_emojis.py"
+     ],
+     "other_files": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/codeql.yml",
+      "bin/update-tables.py",
+      "bin/wcwidth-browser.py",
+      "bin/wcwidth-libc-comparator.py",
+      "docs/intro.rst",
+      "pyproject.toml",
+      "requirements-tests36.txt",
+      "requirements-tests37.in",
+      "requirements-tests37.txt",
+      "requirements-tests38.in",
+      "requirements-tests38.txt",
+      "setup.py",
+      "tox.ini"
+     ],
+     "target_tests": [
+      "tests/test_core.py::test_package_version"
+     ]
+    },
+    {
+     "sha": "4c914039ba6c70ea2508420b591e3319683d5185",
+     "parent": "d1c99feafdec64bc2757cecf9910cdba929304d5",
+     "date": "2026-06-29T13:30:51-04:00",
+     "subject": "bugfix: IndexError when 'n' exceeds length (#228)",
+     "library_files": {
+      "wcwidth/__init__.py": 2,
+      "wcwidth/_wcswidth.py": 4
+     },
+     "test_files": [
+      "tests/test_core.py",
+      "tests/test_term_overrides.py"
+     ],
+     "other_files": [
+      "docs/intro.rst",
+      "pyproject.toml"
+     ],
+     "target_tests": [
+      "tests/test_core.py::test_wcswidth_n_exceeds_length",
+      "tests/test_term_overrides.py::test_narrow_wider_width"
+     ]
+    },
+    {
+     "sha": "79287df2e3c228bb259572eb1165e7f529e4f124",
+     "parent": "614156bc9cb54d5c552abec07a09d72b8df4f841",
+     "date": "2026-07-26T19:05:54-04:00",
+     "subject": "Fix hang wrapping OSC-8 hyperlinks with wide graphemes (#232)",
+     "library_files": {
+      "wcwidth/__init__.py": 2,
+      "wcwidth/textwrap.py": 24
+     },
+     "test_files": [
+      "tests/test_textwrap.py"
+     ],
+     "other_files": [
+      "docs/intro.rst",
+      "pyproject.toml"
+     ],
+     "target_tests": [
+      "tests/test_textwrap.py::test_wrap_hyperlink_word_boundary",
+      "tests/test_textwrap.py::test_wrap_bare_esc_at_line_start"
+     ]
+    },
+    {
+     "sha": "c0dc90b25e8eab30fe1285484bb8b71a1007460e",
+     "parent": "784d08c6cf6b67e19f34ae5ddb9bb8b4aa4f17fe",
+     "date": "2026-09-15T01:13:04-04:00",
+     "subject": "Fix VS15 applying more than once to the same base character (#244)",
+     "library_files": {
+      "wcwidth/_wcswidth.py": 4,
+      "wcwidth/_width.py": 3
+     },
+     "test_files": [
+      "tests/test_term_overrides.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_term_overrides.py::test_vs15_repeated_ignored",
+      "tests/test_term_overrides.py::test_vs16_repeated_ignored",
+      "tests/test_term_overrides.py::test_vs15_vs16_do_not_stack"
+     ]
+    },
+    {
+     "sha": "69d5c1efccfed42c6620694b1a102efe3678ee6f",
+     "parent": "a29c0e1810a062eec7dbd2b518bb9fd26ad129d8",
+     "date": "2026-09-17T13:48:04-04:00",
+     "subject": "Packaging and libwcwidth fixes (#253)",
+     "library_files": {
+      "wcwidth/__init__.py": 6
+     },
+     "test_files": [
+      "tests/test_benchmarks.py",
+      "tests/test_core.py"
+     ],
+     "other_files": [
+      ".github/dependabot.yml",
+      "bin/update-tables.py",
+      "docs/api_c.rst",
+      "docs/developing.rst",
+      "docs/history.rst",
+      "docs/libwcwidth.rst",
+      "libwcwidth/include/wcwidth/grapheme.h",
+      "libwcwidth/src/clip.c",
+      "libwcwidth/src/grapheme.c",
+      "libwcwidth/src/sgr.c",
+      "libwcwidth/tests/test_clip.c",
+      "libwcwidth/tests/test_grapheme.c",
+      "libwcwidth/tests/test_sgr.c",
+      "pyproject.toml"
+     ],
+     "target_tests": [
+      "tests/test_benchmarks.py::test_clip_cjk_paragraph",
+      "tests/test_benchmarks.py::test_clip_cjk_paragraph_overtyping",
+      "tests/test_benchmarks.py::test_clip_emoji_zwj",
+      "tests/test_core.py::test_version_matches_pyproject"
+     ]
+    },
+    {
+     "sha": "d87b6a3085d7315b1ab56a44e5c1c4199943b4c9",
+     "parent": "329d19c8c8748f55f9814e9860a7ab210bdce5cd",
+     "date": "2026-09-20T16:55:52-04:00",
+     "subject": "Measure hyphen break positions by display width (#262)",
+     "library_files": {
+      "wcwidth/textwrap.py": 21
+     },
+     "test_files": [
+      "tests/test_textwrap.py"
+     ],
+     "other_files": [
+      "docs/history.rst"
+     ],
+     "target_tests": [
+      "tests/test_textwrap.py::test_wrap_hyphen_long_words"
+     ]
+    },
+    {
+     "sha": "949a082ccf0caaaa95c69a885210011039094803",
+     "parent": "bcdf2c15f724cac2f54e1d674bae22739b4b737e",
+     "date": "2026-10-19T14:03:57-04:00",
+     "subject": "fix: preserve hyperlink parameters across wrapped lines (#299)",
+     "library_files": {
+      "wcwidth/textwrap.py": 30
+     },
+     "test_files": [
+      "tests/test_textwrap.py"
+     ],
+     "other_files": [
+      "docs/history.rst"
+     ],
+     "target_tests": [
+      "tests/test_textwrap.py::test_wrap_hyperlink_word_boundary"
+     ]
+    },
+    {
+     "sha": "f22d4652897824fc2fbabdc11181d233f8445ace",
+     "parent": "d137ffb846aaca92615491f73d7cfda2076d9d2e",
+     "date": "2026-10-23T11:26:06-04:00",
+     "subject": "Bugfix flag emojis after control characters (#301)",
+     "library_files": {
+      "wcwidth/__init__.py": 2,
+      "wcwidth/grapheme.py": 6
+     },
+     "test_files": [
+      "tests/test_grapheme.py"
+     ],
+     "other_files": [
+      "docs/history.rst",
+      "libwcwidth/include/wcwidth/wcwidth_config.h",
+      "libwcwidth/src/grapheme.c",
+      "pyproject.toml"
+     ],
+     "target_tests": [
+      "tests/test_grapheme.py::test_wide_unicode_graphemes"
+     ]
+    },
+    {
+     "sha": "6fd6039ed838dfb606d70fd094d379c32d4c668b",
+     "parent": "fa21975c0106cc1242a618d769301e3499e8fdb7",
+     "date": "2026-11-10T13:32:10-05:00",
+     "subject": "fix control character processing after an errant OSC 8 close (#319)",
+     "library_files": {
+      "wcwidth/_clip.py": 4
+     },
+     "test_files": [
+      "tests/test_clip.py"
+     ],
+     "other_files": [
+      "docs/history.rst"
+     ],
+     "target_tests": [
+      "tests/test_clip.py::test_clip_redundant_hyperlink_close",
+      "tests/test_clip.py::test_clip_redundant_close_before_hyperlink"
+     ]
+    },
+    {
+     "sha": "c290e10dc3638059958cf6a124d119333c2289de",
+     "parent": "6fd6039ed838dfb606d70fd094d379c32d4c668b",
+     "date": "2026-11-10T14:01:18-05:00",
+     "subject": "Preserve Prepend graphemes in backward boundary scans (#320)",
+     "library_files": {
+      "wcwidth/grapheme.py": 8
+     },
+     "test_files": [
+      "tests/test_grapheme.py"
+     ],
+     "other_files": [
+      "docs/history.rst",
+      "docs/intro.rst",
+      "libwcwidth/src/grapheme.c",
+      "libwcwidth/tests/test_grapheme.c"
+     ],
+     "target_tests": [
+      "tests/test_grapheme.py::test_reverse_prepend_ascii_with_extenders",
+      "tests/test_grapheme.py::test_reverse_prepend_before_delete_control"
+     ]
+    }
+   ],
+   "not_selected_later": []
+  }
+ }
+}

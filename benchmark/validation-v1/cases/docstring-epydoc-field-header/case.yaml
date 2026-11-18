@@ -1,0 +1,28 @@
+case_id: docstring-epydoc-field-header
+title: Epydoc parser matches field patterns anywhere in a field
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: docstring_parser.epydoc_field_header
+description: Field patterns are searched anywhere in the field text, so text such as 'param value:' in
+  a description replaces the real header and malformed headers are rescanned from every offset (slow).
+expected_behavior: Field patterns only match right after the opening @.
+target_tests:
+- docstring_parser/tests/test_epydoc.py::test_epydoc_custom_field_keyword_suffix
+- docstring_parser/tests/test_epydoc.py::test_epydoc_description_does_not_override_header
+- docstring_parser/tests/test_epydoc.py::test_epydoc_rejects_text_before_field_name
+expected_baseline: FAILED
+snapshot:
+  repository: rr-/docstring_parser
+source:
+  type: open_source
+  author: docstring_parser contributors
+  license: MIT
+  url: https://github.com/rr-/docstring_parser/commit/40de0a3cfe9e8bfacfc8aeba73f57fc2f94aa680
+  derived_from: parent f9be8e33f6b2c686f29cdd42ed247710e18fc86c with the regression tests of the fix commit
+  commit: 40de0a3cfe9e8bfacfc8aeba73f57fc2f94aa680
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

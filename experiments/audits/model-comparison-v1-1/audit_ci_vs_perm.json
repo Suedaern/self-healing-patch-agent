@@ -1,0 +1,119 @@
+{
+ "note": "read-only audit; frozen primary analysis unchanged",
+ "all_49": {
+  "cases": 49,
+  "nonzero_cases": 27,
+  "positive": 20,
+  "negative": 7,
+  "difference": 0.2109,
+  "sd_case_difference": 0.5959,
+  "se": 0.0851,
+  "reproduced_frozen_method": {
+   "bootstrap_ci95_2000_seed20260101": [
+    0.0474,
+    0.381
+   ],
+   "sign_flip_p": 0.02196,
+   "sign_flip_method": "monte_carlo"
+  },
+  "sign_flip_exact_p": 0.021195,
+  "percentile_bootstrap_100k_by_seed": {
+   "1": [
+    0.0476,
+    0.3741
+   ],
+   "2": [
+    0.0408,
+    0.3741
+   ],
+   "3": [
+    0.0408,
+    0.3741
+   ],
+   "20260101": [
+    0.0408,
+    0.3741
+   ]
+  },
+  "bca_100k_seed1": [
+   0.034,
+   0.3673
+  ],
+  "bootstrap_t_20k_seed1": [
+   0.0323,
+   0.3766
+  ],
+  "bootstrap_test_recentred_p_100k": 0.0137,
+  "t_test": {
+   "t": 2.4774,
+   "ci95": [
+    0.0397,
+    0.382
+   ]
+  },
+  "normal_ci95": [
+   0.044,
+   0.3777
+  ],
+  "bootstrap_se_shrink_factor_sqrt_(n-1)/n": 0.9897,
+  "bootstrap_share_le_0_seed1": 0.00701
+ },
+ "excluding_posthoc_45": {
+  "cases": 45,
+  "nonzero_cases": 23,
+  "positive": 16,
+  "negative": 7,
+  "difference": 0.1778,
+  "sd_case_difference": 0.6055,
+  "se": 0.0903,
+  "reproduced_frozen_method": {
+   "bootstrap_ci95_2000_seed20260101": [
+    0.0074,
+    0.3481
+   ],
+   "sign_flip_p": 0.065489,
+   "sign_flip_method": "monte_carlo"
+  },
+  "sign_flip_exact_p": 0.066537,
+  "percentile_bootstrap_100k_by_seed": {
+   "1": [
+    0.0,
+    0.3556
+   ],
+   "2": [
+    0.0,
+    0.3481
+   ],
+   "3": [
+    0.0,
+    0.3481
+   ],
+   "20260101": [
+    0.0,
+    0.3556
+   ]
+  },
+  "bca_100k_seed1": [
+   -0.0074,
+   0.3481
+  ],
+  "bootstrap_t_20k_seed1": [
+   -0.0082,
+   0.359
+  ],
+  "bootstrap_test_recentred_p_100k": 0.05242,
+  "t_test": {
+   "t": 1.9695,
+   "ci95": [
+    -0.0041,
+    0.3597
+   ]
+  },
+  "normal_ci95": [
+   0.0009,
+   0.3547
+  ],
+  "bootstrap_se_shrink_factor_sqrt_(n-1)/n": 0.9888,
+  "bootstrap_share_le_0_seed1": 0.02459
+ }
+}

@@ -1,0 +1,34 @@
+case_id: docstring-google-title-first
+title: Google parser fails on docstrings that open with a section title
+category: UNKNOWN
+supported: false
+difficulty: medium
+family: docstring_parser.google_title
+description: A section title on the first line is dedented differently from its entries, so parsing fails
+  (ParseError) or loses the entries.
+expected_behavior: Docstrings opening with a section title are parsed with their entries.
+target_tests:
+- docstring_parser/tests/test_google.py::test_params_without_summary
+- docstring_parser/tests/test_google.py::test_returns_without_summary
+- docstring_parser/tests/test_parser.py::test_google_without_summary_is_detected
+expected_baseline: FAILED
+snapshot:
+  repository: rr-/docstring_parser
+source:
+  type: open_source
+  author: docstring_parser contributors
+  license: MIT
+  url: https://github.com/rr-/docstring_parser/commit/065b0b29ad372436a65c646da42199d76f66d364
+  derived_from: parent c1fda259baa87499c583cea88c2251531c748f55 with the regression tests of the fix commit
+  commit: 065b0b29ad372436a65c646da42199d76f66d364
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (AssertionError, ParseError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

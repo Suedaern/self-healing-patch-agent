@@ -1,0 +1,199 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+ssss.................................................................... [ 58%]
+..................................................F                      [100%]
+=================================== FAILURES ===================================
+_________________ test_tuple_key_error_message_does_not_crash __________________
+
+self = Schema({(): [(<class 'str'>,)]}), data = {(): ['foo', ('bar',)]}
+kwargs = {}, Schema = <class 'schema.Schema'>, s = {(): [(<class 'str'>,)]}
+e = None, i = False, flavor = 4
+exitstack = <contextlib.ExitStack object at 0x768cb7776350>, new = {}
+
+    def validate(self, data: Any, **kwargs: Dict[str, Any]) -> Any:
+        Schema = self.__class__
+        s: Any = self._schema
+        e: Union[str, None] = self._error
+        i: bool = self._ignore_extra_keys
+    
+        if isinstance(s, Literal):
+            s = s.schema
+    
+        flavor = _priority(s)
+        if flavor == ITERABLE:
+            data = Schema(type(s), error=e).validate(data, **kwargs)
+            o: Or = Or(*s, error=e, schema=Schema, ignore_extra_keys=i)
+            return type(data)(o.validate(d, **kwargs) for d in data)
+        if flavor == DICT:
+            exitstack = ExitStack()
+            data = Schema(dict, error=e).validate(data, **kwargs)
+            new: Dict = type(data)()  # new - is a dict of the validated values
+            coverage: Set = set()  # matched schema keys
+            # for each key and value find a schema entry matching them, if any
+            sorted_skeys = sorted(s, key=self._dict_key_priority)
+            for skey in sorted_skeys:
+                if hasattr(skey, "reset"):
+                    exitstack.callback(skey.reset)
+    
+            with exitstack:
+                # Evaluate dictionaries last
+                data_items = sorted(
+                    data.items(), key=lambda value: isinstance(value[1], dict)
+                )
+                for key, value in data_items:
+                    for skey in sorted_skeys:
+                        svalue = s[skey]
+                        try:
+                            nkey = Schema(skey, error=e).validate(key, **kwargs)
+                        except SchemaError:
+                            pass
+                        else:
+                            if isinstance(skey, Hook):
+                                # As the content of the value makes little sense for
+                                # keys with a hook, we reverse its meaning:
+                                # we will only call the handler if the value does match
+                                # In the case of the forbidden key hook,
+                                # we will raise the SchemaErrorForbiddenKey exception
+                                # on match, allowing for excluding a key only if its
+                                # value has a certain type, and allowing Forbidden to
+                                # work well in combination with Optional.
+                                try:
+                                    nvalue = Schema(svalue, error=e).validate(
+                                        value, **kwargs
+                                    )
+                                except SchemaError:
+                                    continue
+                                skey.handler(nkey, data, e)
+                            else:
+                                try:
+>                                   nvalue = Schema(
+                                        svalue, error=e, ignore_extra_keys=i
+                                    ).validate(value, **kwargs)
+
+schema/__init__.py:493: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+schema/__init__.py:450: in validate
+    return type(data)(o.validate(d, **kwargs) for d in data)
+schema/__init__.py:450: in <genexpr>
+    return type(data)(o.validate(d, **kwargs) for d in data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Or((<class 'str'>,)), data = 'foo', kwargs = {}
+autos = ["'foo' should be instance of 'tuple'"], errors = [None]
+sub_schema = Schema((<class 'str'>,))
+
+    def validate(self, data: Any, **kwargs: Any) -> Any:
+        """
+        Validate data using sub defined schema/expressions ensuring at least
+        one value is valid.
+        :param data: data to be validated by provided schema.
+        :return: return validated data if not validation
+        """
+        autos: List[str] = []
+        errors: List[Union[str, None]] = []
+        for sub_schema in self._build_schemas():
+            try:
+                validation: Any = sub_schema.validate(data, **kwargs)
+                self.match_count += 1
+                if self.match_count > 1 and self.only_one:
+                    break
+                return validation
+            except SchemaError as _x:
+                autos += _x.autos
+                errors += _x.errors
+>       raise SchemaError(
+            ["%r did not validate %r" % (self, data)] + autos,
+            [self._error.format(data) if self._error else None] + errors,
+        )
+E       schema.SchemaError: Or((<class 'str'>,)) did not validate 'foo'
+E       'foo' should be instance of 'tuple'
+
+schema/__init__.py:220: SchemaError
+
+During handling of the above exception, another exception occurred:
+
+    def test_tuple_key_error_message_does_not_crash():
+        # Regression test for #253: a tuple dict key (including the empty tuple) must not raise
+        # "TypeError: not enough arguments for format string" when building the key error message.
+>       assert Schema({(): [(str,)]}).is_valid({(): ["foo", ("bar",)]}) is False
+
+test_schema.py:2067: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+schema/__init__.py:422: in is_valid
+    self.validate(data, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Schema({(): [(<class 'str'>,)]}), data = {(): ['foo', ('bar',)]}
+kwargs = {}, Schema = <class 'schema.Schema'>, s = {(): [(<class 'str'>,)]}
+e = None, i = False, flavor = 4
+exitstack = <contextlib.ExitStack object at 0x768cb7776350>, new = {}
+
+    def validate(self, data: Any, **kwargs: Dict[str, Any]) -> Any:
+        Schema = self.__class__
+        s: Any = self._schema
+        e: Union[str, None] = self._error
+        i: bool = self._ignore_extra_keys
+    
+        if isinstance(s, Literal):
+            s = s.schema
+    
+        flavor = _priority(s)
+        if flavor == ITERABLE:
+            data = Schema(type(s), error=e).validate(data, **kwargs)
+            o: Or = Or(*s, error=e, schema=Schema, ignore_extra_keys=i)
+            return type(data)(o.validate(d, **kwargs) for d in data)
+        if flavor == DICT:
+            exitstack = ExitStack()
+            data = Schema(dict, error=e).validate(data, **kwargs)
+            new: Dict = type(data)()  # new - is a dict of the validated values
+            coverage: Set = set()  # matched schema keys
+            # for each key and value find a schema entry matching them, if any
+            sorted_skeys = sorted(s, key=self._dict_key_priority)
+            for skey in sorted_skeys:
+                if hasattr(skey, "reset"):
+                    exitstack.callback(skey.reset)
+    
+            with exitstack:
+                # Evaluate dictionaries last
+                data_items = sorted(
+                    data.items(), key=lambda value: isinstance(value[1], dict)
+                )
+                for key, value in data_items:
+                    for skey in sorted_skeys:
+                        svalue = s[skey]
+                        try:
+                            nkey = Schema(skey, error=e).validate(key, **kwargs)
+                        except SchemaError:
+                            pass
+                        else:
+                            if isinstance(skey, Hook):
+                                # As the content of the value makes little sense for
+                                # keys with a hook, we reverse its meaning:
+                                # we will only call the handler if the value does match
+                                # In the case of the forbidden key hook,
+                                # we will raise the SchemaErrorForbiddenKey exception
+                                # on match, allowing for excluding a key only if its
+                                # value has a certain type, and allowing Forbidden to
+                                # work well in combination with Optional.
+                                try:
+                                    nvalue = Schema(svalue, error=e).validate(
+                                        value, **kwargs
+                                    )
+                                except SchemaError:
+                                    continue
+                                skey.handler(nkey, data, e)
+                            else:
+                                try:
+                                    nvalue = Schema(
+                                        svalue, error=e, ignore_extra_keys=i
+                                    ).validate(value, **kwargs)
+                                except SchemaError as x:
+>                                   k = "Key '%s' error:" % nkey
+E                                   TypeError: not enough arguments for format string
+
+schema/__init__.py:497: TypeError
+=========================== short test summary info ============================
+FAILED test_schema.py::test_tuple_key_error_message_does_not_crash - TypeErro...
+1 failed, 118 passed, 4 skipped in 0.48s
+##[error]Process completed with exit code 1.

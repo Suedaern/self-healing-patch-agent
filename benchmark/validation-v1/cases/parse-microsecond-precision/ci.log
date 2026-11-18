@@ -1,0 +1,20 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+...........F................................................s........... [ 73%]
+..........................                                               [100%]
+=================================== FAILURES ===================================
+_____________________ test_microsecond_precision_issue162 ______________________
+
+    def test_microsecond_precision_issue162():
+        # fractional seconds that previously suffered floating-point rounding
+        r = parse.parse("{:ti}", "2023-10-14T15:09:08.501902Z")
+>       assert r[0].microsecond == 501902
+E       assert 501901 == 501902
+E        +  where 501901 = datetime.datetime(2023, 10, 14, 15, 9, 8, 501901, tzinfo=<FixedTzOffset UTC 0:00:00>).microsecond
+
+tests/test_bugs.py:109: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_bugs.py::test_microsecond_precision_issue162 - assert 50190...
+1 failed, 96 passed, 1 skipped in 0.29s
+##[error]Process completed with exit code 1.

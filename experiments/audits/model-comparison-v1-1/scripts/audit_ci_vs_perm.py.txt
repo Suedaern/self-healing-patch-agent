@@ -1,0 +1,152 @@
+"""Read-only audit (FAZ 8A): why the 45-case sensitivity analysis of model-comparison-v1-1 gives a
+bootstrap 95% CI that excludes 0 while the sign-flip p-value is > 0.05.
+
+Usage: python audit_ci_vs_perm.py <archive_dir> <out.json>
+Reads only trials.jsonl of the frozen archive. Nothing is written except <out.json>.
+"""
+import json
+import math
+import random
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import NormalDist, mean, stdev
+
+sys.path.insert(0, ".")
+from app.benchmark.stats import cluster_bootstrap_difference, sign_flip_test  # noqa: E402
+
+D, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+POST_HOC = {"ast-04-reversed-sort", "ast-06-mutable-default", "ast-07-format-padding",
+            "dep-06-constraints-file"}
+A, B = "qwen2.5-3b", "qwen2.5-7b"
+rows = [json.loads(line) for line in (D / "trials.jsonl").read_text("utf-8").splitlines()]
+succ: dict = defaultdict(dict)
+for r in rows:
+    if not r.get("supported", True):
+        continue
+    succ[r["case_id"]][(r["model_key"], r["repetition"])] = 1.0 if r["success"] else 0.0
+
+
+def pairs_for(cases):
+    return {c: [(succ[c][(B, k)], succ[c][(A, k)]) for k in range(3)] for c in cases}
+
+
+def exact_sign_flip(diffs_thirds: list[int]) -> float:
+    """Exact two-sided sign-flip p-value by dynamic programming over integer sums."""
+    values = [abs(v) for v in diffs_thirds if v != 0]
+    observed = abs(sum(v for v in diffs_thirds))
+    dist = {0: 1}
+    for v in values:
+        nxt: dict = defaultdict(int)
+        for s, n in dist.items():
+            nxt[s + v] += n
+            nxt[s - v] += n
+        dist = nxt
+    total = 2 ** len(values)
+    return sum(n for s, n in dist.items() if abs(s) >= observed) / total
+
+
+def bootstrap(diffs: list[float], iterations: int, seed: int) -> list[float]:
+    rng = random.Random(seed)
+    n = len(diffs)
+    return sorted(mean(rng.choice(diffs) for _ in range(n)) for _ in range(iterations))
+
+
+def pct(samples: list[float], q: float) -> float:
+    pos = q * (len(samples) - 1)
+    lo = math.floor(pos)
+    hi = min(lo + 1, len(samples) - 1)
+    return samples[lo] + (samples[hi] - samples[lo]) * (pos - lo)
+
+
+def bca(diffs: list[float], samples: list[float]) -> list[float]:
+    nd = NormalDist()
+    theta = mean(diffs)
+    below = sum(s < theta for s in samples) / len(samples)
+    z0 = nd.inv_cdf(min(max(below, 1e-9), 1 - 1e-9))
+    jack = [mean(diffs[:i] + diffs[i + 1:]) for i in range(len(diffs))]
+    jm = mean(jack)
+    num = sum((jm - j) ** 3 for j in jack)
+    den = 6 * sum((jm - j) ** 2 for j in jack) ** 1.5
+    a = num / den if den else 0.0
+    out = []
+    for q in (0.025, 0.975):
+        z = nd.inv_cdf(q)
+        adj = nd.cdf(z0 + (z0 + z) / (1 - a * (z0 + z)))
+        out.append(round(pct(samples, adj), 4))
+    return out
+
+
+def bootstrap_t(diffs: list[float], iterations: int, seed: int) -> list[float]:
+    rng = random.Random(seed)
+    n = len(diffs)
+    theta, se = mean(diffs), stdev(diffs) / math.sqrt(n)
+    ts = []
+    for _ in range(iterations):
+        draw = [rng.choice(diffs) for _ in range(n)]
+        s = stdev(draw) / math.sqrt(n)
+        if s > 0:
+            ts.append((mean(draw) - theta) / s)
+    ts.sort()
+    return [round(theta - pct(ts, 0.975) * se, 4), round(theta - pct(ts, 0.025) * se, 4)]
+
+
+def bootstrap_test_p(diffs: list[float], iterations: int, seed: int) -> float:
+    """Bootstrap test under H0: recentre the differences on 0 and resample."""
+    theta = mean(diffs)
+    centred = [d - theta for d in diffs]
+    samples = bootstrap(centred, iterations, seed)
+    return (sum(abs(s) >= abs(theta) - 1e-12 for s in samples) + 1) / (iterations + 1)
+
+
+def analyse(cases: list[str]) -> dict:
+    pairs = pairs_for(cases)
+    diffs = [mean(b - a for b, a in v) for v in pairs.values()]
+    thirds = [round(3 * d) for d in diffs]
+    n = len(diffs)
+    nonzero = [d for d in diffs if d != 0]
+    theta, sd = mean(diffs), stdev(diffs)
+    se = sd / math.sqrt(n)
+    tcrit = {44: 2.0154, 48: 2.0106}.get(n - 1, 2.01)
+    result = {
+        "cases": n,
+        "nonzero_cases": len(nonzero),
+        "positive": sum(d > 0 for d in diffs),
+        "negative": sum(d < 0 for d in diffs),
+        "difference": round(theta, 4),
+        "sd_case_difference": round(sd, 4),
+        "se": round(se, 4),
+        "reproduced_frozen_method": {
+            "bootstrap_ci95_2000_seed20260101": list(cluster_bootstrap_difference(pairs)),
+            "sign_flip_p": round(sign_flip_test(diffs)[0], 6),
+            "sign_flip_method": sign_flip_test(diffs)[1],
+        },
+        "sign_flip_exact_p": round(exact_sign_flip(thirds), 6),
+        "percentile_bootstrap_100k_by_seed": {},
+        "bca_100k_seed1": None,
+        "bootstrap_t_20k_seed1": bootstrap_t(diffs, 20_000, 1),
+        "bootstrap_test_recentred_p_100k": round(bootstrap_test_p(diffs, 100_000, 1), 5),
+        "t_test": {
+            "t": round(theta / se, 4),
+            "ci95": [round(theta - tcrit * se, 4), round(theta + tcrit * se, 4)],
+        },
+        "normal_ci95": [round(theta - 1.96 * se, 4), round(theta + 1.96 * se, 4)],
+        "bootstrap_se_shrink_factor_sqrt_(n-1)/n": round(math.sqrt((n - 1) / n), 4),
+    }
+    for seed in (1, 2, 3, 20260101):
+        s = bootstrap(diffs, 100_000, seed)
+        result["percentile_bootstrap_100k_by_seed"][str(seed)] = [
+            round(pct(s, 0.025), 4), round(pct(s, 0.975), 4)
+        ]
+        if seed == 1:
+            result["bca_100k_seed1"] = bca(diffs, s)
+            result["bootstrap_share_le_0_seed1"] = round(sum(x <= 0 for x in s) / len(s), 5)
+    return result
+
+
+cases_all = sorted(succ)
+cases_45 = [c for c in cases_all if c not in POST_HOC]
+out = {"note": "read-only audit; frozen primary analysis unchanged",
+       "all_49": analyse(cases_all), "excluding_posthoc_45": analyse(cases_45)}
+OUT.write_text(json.dumps(out, indent=1) + "\n", "utf-8")
+print(json.dumps(out, indent=1))

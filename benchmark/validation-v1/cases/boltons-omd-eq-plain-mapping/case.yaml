@@ -1,0 +1,27 @@
+case_id: boltons-omd-eq-plain-mapping
+title: OrderedMultiDict equals any same-keyed mapping regardless of values
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: boltons.dictutils_eq
+description: OrderedMultiDict.__eq__ (and the QueryParamDict copy) evaluates other[k] == self[k] for plain
+  mappings but discards the result, so only the keys are compared.
+expected_behavior: Comparing with a plain mapping returns False when any value differs.
+target_tests:
+- tests/test_dictutils.py::test_eq_with_dict
+- tests/test_urlutils.py::test_query_param_dict_eq_with_dict
+expected_baseline: FAILED
+snapshot:
+  repository: mahmoud/boltons
+source:
+  type: open_source
+  author: boltons contributors
+  license: BSD-3-Clause
+  url: https://github.com/mahmoud/boltons/commit/c463d1633a075c398d6ffad7d8653064a615b696
+  derived_from: parent 766b5547392fe8d54c1e000098499dc556bb5cb7 with the regression tests of the fix commit
+  commit: c463d1633a075c398d6ffad7d8653064a615b696
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

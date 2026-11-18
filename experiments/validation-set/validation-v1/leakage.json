@@ -1,0 +1,191 @@
+{
+ "L1": {
+  "dev_open_source_cases": [],
+  "dev_derived_from": [],
+  "project_names_in_dev_cases": [],
+  "project_names_in_prompts_or_agents": []
+ },
+ "L2_threshold": 0.85,
+ "L2_max_source_ratio": 0.074,
+ "L3_max_patch_ratio": 0.626,
+ "L4": {
+  "validation_categories": {
+   "UNKNOWN (unsupported)": 5,
+   "PYTEST_ASSERTION_FAILURE": 12
+  },
+  "family_overlap": [],
+  "case_id_overlap": []
+ },
+ "cases": [
+  {
+   "case": "boltons-barrellist-sort-multi",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "boltons.listutils_sort",
+   "max_source_ratio": 0.048,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.626,
+   "max_patch_dev_case": "att-04-list-push"
+  },
+  {
+   "case": "boltons-bytes2human-boundary",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "boltons.strutils_bytes2human",
+   "max_source_ratio": 0.013,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.398,
+   "max_patch_dev_case": "att-02-instance-attribute-typo"
+  },
+  {
+   "case": "boltons-iset-negative-index",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "boltons.setutils_index",
+   "max_source_ratio": 0.018,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.297,
+   "max_patch_dev_case": "att-02-instance-attribute-typo"
+  },
+  {
+   "case": "boltons-iset-slice-removals",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "boltons.setutils_slice",
+   "max_source_ratio": 0.018,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.295,
+   "max_patch_dev_case": "ast-04-reversed-sort"
+  },
+  {
+   "case": "boltons-omd-eq-plain-mapping",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "boltons.dictutils_eq",
+   "max_source_ratio": 0.016,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.284,
+   "max_patch_dev_case": "att-01-string-method-typo"
+  },
+  {
+   "case": "boltons-research-shared-subtrees",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "boltons.iterutils_research",
+   "max_source_ratio": 0.01,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.289,
+   "max_patch_dev_case": "att-07-renamed-class-attribute"
+  },
+  {
+   "case": "boltons-tbutils-truncated-tb",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "boltons.tbutils_truncated",
+   "max_source_ratio": 0.019,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.297,
+   "max_patch_dev_case": "nam-06-renamed-helper"
+  },
+  {
+   "case": "docstring-epydoc-field-header",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "docstring_parser.epydoc_field_header",
+   "max_source_ratio": 0.065,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.296,
+   "max_patch_dev_case": "mnf-05-removed-pipes"
+  },
+  {
+   "case": "docstring-google-multiline-param",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "docstring_parser.google_multiline_param",
+   "max_source_ratio": 0.045,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.296,
+   "max_patch_dev_case": "syn-06-else-if"
+  },
+  {
+   "case": "docstring-google-title-first",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "docstring_parser.google_title",
+   "max_source_ratio": 0.042,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.288,
+   "max_patch_dev_case": "syn-02-unclosed-paren"
+  },
+  {
+   "case": "docstring-google-union-returns",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "docstring_parser.google_union_returns",
+   "max_source_ratio": 0.045,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.299,
+   "max_patch_dev_case": "imp-05-relative-import-top-level"
+  },
+  {
+   "case": "docstring-rest-trailing-block",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "docstring_parser.rest_trailing_block",
+   "max_source_ratio": 0.074,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.28,
+   "max_patch_dev_case": "imp-06-typo-imported-name"
+  },
+  {
+   "case": "parse-microsecond-precision",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "parse.datetime_microseconds",
+   "max_source_ratio": 0.017,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.4,
+   "max_patch_dev_case": "att-02-instance-attribute-typo"
+  },
+  {
+   "case": "schema-json-null-type",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "schema.json_schema_null",
+   "max_source_ratio": 0.019,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.297,
+   "max_patch_dev_case": "syn-03-unexpected-indent"
+  },
+  {
+   "case": "schema-json-subschema-title",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "schema.json_schema_title",
+   "max_source_ratio": 0.019,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.398,
+   "max_patch_dev_case": "att-04-list-push"
+  },
+  {
+   "case": "schema-tuple-key-message",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "schema.key_error_message",
+   "max_source_ratio": 0.018,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.315,
+   "max_patch_dev_case": "att-02-instance-attribute-typo"
+  },
+  {
+   "case": "schema-wrong-key-custom-error",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "schema.wrong_key_error",
+   "max_source_ratio": 0.018,
+   "max_source_dev_case": "att-02-instance-attribute-typo",
+   "max_patch_ratio": 0.28,
+   "max_patch_dev_case": "mnf-03-removed-imp-module"
+  }
+ ]
+}

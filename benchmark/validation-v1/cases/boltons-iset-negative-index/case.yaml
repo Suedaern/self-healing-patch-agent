@@ -1,0 +1,26 @@
+case_id: boltons-iset-negative-index
+title: IndexedSet wraps around for out-of-range negative indexes
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: boltons.setutils_index
+description: IndexedSet x[-n-k] and pop(-n-k) wrap around instead of raising IndexError.
+expected_behavior: Out-of-range negative indexes raise IndexError like list.
+target_tests:
+- tests/test_setutils.py::test_iset_scalar_index_bounds
+- tests/test_setutils.py::test_iset_scalar_index_multiple_dead_intervals
+expected_baseline: FAILED
+snapshot:
+  repository: mahmoud/boltons
+source:
+  type: open_source
+  author: boltons contributors
+  license: BSD-3-Clause
+  url: https://github.com/mahmoud/boltons/commit/d0a284fc7ef1aebceb54798600d73be4eeb76ed8
+  derived_from: parent 609cabe932a1ea1423b24568644945abb1b8bb84 with the regression tests of the fix commit
+  commit: d0a284fc7ef1aebceb54798600d73be4eeb76ed8
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

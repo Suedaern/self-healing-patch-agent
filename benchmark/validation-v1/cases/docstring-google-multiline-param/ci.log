@@ -1,0 +1,47 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+......................................................F................. [ 32%]
+........................................................................ [ 65%]
+........................................................................ [ 98%]
+...                                                                      [100%]
+=================================== FAILURES ===================================
+_________________ test_google_parser_multi_line_parameter_type _________________
+
+    def test_google_parser_multi_line_parameter_type() -> None:
+        """Test parsing a multi-line parameter type with default GoogleParser"""
+        parser = GoogleParser()
+        docstring = parser.parse(
+            """Description of the function.
+    
+            Args:
+                output_type (Literal["searchResults", "sourcedAnswer",
+                    "structured"]): The type of output.
+                    This can be one of the following:
+                    - "searchResults": Represents the search results.
+                    - "sourcedAnswer": Represents a sourced answer.
+                    - "structured": Represents a structured output format.
+    
+            Returns:
+                bool: Indicates success or failure.
+    
+            """
+        )
+>       assert docstring.params[0].arg_name == "output_type"
+E       assert 'output_type ...structured"])' == 'output_type'
+E         
+E         - output_type
+E         + output_type (Literal["searchResults", "sourcedAnswer",
+E         +         "structured"])
+
+docstring_parser/tests/test_google.py:51: AssertionError
+=============================== warnings summary ===============================
+docstring_parser/tests/test_parse_from_object.py::test_from_module_attribute_docstrings
+  /home/runner/work/docstring_parser/docstring_parser/docstring_parser/attrdoc.py:48: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    and isinstance(node.value, (ast.Constant, ast.Str))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED docstring_parser/tests/test_google.py::test_google_parser_multi_line_parameter_type
+1 failed, 218 passed, 1 warning in 0.57s
+##[error]Process completed with exit code 1.

@@ -1,0 +1,52 @@
+"""FAZ 8A failure category of each candidate's target tests (rule recorded in the protocol).
+
+Runs the staged buggy snapshot once more in the frozen Docker runner with `--tb=line` (one line
+per failure: "path:line: ExcType: message") and maps exception types to categories:
+AssertionError / plain assert / pytest `Failed: DID NOT RAISE` -> PYTEST_ASSERTION_FAILURE,
+AttributeError -> ATTRIBUTE_ERROR, NameError/UnboundLocalError -> NAME_ERROR,
+ImportError -> IMPORT_ERROR, ModuleNotFoundError -> MODULE_NOT_FOUND,
+SyntaxError/IndentationError -> SYNTAX_ERROR, anything else -> UNKNOWN; mixed -> UNKNOWN.
+
+Usage: python categorize.py <stage_dir> <out.json> <candidate> [<candidate> ...]
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+from app.benchmark.local_runner import make_archive
+from app.infrastructure.docker.test_runner import DockerRunnerConfig, DockerTestRunner
+
+STAGE, OUT, NAMES = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3:]
+MAP = {
+    "AssertionError": "PYTEST_ASSERTION_FAILURE", "Failed": "PYTEST_ASSERTION_FAILURE",
+    "AttributeError": "ATTRIBUTE_ERROR", "NameError": "NAME_ERROR",
+    "UnboundLocalError": "NAME_ERROR", "ImportError": "IMPORT_ERROR",
+    "ModuleNotFoundError": "MODULE_NOT_FOUND", "SyntaxError": "SYNTAX_ERROR",
+    "IndentationError": "SYNTAX_ERROR",
+}
+LINE_RE = re.compile(r"^(?P<path>[^\s:]+\.py):\d+: (?P<exc>[A-Za-z_][\w.]*)(?::|$)", re.M)
+runner = DockerTestRunner(DockerRunnerConfig(image="self-healing-test-runner:py3.13",
+                                             test_timeout_seconds=120,
+                                             pytest_args=("--tb=line",)))
+result = {}
+for name in NAMES:
+    repo = STAGE / name / "repo"
+    files = {p.relative_to(repo).as_posix(): p.read_bytes().decode("utf-8")
+             for p in sorted(repo.rglob("*")) if p.is_file()}
+    run = runner.run(make_archive(files), ref=name, label=f"{name}-cat")
+    out = run.test_phase.output_tail if run.test_phase else ""
+    excs = [m.group("exc").rsplit(".", 1)[-1] for m in LINE_RE.finditer(out)]
+    excs += ["AssertionError"] * len(re.findall(r"^[^\s:]+\.py:\d+: assert ", out, re.M))
+    result_tail = [ln for ln in out.splitlines() if re.match(r"^[^\s:]+\.py:\d+: ", ln)]
+    cats = sorted({MAP.get(e, "UNKNOWN") for e in excs})
+    result[name] = {
+        "status": run.status.value,
+        "failing": sorted(n for n, o in run.outcomes().items() if o in ("failed", "error")),
+        "exception_types": sorted(set(excs)),
+        "category": cats[0] if len(cats) == 1 else "UNKNOWN",
+        "mixed": len(cats) > 1,
+        "failure_lines": [ln[:200] for ln in result_tail],
+    }
+    print(name, result[name]["exception_types"], result[name]["category"])
+OUT.write_text(json.dumps(result, indent=1) + "\n", "utf-8")

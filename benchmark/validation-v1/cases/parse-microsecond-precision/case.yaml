@@ -1,0 +1,26 @@
+case_id: parse-microsecond-precision
+title: Timestamp parsing loses microsecond precision
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: easy
+family: parse.datetime_microseconds
+description: Fractional seconds are converted through float, so some microsecond values are off by one
+  (issue 162).
+expected_behavior: The fractional part is converted exactly to microseconds.
+target_tests:
+- tests/test_bugs.py::test_microsecond_precision_issue162
+expected_baseline: FAILED
+snapshot:
+  repository: r1chardj0n3s/parse
+source:
+  type: open_source
+  author: parse contributors
+  license: MIT
+  url: https://github.com/r1chardj0n3s/parse/commit/cd6bf203ab0353c038a0556fbbe0851ff56f539d
+  derived_from: parent 738447715c76f8ebc460b33320307faccafbc599 with the regression tests of the fix commit
+  commit: cd6bf203ab0353c038a0556fbbe0851ff56f539d
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

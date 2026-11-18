@@ -1,0 +1,230 @@
+"""FAZ 8A execution validation of scanned candidates (rules X1-X5).
+
+For each candidate: build the snapshot (X1) from git objects, check file rules (X4), then run
+the buggy and the reference-fixed snapshot twice each (X5) in the frozen Docker test runner
+(no network, non-root, resource limits; the same configuration as the experiments). Repository
+code is executed ONLY inside those containers.
+
+Usage: python -I validate_candidates.py <repos_dir> <scan.json> <stage_dir> <out.json> [workers]
+(run with PYTHONPATH pointing at the project so app.* imports resolve)
+"""
+import json
+import re
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from app.benchmark.local_runner import make_archive
+from app.infrastructure.docker.test_runner import DockerRunnerConfig, DockerTestRunner
+
+REPOS, SCAN, STAGE, OUT = (Path(a) for a in sys.argv[1:5])
+WORKERS = int(sys.argv[5]) if len(sys.argv) > 5 else 3
+IMAGE = "self-healing-test-runner:py3.13"
+TEST_RE = re.compile(r"(^|/)test_[^/]+\.py$|_test\.py$")
+CONFIGS = {"pyproject.toml", "setup.cfg", "pytest.ini", "tox.ini", "conftest.py"}
+TEST_DIRS = {"tests", "test", "testing"}
+MAX_BYTES = 200_000
+ROOTS = {
+    "boltons": ["boltons/"], "docstring_parser": ["docstring_parser/"],
+    "python-fastjsonschema": ["fastjsonschema/"], "funcy": ["funcy/"], "mpmath": ["mpmath/"],
+    "parse": ["parse/", "parse.py"], "schema": ["schema/", "schema.py"], "sqlparse": ["sqlparse/"],
+    "python-tabulate": ["tabulate/", "tabulate.py"], "tomlkit": ["tomlkit/"],
+    "toolz": ["toolz/", "tlz/"], "wcwidth": ["wcwidth/"],
+}
+
+
+def git_bytes(repo: Path, *args: str) -> bytes:
+    r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True)
+    if r.returncode:
+        raise RuntimeError(r.stderr.decode(errors="replace"))
+    return r.stdout
+
+
+def tree(repo: Path, rev: str) -> list[str]:
+    """Regular files only (submodule gitlinks and symlinks are not part of a snapshot)."""
+    out = []
+    for line in git_bytes(repo, "ls-tree", "-r", rev).decode().splitlines():
+        meta, path = line.split("\t", 1)
+        mode, kind, _ = meta.split()
+        if kind == "blob" and mode in ("100644", "100755"):
+            out.append(path)
+    return out
+
+
+def safe_validate(project: str, cand: dict) -> dict:
+    try:
+        return validate(project, cand)
+    except Exception as exc:  # noqa: BLE001 - record and continue with the other candidates
+        return {"candidate": f"{project}-{cand['sha'][:7]}", "project": project,
+                "sha": cand["sha"], "problems": [f"ERROR {type(exc).__name__}: {str(exc)[:300]}"]}
+
+
+def in_roots(path: str, roots: list[str]) -> bool:
+    return any(path == r or (r.endswith("/") and path.startswith(r)) for r in roots)
+
+
+def is_test_side(path: str) -> bool:
+    return bool(TEST_RE.search(path)) or path.split("/")[0] in TEST_DIRS or "/tests/" in path
+
+
+def wanted(path: str, roots: list[str]) -> bool:
+    top = path.split("/")[0]
+    if in_roots(path, roots) or top in TEST_DIRS:
+        return True
+    return bool("/" not in path and (path in CONFIGS or TEST_RE.search(path)))
+
+
+def is_license(path: str) -> bool:
+    return bool("/" not in path and re.match(r"(LICEN[CS]E|COPYING)", path, re.I))
+
+
+COV_RE = re.compile(r"\s*--cov(?:-[\w-]+)?(?:=\S+)?")
+
+
+def strip_cov(rel: str, text: str, notes: list[str]) -> str:
+    """A.4: remove only pytest-cov options from pytest configuration (plugin not installed)."""
+    if rel not in CONFIGS or "--cov" not in text:
+        return text
+    out = []
+    for line in text.split("\n"):
+        if "--cov" in line and "addopts" in line:
+            new = COV_RE.sub("", line)
+            notes.append(f"{rel}: {line.strip()!r} -> {new.strip()!r}")
+            line = new
+        out.append(line)
+    return "\n".join(out)
+
+
+def decode(rel: str, data: bytes, problems: list[str]) -> str | None:
+    if len(data) > MAX_BYTES:
+        problems.append(f"X4 {rel}: {len(data)} bytes > {MAX_BYTES}")
+        return None
+    if b"\r\n" in data:
+        problems.append(f"X4 {rel}: CRLF")
+        return None
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        problems.append(f"X4 {rel}: not UTF-8")
+        return None
+
+
+def run(runner: DockerTestRunner, files: dict[str, str], label: str) -> dict:
+    result = runner.run(make_archive(files), ref=label, label=label)
+    outcomes = result.outcomes()
+    return {
+        "status": result.status.value, "total": result.total, "passed": result.passed,
+        "failed": result.failed, "errors": result.errors, "skipped": result.skipped,
+        "duration_ms": result.duration_ms, "timed_out": result.timed_out,
+        "infra_error": result.infra_error_code,
+        "failing": sorted(n for n, o in outcomes.items() if o in ("failed", "error")),
+        "outcomes_sha": hash(tuple(sorted(outcomes.items()))),
+        "output_tail": (result.test_phase.output_tail if result.test_phase else "")[-4000:],
+    }
+
+
+def target_hit(nodeid: str, targets: list[str]) -> bool:
+    base = nodeid.split("[", 1)[0]
+    return any(base == t or base.endswith("/" + t) for t in targets)
+
+
+def validate(project: str, cand: dict) -> dict:
+    repo, roots = REPOS / project, ROOTS[project]
+    sha, parent = cand["sha"], cand["parent"]
+    cid = f"{project}-{sha[:7]}"
+    rec = {"candidate": cid, "project": project, **{k: cand[k] for k in ("sha", "parent", "date", "subject", "target_tests")}, "problems": []}
+    problems = rec["problems"]
+    files: dict[str, str] = {}
+    licenses: dict[str, bytes] = {}
+    for rel in tree(repo, parent):
+        if is_license(rel):
+            data = git_bytes(repo, "show", f"{parent}:{rel}")
+            licenses[rel] = data  # byte-exact copy in the case directory (A1)
+            text = decode(rel, data, [])  # A1b: also in repo/ when it meets X4
+            if text is not None:
+                files[rel] = text
+        elif wanted(rel, roots):
+            text = decode(rel, git_bytes(repo, "show", f"{parent}:{rel}"), problems)
+            if text is not None:
+                files[rel] = text
+    changed = git_bytes(repo, "diff", "--name-status", "--no-renames", parent, sha).decode().splitlines()
+    test_overlay, reference, ignored = [], {}, []
+    fix_tree = set(tree(repo, sha))
+    for line in changed:
+        status, rel = line.split("\t", 1)
+        if in_roots(rel, roots) and not is_test_side(rel):
+            if rel.endswith(".py") and status == "M":
+                text = decode(rel, git_bytes(repo, "show", f"{sha}:{rel}"), problems)
+                if text is not None:
+                    reference[rel] = text
+            else:
+                problems.append(f"M3 library change {status} {rel} (not an edit of an existing .py file)")
+        elif is_test_side(rel) and wanted(rel, roots):
+            test_overlay.append(f"{status} {rel}")
+            if rel in fix_tree:
+                text = decode(rel, git_bytes(repo, "show", f"{sha}:{rel}"), problems)
+                if text is not None:
+                    files[rel] = text
+            else:
+                files.pop(rel, None)
+        else:
+            ignored.append(f"{status} {rel}")
+    notes: list[str] = []
+    files = {rel: strip_cov(rel, text, notes) for rel, text in files.items()}
+    if not licenses:
+        problems.append("M4 no license file at the repository root")
+    rec.update(test_overlay=test_overlay, reference_files=sorted(reference), ignored_changes=ignored,
+               snapshot_files=len(files), snapshot_bytes=sum(len(v.encode()) for v in files.values()),
+               config_adjustments=notes, license_files=sorted(licenses))
+    stage = STAGE / cid
+    for rel, data in licenses.items():
+        (stage).mkdir(parents=True, exist_ok=True)
+        (stage / f"UPSTREAM_{rel}").write_bytes(data)
+    for sub, content in (("repo", files), ("reference", reference)):
+        for rel, text in content.items():
+            p = stage / sub / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(text.encode("utf-8"))
+    if any(p.startswith("X4") for p in problems):
+        return rec
+    runner = DockerTestRunner(DockerRunnerConfig(image=IMAGE, test_timeout_seconds=120))
+    fixed = {**files, **reference}
+    runs = {"baseline_1": run(runner, files, f"{cid}-b1"), "fixed_1": run(runner, fixed, f"{cid}-f1")}
+    runs["baseline_2"] = run(runner, files, f"{cid}-b2")
+    runs["fixed_2"] = run(runner, fixed, f"{cid}-f2")
+    rec["runs"] = runs
+    b, f = runs["baseline_1"], runs["fixed_1"]
+    targets = cand["target_tests"]
+    if b["status"] != "FAILED":
+        problems.append(f"X2 baseline status {b['status']}")
+    else:
+        hits = [n for n in b["failing"] if target_hit(n, targets)]
+        if not hits:
+            problems.append("X2 no target test fails in baseline")
+        if others := [n for n in b["failing"] if not target_hit(n, targets)]:
+            problems.append(f"X2 non-target tests fail in baseline: {others[:5]}")
+        rec["failing_targets"] = hits
+    if f["status"] != "PASSED":
+        problems.append(f"X3 reference status {f['status']} failing={f['failing'][:5]}")
+    if f["total"] < b["total"]:
+        problems.append("X3 tests disappear with the reference fix")
+    for k in ("baseline", "fixed"):
+        one, two = runs[f"{k}_1"], runs[f"{k}_2"]
+        if (one["status"], one["failing"], one["total"]) != (two["status"], two["failing"], two["total"]):
+            problems.append(f"X5 {k} not reproducible")
+    for r in runs.values():
+        r.pop("outcomes_sha", None)
+    return rec
+
+
+scan = json.loads(SCAN.read_text("utf-8"))
+jobs = [(p, c) for p, v in scan["projects"].items() for c in v["candidates"]]
+with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+    results = list(pool.map(lambda j: safe_validate(*j), jobs))
+OUT.write_text(json.dumps(results, indent=1) + "\n", "utf-8")
+for r in results:
+    b = r.get("runs", {}).get("baseline_1", {})
+    f = r.get("runs", {}).get("fixed_1", {})
+    print(f"{r['candidate']:32} base={b.get('status')}/{b.get('total')} {b.get('duration_ms')}ms "
+          f"fix={f.get('status')} ok={not r['problems']} {'; '.join(r['problems'])[:200]}")

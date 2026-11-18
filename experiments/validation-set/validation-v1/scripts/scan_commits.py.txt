@@ -1,0 +1,119 @@
+"""FAZ 8A mechanical commit scan (pre-registered rules C1-C4, docs/validation-set-protocol.md).
+
+Reads git history and file contents only (AST parsing, never importing or executing repository
+code). Writes every commit that passes C1-C4 and the earliest 3 per project as candidates.
+
+Usage: python -I scan_commits.py <repos_dir> <out.json>
+"""
+import ast
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+SINCE = "2024-10-01"
+FIX_RE = re.compile(r"\b(fix(e[sd]|ing)?|bug|regression|crash|incorrect|wrong|error)\b", re.I)
+TEST_RE = re.compile(r"(^|/)test_[^/]+\.py$|_test\.py$")
+MAX_FILES, MAX_LINES = 2, 40
+PER_PROJECT = int(sys.argv[3]) if len(sys.argv) > 3 else 3
+# E1-E4 eligible projects -> package directories / top-level modules holding the library code
+PROJECTS = {
+    "boltons": ["boltons/"], "construct": ["construct/"],
+    "docstring_parser": ["docstring_parser/"], "dpath-python": ["dpath/"], "emoji": ["emoji/"],
+    "python-fastjsonschema": ["fastjsonschema/"], "funcy": ["funcy/"], "h11": ["h11/"],
+    "mpmath": ["mpmath/"], "parse": ["parse/", "parse.py"], "pycodestyle": ["pycodestyle.py"],
+    "python-multipart": ["multipart/", "python_multipart/"], "schema": ["schema/", "schema.py"],
+    "sqlparse": ["sqlparse/"], "python-tabulate": ["tabulate/", "tabulate.py"],
+    "tomlkit": ["tomlkit/"], "toolz": ["toolz/", "tlz/"], "uncertainties": ["uncertainties/"],
+    "voluptuous": ["voluptuous/"], "vulture": ["vulture/"], "wcwidth": ["wcwidth/"],
+}
+EXCLUDED = {
+    "backoff": "E5/C1: no commit on or after 2024-10-01",
+    "charset_normalizer": "E3: src/ layout",
+    "w3lib": "E2: runtime dependency frostwork at HEAD",
+}
+
+
+def git(repo: Path, *args: str) -> str:
+    r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    return r.stdout
+
+
+def show(repo: Path, rev: str, path: str) -> str | None:
+    r = subprocess.run(["git", "-C", str(repo), "show", f"{rev}:{path}"], capture_output=True,
+                       text=True, encoding="utf-8", errors="replace")
+    return r.stdout if r.returncode == 0 else None
+
+
+def is_library(path: str, roots: list[str]) -> bool:
+    if not path.endswith(".py") or TEST_RE.search(path) or "/tests/" in f"/{path}":
+        return False
+    return any(path == r or (r.endswith("/") and path.startswith(r)) for r in roots)
+
+
+def top_level_tests(source: str | None) -> dict[str, str]:
+    if source is None:
+        return {}
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return {}
+    lines = source.splitlines()
+    out = {}
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test"):
+            start = min([d.lineno for d in node.decorator_list] + [node.lineno])
+            out[node.name] = "\n".join(lines[start - 1:node.end_lineno])
+    return out
+
+
+result = {"since": SINCE, "rules": "C1-C4", "excluded_projects": EXCLUDED, "projects": {}}
+for name, roots in PROJECTS.items():
+    repo = ROOT / name
+    log = git(repo, "log", "--first-parent", f"--since={SINCE}", "--reverse",
+              "--format=%H%x1f%P%x1f%cI%x1f%B%x1e")
+    passing = []
+    scanned = 0
+    for entry in filter(None, (e.strip("\n") for e in log.split("\x1e"))):
+        sha, parents, date, message = entry.split("\x1f", 3)
+        if date[:10] < SINCE:
+            continue
+        scanned += 1
+        parent = parents.split()[0] if parents else None
+        if not parent or not FIX_RE.search(message):
+            continue  # C2
+        numstat = git(repo, "diff", "--numstat", "--no-renames", parent, sha)
+        lib, tests, other = {}, [], []
+        for line in numstat.splitlines():
+            added, deleted, path = line.split("\t", 2)
+            if is_library(path, roots):
+                lib[path] = (int(added) if added != "-" else 999) + (int(deleted) if deleted != "-" else 999)
+            elif TEST_RE.search(path):
+                tests.append(path)
+            else:
+                other.append(path)
+        if not lib or not tests:
+            continue  # C3 (library part)
+        if len(lib) > MAX_FILES or sum(lib.values()) > MAX_LINES:
+            continue  # C4
+        targets = []
+        for t in tests:
+            before, after = top_level_tests(show(repo, parent, t)), top_level_tests(show(repo, sha, t))
+            targets += [f"{t}::{n}" for n, body in after.items() if before.get(n) != body]
+        if not targets:
+            continue  # C3 (test part)
+        passing.append({
+            "sha": sha, "parent": parent, "date": date, "subject": message.splitlines()[0][:160],
+            "library_files": lib, "test_files": tests, "other_files": other,
+            "target_tests": targets,
+        })
+    result["projects"][name] = {
+        "commits_scanned": scanned, "passing_c1_c4": len(passing),
+        "candidates": passing[:PER_PROJECT], "not_selected_later": [p["sha"] for p in passing[PER_PROJECT:]],
+    }
+    print(f"{name:22} scanned={scanned:4} pass={len(passing):3} cand={min(len(passing), PER_PROJECT)}")
+OUT.write_text(json.dumps(result, indent=1) + "\n", "utf-8")
+print("candidates total:", sum(len(p["candidates"]) for p in result["projects"].values()))

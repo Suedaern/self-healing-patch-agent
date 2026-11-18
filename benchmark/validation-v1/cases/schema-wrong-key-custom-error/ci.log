@@ -1,0 +1,142 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+ssss....................F............................................... [ 58%]
+....................................................                     [100%]
+=================================== FAILURES ===================================
+___________________ test_wrong_key_reports_key_schema_error ____________________
+
+    def test_wrong_key_reports_key_schema_error():
+        # A custom `error` on a key schema must not be lost when a data key fails to
+        # match it and is therefore reported as a wrong key (issue #345).
+        re_name = re.compile(r"^[A-Z][A-Za-z0-9]+$")
+        schema = Schema({Regex(re_name, error="Invalid profile name"): dict})
+        try:
+>           schema.validate({"Foo": {}, "bar": {}})
+
+test_schema.py:455: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Schema({Regex(re.compile('^[A-Z][A-Za-z0-9]+$')): <class 'dict'>})
+data = {'Foo': {}, 'bar': {}}, kwargs = {}, Schema = <class 'schema.Schema'>
+s = {Regex(re.compile('^[A-Z][A-Za-z0-9]+$')): <class 'dict'>}, e = None
+i = False, flavor = 4
+exitstack = <contextlib.ExitStack object at 0x7b51e0b06300>, new = {'Foo': {}}
+
+    def validate(self, data: Any, **kwargs: Dict[str, Any]) -> Any:
+        Schema = self.__class__
+        s: Any = self._schema
+        e: Union[str, None] = self._error
+        i: bool = self._ignore_extra_keys
+    
+        if isinstance(s, Literal):
+            s = s.schema
+    
+        flavor = _priority(s)
+        if flavor == ITERABLE:
+            data = Schema(type(s), error=e).validate(data, **kwargs)
+            o: Or = Or(*s, error=e, schema=Schema, ignore_extra_keys=i)
+            return type(data)(o.validate(d, **kwargs) for d in data)
+        if flavor == DICT:
+            exitstack = ExitStack()
+            data = Schema(dict, error=e).validate(data, **kwargs)
+            new: Dict = type(data)()  # new - is a dict of the validated values
+            coverage: Set = set()  # matched schema keys
+            # for each key and value find a schema entry matching them, if any
+            sorted_skeys = sorted(s, key=self._dict_key_priority)
+            for skey in sorted_skeys:
+                if hasattr(skey, "reset"):
+                    exitstack.callback(skey.reset)
+    
+            with exitstack:
+                # Evaluate dictionaries last
+                data_items = sorted(
+                    data.items(), key=lambda value: isinstance(value[1], dict)
+                )
+                for key, value in data_items:
+                    for skey in sorted_skeys:
+                        svalue = s[skey]
+                        try:
+                            nkey = Schema(skey, error=e).validate(key, **kwargs)
+                        except SchemaError:
+                            pass
+                        else:
+                            if isinstance(skey, Hook):
+                                # As the content of the value makes little sense for
+                                # keys with a hook, we reverse its meaning:
+                                # we will only call the handler if the value does match
+                                # In the case of the forbidden key hook,
+                                # we will raise the SchemaErrorForbiddenKey exception
+                                # on match, allowing for excluding a key only if its
+                                # value has a certain type, and allowing Forbidden to
+                                # work well in combination with Optional.
+                                try:
+                                    nvalue = Schema(svalue, error=e).validate(
+                                        value, **kwargs
+                                    )
+                                except SchemaError:
+                                    continue
+                                skey.handler(nkey, data, e)
+                            else:
+                                try:
+                                    nvalue = Schema(
+                                        svalue, error=e, ignore_extra_keys=i
+                                    ).validate(value, **kwargs)
+                                except SchemaError as x:
+                                    k = "Key '%s' error:" % (nkey,)
+                                    message = self._prepend_schema_name(k)
+                                    raise SchemaError(
+                                        [message] + x.autos,
+                                        [e.format(data) if e else None] + x.errors,
+                                    )
+                                else:
+                                    new[nkey] = nvalue
+                                    coverage.add(skey)
+                                    break
+            required = set(k for k in s if not self._is_optional_type(k))
+            if not required.issubset(coverage):
+                missing_keys = required - coverage
+                s_missing_keys = ", ".join(
+                    repr(k) for k in sorted(missing_keys, key=repr)
+                )
+                message = "Missing key%s: %s" % (
+                    _plural_s(missing_keys),
+                    s_missing_keys,
+                )
+                message = self._prepend_schema_name(message)
+                raise SchemaMissingKeyError(message, e.format(data) if e else None)
+            if not self._ignore_extra_keys and (len(new) != len(data)):
+                wrong_keys = set(data.keys()) - set(new.keys())
+                s_wrong_keys = ", ".join(repr(k) for k in sorted(wrong_keys, key=repr))
+                message = "Wrong key%s %s in %r" % (
+                    _plural_s(wrong_keys),
+                    s_wrong_keys,
+                    data,
+                )
+                message = self._prepend_schema_name(message)
+>               raise SchemaWrongKeyError(message, e.format(data) if e else None)
+E               schema.SchemaWrongKeyError: Wrong key 'bar' in {'Foo': {}, 'bar': {}}
+
+schema/__init__.py:528: SchemaWrongKeyError
+
+During handling of the above exception, another exception occurred:
+
+    def test_wrong_key_reports_key_schema_error():
+        # A custom `error` on a key schema must not be lost when a data key fails to
+        # match it and is therefore reported as a wrong key (issue #345).
+        re_name = re.compile(r"^[A-Z][A-Za-z0-9]+$")
+        schema = Schema({Regex(re_name, error="Invalid profile name"): dict})
+        try:
+            schema.validate({"Foo": {}, "bar": {}})
+        except SchemaWrongKeyError as e:
+>           assert e.code == "Invalid profile name"
+E           assert "Wrong key 'b...}, 'bar': {}}" == 'Invalid profile name'
+E             
+E             - Invalid profile name
+E             + Wrong key 'bar' in {'Foo': {}, 'bar': {}}
+
+test_schema.py:457: AssertionError
+=========================== short test summary info ============================
+FAILED test_schema.py::test_wrong_key_reports_key_schema_error - assert "Wron...
+1 failed, 119 passed, 4 skipped in 0.46s
+##[error]Process completed with exit code 1.

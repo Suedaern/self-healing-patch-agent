@@ -1,0 +1,104 @@
+"""Read-only audit (FAZ 8A): latency of 7B trials that ran under memory pressure in
+model-comparison-v1-1, compared with the same cases' other repetitions.
+
+Usage: python audit_memory_latency.py <archive_dir> <out.json>
+"""
+import json
+import sqlite3
+import sys
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+from statistics import mean, median
+
+D, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+THRESHOLD_MIB = 768
+db = sqlite3.connect(f"file:{(D / 'experiment.db').as_posix()}?mode=ro&immutable=1", uri=True)
+db.row_factory = sqlite3.Row
+
+
+def ts(s: str) -> datetime:
+    return datetime.fromisoformat(s.replace("Z", "")[:26]).replace(tzinfo=timezone.utc)
+
+
+samples = []
+for line in (D / "host" / "host_samples.jsonl").read_text("utf-8").splitlines():
+    d = json.loads(line)
+    if d.get("mem_available_kb") is not None:
+        samples.append((ts(d["ts"]), d["mem_available_kb"] / 1024, d.get("pagefile_usage_mib"),
+                        d.get("pages_input_per_s")))
+
+trials = []
+for r in db.execute("select planned_position, case_id, model_key, repetition, started_at, "
+                    "finished_at, duration_ms, llm_metrics, outcome from benchmark_trials"):
+    m = json.loads(r["llm_metrics"] or "{}")
+    calls = m.get("per_call", [])
+    out_tok = sum(c.get("output_tokens") or 0 for c in calls)
+    in_tok = sum(c.get("input_tokens") or 0 for c in calls)
+    start, end = ts(r["started_at"]), ts(r["finished_at"])
+    window = [s for s in samples if start <= s[0] <= end]
+    trials.append({
+        "position": r["planned_position"], "case": r["case_id"], "model": r["model_key"],
+        "repetition": r["repetition"], "outcome": r["outcome"],
+        "trial_s": r["duration_ms"] / 1000,
+        "eval_ms": m.get("eval_ms"), "prompt_eval_ms": m.get("prompt_eval_ms"),
+        "output_tokens": out_tok, "input_tokens": in_tok,
+        "ms_per_output_token": (m.get("eval_ms") or 0) / out_tok if out_tok else None,
+        "prompt_tokens_per_s": in_tok / (m["prompt_eval_ms"] / 1000)
+        if m.get("prompt_eval_ms") else None,
+        "available_min_mib": round(min(s[1] for s in window)) if window else None,
+        "samples_below_threshold": sum(s[1] < THRESHOLD_MIB for s in window),
+        "pages_input_mean": round(mean(s[3] for s in window if s[3] is not None), 1)
+        if window else None,
+    })
+
+seven = [t for t in trials if t["model"] == "qwen2.5-7b"]
+pressured = [t for t in seven if t["samples_below_threshold"] > 0]
+by_case = defaultdict(list)
+for t in seven:
+    by_case[t["case"]].append(t)
+comparison = []
+for t in pressured:
+    others = [o for o in by_case[t["case"]] if o is not t]
+    comparison.append({
+        "position": t["position"], "case": t["case"], "repetition": t["repetition"],
+        "outcome": t["outcome"], "available_min_mib": t["available_min_mib"],
+        "samples_below_threshold": t["samples_below_threshold"],
+        "pages_input_mean": t["pages_input_mean"],
+        "ms_per_output_token": round(t["ms_per_output_token"], 1),
+        "same_case_other_reps_ms_per_output_token": [round(o["ms_per_output_token"], 1)
+                                                     for o in others],
+        "trial_s": round(t["trial_s"], 1),
+        "same_case_other_reps_trial_s": [round(o["trial_s"], 1) for o in others],
+        "output_tokens": t["output_tokens"],
+        "same_case_other_reps_output_tokens": [o["output_tokens"] for o in others],
+        "same_case_other_reps_outcomes": [o["outcome"] for o in others],
+    })
+rest = [t for t in seven if t["samples_below_threshold"] == 0]
+summary = {
+    "threshold_mib": THRESHOLD_MIB,
+    "7b_trials": len(seven),
+    "7b_trials_with_samples_below_threshold": len(pressured),
+    "3b_trials_with_samples_below_threshold": sum(
+        1 for t in trials if t["model"] == "qwen2.5-3b" and t["samples_below_threshold"] > 0),
+    "pressured_trials": comparison,
+    "other_7b_trials": {
+        "n": len(rest),
+        "ms_per_output_token_median": round(median(t["ms_per_output_token"] for t in rest), 1),
+        "ms_per_output_token_range": [round(min(t["ms_per_output_token"] for t in rest), 1),
+                                      round(max(t["ms_per_output_token"] for t in rest), 1)],
+        "prompt_tokens_per_s_median": round(median(t["prompt_tokens_per_s"] for t in rest), 1),
+    },
+    "pressured_prompt_tokens_per_s": [round(t["prompt_tokens_per_s"], 1) for t in pressured],
+    "sensitivity_excluding_pressured": {
+        "7b_trial_s_median_all": round(median(t["trial_s"] for t in seven), 1),
+        "7b_trial_s_median_excluding": round(median(t["trial_s"] for t in rest), 1),
+        "7b_trial_s_mean_all": round(mean(t["trial_s"] for t in seven), 2),
+        "7b_trial_s_mean_excluding": round(mean(t["trial_s"] for t in rest), 2),
+        "7b_ms_per_output_token_mean_all": round(mean(t["ms_per_output_token"] for t in seven), 1),
+        "7b_ms_per_output_token_mean_excluding": round(
+            mean(t["ms_per_output_token"] for t in rest), 1),
+    },
+}
+OUT.write_text(json.dumps(summary, indent=1) + "\n", "utf-8")
+print(json.dumps(summary, indent=1))

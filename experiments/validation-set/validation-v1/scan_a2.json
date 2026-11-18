@@ -1,0 +1,703 @@
+{
+ "note": "A2: remaining C1-C4 commits (chronological) of projects with an accepted case",
+ "projects": {
+  "boltons": {
+   "candidates": [
+    {
+     "sha": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+     "parent": "80f9eb4296daadad85db5ef6c0fd14e2f3602fa4",
+     "date": "2026-06-17T13:53:45-07:00",
+     "subject": "fix(tbutils): avoid IndexError in ParsedException.from_string on truncated tracebacks",
+     "library_files": {
+      "boltons/tbutils.py": 9
+     },
+     "test_files": [
+      "tests/test_tbutils_parsed_exc.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_tbutils_parsed_exc.py::test_parsed_exc_truncated"
+     ]
+    },
+    {
+     "sha": "766b5547392fe8d54c1e000098499dc556bb5cb7",
+     "parent": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+     "date": "2026-06-17T13:55:45-07:00",
+     "subject": "fix(strutils): bytes2human rolls over at exact powers of 1024",
+     "library_files": {
+      "boltons/strutils.py": 4
+     },
+     "test_files": [
+      "tests/test_strutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_strutils.py::test_bytes2human"
+     ]
+    },
+    {
+     "sha": "c463d1633a075c398d6ffad7d8653064a615b696",
+     "parent": "766b5547392fe8d54c1e000098499dc556bb5cb7",
+     "date": "2026-06-17T13:57:14-07:00",
+     "subject": "Fix OrderedMultiDict equality to compare values against plain mappings",
+     "library_files": {
+      "boltons/dictutils.py": 3,
+      "boltons/urlutils.py": 3
+     },
+     "test_files": [
+      "tests/test_dictutils.py",
+      "tests/test_urlutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_dictutils.py::test_eq_with_dict",
+      "tests/test_urlutils.py::test_query_param_dict_eq_with_dict"
+     ]
+    },
+    {
+     "sha": "609cabe932a1ea1423b24568644945abb1b8bb84",
+     "parent": "979fa9b613fa8c0a455ae16ea6f2ec91c11ecafe",
+     "date": "2026-07-16T23:36:33-07:00",
+     "subject": "fix IndexedSet slicing after removals: keep iter_slice bounds in apparent index space (#423)",
+     "library_files": {
+      "boltons/setutils.py": 14
+     },
+     "test_files": [
+      "tests/test_setutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_setutils.py::test_iset_slice_after_removal",
+      "tests/test_setutils.py::test_iset_slice_agreement"
+     ]
+    },
+    {
+     "sha": "d0a284fc7ef1aebceb54798600d73be4eeb76ed8",
+     "parent": "609cabe932a1ea1423b24568644945abb1b8bb84",
+     "date": "2026-07-16T23:36:33-07:00",
+     "subject": "fix IndexedSet out-of-range negative indexing wrapping around (x[-n-k], pop(-n-k))",
+     "library_files": {
+      "boltons/setutils.py": 10
+     },
+     "test_files": [
+      "tests/test_setutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_setutils.py::test_iset_scalar_index_bounds",
+      "tests/test_setutils.py::test_iset_scalar_index_multiple_dead_intervals"
+     ]
+    },
+    {
+     "sha": "ebc7a8f776debfa33f0b380b57a444bca75a251b",
+     "parent": "bba729bf4539afc993a6410bdf8074b28707004a",
+     "date": "2026-07-17T01:11:06-07:00",
+     "subject": "Fix copy.copy/copy.deepcopy collapsing OrderedMultiDict values",
+     "library_files": {
+      "boltons/dictutils.py": 8
+     },
+     "test_files": [
+      "tests/test_dictutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_dictutils.py::test_omd_pickle",
+      "tests/test_dictutils.py::test_omd_copy_module"
+     ]
+    },
+    {
+     "sha": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+     "parent": "ebc7a8f776debfa33f0b380b57a444bca75a251b",
+     "date": "2026-07-17T01:11:18-07:00",
+     "subject": "fix(fileutils): accept os.PathLike in AtomicSaver",
+     "library_files": {
+      "boltons/fileutils.py": 5
+     },
+     "test_files": [
+      "tests/test_fileutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_fileutils.py::test_atomicsaver_pathlike",
+      "tests/test_fileutils.py::test_iter_find_files_pathlike"
+     ]
+    },
+    {
+     "sha": "1e61524a798ea73632029a013a7686036d5c126f",
+     "parent": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+     "date": "2026-07-17T01:11:29-07:00",
+     "subject": "fix(strutils): stop singularize() mangling words ending in 'ss'",
+     "library_files": {
+      "boltons/strutils.py": 7
+     },
+     "test_files": [
+      "tests/test_strutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_strutils.py::test_singularize_double_s"
+     ]
+    },
+    {
+     "sha": "ead236e278ca0466bf468de746b5960fb12d7e5b",
+     "parent": "57cb026b7f47cd2765a0d5acdc83849ed5f1f6a3",
+     "date": "2026-07-17T17:43:22-07:00",
+     "subject": "fix: backoff_iter with factor=1.0 and no count raised ZeroDivisionError",
+     "library_files": {
+      "boltons/iterutils.py": 10
+     },
+     "test_files": [
+      "tests/test_iterutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_iterutils.py::test_backoff_constant_factor"
+     ]
+    },
+    {
+     "sha": "c1c25da365cf14878cf5317147e7a09b5d124df5",
+     "parent": "e66cade323f5c11cebb4bd0f099e634b245adccd",
+     "date": "2026-08-06T13:35:47-07:00",
+     "subject": "Fix off-by-one in Bits length check",
+     "library_files": {
+      "boltons/mathutils.py": 2
+     },
+     "test_files": [
+      "tests/test_mathutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_mathutils.py::test_bits_len_bound"
+     ]
+    },
+    {
+     "sha": "b5c495bec206741ec25cd82ecc869e0b59bb0d10",
+     "parent": "78e8638e695d78ccc2dc641ef87e38fa51185840",
+     "date": "2026-08-07T14:10:06-07:00",
+     "subject": "funcutils: forward target-keyword-only args as keywords in wraps invocations (#445)",
+     "library_files": {
+      "boltons/funcutils.py": 28
+     },
+     "test_files": [
+      "tests/test_funcutils_fb_py3.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_funcutils_fb_py3.py::test_wraps_target_kwonly_arg",
+      "tests/test_funcutils_fb_py3.py::test_wraps_target_kwonly_arg_no_default",
+      "tests/test_funcutils_fb_py3.py::test_wraps_target_kwonly_arg_with_varargs",
+      "tests/test_funcutils_fb_py3.py::test_wraps_uninspectable_target"
+     ]
+    },
+    {
+     "sha": "ec1ff9f6728f5f857402b294c218be731c62af5f",
+     "parent": "b5c495bec206741ec25cd82ecc869e0b59bb0d10",
+     "date": "2026-08-07T14:20:20-07:00",
+     "subject": "Fix issupserset typo in _ComplementSet comparisons (#438)",
+     "library_files": {
+      "boltons/setutils.py": 4
+     },
+     "test_files": [
+      "tests/test_setutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_setutils.py::test_complement_set"
+     ]
+    },
+    {
+     "sha": "580a9c2d12755d472e534ca3e277e8f7e3ada49e",
+     "parent": "ec1ff9f6728f5f857402b294c218be731c62af5f",
+     "date": "2026-08-07T15:06:31-07:00",
+     "subject": "setutils: cover _ComplementSet __ge__'s double-complement branch, drop duplicated NotImplemented checks (#446)",
+     "library_files": {
+      "boltons/setutils.py": 4
+     },
+     "test_files": [
+      "tests/test_setutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_setutils.py::test_complement_set"
+     ]
+    },
+    {
+     "sha": "a1ea1030ed85137e999c0bd9b11d16368d3ab241",
+     "parent": "d45cc414e33aa4e08a73e0993574df4397e2e9db",
+     "date": "2026-09-07T01:41:34-07:00",
+     "subject": "dictutils: preserve iterator values in addlist (#458)",
+     "library_files": {
+      "boltons/dictutils.py": 3,
+      "boltons/urlutils.py": 3
+     },
+     "test_files": [
+      "tests/test_dictutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_dictutils.py::test_addlist_iterator"
+     ]
+    },
+    {
+     "sha": "efff866a3b66fdafc817894390742e1d8bc025e5",
+     "parent": "5eb6cc045560abf320712f262346ae95fb66d448",
+     "date": "2026-09-07T02:00:24-07:00",
+     "subject": "mathutils: preserve empty Bits through conversions (#468)",
+     "library_files": {
+      "boltons/mathutils.py": 6
+     },
+     "test_files": [
+      "tests/test_mathutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_mathutils.py::test_empty_bits_conversions",
+      "tests/test_mathutils.py::test_empty_bits_rejects_non_hex_inputs"
+     ]
+    },
+    {
+     "sha": "a180020c760b532e8889f161d97d05647adfee8c",
+     "parent": "e00c10a809525027b8167fbb7ac233cfc25a01f5",
+     "date": "2026-09-07T02:01:25-07:00",
+     "subject": "setutils: flatten inputs to IndexedSet.update (#474)",
+     "library_files": {
+      "boltons/setutils.py": 2
+     },
+     "test_files": [
+      "tests/test_setutils.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_setutils.py::test_indexed_set_update_multiple_iterables",
+      "tests/test_setutils.py::test_indexed_set_update_multiple_iterables_with_tuple_items"
+     ]
+    },
+    {
+     "sha": "56161fec0ac7a1e5ba0577cc33c20bbdbb331728",
+     "parent": "a180020c760b532e8889f161d97d05647adfee8c",
+     "date": "2026-09-07T02:17:15-07:00",
+     "subject": "listutils: normalize forward and reverse slice bounds (#471)",
+     "library_files": {
+      "boltons/listutils.py": 22
+     },
+     "test_files": [
+      "tests/test_listutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_listutils.py::test_barrellist_slicing_matches_list"
+     ]
+    },
+    {
+     "sha": "574393a4c349d5b81ee328a9e450c34dd0614635",
+     "parent": "56161fec0ac7a1e5ba0577cc33c20bbdbb331728",
+     "date": "2026-09-07T02:33:05-07:00",
+     "subject": "listutils: preserve barrel endpoints during slice deletion (#472)",
+     "library_files": {
+      "boltons/listutils.py": 11
+     },
+     "test_files": [
+      "tests/test_listutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_listutils.py::test_barrellist_delete_across_multiple_barrels",
+      "tests/test_listutils.py::test_barrel_list_delete_to_end"
+     ]
+    },
+    {
+     "sha": "805c803ca71da28f09cb7ec521f7ea14d1a4048b",
+     "parent": "5150802911edbf8ade1e7d1bfb346fed52c88d05",
+     "date": "2026-09-07T02:49:23-07:00",
+     "subject": "jsonutils: align binary streams to binary newlines (#464)",
+     "library_files": {
+      "boltons/jsonutils.py": 7
+     },
+     "test_files": [
+      "tests/test_jsonutils.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_jsonutils.py::test_jsonl_relative_seek_binary_matches_text"
+     ]
+    },
+    {
+     "sha": "45a251181fba4c5a4ecc05e838da1c394e1ed0e4",
+     "parent": "1cdc0e9d36f3eb32608f3b34885717697643e9b8",
+     "date": "2026-09-07T03:05:59-07:00",
+     "subject": "strutils: recognize Unicode line separators without splitting dates (#475)",
+     "library_files": {
+      "boltons/strutils.py": 2
+     },
+     "test_files": [
+      "tests/test_strutils.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "tests/test_strutils.py::test_iter_splitlines_unicode_line_endings",
+      "tests/test_strutils.py::test_iter_splitlines_preserves_numbers_after_spaces",
+      "tests/test_strutils.py::test_indent_unicode_line_endings"
+     ]
+    }
+   ]
+  },
+  "docstring_parser": {
+   "candidates": [
+    {
+     "sha": "f9be8e33f6b2c686f29cdd42ed247710e18fc86c",
+     "parent": "26ee5989935fc0f654f59fc2989404ee69828746",
+     "date": "2026-10-27T23:17:56+01:00",
+     "subject": "rest: keep text after fields out of the last field",
+     "library_files": {
+      "docstring_parser/rest.py": 27
+     },
+     "test_files": [
+      "docstring_parser/tests/test_rest.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "docstring_parser/tests/test_rest.py::test_returns_does_not_absorb_trailing_block",
+      "docstring_parser/tests/test_rest.py::test_text_outside_fields"
+     ]
+    },
+    {
+     "sha": "40de0a3cfe9e8bfacfc8aeba73f57fc2f94aa680",
+     "parent": "f9be8e33f6b2c686f29cdd42ed247710e18fc86c",
+     "date": "2026-10-27T23:24:25+01:00",
+     "subject": "epydoc: match fields only at their header",
+     "library_files": {
+      "docstring_parser/epydoc.py": 11
+     },
+     "test_files": [
+      "docstring_parser/tests/test_epydoc.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "docstring_parser/tests/test_epydoc.py::test_epydoc_description_does_not_override_header",
+      "docstring_parser/tests/test_epydoc.py::test_epydoc_custom_field_keyword_suffix",
+      "docstring_parser/tests/test_epydoc.py::test_epydoc_incomplete_field_finishes_promptly",
+      "docstring_parser/tests/test_epydoc.py::test_epydoc_rejects_text_before_field_name"
+     ]
+    },
+    {
+     "sha": "4e17d30be7132f121c7309e513abad417a2ec8f6",
+     "parent": "c117421b6506e8bd0efed7f4505eee22eb76a857",
+     "date": "2026-11-02T10:45:18+01:00",
+     "subject": "numpydoc: fix titles and blank lines in compose",
+     "library_files": {
+      "docstring_parser/numpydoc.py": 39
+     },
+     "test_files": [
+      "docstring_parser/tests/test_numpydoc.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "docstring_parser/tests/test_numpydoc.py::test_compose",
+      "docstring_parser/tests/test_numpydoc.py::test_compose_section_title",
+      "docstring_parser/tests/test_numpydoc.py::test_compose_is_stable",
+      "docstring_parser/tests/test_numpydoc.py::test_compose_deprecation_layout",
+      "docstring_parser/tests/test_numpydoc.py::test_compose_does_not_end_with_blank_line"
+     ]
+    },
+    {
+     "sha": "3b83cfdbdc469af6aa31ac410001182a1113e76f",
+     "parent": "33e25509733636b90393ea8e88d898faa7352d7c",
+     "date": "2026-11-02T10:45:55+01:00",
+     "subject": "rest: reject fields with no name",
+     "library_files": {
+      "docstring_parser/rest.py": 2
+     },
+     "test_files": [
+      "docstring_parser/tests/test_parser.py",
+      "docstring_parser/tests/test_rest.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "docstring_parser/tests/test_parser.py::test_auto_field_with_no_name",
+      "docstring_parser/tests/test_rest.py::test_broken_meta"
+     ]
+    },
+    {
+     "sha": "d616a1585e997eb438a70fbcc23209ae35bae8f3",
+     "parent": "f669e01af2deaad0eb041f0344d495dc506a122f",
+     "date": "2026-11-02T10:47:55+01:00",
+     "subject": "google+numpydoc: match section titles literally",
+     "library_files": {
+      "docstring_parser/google.py": 2,
+      "docstring_parser/numpydoc.py": 4
+     },
+     "test_files": [
+      "docstring_parser/tests/test_google.py",
+      "docstring_parser/tests/test_numpydoc.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md"
+     ],
+     "target_tests": [
+      "docstring_parser/tests/test_google.py::test_section_title_is_literal",
+      "docstring_parser/tests/test_numpydoc.py::test_section_title_is_literal"
+     ]
+    },
+    {
+     "sha": "b81ef97cbcd941b90c3f5f79781dd87ed4e50898",
+     "parent": "1e9089d17861dbc620e42383119639e75c1e3684",
+     "date": "2026-11-07T11:13:07+01:00",
+     "subject": "rest+epydoc: fix keyword fields and blank lines",
+     "library_files": {
+      "docstring_parser/epydoc.py": 9,
+      "docstring_parser/rest.py": 6
+     },
+     "test_files": [
+      "docstring_parser/tests/test_parsers.py"
+     ],
+     "other_files": [
+      "CHANGELOG.md",
+      "docstring_parser/tests/cases/auto/whitespace_blank_line/form-feed.txt",
+      "docstring_parser/tests/cases/auto/whitespace_blank_line/tab.txt",
+      "docstring_parser/tests/cases/rest/compose_keeps_param_kind_01.txt"
+     ],
+     "target_tests": [
+      "docstring_parser/tests/test_parsers.py::test_rest_param_and_keyword_fields",
+      "docstring_parser/tests/test_parsers.py::test_rest_empty_return_type_is_ignored",
+      "docstring_parser/tests/test_parsers.py::test_epydoc_keeps_blank_lines_in_a_field"
+     ]
+    }
+   ]
+  },
+  "parse": {
+   "candidates": [
+    {
+     "sha": "17b94440c80df12bdb8ed939527ca6f14ad99fce",
+     "parent": "529dc2e01a0d882ec55d673304253b40eb4d38b2",
+     "date": "2026-10-10T12:19:48-05:00",
+     "subject": "Merge pull request #257 from xiehuanyi/fix-preserve-time-only-offsets",
+     "library_files": {
+      "parse/__init__.py": 2
+     },
+     "test_files": [
+      "tests/test_parse.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parse.py::test_flexible_time_preserves_timezone",
+      "tests/test_parse.py::test_flexible_time_without_timezone_stays_naive"
+     ]
+    },
+    {
+     "sha": "4f76a3e2982a7b5c5491651283e718029a2cd6a1",
+     "parent": "0d2d28fbccf023d0485be21aaccc95de88e92eaa",
+     "date": "2026-10-20T15:35:32-05:00",
+     "subject": "Account for the capture groups %z adds to the generated pattern (#263)",
+     "library_files": {
+      "parse/__init__.py": 6
+     },
+     "test_files": [
+      "tests/test_parse.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parse.py::test_datetime_group_count_with_timezone"
+     ]
+    },
+    {
+     "sha": "0abf338be4a685a370f559ab256759f0cb985d64",
+     "parent": "4f76a3e2982a7b5c5491651283e718029a2cd6a1",
+     "date": "2026-10-20T15:36:22-05:00",
+     "subject": "Merge pull request #261 from yuefdev/fix/timezone-minute-range-sol",
+     "library_files": {
+      "parse/__init__.py": 2
+     },
+     "test_files": [
+      "tests/test_parse.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parse.py::test_invalid_timezone_minutes"
+     ]
+    },
+    {
+     "sha": "d843b6b13604a14eba063e31e52dd99c05282d2e",
+     "parent": "a38727d1963151e4c4daff9dceb2faf925e849b6",
+     "date": "2026-10-20T16:03:06-05:00",
+     "subject": "Merge pull request #258 from simpleqt/fix/lowercase-meridiem-zulu",
+     "library_files": {
+      "parse/__init__.py": 6
+     },
+     "test_files": [
+      "tests/test_parse.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parse.py::test_datetimes"
+     ]
+    },
+    {
+     "sha": "175b52d5079dd632332bdc8a075f25867d5a6a17",
+     "parent": "d843b6b13604a14eba063e31e52dd99c05282d2e",
+     "date": "2026-10-20T16:06:08-05:00",
+     "subject": "Merge pull request #256 from TheNetherWatcher/fix-strftime-default-year",
+     "library_files": {
+      "parse/__init__.py": 7
+     },
+     "test_files": [
+      "tests/test_parse.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parse.py::test_flexible_dates_inferred_year_leap_day",
+      "tests/test_parse.py::test_flexible_dates_inferred_year_day_of_year"
+     ]
+    },
+    {
+     "sha": "74d40e31f001e3f1cf05a997d08488d2cf5a1df3",
+     "parent": "175b52d5079dd632332bdc8a075f25867d5a6a17",
+     "date": "2026-10-22T09:51:52-05:00",
+     "subject": "Merge pull request #266 from TheNetherWatcher/fix/tz-sign-regex",
+     "library_files": {
+      "parse/__init__.py": 3
+     },
+     "test_files": [
+      "tests/test_parse.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_parse.py::test_strftime_timezone_rejects_what_strptime_rejects",
+      "tests/test_parse.py::test_strftime_timezone_zulu"
+     ]
+    },
+    {
+     "sha": "2825afbe455e192d656b434a3514230560452787",
+     "parent": "74d40e31f001e3f1cf05a997d08488d2cf5a1df3",
+     "date": "2026-10-23T10:20:48-05:00",
+     "subject": "Merge pull request #267 from simpleqt/fix/case-insensitive-month-names",
+     "library_files": {
+      "parse/__init__.py": 4
+     },
+     "test_files": [
+      "tests/test_bugs.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_bugs.py::test_case_insensitive_month_names"
+     ]
+    },
+    {
+     "sha": "7f07b64089338ee7b7db85a752eb45c4816c2657",
+     "parent": "cc86df74f565265a4c03326bbcef06e08f01cec2",
+     "date": "2026-10-27T10:37:54-05:00",
+     "subject": "Merge pull request #272 from simpleqt/fix/tt-empty-match",
+     "library_files": {
+      "parse/__init__.py": 5
+     },
+     "test_files": [
+      "tests/test_bugs.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_bugs.py::test_time_type_requires_an_actual_time"
+     ]
+    },
+    {
+     "sha": "616ac26ca4077266dee2479dc51a8d19feab0ada",
+     "parent": "7f07b64089338ee7b7db85a752eb45c4816c2657",
+     "date": "2026-11-02T13:06:21-06:00",
+     "subject": "Merge pull request #275 from Cyber-Marty/fix/timezone-pickle",
+     "library_files": {
+      "parse/__init__.py": 3
+     },
+     "test_files": [
+      "tests/test_bugs.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_bugs.py::test_copying_datetime_results"
+     ]
+    },
+    {
+     "sha": "1007f18d1eae7638c99af18e5cd022afb28bdb3f",
+     "parent": "398b13043b860c76a7a9a71d18232d7fa2feea9f",
+     "date": "2026-11-14T10:53:27-06:00",
+     "subject": "Merge pull request #283 from safana-source/aligned-field-backtracking",
+     "library_files": {
+      "parse/__init__.py": 17
+     },
+     "test_files": [
+      "tests/test_bugs.py",
+      "tests/test_pattern.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_bugs.py::test_aligned_field_does_not_backtrack_through_padding",
+      "tests/test_pattern.py::test_bird"
+     ]
+    },
+    {
+     "sha": "041ed86f2450c0bd40a92f99a90634d616d6668e",
+     "parent": "1007f18d1eae7638c99af18e5cd022afb28bdb3f",
+     "date": "2026-11-15T11:18:18-06:00",
+     "subject": "Merge pull request #286 from abhishekcpp007/fix/signed-nan-inf-exponent-types",
+     "library_files": {
+      "parse/__init__.py": 4
+     },
+     "test_files": [
+      "tests/test_bugs.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "tests/test_bugs.py::test_signed_nan_and_inf_exponent_types"
+     ]
+    }
+   ]
+  },
+  "schema": {
+   "candidates": [
+    {
+     "sha": "27e268d4fc36a169b9a3296fe03d3b897fc0bf2f",
+     "parent": "340d3f0596b985db9e7c81a1233f784648d7c101",
+     "date": "2026-06-13T13:19:05+03:00",
+     "subject": "Merge pull request #347 from vineethsaivs/fix/tuple-key-error-format",
+     "library_files": {
+      "schema/__init__.py": 2
+     },
+     "test_files": [
+      "test_schema.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "test_schema.py::test_tuple_key_error_message_does_not_crash"
+     ]
+    },
+    {
+     "sha": "310a1239b62f500284ce3bd91b7dabf70467f23e",
+     "parent": "27e268d4fc36a169b9a3296fe03d3b897fc0bf2f",
+     "date": "2026-06-20T10:39:05+01:00",
+     "subject": "Merge pull request #348 from sarathfrancis90/fix-wrong-key-custom-error",
+     "library_files": {
+      "schema/__init__.py": 24
+     },
+     "test_files": [
+      "test_schema.py"
+     ],
+     "other_files": [],
+     "target_tests": [
+      "test_schema.py::test_wrong_key_reports_key_schema_error"
+     ]
+    }
+   ]
+  }
+ }
+}
