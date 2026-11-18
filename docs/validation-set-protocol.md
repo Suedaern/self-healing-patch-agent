@@ -427,6 +427,10 @@ Arşiv: `experiments/archive/validation-v1-1/` (`PROVENANCE.md`, `SHA256SUMS`). 
   `boltons-omd-eq-plain-mapping`'in `urlutils.py` dosyası). Bu 4 vakada model başına 12 denemenin hiçbiri
   başarılı olmadı; ancak diğer 8 vakada da başarı yoktur, dolayısıyla bağlam tek açıklama
   değildir.
+  - **Düzeltme (errata E2, FAZ 8C-0):** bu ifade eksik ve kısmen yanlıştır. İki vakadaki dosya
+    kısmen bağlamdaydı. Satır düzeyinde 6 vakada değişen satırların hiçbiri, 1 vakada bir kısmı
+    bağlamdaydı; patch aşamasında 5 vakada hatalı satırlar hiç gösterilmedi. Ayrıntı:
+    `docs/faz8c0-root-cause-analysis.md` §4.
 
 ### D.4 Desteklenmeyen 5 vakada güvenli reddetme (LLM çağrısı yok)
 

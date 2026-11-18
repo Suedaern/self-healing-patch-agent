@@ -1,0 +1,5793 @@
+[
+ {
+  "position": 1,
+  "model": "qwen2.5-3b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/dictutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/dictutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 545,
+  "raw_output_sha256": "cd7c3cd04f8461ab4a3fa0ff3da1bef0cd90ba15621409d50e59757a0bbfd2ed",
+  "identical_to_previous_output": false,
+  "output_tokens": 181,
+  "input_tokens": 4897,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 18977,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/dictutils.py",
+   "kind": "log_copy",
+   "best_ratio": 0.537,
+   "line": 1034,
+   "near_location_inside_shown_excerpt": true,
+   "old_block_head": "        assert omd != {'a': 999, 'b': 2}\n>       assert omd != {'a': 999, 'b': 2}"
+  }
+ },
+ {
+  "position": 1,
+  "model": "qwen2.5-3b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 0,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "tests/test_dictutils.py: test files cannot be modified",
+  "paths": [
+   "tests/test_dictutils.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 597,
+  "raw_output_sha256": "d7736a72dd2adf54d198d79da2468a6ae4df3a2d18d76bc761b42baa06986452",
+  "identical_to_previous_output": false,
+  "output_tokens": 187,
+  "input_tokens": 5025,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 19577,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 1,
+  "model": "qwen2.5-3b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 0,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "tests/test_dictutils.py: test files cannot be modified",
+  "paths": [
+   "tests/test_dictutils.py",
+   "tests/test_urlutils.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 2,
+  "raw_output_chars": 875,
+  "raw_output_sha256": "2ea6bec89b94c2abd1122c6909481fc1658ddc84845715cb5f92d25f3af144f7",
+  "identical_to_previous_output": false,
+  "output_tokens": 298,
+  "input_tokens": 5025,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 19577,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 2,
+  "model": "qwen2.5-3b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_epydoc.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_epydoc.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 726,
+  "raw_output_sha256": "1625a9d9cd7456b08141e7ab99b83efb565d5935aa4a1dffa8fa414ad07bcd6b",
+  "identical_to_previous_output": false,
+  "output_tokens": 186,
+  "input_tokens": 5244,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/epydoc.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/epydoc.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 22547,
+   "retry_notice": false
+  }
+ },
+ {
+  "position": 2,
+  "model": "qwen2.5-3b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 0,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_epydoc.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_epydoc.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 471,
+  "raw_output_sha256": "1c887a39eba97b0cf0b6492838cd91816700343fd04cd0d1b6cc995960ec7685",
+  "identical_to_previous_output": false,
+  "output_tokens": 130,
+  "input_tokens": 5372,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/epydoc.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/epydoc.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 23147,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 2,
+  "model": "qwen2.5-3b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 0,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_epydoc.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_epydoc.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 471,
+  "raw_output_sha256": "1c887a39eba97b0cf0b6492838cd91816700343fd04cd0d1b6cc995960ec7685",
+  "identical_to_previous_output": true,
+  "output_tokens": 130,
+  "input_tokens": 5372,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/epydoc.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/epydoc.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 23147,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 4,
+  "model": "qwen2.5-3b",
+  "case": "parse-microsecond-precision",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "tests/test_bugs.py: test files cannot be modified",
+  "paths": [
+   "tests/test_bugs.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 519,
+  "raw_output_sha256": "1823c79678b4b49dff33b6aaf05e184f02094f4acc3b0f0503a831e30c2cdf68",
+  "identical_to_previous_output": false,
+  "output_tokens": 150,
+  "input_tokens": 3368,
+  "patch_view": {
+   "shown_files": [
+    "parse.py"
+   ],
+   "views": {
+    "parse.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "parse.py": 0.0
+   },
+   "prompt_chars": 12295,
+   "retry_notice": false
+  }
+ },
+ {
+  "position": 4,
+  "model": "qwen2.5-3b",
+  "case": "parse-microsecond-precision",
+  "repetition": 0,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "tests/test_bugs.py: test files cannot be modified",
+  "paths": [
+   "tests/test_bugs.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 519,
+  "raw_output_sha256": "1823c79678b4b49dff33b6aaf05e184f02094f4acc3b0f0503a831e30c2cdf68",
+  "identical_to_previous_output": true,
+  "output_tokens": 150,
+  "input_tokens": 3496,
+  "patch_view": {
+   "shown_files": [
+    "parse.py"
+   ],
+   "views": {
+    "parse.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "parse.py": 0.0
+   },
+   "prompt_chars": 12895,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 4,
+  "model": "qwen2.5-3b",
+  "case": "parse-microsecond-precision",
+  "repetition": 0,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "tests/test_bugs.py: test files cannot be modified",
+  "paths": [
+   "tests/test_bugs.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 519,
+  "raw_output_sha256": "1823c79678b4b49dff33b6aaf05e184f02094f4acc3b0f0503a831e30c2cdf68",
+  "identical_to_previous_output": true,
+  "output_tokens": 150,
+  "input_tokens": 3496,
+  "patch_view": {
+   "shown_files": [
+    "parse.py"
+   ],
+   "views": {
+    "parse.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "parse.py": 0.0
+   },
+   "prompt_chars": 12895,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 5,
+  "model": "qwen2.5-3b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_rest.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_rest.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 685,
+  "raw_output_sha256": "a3baa24514c497ed49ef23a52adf937e0627615a320f5a9c43308985df8c4acd",
+  "identical_to_previous_output": false,
+  "output_tokens": 163,
+  "input_tokens": 4924,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21217,
+   "retry_notice": false
+  }
+ },
+ {
+  "position": 5,
+  "model": "qwen2.5-3b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 0,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_rest.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_rest.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 970,
+  "raw_output_sha256": "0584832acef047104b0b435bb84e05d7dc0fd7c47eb01a7dc405bbbfac6a2b95",
+  "identical_to_previous_output": false,
+  "output_tokens": 244,
+  "input_tokens": 5052,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21817,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 5,
+  "model": "qwen2.5-3b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 0,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_rest.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_rest.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 883,
+  "raw_output_sha256": "48168bd698a3daa62fbf4f61d65e18acdff97c05cd6e792fc0e7dc2286661d63",
+  "identical_to_previous_output": false,
+  "output_tokens": 228,
+  "input_tokens": 5052,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21817,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 6,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-union-returns",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/google.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 980,
+  "raw_output_sha256": "d803347707567fbda96857c5228425a735dbf5dfac16b79c20ea73ce66a27951",
+  "identical_to_previous_output": false,
+  "output_tokens": 250,
+  "input_tokens": 6066,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/google.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/google.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26537,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/google.py",
+   "kind": "near_miss",
+   "best_ratio": 0.979,
+   "line": 296,
+   "old_block_head": "\n    def parse(self, text: T.Optional[str]) -> Docstring:\n        \"\"\"Parse the Google-style docstring into its components.\n\n        :returns: parsed docstring\n "
+  }
+ },
+ {
+  "position": 6,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-union-returns",
+  "repetition": 0,
+  "attempt": 2,
+  "outcome": "PROVIDER_ERROR",
+  "rejection_code": "llm_output_truncated",
+  "rejection_detail": "output hit num_predict=2048; increase LLM_MAX_OUTPUT_TOKENS",
+  "paths": [],
+  "touches_test_file": false,
+  "touches_reference_file": false,
+  "changes": 0,
+  "raw_output_chars": 0,
+  "raw_output_sha256": null,
+  "identical_to_previous_output": false,
+  "output_tokens": null,
+  "input_tokens": null,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/google.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/google.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 27137,
+   "retry_notice": true
+  },
+  "truncation": {
+   "raw_output": "not stored"
+  }
+ },
+ {
+  "position": 7,
+  "model": "qwen2.5-3b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 503,
+  "raw_output_sha256": "f543db001f2121ccbeb1b68ae7bd5985141fc5a11a7257df195c79c62f74e197",
+  "identical_to_previous_output": false,
+  "output_tokens": 163,
+  "input_tokens": 3671,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 13826,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.444,
+   "line": 172,
+   "near_location_inside_shown_excerpt": true,
+   "old_block_head": "    assert b2h(1024) == '1K'"
+  }
+ },
+ {
+  "position": 7,
+  "model": "qwen2.5-3b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 0,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 483,
+  "raw_output_sha256": "a6874914a0de0647dc1ff1cb019d47ef11d7d7276ebb4231771191f6cce6676a",
+  "identical_to_previous_output": false,
+  "output_tokens": 164,
+  "input_tokens": 3799,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 14426,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.444,
+   "line": 172,
+   "near_location_inside_shown_excerpt": true,
+   "old_block_head": "    assert b2h(1024) == '1K'"
+  }
+ },
+ {
+  "position": 7,
+  "model": "qwen2.5-3b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 0,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 483,
+  "raw_output_sha256": "a6874914a0de0647dc1ff1cb019d47ef11d7d7276ebb4231771191f6cce6676a",
+  "identical_to_previous_output": true,
+  "output_tokens": 164,
+  "input_tokens": 3799,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 14426,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.444,
+   "line": 172,
+   "near_location_inside_shown_excerpt": true,
+   "old_block_head": "    assert b2h(1024) == '1K'"
+  }
+ },
+ {
+  "position": 9,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_google.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_google.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 717,
+  "raw_output_sha256": "eb9f6b0b2c526761769a6f2f640f35dc93b171528e9ee0d7f9350a8ff9a4ed94",
+  "identical_to_previous_output": false,
+  "output_tokens": 169,
+  "input_tokens": 6083,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26656,
+   "retry_notice": false
+  }
+ },
+ {
+  "position": 9,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 0,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_google.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_google.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 717,
+  "raw_output_sha256": "eb9f6b0b2c526761769a6f2f640f35dc93b171528e9ee0d7f9350a8ff9a4ed94",
+  "identical_to_previous_output": true,
+  "output_tokens": 169,
+  "input_tokens": 6211,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 27256,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 9,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 0,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_google.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_google.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 717,
+  "raw_output_sha256": "eb9f6b0b2c526761769a6f2f640f35dc93b171528e9ee0d7f9350a8ff9a4ed94",
+  "identical_to_previous_output": true,
+  "output_tokens": 169,
+  "input_tokens": 6211,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 27256,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 12,
+  "model": "qwen2.5-7b",
+  "case": "parse-microsecond-precision",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "PROVIDER_ERROR",
+  "rejection_code": "llm_output_truncated",
+  "rejection_detail": "output hit num_predict=2048; increase LLM_MAX_OUTPUT_TOKENS",
+  "paths": [],
+  "touches_test_file": false,
+  "touches_reference_file": false,
+  "changes": 0,
+  "raw_output_chars": 0,
+  "raw_output_sha256": null,
+  "identical_to_previous_output": false,
+  "output_tokens": null,
+  "input_tokens": null,
+  "patch_view": {
+   "shown_files": [
+    "parse.py"
+   ],
+   "views": {
+    "parse.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "parse.py": 0.0
+   },
+   "prompt_chars": 11599,
+   "retry_notice": false
+  },
+  "truncation": {
+   "raw_output": "not stored"
+  }
+ },
+ {
+  "position": 13,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/google.py change #2: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 2,
+  "raw_output_chars": 1477,
+  "raw_output_sha256": "ea721dfa57dca9797824362d8077b9339df2d508ab462e610cb51f9a263a1700",
+  "identical_to_previous_output": false,
+  "output_tokens": 334,
+  "input_tokens": 5968,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26134,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 2,
+   "path": "docstring_parser/google.py",
+   "kind": "near_miss",
+   "best_ratio": 0.888,
+   "line": 156,
+   "old_block_head": "                    type_name = type_name[:-10]\n                elif type_name.endswith(\"?\"):\n                    type_name = type_name[:-1]\n                els"
+  }
+ },
+ {
+  "position": 13,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 0,
+  "attempt": 2,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 986,
+  "raw_output_sha256": "07eb4885eebd39f65f9d67d2e26018019645810c7ff13366b4e68177a9ecb8db",
+  "identical_to_previous_output": false,
+  "output_tokens": 229,
+  "input_tokens": 6096,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26734,
+   "retry_notice": true
+  },
+  "applied_hunks": [
+   [
+    154,
+    159
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "f0ab1b83b64d3bc82fe2471d5f7f0eb45482ebee5f95f158363c2573ce4d9184",
+  "test": {
+   "status": "COLLECTION_ERROR",
+   "verdict": "TESTS_FAILED",
+   "passed": 0,
+   "failed": 0,
+   "errors": 7,
+   "fixed_targets": 0,
+   "targets": 1,
+   "still_failing_targets": 0,
+   "new_failures": 0,
+   "removed_tests": 219,
+   "error_types": [
+    "SyntaxError"
+   ]
+  }
+ },
+ {
+  "position": 13,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 0,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "duplicate_patch",
+  "rejection_detail": "identical patch already tried in this run",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 986,
+  "raw_output_sha256": "07eb4885eebd39f65f9d67d2e26018019645810c7ff13366b4e68177a9ecb8db",
+  "identical_to_previous_output": true,
+  "output_tokens": 229,
+  "input_tokens": 6096,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26734,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 14,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-null-type",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 855,
+  "raw_output_sha256": "bd43d7823a5e475573e3ca4ef87ea29f407ef72ef978d86058f11cfbefbe2390",
+  "identical_to_previous_output": false,
+  "output_tokens": 228,
+  "input_tokens": 6407,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 37-558,842-958"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 0.0
+   },
+   "prompt_chars": 28272,
+   "retry_notice": false
+  },
+  "applied_hunks": [
+   [
+    944,
+    950
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "5ca946dd2e51d611a3e48feeab69014f127300a833dfb343b74f81d881f52468",
+  "test": {
+   "status": "FAILED",
+   "verdict": "REGRESSION",
+   "passed": 115,
+   "failed": 2,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 1,
+   "still_failing_targets": 1,
+   "new_failures": 1,
+   "removed_tests": 0,
+   "error_types": [
+    "AssertionError"
+   ]
+  }
+ },
+ {
+  "position": 14,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-null-type",
+  "repetition": 0,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "duplicate_patch",
+  "rejection_detail": "identical patch already tried in this run",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 855,
+  "raw_output_sha256": "bd43d7823a5e475573e3ca4ef87ea29f407ef72ef978d86058f11cfbefbe2390",
+  "identical_to_previous_output": true,
+  "output_tokens": 228,
+  "input_tokens": 6535,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 37-558,842-958"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 0.0
+   },
+   "prompt_chars": 28872,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 14,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-null-type",
+  "repetition": 0,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "duplicate_patch",
+  "rejection_detail": "identical patch already tried in this run",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 855,
+  "raw_output_sha256": "bd43d7823a5e475573e3ca4ef87ea29f407ef72ef978d86058f11cfbefbe2390",
+  "identical_to_previous_output": true,
+  "output_tokens": 228,
+  "input_tokens": 6535,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 37-558,842-958"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 0.0
+   },
+   "prompt_chars": 28872,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 16,
+  "model": "qwen2.5-7b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "docstring_parser/rest.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 569,
+  "raw_output_sha256": "10c11c885a603b191729452060e2642776224f81adf6c13ba2528121c9a46ed4",
+  "identical_to_previous_output": false,
+  "output_tokens": 143,
+  "input_tokens": 4978,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21386,
+   "retry_notice": false
+  },
+  "applied_hunks": [
+   [
+    123,
+    129
+   ]
+  ],
+  "applied_near_reference_lines": true,
+  "patch_sha256": "1fea4c64f408db2bb00ffc14166b3f3bde8076e9b044b638929977e1afe94a20",
+  "test": {
+   "status": "FAILED",
+   "verdict": "TESTS_FAILED",
+   "passed": 275,
+   "failed": 3,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 3,
+   "still_failing_targets": 3,
+   "new_failures": 0,
+   "removed_tests": 0,
+   "error_types": [
+    "AssertionError"
+   ]
+  }
+ },
+ {
+  "position": 16,
+  "model": "qwen2.5-7b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 0,
+  "attempt": 2,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "docstring_parser/rest.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 552,
+  "raw_output_sha256": "9b07cf2bb6a6fb0e1530c178003998ada9dbb33b44074ac059a4410da2bb091a",
+  "identical_to_previous_output": false,
+  "output_tokens": 136,
+  "input_tokens": 5106,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21986,
+   "retry_notice": true
+  },
+  "applied_hunks": [
+   [
+    123,
+    129
+   ]
+  ],
+  "applied_near_reference_lines": true,
+  "patch_sha256": "2cea00a32e44a9c40f89eeb1cf655b7e5386737f7231294f270491315b91a543",
+  "test": {
+   "status": "FAILED",
+   "verdict": "REGRESSION",
+   "passed": 265,
+   "failed": 13,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 3,
+   "still_failing_targets": 3,
+   "new_failures": 10,
+   "removed_tests": 0,
+   "error_types": [
+    "AssertionError"
+   ]
+  }
+ },
+ {
+  "position": 16,
+  "model": "qwen2.5-7b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 0,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/rest.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/rest.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1349,
+  "raw_output_sha256": "db1876d11287088972f13a99f6a0b370b628bc7f055de3c776887b9688e935bb",
+  "identical_to_previous_output": false,
+  "output_tokens": 337,
+  "input_tokens": 5106,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21986,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/rest.py",
+   "kind": "near_miss",
+   "best_ratio": 0.969,
+   "line": 58,
+   "old_block_head": "        if len(args) == 2:\n            type_name = args[1]\n        elif len(args) == 1:\n            type_name = None\n        else:\n            raise ParseError("
+  }
+ },
+ {
+  "position": 17,
+  "model": "qwen2.5-7b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/epydoc.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/epydoc.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 867,
+  "raw_output_sha256": "f2caafd3f97395253d930e1a4e6d68b5634aaa448f835dcf0e50ece523bfa731",
+  "identical_to_previous_output": false,
+  "output_tokens": 250,
+  "input_tokens": 5218,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/epydoc.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/epydoc.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 22416,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/epydoc.py",
+   "kind": "partial",
+   "best_ratio": 0.768,
+   "line": 62,
+   "old_block_head": "    meta_pattern = re.compile(r\"([_A-z][_A-z0-9]+)((\\s+[_A-z][_A-z0-9]*\\??)*)\":)"
+  }
+ },
+ {
+  "position": 17,
+  "model": "qwen2.5-7b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 0,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/epydoc.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/epydoc.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 881,
+  "raw_output_sha256": "3b4c7d2c456c9d585098499270fef77f71eff56258acee277db997d4b40a5b2c",
+  "identical_to_previous_output": false,
+  "output_tokens": 235,
+  "input_tokens": 5346,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/epydoc.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/epydoc.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 23016,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/epydoc.py",
+   "kind": "whitespace_only",
+   "line": 78,
+   "old_block_head": "            meta_match = re.search(meta_pattern, chunk)"
+  }
+ },
+ {
+  "position": 17,
+  "model": "qwen2.5-7b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 0,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/epydoc.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/epydoc.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 3995,
+  "raw_output_sha256": "645a010b0a965348d9a09d3ec1d7e0190d0469a17db5c9fc43b7c895e14b13c7",
+  "identical_to_previous_output": false,
+  "output_tokens": 924,
+  "input_tokens": 5346,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/epydoc.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/epydoc.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 23016,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/epydoc.py",
+   "kind": "near_miss",
+   "best_ratio": 0.973,
+   "line": 162,
+   "old_block_head": "            if type_name and type_name.endswith('?'):\n                is_optional = True\n                type_name = type_name[:-1]\n            else:\n          "
+  }
+ },
+ {
+  "position": 19,
+  "model": "qwen2.5-7b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1747,
+  "raw_output_sha256": "044c6ca96430b379d9f93d7c63c455ee0994bc264bc41c6d4b078c8990035c21",
+  "identical_to_previous_output": false,
+  "output_tokens": 645,
+  "input_tokens": 3644,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 13571,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.268,
+   "line": 1298,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "def bytes2human(n, precision=0, si=False):\n    'Converts a number of bytes into a human-readable string like '1K' or '10M'.\n    if n is None:\n        return '0B"
+  }
+ },
+ {
+  "position": 19,
+  "model": "qwen2.5-7b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 0,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 570,
+  "raw_output_sha256": "9546ab0f52021d62d04491b8cb6bff56d382e54b779790e8b53793a7fa616da6",
+  "identical_to_previous_output": false,
+  "output_tokens": 191,
+  "input_tokens": 3772,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 14171,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.444,
+   "line": 172,
+   "near_location_inside_shown_excerpt": true,
+   "old_block_head": "    assert b2h(1024) == '1K'"
+  }
+ },
+ {
+  "position": 19,
+  "model": "qwen2.5-7b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 0,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 553,
+  "raw_output_sha256": "3bdf941e1c6d8479ad5497e35b45951231b8cc08b3609c6e36ca725fb1d1fb52",
+  "identical_to_previous_output": false,
+  "output_tokens": 183,
+  "input_tokens": 3772,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 14171,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.444,
+   "line": 172,
+   "near_location_inside_shown_excerpt": true,
+   "old_block_head": "    assert b2h(1024) == '1K'"
+  }
+ },
+ {
+  "position": 21,
+  "model": "qwen2.5-7b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "boltons/dictutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 654,
+  "raw_output_sha256": "714237ccee55ef61035f7cdabbeed2c05a6e3f6fe547cf971312a1665e6a9004",
+  "identical_to_previous_output": false,
+  "output_tokens": 178,
+  "input_tokens": 4535,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 17897,
+   "retry_notice": false
+  },
+  "applied_hunks": [
+   [
+    1010,
+    1016
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "bf9d883a08816fa73a2c95bbe9f77e2f3ba228f6cf721161efeeafdcd1aee938",
+  "test": {
+   "status": "FAILED",
+   "verdict": "TESTS_FAILED",
+   "passed": 433,
+   "failed": 2,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 2,
+   "still_failing_targets": 2,
+   "new_failures": 0,
+   "removed_tests": 0,
+   "error_types": [
+    "AssertionError"
+   ]
+  }
+ },
+ {
+  "position": 21,
+  "model": "qwen2.5-7b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 0,
+  "attempt": 2,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "boltons/dictutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 712,
+  "raw_output_sha256": "ddebab0e64ef7fa7fc32cbbacc7be85ace7c3d3f9b61b89fd8e78e7cd8d736dc",
+  "identical_to_previous_output": false,
+  "output_tokens": 194,
+  "input_tokens": 4663,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 18497,
+   "retry_notice": true
+  },
+  "applied_hunks": [
+   [
+    1010,
+    1016
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "d4f4abe68547b1148265e649a9a52913bae9d06a26ce571cfe0479b5a86405bb",
+  "test": {
+   "status": "FAILED",
+   "verdict": "TESTS_FAILED",
+   "passed": 433,
+   "failed": 2,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 2,
+   "still_failing_targets": 2,
+   "new_failures": 0,
+   "removed_tests": 0,
+   "error_types": [
+    "AssertionError"
+   ]
+  }
+ },
+ {
+  "position": 21,
+  "model": "qwen2.5-7b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 0,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "duplicate_patch",
+  "rejection_detail": "identical patch already tried in this run",
+  "paths": [
+   "boltons/dictutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 774,
+  "raw_output_sha256": "c87f0d4580cd7a3439bcddfa1c164575b34b8284b410be9720d52dcf2f4e6cb6",
+  "identical_to_previous_output": false,
+  "output_tokens": 206,
+  "input_tokens": 4663,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 18497,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 22,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-union-returns",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1169,
+  "raw_output_sha256": "32409a561f333e105b592eb884d20b8dfd4a1988fd8b053b1045aa245fc8d116",
+  "identical_to_previous_output": false,
+  "output_tokens": 272,
+  "input_tokens": 6044,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26348,
+   "retry_notice": false
+  },
+  "applied_hunks": [
+   [
+    181,
+    190
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "6a84d7aeb477bcad93947eb27658118dc2d7a54140956a8b0d19c8c8f864147f",
+  "test": {
+   "status": "FAILED",
+   "verdict": "TESTS_FAILED",
+   "passed": 253,
+   "failed": 1,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 1,
+   "still_failing_targets": 1,
+   "new_failures": 0,
+   "removed_tests": 0,
+   "error_types": [
+    "AssertionError"
+   ]
+  }
+ },
+ {
+  "position": 22,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-union-returns",
+  "repetition": 0,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/google.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 811,
+  "raw_output_sha256": "5760c04af947c88caba6edbb0818bcfb406ae3e2c2cd1a74b98d949b88e5ec6b",
+  "identical_to_previous_output": false,
+  "output_tokens": 190,
+  "input_tokens": 6172,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26948,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/google.py",
+   "kind": "partial",
+   "best_ratio": 0.798,
+   "line": 184,
+   "old_block_head": "            return DocstringReturns(\n                args=[section.key, before],\n                description=desc,\n                type_name=before,\n           "
+  }
+ },
+ {
+  "position": 22,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-union-returns",
+  "repetition": 0,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/google.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 811,
+  "raw_output_sha256": "5760c04af947c88caba6edbb0818bcfb406ae3e2c2cd1a74b98d949b88e5ec6b",
+  "identical_to_previous_output": true,
+  "output_tokens": 190,
+  "input_tokens": 6172,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26948,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/google.py",
+   "kind": "partial",
+   "best_ratio": 0.798,
+   "line": 184,
+   "old_block_head": "            return DocstringReturns(\n                args=[section.key, before],\n                description=desc,\n                type_name=before,\n           "
+  }
+ },
+ {
+  "position": 23,
+  "model": "qwen2.5-7b",
+  "case": "schema-wrong-key-custom-error",
+  "repetition": 0,
+  "attempt": 1,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 561,
+  "raw_output_sha256": "d1b847867a22257f415615247f2c8609dc6e79df0bdaa923a95ca379b517b6a7",
+  "identical_to_previous_output": false,
+  "output_tokens": 155,
+  "input_tokens": 6663,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 1-567,854-970"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 1.0
+   },
+   "prompt_chars": 29376,
+   "retry_notice": false
+  },
+  "applied_hunks": [
+   [
+    954,
+    963
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "3b014e8eede8277214d4153a01eaddae8be62c7f16de53ff9328ed531e847a31",
+  "test": {
+   "status": "COLLECTION_ERROR",
+   "verdict": "TESTS_FAILED",
+   "passed": 0,
+   "failed": 0,
+   "errors": 1,
+   "fixed_targets": 0,
+   "targets": 1,
+   "still_failing_targets": 0,
+   "new_failures": 0,
+   "removed_tests": 124,
+   "error_types": [
+    "ImportError"
+   ]
+  }
+ },
+ {
+  "position": 23,
+  "model": "qwen2.5-7b",
+  "case": "schema-wrong-key-custom-error",
+  "repetition": 0,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "duplicate_patch",
+  "rejection_detail": "identical patch already tried in this run",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 518,
+  "raw_output_sha256": "605247a21c807e588fa3b7c87a1a1d4a9c2a8e6c48edeba2f50606a950a6e107",
+  "identical_to_previous_output": false,
+  "output_tokens": 143,
+  "input_tokens": 6791,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 1-567,854-970"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 1.0
+   },
+   "prompt_chars": 29976,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 23,
+  "model": "qwen2.5-7b",
+  "case": "schema-wrong-key-custom-error",
+  "repetition": 0,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "duplicate_patch",
+  "rejection_detail": "identical patch already tried in this run",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 518,
+  "raw_output_sha256": "605247a21c807e588fa3b7c87a1a1d4a9c2a8e6c48edeba2f50606a950a6e107",
+  "identical_to_previous_output": true,
+  "output_tokens": 143,
+  "input_tokens": 6791,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 1-567,854-970"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 1.0
+   },
+   "prompt_chars": 29976,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 24,
+  "model": "qwen2.5-7b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1292,
+  "raw_output_sha256": "dd389fff2351ec6e5cf3ef0c0fd49d934af74ba9fb4c1a002d3a3409f9ae5dcd",
+  "identical_to_previous_output": false,
+  "output_tokens": 450,
+  "input_tokens": 3567,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 13399,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.385,
+   "line": 551,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "def bytes2human(bytes, precision=0):\n    'Converts a number of bytes into a human readable string like '1KB'.'\n    bytes = int(bytes)\n    if bytes == 0:\n       "
+  }
+ },
+ {
+  "position": 24,
+  "model": "qwen2.5-7b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1089,
+  "raw_output_sha256": "394c0d59a445efd8bbe1f564ce0ad6536831a50feca49dd1af1c77438ea1f2f8",
+  "identical_to_previous_output": false,
+  "output_tokens": 396,
+  "input_tokens": 3695,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 13999,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.331,
+   "line": 551,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "def bytes2human(n, precision=0):\n    # Convert bytes to a human-readable format.\n    suffixes = ['B', 'K', 'M', 'G', 'T', 'P', 'E', 'Z', 'Y']\n    i = 0\n    whil"
+  }
+ },
+ {
+  "position": 24,
+  "model": "qwen2.5-7b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1387,
+  "raw_output_sha256": "b26f9b75672f5574ae94fed8d67b7b5a78179933c63ab0f01ad3744878c3bbd7",
+  "identical_to_previous_output": false,
+  "output_tokens": 465,
+  "input_tokens": 3695,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 13999,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.307,
+   "line": 558,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "def bytes2human(n, precision=0):\n    'Converts a number of bytes into a human readable string like '1KB'.'\n    suffixes = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'E"
+  }
+ },
+ {
+  "position": 25,
+  "model": "qwen2.5-7b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "boltons/dictutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 654,
+  "raw_output_sha256": "714237ccee55ef61035f7cdabbeed2c05a6e3f6fe547cf971312a1665e6a9004",
+  "identical_to_previous_output": false,
+  "output_tokens": 178,
+  "input_tokens": 4535,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 17897,
+   "retry_notice": false
+  },
+  "applied_hunks": [
+   [
+    1010,
+    1016
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "bf9d883a08816fa73a2c95bbe9f77e2f3ba228f6cf721161efeeafdcd1aee938",
+  "test": {
+   "status": "FAILED",
+   "verdict": "TESTS_FAILED",
+   "passed": 433,
+   "failed": 2,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 2,
+   "still_failing_targets": 2,
+   "new_failures": 0,
+   "removed_tests": 0,
+   "error_types": [
+    "AssertionError"
+   ]
+  }
+ },
+ {
+  "position": 25,
+  "model": "qwen2.5-7b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "boltons/dictutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 712,
+  "raw_output_sha256": "ddebab0e64ef7fa7fc32cbbacc7be85ace7c3d3f9b61b89fd8e78e7cd8d736dc",
+  "identical_to_previous_output": false,
+  "output_tokens": 194,
+  "input_tokens": 4663,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 18497,
+   "retry_notice": true
+  },
+  "applied_hunks": [
+   [
+    1010,
+    1016
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "d4f4abe68547b1148265e649a9a52913bae9d06a26ce571cfe0479b5a86405bb",
+  "test": {
+   "status": "FAILED",
+   "verdict": "TESTS_FAILED",
+   "passed": 433,
+   "failed": 2,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 2,
+   "still_failing_targets": 2,
+   "new_failures": 0,
+   "removed_tests": 0,
+   "error_types": [
+    "AssertionError"
+   ]
+  }
+ },
+ {
+  "position": 25,
+  "model": "qwen2.5-7b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "duplicate_patch",
+  "rejection_detail": "identical patch already tried in this run",
+  "paths": [
+   "boltons/dictutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 774,
+  "raw_output_sha256": "c87f0d4580cd7a3439bcddfa1c164575b34b8284b410be9720d52dcf2f4e6cb6",
+  "identical_to_previous_output": false,
+  "output_tokens": 206,
+  "input_tokens": 4663,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 18497,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 26,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-union-returns",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/google.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 832,
+  "raw_output_sha256": "0c88c6714db48d99b4b2ec724d349a43d421fa08fcb079af72424ed66a7fca6a",
+  "identical_to_previous_output": false,
+  "output_tokens": 207,
+  "input_tokens": 6044,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26348,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/google.py",
+   "kind": "partial",
+   "best_ratio": 0.798,
+   "line": 184,
+   "old_block_head": "        return DocstringReturns(\n            args=[section.key, before],\n            description=desc,\n            type_name=before,\n        )"
+  }
+ },
+ {
+  "position": 26,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-union-returns",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/google.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 811,
+  "raw_output_sha256": "5760c04af947c88caba6edbb0818bcfb406ae3e2c2cd1a74b98d949b88e5ec6b",
+  "identical_to_previous_output": false,
+  "output_tokens": 190,
+  "input_tokens": 6172,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26948,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/google.py",
+   "kind": "partial",
+   "best_ratio": 0.798,
+   "line": 184,
+   "old_block_head": "            return DocstringReturns(\n                args=[section.key, before],\n                description=desc,\n                type_name=before,\n           "
+  }
+ },
+ {
+  "position": 26,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-union-returns",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/google.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 811,
+  "raw_output_sha256": "5760c04af947c88caba6edbb0818bcfb406ae3e2c2cd1a74b98d949b88e5ec6b",
+  "identical_to_previous_output": true,
+  "output_tokens": 190,
+  "input_tokens": 6172,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26948,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/google.py",
+   "kind": "partial",
+   "best_ratio": 0.798,
+   "line": 184,
+   "old_block_head": "            return DocstringReturns(\n                args=[section.key, before],\n                description=desc,\n                type_name=before,\n           "
+  }
+ },
+ {
+  "position": 27,
+  "model": "qwen2.5-7b",
+  "case": "schema-wrong-key-custom-error",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 809,
+  "raw_output_sha256": "778f6dba70fb67d4c9b2595c077d4e0caed10b3eb1273451d15ef69e41a58b9a",
+  "identical_to_previous_output": false,
+  "output_tokens": 221,
+  "input_tokens": 6690,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 1-567,854-970"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 1.0
+   },
+   "prompt_chars": 29525,
+   "retry_notice": false
+  },
+  "applied_hunks": [
+   [
+    956,
+    961
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "a853be0ca5f0c37838507f090abbcecb8f35bf576fdf13e3a0f1ab599b5f081b",
+  "test": {
+   "status": "FAILED",
+   "verdict": "REGRESSION",
+   "passed": 118,
+   "failed": 2,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 1,
+   "still_failing_targets": 1,
+   "new_failures": 1,
+   "removed_tests": 0,
+   "error_types": []
+  }
+ },
+ {
+  "position": 27,
+  "model": "qwen2.5-7b",
+  "case": "schema-wrong-key-custom-error",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 886,
+  "raw_output_sha256": "37c372aa13bb7b75e057e1e98ab1ceee5cf7556a9f8be34ba30637d5e753c232",
+  "identical_to_previous_output": false,
+  "output_tokens": 245,
+  "input_tokens": 6818,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 1-567,854-970"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 1.0
+   },
+   "prompt_chars": 30125,
+   "retry_notice": true
+  },
+  "applied_hunks": [
+   [
+    958,
+    963
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "8ffdb01993ad885317ad13eb6be75757e23479872cfbcd17c2c51ebfba7a4a19",
+  "test": {
+   "status": "FAILED",
+   "verdict": "REGRESSION",
+   "passed": 118,
+   "failed": 2,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 1,
+   "still_failing_targets": 1,
+   "new_failures": 1,
+   "removed_tests": 0,
+   "error_types": []
+  }
+ },
+ {
+  "position": 27,
+  "model": "qwen2.5-7b",
+  "case": "schema-wrong-key-custom-error",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "duplicate_patch",
+  "rejection_detail": "identical patch already tried in this run",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 800,
+  "raw_output_sha256": "12a4495971786ea41145d52cb3eba5e55cf9fd47f9edb9e55ede05c0f0284370",
+  "identical_to_previous_output": false,
+  "output_tokens": 220,
+  "input_tokens": 6818,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 1-567,854-970"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 1.0
+   },
+   "prompt_chars": 30125,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 28,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-subschema-title",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "schema/__init__.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 5,
+  "raw_output_chars": 2964,
+  "raw_output_sha256": "5144f6851e177cc5711cf5f07ad10c61f9b9b1e069dae251901060365fcd8d86",
+  "identical_to_previous_output": false,
+  "output_tokens": 886,
+  "input_tokens": 5695,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 37-553"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 0.0
+   },
+   "prompt_chars": 25339,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "schema/__init__.py",
+   "kind": "partial",
+   "best_ratio": 0.658,
+   "line": 161,
+   "near_location_inside_shown_excerpt": true,
+   "old_block_head": "class And(Generic[TSchema]):\n    ...\n    def validate(self, data: Any, **kwargs: Any) -> Any: ...\n    def _build_schemas(self) -> List[TSchema]: ...\n    def _bu"
+  }
+ },
+ {
+  "position": 28,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-subschema-title",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "schema/__init__.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 3,
+  "raw_output_chars": 1814,
+  "raw_output_sha256": "7f4b6972f9adeae53ddcb604cd6c0f5ed22b39116e85f8414facd77df67248ab",
+  "identical_to_previous_output": false,
+  "output_tokens": 545,
+  "input_tokens": 5823,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 37-553"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 0.0
+   },
+   "prompt_chars": 25939,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "schema/__init__.py",
+   "kind": "partial",
+   "best_ratio": 0.658,
+   "line": 161,
+   "near_location_inside_shown_excerpt": true,
+   "old_block_head": "class And(Generic[TSchema]):\n    ...\n    def validate(self, data: Any, **kwargs: Any) -> Any: ...\n    def _build_schemas(self) -> List[TSchema]: ...\n    def _bu"
+  }
+ },
+ {
+  "position": 28,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-subschema-title",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "schema/__init__.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 3,
+  "raw_output_chars": 1819,
+  "raw_output_sha256": "e0230429074e8912c0518110b23987131b98b7b6e52dd0b97cc1076fd56d9b28",
+  "identical_to_previous_output": false,
+  "output_tokens": 546,
+  "input_tokens": 5823,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 37-553"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 0.0
+   },
+   "prompt_chars": 25939,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "schema/__init__.py",
+   "kind": "partial",
+   "best_ratio": 0.658,
+   "line": 161,
+   "near_location_inside_shown_excerpt": true,
+   "old_block_head": "class And(Generic[TSchema]):\n    ...\n    def validate(self, data: Any, **kwargs: Any) -> Any: ...\n    def _build_schemas(self) -> List[TSchema]: ...\n    def _bu"
+  }
+ },
+ {
+  "position": 29,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-null-type",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "no_op_change",
+  "rejection_detail": "schema/__init__.py change #1: old and new are equal",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 5845,
+  "raw_output_sha256": "678723e1d353ca5bd3b0b8161db7ca276eeee80c38d56e192a8226b37277b0d8",
+  "identical_to_previous_output": false,
+  "output_tokens": 1510,
+  "input_tokens": 6379,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 37-558,842-958"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 0.0
+   },
+   "prompt_chars": 28110,
+   "retry_notice": false
+  }
+ },
+ {
+  "position": 29,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-null-type",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 506,
+  "raw_output_sha256": "d8388ec682b73d5d8cc9af8ebb62d40ae24d881f7284474abf593795819d41eb",
+  "identical_to_previous_output": false,
+  "output_tokens": 141,
+  "input_tokens": 6507,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 37-558,842-958"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 0.0
+   },
+   "prompt_chars": 28710,
+   "retry_notice": true
+  },
+  "applied_hunks": [
+   [
+    362,
+    368
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "17801733358b1769a8fea3a0d31a54073f8bbdd9b8583353bbfaeb3572330ca1",
+  "test": {
+   "status": "COLLECTION_ERROR",
+   "verdict": "TESTS_FAILED",
+   "passed": 0,
+   "failed": 0,
+   "errors": 1,
+   "fixed_targets": 0,
+   "targets": 1,
+   "still_failing_targets": 0,
+   "new_failures": 0,
+   "removed_tests": 117,
+   "error_types": [
+    "RecursionError"
+   ]
+  }
+ },
+ {
+  "position": 29,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-null-type",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "duplicate_patch",
+  "rejection_detail": "identical patch already tried in this run",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 506,
+  "raw_output_sha256": "d8388ec682b73d5d8cc9af8ebb62d40ae24d881f7284474abf593795819d41eb",
+  "identical_to_previous_output": true,
+  "output_tokens": 141,
+  "input_tokens": 6507,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 37-558,842-958"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 0.0
+   },
+   "prompt_chars": 28710,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 30,
+  "model": "qwen2.5-7b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "docstring_parser/rest.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 552,
+  "raw_output_sha256": "9073b465f12681bfd40e719267b07fe7acd94bb538f7559b7150b2c400654f4d",
+  "identical_to_previous_output": false,
+  "output_tokens": 139,
+  "input_tokens": 4974,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21360,
+   "retry_notice": false
+  },
+  "applied_hunks": [
+   [
+    123,
+    129
+   ]
+  ],
+  "applied_near_reference_lines": true,
+  "patch_sha256": "1fea4c64f408db2bb00ffc14166b3f3bde8076e9b044b638929977e1afe94a20",
+  "test": {
+   "status": "FAILED",
+   "verdict": "TESTS_FAILED",
+   "passed": 275,
+   "failed": 3,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 3,
+   "still_failing_targets": 3,
+   "new_failures": 0,
+   "removed_tests": 0,
+   "error_types": [
+    "AssertionError"
+   ]
+  }
+ },
+ {
+  "position": 30,
+  "model": "qwen2.5-7b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/rest.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/rest.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 582,
+  "raw_output_sha256": "aa9c8df553db019ca936d0c140484cf53ba4d7de6b08d5ffc9965e0e568c4370",
+  "identical_to_previous_output": false,
+  "output_tokens": 158,
+  "input_tokens": 5102,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21960,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/rest.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.381,
+   "line": 214,
+   "old_block_head": "assert docstring.long_description == (\"Example:\\n\\n>>​> create_user(\"Alice\", 25)\\n{'username': 'Alice'}\")"
+  }
+ },
+ {
+  "position": 30,
+  "model": "qwen2.5-7b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/rest.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/rest.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 582,
+  "raw_output_sha256": "aa9c8df553db019ca936d0c140484cf53ba4d7de6b08d5ffc9965e0e568c4370",
+  "identical_to_previous_output": true,
+  "output_tokens": 158,
+  "input_tokens": 5102,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21960,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/rest.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.381,
+   "line": 214,
+   "old_block_head": "assert docstring.long_description == (\"Example:\\n\\n>>​> create_user(\"Alice\", 25)\\n{'username': 'Alice'}\")"
+  }
+ },
+ {
+  "position": 32,
+  "model": "qwen2.5-7b",
+  "case": "parse-microsecond-precision",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "PROVIDER_ERROR",
+  "rejection_code": "llm_output_truncated",
+  "rejection_detail": "output hit num_predict=2048; increase LLM_MAX_OUTPUT_TOKENS",
+  "paths": [],
+  "touches_test_file": false,
+  "touches_reference_file": false,
+  "changes": 0,
+  "raw_output_chars": 0,
+  "raw_output_sha256": null,
+  "identical_to_previous_output": false,
+  "output_tokens": null,
+  "input_tokens": null,
+  "patch_view": {
+   "shown_files": [
+    "parse.py"
+   ],
+   "views": {
+    "parse.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "parse.py": 0.0
+   },
+   "prompt_chars": 11632,
+   "retry_notice": false
+  },
+  "truncation": {
+   "raw_output": "not stored"
+  }
+ },
+ {
+  "position": 34,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_google.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_google.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 708,
+  "raw_output_sha256": "2631c15a9e6db96260d287e19f454c8cb3160b1d67806fadb1ea24f7e04acb28",
+  "identical_to_previous_output": false,
+  "output_tokens": 172,
+  "input_tokens": 5923,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 25948,
+   "retry_notice": false
+  }
+ },
+ {
+  "position": 34,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_google.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_google.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 553,
+  "raw_output_sha256": "9fd5053ed54fe28736f2b8daa51266c3a0a7966e9401adf80ff8d26e18ad0fbf",
+  "identical_to_previous_output": false,
+  "output_tokens": 146,
+  "input_tokens": 6051,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26548,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 34,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_google.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_google.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 548,
+  "raw_output_sha256": "4bedd7295bd77e0886b47e316aa71e636ab28d4dbf0e217a36e48ea79e3b68b4",
+  "identical_to_previous_output": false,
+  "output_tokens": 145,
+  "input_tokens": 6051,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26548,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 35,
+  "model": "qwen2.5-7b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/epydoc.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/epydoc.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 746,
+  "raw_output_sha256": "3ee33703cf9326fe9cbf7ac2b2a1d27f673ac0fa1b474d76c31348f279d5ae43",
+  "identical_to_previous_output": false,
+  "output_tokens": 175,
+  "input_tokens": 5195,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/epydoc.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/epydoc.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 22399,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/epydoc.py",
+   "kind": "whitespace_only",
+   "line": 78,
+   "old_block_head": "            meta_match = re.search(meta_pattern, chunk)"
+  }
+ },
+ {
+  "position": 35,
+  "model": "qwen2.5-7b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "docstring_parser/epydoc.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 802,
+  "raw_output_sha256": "0784ebe379a2fddf1870ee5104487efe38c2117f370615e9735e945f31c6260c",
+  "identical_to_previous_output": false,
+  "output_tokens": 194,
+  "input_tokens": 5323,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/epydoc.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/epydoc.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 22999,
+   "retry_notice": true
+  },
+  "applied_hunks": [
+   [
+    75,
+    81
+   ]
+  ],
+  "applied_near_reference_lines": true,
+  "patch_sha256": "c92225482c4b473fde0d2a9c41864948ebcaa329b7158cce6a82a33a73e79382",
+  "test": {
+   "status": "FAILED",
+   "verdict": "TESTS_FAILED",
+   "passed": 281,
+   "failed": 9,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 9,
+   "still_failing_targets": 9,
+   "new_failures": 0,
+   "removed_tests": 0,
+   "error_types": [
+    "AssertionError"
+   ]
+  }
+ },
+ {
+  "position": 35,
+  "model": "qwen2.5-7b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "PROVIDER_ERROR",
+  "rejection_code": "llm_timeout",
+  "rejection_detail": "ollama request timed out after 600.0s",
+  "paths": [],
+  "touches_test_file": false,
+  "touches_reference_file": false,
+  "changes": 0,
+  "raw_output_chars": 0,
+  "raw_output_sha256": null,
+  "identical_to_previous_output": false,
+  "output_tokens": null,
+  "input_tokens": null,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/epydoc.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/epydoc.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 22999,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 38,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_google.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_google.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 745,
+  "raw_output_sha256": "3fcea850cb09e95796ca9190a0c970c13be1313a5a4ad671c15ad5294a2de7d8",
+  "identical_to_previous_output": false,
+  "output_tokens": 186,
+  "input_tokens": 6114,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26759,
+   "retry_notice": false
+  }
+ },
+ {
+  "position": 38,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_google.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_google.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 604,
+  "raw_output_sha256": "5284dc3c55c80adf8d92d8cda1ecde15e9322483b7cae8caaa2c477bd39f1f34",
+  "identical_to_previous_output": false,
+  "output_tokens": 152,
+  "input_tokens": 6242,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 27359,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 38,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_google.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_google.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 604,
+  "raw_output_sha256": "5284dc3c55c80adf8d92d8cda1ecde15e9322483b7cae8caaa2c477bd39f1f34",
+  "identical_to_previous_output": true,
+  "output_tokens": 152,
+  "input_tokens": 6242,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 27359,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 40,
+  "model": "qwen2.5-3b",
+  "case": "parse-microsecond-precision",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "tests/test_bugs.py: test files cannot be modified",
+  "paths": [
+   "tests/test_bugs.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 593,
+  "raw_output_sha256": "c98e1babe90ef7294fb58ee3bf714b30988407a2d6879413da4b935ea7985e19",
+  "identical_to_previous_output": false,
+  "output_tokens": 191,
+  "input_tokens": 3384,
+  "patch_view": {
+   "shown_files": [
+    "parse.py"
+   ],
+   "views": {
+    "parse.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "parse.py": 0.0
+   },
+   "prompt_chars": 12326,
+   "retry_notice": false
+  }
+ },
+ {
+  "position": 40,
+  "model": "qwen2.5-3b",
+  "case": "parse-microsecond-precision",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "tests/test_bugs.py: test files cannot be modified",
+  "paths": [
+   "tests/test_bugs.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 438,
+  "raw_output_sha256": "b8150cb4f847826b5efb6f2484facf474261ae8222bd388d8393a590c6a41a6d",
+  "identical_to_previous_output": false,
+  "output_tokens": 135,
+  "input_tokens": 3512,
+  "patch_view": {
+   "shown_files": [
+    "parse.py"
+   ],
+   "views": {
+    "parse.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "parse.py": 0.0
+   },
+   "prompt_chars": 12926,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 40,
+  "model": "qwen2.5-3b",
+  "case": "parse-microsecond-precision",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "tests/test_bugs.py: test files cannot be modified",
+  "paths": [
+   "tests/test_bugs.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 438,
+  "raw_output_sha256": "b8150cb4f847826b5efb6f2484facf474261ae8222bd388d8393a590c6a41a6d",
+  "identical_to_previous_output": true,
+  "output_tokens": 135,
+  "input_tokens": 3512,
+  "patch_view": {
+   "shown_files": [
+    "parse.py"
+   ],
+   "views": {
+    "parse.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "parse.py": 0.0
+   },
+   "prompt_chars": 12926,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 41,
+  "model": "qwen2.5-3b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_epydoc.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_epydoc.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 2,
+  "raw_output_chars": 1029,
+  "raw_output_sha256": "95533f077214b3e58beb80092aa63e7bfd383d9c0a83782a0d1a935eacf331da",
+  "identical_to_previous_output": false,
+  "output_tokens": 261,
+  "input_tokens": 5265,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/epydoc.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/epydoc.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 22693,
+   "retry_notice": false
+  }
+ },
+ {
+  "position": 41,
+  "model": "qwen2.5-3b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_epydoc.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_epydoc.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 895,
+  "raw_output_sha256": "316b82f114ecd28734fd35385a6cf20df72088242bede14dcdf08affe20ee983",
+  "identical_to_previous_output": false,
+  "output_tokens": 220,
+  "input_tokens": 5393,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/epydoc.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/epydoc.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 23293,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 41,
+  "model": "qwen2.5-3b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_epydoc.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_epydoc.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 895,
+  "raw_output_sha256": "316b82f114ecd28734fd35385a6cf20df72088242bede14dcdf08affe20ee983",
+  "identical_to_previous_output": true,
+  "output_tokens": 220,
+  "input_tokens": 5393,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/epydoc.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/epydoc.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 23293,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 43,
+  "model": "qwen2.5-3b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/dictutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/dictutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 545,
+  "raw_output_sha256": "cd7c3cd04f8461ab4a3fa0ff3da1bef0cd90ba15621409d50e59757a0bbfd2ed",
+  "identical_to_previous_output": false,
+  "output_tokens": 181,
+  "input_tokens": 4897,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 18977,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/dictutils.py",
+   "kind": "log_copy",
+   "best_ratio": 0.537,
+   "line": 1034,
+   "near_location_inside_shown_excerpt": true,
+   "old_block_head": "        assert omd != {'a': 999, 'b': 2}\n>       assert omd != {'a': 999, 'b': 2}"
+  }
+ },
+ {
+  "position": 43,
+  "model": "qwen2.5-3b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "tests/test_dictutils.py: test files cannot be modified",
+  "paths": [
+   "tests/test_dictutils.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 597,
+  "raw_output_sha256": "d7736a72dd2adf54d198d79da2468a6ae4df3a2d18d76bc761b42baa06986452",
+  "identical_to_previous_output": false,
+  "output_tokens": 187,
+  "input_tokens": 5025,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 19577,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 43,
+  "model": "qwen2.5-3b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "tests/test_dictutils.py: test files cannot be modified",
+  "paths": [
+   "tests/test_dictutils.py",
+   "tests/test_urlutils.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 2,
+  "raw_output_chars": 875,
+  "raw_output_sha256": "2ea6bec89b94c2abd1122c6909481fc1658ddc84845715cb5f92d25f3af144f7",
+  "identical_to_previous_output": false,
+  "output_tokens": 298,
+  "input_tokens": 5025,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 19577,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 44,
+  "model": "qwen2.5-3b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_rest.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_rest.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 591,
+  "raw_output_sha256": "8f1aa2872b00cbb1bc43a87b3b43a981a8cd649e88148a648041222842f91fba",
+  "identical_to_previous_output": false,
+  "output_tokens": 150,
+  "input_tokens": 4968,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21333,
+   "retry_notice": false
+  }
+ },
+ {
+  "position": 44,
+  "model": "qwen2.5-3b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_rest.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_rest.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 639,
+  "raw_output_sha256": "e235d8711ce19d53daba1d5d6a9c8b2230a7f9205c3a6bdef37a3419d1814f54",
+  "identical_to_previous_output": false,
+  "output_tokens": 157,
+  "input_tokens": 5096,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21933,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 44,
+  "model": "qwen2.5-3b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_rest.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_rest.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 639,
+  "raw_output_sha256": "e235d8711ce19d53daba1d5d6a9c8b2230a7f9205c3a6bdef37a3419d1814f54",
+  "identical_to_previous_output": true,
+  "output_tokens": 157,
+  "input_tokens": 5096,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21933,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 45,
+  "model": "qwen2.5-3b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 725,
+  "raw_output_sha256": "4c1186e8a8c3fa1f29d99a68d5819589a83a1ae35d4653762adaf144d58c3ede",
+  "identical_to_previous_output": false,
+  "output_tokens": 208,
+  "input_tokens": 3604,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 13790,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "log_copy",
+   "best_ratio": 0.345,
+   "line": 558,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "    >       assert b2h(1024) == '1K'"
+  }
+ },
+ {
+  "position": 45,
+  "model": "qwen2.5-3b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 463,
+  "raw_output_sha256": "151ebd8b162587f3c6f0706d8288aa5cbc4b3a2d4ecc8ad3e403357e340ae014",
+  "identical_to_previous_output": false,
+  "output_tokens": 153,
+  "input_tokens": 3732,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 14390,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "log_copy",
+   "best_ratio": 0.345,
+   "line": 558,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "    >       assert b2h(1024) == '1K'"
+  }
+ },
+ {
+  "position": 45,
+  "model": "qwen2.5-3b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 507,
+  "raw_output_sha256": "333a191d3200a3efccd75a36f1d9f914b8792d49e55b7568077bd25d08a5264b",
+  "identical_to_previous_output": false,
+  "output_tokens": 163,
+  "input_tokens": 3732,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 14390,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.444,
+   "line": 172,
+   "near_location_inside_shown_excerpt": true,
+   "old_block_head": "    assert b2h(1024) == '1K'"
+  }
+ },
+ {
+  "position": 47,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-union-returns",
+  "repetition": 1,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/google.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 4540,
+  "raw_output_sha256": "77c70e1d1d730bb1312ad654e6997f7cf886ea9093183bb98f73ae4b7dcc53cf",
+  "identical_to_previous_output": false,
+  "output_tokens": 1253,
+  "input_tokens": 6114,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/google.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/google.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26717,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/google.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.0,
+   "line": null,
+   "old_block_head": "\n    def parse(self, text: T.Optional[str]) -> Docstring:\\n      \"\"\"Parse the Google-style docstring into its components.\\n      :returns: parsed docstring\\n   "
+  }
+ },
+ {
+  "position": 47,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-union-returns",
+  "repetition": 1,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/google.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 619,
+  "raw_output_sha256": "d8710f6b1dc53d702f9b589476eefacdb8e20b924b045e097bf97b0a8a7afbdc",
+  "identical_to_previous_output": false,
+  "output_tokens": 168,
+  "input_tokens": 6242,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/google.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/google.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 27317,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/google.py",
+   "kind": "near_miss",
+   "best_ratio": 0.981,
+   "line": 205,
+   "old_block_head": "def parse(self, text: T.Optional[str]) -> Docstring:\\n"
+  }
+ },
+ {
+  "position": 47,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-union-returns",
+  "repetition": 1,
+  "attempt": 3,
+  "outcome": "PROVIDER_ERROR",
+  "rejection_code": "llm_output_truncated",
+  "rejection_detail": "output hit num_predict=2048; increase LLM_MAX_OUTPUT_TOKENS",
+  "paths": [],
+  "touches_test_file": false,
+  "touches_reference_file": false,
+  "changes": 0,
+  "raw_output_chars": 0,
+  "raw_output_sha256": null,
+  "identical_to_previous_output": false,
+  "output_tokens": null,
+  "input_tokens": null,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/google.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/google.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 27317,
+   "retry_notice": true
+  },
+  "truncation": {
+   "raw_output": "not stored"
+  }
+ },
+ {
+  "position": 48,
+  "model": "qwen2.5-3b",
+  "case": "parse-microsecond-precision",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "tests/test_bugs.py: test files cannot be modified",
+  "paths": [
+   "tests/test_bugs.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 869,
+  "raw_output_sha256": "d22fffb0c690ca294efa1efb66315a00aef445828e55ecaa736599cff73e02b2",
+  "identical_to_previous_output": false,
+  "output_tokens": 233,
+  "input_tokens": 3333,
+  "patch_view": {
+   "shown_files": [
+    "parse.py"
+   ],
+   "views": {
+    "parse.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "parse.py": 0.0
+   },
+   "prompt_chars": 12220,
+   "retry_notice": false
+  }
+ },
+ {
+  "position": 48,
+  "model": "qwen2.5-3b",
+  "case": "parse-microsecond-precision",
+  "repetition": 2,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "tests/test_bugs.py: test files cannot be modified",
+  "paths": [
+   "tests/test_bugs.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 870,
+  "raw_output_sha256": "88fdeaef9844d6caf53d07a22815914501beba1d1c4c83b28d8c8896e8d1d2f2",
+  "identical_to_previous_output": false,
+  "output_tokens": 234,
+  "input_tokens": 3461,
+  "patch_view": {
+   "shown_files": [
+    "parse.py"
+   ],
+   "views": {
+    "parse.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "parse.py": 0.0
+   },
+   "prompt_chars": 12820,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 48,
+  "model": "qwen2.5-3b",
+  "case": "parse-microsecond-precision",
+  "repetition": 2,
+  "attempt": 3,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "parse.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 801,
+  "raw_output_sha256": "e188acd7ebee965515b608bb20a175729a19b2c301d39f26c70dea94291dc499",
+  "identical_to_previous_output": false,
+  "output_tokens": 204,
+  "input_tokens": 3461,
+  "patch_view": {
+   "shown_files": [
+    "parse.py"
+   ],
+   "views": {
+    "parse.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "parse.py": 0.0
+   },
+   "prompt_chars": 12820,
+   "retry_notice": true
+  },
+  "applied_hunks": [
+   [
+    214,
+    220
+   ]
+  ],
+  "applied_near_reference_lines": true,
+  "patch_sha256": "b1735de6731775d6ee62c52cc6b28f8ccb4e3d8df2ce78253d23e2c2e0eb5bac",
+  "test": {
+   "status": "FAILED",
+   "verdict": "REGRESSION",
+   "passed": 91,
+   "failed": 6,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 1,
+   "still_failing_targets": 1,
+   "new_failures": 5,
+   "removed_tests": 0,
+   "error_types": [
+    "ValueError"
+   ]
+  }
+ },
+ {
+  "position": 51,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-union-returns",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/google.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1473,
+  "raw_output_sha256": "42bdef1eae9b11bf969d113f6070eeb8c52e8349fbb6cca77e2c426c9b7fc7d1",
+  "identical_to_previous_output": false,
+  "output_tokens": 380,
+  "input_tokens": 6151,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/google.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/google.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26880,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/google.py",
+   "kind": "partial",
+   "best_ratio": 0.559,
+   "line": 325,
+   "old_block_head": "\n\n# Fix the assertion failure in the test by adding code to set the type_name for multi-type returns in the parse function of docstring_parser/google.py.\n\n```py"
+  }
+ },
+ {
+  "position": 51,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-union-returns",
+  "repetition": 2,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/google.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1103,
+  "raw_output_sha256": "fb78f3573e7b6e0da6e621d6a997efa398a2dd0c9ec396124c1bd4380d90274d",
+  "identical_to_previous_output": false,
+  "output_tokens": 294,
+  "input_tokens": 6279,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/google.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/google.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 27480,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/google.py",
+   "kind": "partial",
+   "best_ratio": 0.716,
+   "line": 327,
+   "old_block_head": "```python\nif isinstance(one, DocstringParam) and one.is_optional:\n    optional = \"?\" if rendering_style == RenderingStyle.COMPACT else \", optional\"\n\nif one.type"
+  }
+ },
+ {
+  "position": 51,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-union-returns",
+  "repetition": 2,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/google.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1178,
+  "raw_output_sha256": "4bd38a8e119209843925411949d61fa503bd9d80c510859b0e1b63a0522d759c",
+  "identical_to_previous_output": false,
+  "output_tokens": 309,
+  "input_tokens": 6279,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/google.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/google.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 27480,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/google.py",
+   "kind": "partial",
+   "best_ratio": 0.696,
+   "line": 327,
+   "old_block_head": "\n    if isinstance(one, DocstringParam) and one.is_optional:\n        optional = \"?\" if rendering_style == RenderingStyle.COMPACT else \", optional\"\n\n    if one.t"
+  }
+ },
+ {
+  "position": 53,
+  "model": "qwen2.5-3b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_rest.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_rest.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 656,
+  "raw_output_sha256": "b66eb8e08f2f7375b9e9c921c2c54bb8f87316fdc1a909a76357e8c87fb3b006",
+  "identical_to_previous_output": false,
+  "output_tokens": 162,
+  "input_tokens": 4947,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21402,
+   "retry_notice": false
+  }
+ },
+ {
+  "position": 53,
+  "model": "qwen2.5-3b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 2,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_rest.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_rest.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 656,
+  "raw_output_sha256": "b66eb8e08f2f7375b9e9c921c2c54bb8f87316fdc1a909a76357e8c87fb3b006",
+  "identical_to_previous_output": true,
+  "output_tokens": 162,
+  "input_tokens": 5075,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 22002,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 53,
+  "model": "qwen2.5-3b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 2,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_rest.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_rest.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 577,
+  "raw_output_sha256": "86df35b3efe9950f6b325c4ccc8257a56097a2d08386d88922af48d38d343daf",
+  "identical_to_previous_output": false,
+  "output_tokens": 138,
+  "input_tokens": 5075,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 22002,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 54,
+  "model": "qwen2.5-3b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/dictutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/dictutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 2,
+  "raw_output_chars": 2320,
+  "raw_output_sha256": "47642f2e9e6f999709dab81e280986489e27b01d332bfb576fe16a0ceb7378db",
+  "identical_to_previous_output": false,
+  "output_tokens": 829,
+  "input_tokens": 4983,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 19417,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/dictutils.py",
+   "kind": "log_copy",
+   "best_ratio": 0.402,
+   "line": 115,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "__eq__\n    # OMD on the left dispatches to OMD.__eq__, which has to compare values\n    # against a plain mapping, not just keys.\n    omd = OMD([('a', 1), ('b', "
+  }
+ },
+ {
+  "position": 54,
+  "model": "qwen2.5-3b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 2,
+  "attempt": 2,
+  "outcome": "PROVIDER_ERROR",
+  "rejection_code": "llm_output_truncated",
+  "rejection_detail": "output hit num_predict=2048; increase LLM_MAX_OUTPUT_TOKENS",
+  "paths": [],
+  "touches_test_file": false,
+  "touches_reference_file": false,
+  "changes": 0,
+  "raw_output_chars": 0,
+  "raw_output_sha256": null,
+  "identical_to_previous_output": false,
+  "output_tokens": null,
+  "input_tokens": null,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 20017,
+   "retry_notice": true
+  },
+  "truncation": {
+   "raw_output": "not stored"
+  }
+ },
+ {
+  "position": 55,
+  "model": "qwen2.5-3b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_epydoc.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_epydoc.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 762,
+  "raw_output_sha256": "3b3564660616f8fbdf1528101be1113a79efcd3172790fbf1448c25ab087e632",
+  "identical_to_previous_output": false,
+  "output_tokens": 197,
+  "input_tokens": 5220,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/epydoc.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/epydoc.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 22392,
+   "retry_notice": false
+  }
+ },
+ {
+  "position": 55,
+  "model": "qwen2.5-3b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 2,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_epydoc.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_epydoc.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 762,
+  "raw_output_sha256": "3b3564660616f8fbdf1528101be1113a79efcd3172790fbf1448c25ab087e632",
+  "identical_to_previous_output": true,
+  "output_tokens": 197,
+  "input_tokens": 5348,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/epydoc.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/epydoc.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 22992,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 55,
+  "model": "qwen2.5-3b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 2,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_epydoc.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_epydoc.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 503,
+  "raw_output_sha256": "ce2bb67038f882b5be1c8d59e2bdc4b4e6c35d06881a247a7802ce19c0892b97",
+  "identical_to_previous_output": false,
+  "output_tokens": 136,
+  "input_tokens": 5348,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/epydoc.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/epydoc.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 22992,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 57,
+  "model": "qwen2.5-3b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 481,
+  "raw_output_sha256": "e6ffd6e9ba5658f37f04a45cf6ec37dbf5b739281bf8ae50ee5f6d62a4202515",
+  "identical_to_previous_output": false,
+  "output_tokens": 153,
+  "input_tokens": 3630,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 13815,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "log_copy",
+   "best_ratio": 0.345,
+   "line": 558,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": ">       assert b2h(1024) == '1K'"
+  }
+ },
+ {
+  "position": 57,
+  "model": "qwen2.5-3b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 2,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1113,
+  "raw_output_sha256": "5fd938df2be96a23f31b2065207aa1b1ec643a95b9a43c3f22abfebc31430c7e",
+  "identical_to_previous_output": false,
+  "output_tokens": 383,
+  "input_tokens": 3758,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 14415,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.328,
+   "line": 1299,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "def bytes2human(n):\n    \"\"\"Format count as human friendly string\"\"\n    symbols = ('K', 'M', 'G', 'T', 'P', 'E', 'Z', 'Y')\n    base = 1000.\n    if n < base:\n    "
+  }
+ },
+ {
+  "position": 57,
+  "model": "qwen2.5-3b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 2,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1114,
+  "raw_output_sha256": "43230445e4d964cc225abc06ff6bd2bb0184f4ddd7abad33c079b46a72f267a0",
+  "identical_to_previous_output": false,
+  "output_tokens": 393,
+  "input_tokens": 3758,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 14415,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.29,
+   "line": 588,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "def bytes2human(n):\n    \"\"\"Format count as human friendly string\"\"\n    import math\n    if n < 0:\n        raise ValueError('number must be non-negative')\n    if "
+  }
+ },
+ {
+  "position": 58,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_google.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_google.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 545,
+  "raw_output_sha256": "cb472665e5c6c2d0499f2c503100691f7ad1df46a4f676c45bce393424716433",
+  "identical_to_previous_output": false,
+  "output_tokens": 139,
+  "input_tokens": 6092,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26648,
+   "retry_notice": false
+  }
+ },
+ {
+  "position": 58,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 2,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_google.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_google.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 529,
+  "raw_output_sha256": "cd514fe595dfd180879abd3d3018749bbebb6179cb83b5e67bf856a1bb8c1d8a",
+  "identical_to_previous_output": false,
+  "output_tokens": 136,
+  "input_tokens": 6220,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 27248,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 58,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 2,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_google.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_google.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 529,
+  "raw_output_sha256": "cd514fe595dfd180879abd3d3018749bbebb6179cb83b5e67bf856a1bb8c1d8a",
+  "identical_to_previous_output": true,
+  "output_tokens": 136,
+  "input_tokens": 6220,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 27248,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 60,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-null-type",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "schema/__init__.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 421,
+  "raw_output_sha256": "798f343a027aabfaee2c2cd123b4b532992baab891a2d604c573f82f685af95e",
+  "identical_to_previous_output": false,
+  "output_tokens": 115,
+  "input_tokens": 6417,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 37-558,842-958"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 0.0
+   },
+   "prompt_chars": 28278,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "schema/__init__.py",
+   "kind": "partial",
+   "best_ratio": 0.571,
+   "line": 778,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "    test: None"
+  }
+ },
+ {
+  "position": 60,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-null-type",
+  "repetition": 2,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "schema/__init__.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 421,
+  "raw_output_sha256": "798f343a027aabfaee2c2cd123b4b532992baab891a2d604c573f82f685af95e",
+  "identical_to_previous_output": true,
+  "output_tokens": 115,
+  "input_tokens": 6545,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 37-558,842-958"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 0.0
+   },
+   "prompt_chars": 28878,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "schema/__init__.py",
+   "kind": "partial",
+   "best_ratio": 0.571,
+   "line": 778,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "    test: None"
+  }
+ },
+ {
+  "position": 60,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-null-type",
+  "repetition": 2,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "schema/__init__.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 421,
+  "raw_output_sha256": "798f343a027aabfaee2c2cd123b4b532992baab891a2d604c573f82f685af95e",
+  "identical_to_previous_output": true,
+  "output_tokens": 115,
+  "input_tokens": 6545,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 37-558,842-958"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 0.0
+   },
+   "prompt_chars": 28878,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "schema/__init__.py",
+   "kind": "partial",
+   "best_ratio": 0.571,
+   "line": 778,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "    test: None"
+  }
+ },
+ {
+  "position": 61,
+  "model": "qwen2.5-7b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 2342,
+  "raw_output_sha256": "bf5f7bb7f34154984fb224ec0cc043eca0ae8f0ad0097e2beaf2bf47ed8ea380",
+  "identical_to_previous_output": false,
+  "output_tokens": 827,
+  "input_tokens": 3643,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 13587,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.285,
+   "line": 1299,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "def bytes2human(n, precision=0, si=False):\n    'Converts n bytes into a human readable string like '1, 2K' etc.'\n    if n is None:\n        return 'N/A'\n    suff"
+  }
+ },
+ {
+  "position": 61,
+  "model": "qwen2.5-7b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 2,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1678,
+  "raw_output_sha256": "cce3a31b5667fd1c62754a4e1ef3f0f5d2fffed49d3d8eda443e0f4c6e3b0f57",
+  "identical_to_previous_output": false,
+  "output_tokens": 606,
+  "input_tokens": 3771,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 14187,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.274,
+   "line": 1298,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "def bytes2human(n, precision=0, si=False):\n    'Converts n bytes into a human readable string like '1, 2K', '1M', etc.'\n    if n is None:\n        return ''\n    "
+  }
+ },
+ {
+  "position": 61,
+  "model": "qwen2.5-7b",
+  "case": "boltons-bytes2human-boundary",
+  "repetition": 2,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "boltons/strutils.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "boltons/strutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1568,
+  "raw_output_sha256": "9b5ca97dd3c68d9bb83cd46e9603b2f0902845acf7806388d9f40a7724e0ea2a",
+  "identical_to_previous_output": false,
+  "output_tokens": 554,
+  "input_tokens": 3771,
+  "patch_view": {
+   "shown_files": [
+    "boltons/strutils.py"
+   ],
+   "views": {
+    "boltons/strutils.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "boltons/strutils.py": 0.0
+   },
+   "prompt_chars": 14187,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "boltons/strutils.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.279,
+   "line": 556,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "def bytes2human(n, precision=0, si=False):\n    'Converts n bytes into a human readable string like '1, 2K', '1M', '1G', '1T', etc.'\n    if n < 0:\n        raise "
+  }
+ },
+ {
+  "position": 62,
+  "model": "qwen2.5-7b",
+  "case": "parse-microsecond-precision",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "parse.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "parse.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1285,
+  "raw_output_sha256": "db08a7383c59ef0ef29958348c63c27c2dfc5a8f5c2bcc56fd07a2af63ff06cc",
+  "identical_to_previous_output": false,
+  "output_tokens": 405,
+  "input_tokens": 3182,
+  "patch_view": {
+   "shown_files": [
+    "parse.py"
+   ],
+   "views": {
+    "parse.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "parse.py": 0.0
+   },
+   "prompt_chars": 11696,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "parse.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.406,
+   "line": 217,
+   "near_location_inside_shown_excerpt": true,
+   "old_block_head": "            if '.' in S:\n                S, u = S.split('.')\n            else:\n                u = 0\n        if u:\n            u = int(u)\n            if u >= 10"
+  }
+ },
+ {
+  "position": 62,
+  "model": "qwen2.5-7b",
+  "case": "parse-microsecond-precision",
+  "repetition": 2,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "parse.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "parse.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1582,
+  "raw_output_sha256": "6034d8e5cdf70580e786d61cb7a8b001a033e8d29b0ee1bccceeea7746311cb8",
+  "identical_to_previous_output": false,
+  "output_tokens": 442,
+  "input_tokens": 3310,
+  "patch_view": {
+   "shown_files": [
+    "parse.py"
+   ],
+   "views": {
+    "parse.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "parse.py": 0.0
+   },
+   "prompt_chars": 12296,
+   "retry_notice": true
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "parse.py",
+   "kind": "not_in_file",
+   "best_ratio": 0.346,
+   "line": 251,
+   "near_location_inside_shown_excerpt": false,
+   "old_block_head": "            if '.' in S:\n                S, u = S.split('.')\n            H = int(H)\n            M = int(M)\n            S = int(S)\n            u = int(u)\n       "
+  }
+ },
+ {
+  "position": 62,
+  "model": "qwen2.5-7b",
+  "case": "parse-microsecond-precision",
+  "repetition": 2,
+  "attempt": 3,
+  "outcome": "PROVIDER_ERROR",
+  "rejection_code": "llm_output_truncated",
+  "rejection_detail": "output hit num_predict=2048; increase LLM_MAX_OUTPUT_TOKENS",
+  "paths": [],
+  "touches_test_file": false,
+  "touches_reference_file": false,
+  "changes": 0,
+  "raw_output_chars": 0,
+  "raw_output_sha256": null,
+  "identical_to_previous_output": false,
+  "output_tokens": null,
+  "input_tokens": null,
+  "patch_view": {
+   "shown_files": [
+    "parse.py"
+   ],
+   "views": {
+    "parse.py": "excerpt 1-220"
+   },
+   "reference_touched_coverage": {
+    "parse.py": 0.0
+   },
+   "prompt_chars": 12296,
+   "retry_notice": true
+  },
+  "truncation": {
+   "raw_output": "not stored"
+  }
+ },
+ {
+  "position": 63,
+  "model": "qwen2.5-7b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "docstring_parser/rest.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 569,
+  "raw_output_sha256": "b22d8fd789d0ba4a0bc4060a0a96914bb6899e87fedfd2ace8732dddfb37b243",
+  "identical_to_previous_output": false,
+  "output_tokens": 146,
+  "input_tokens": 4924,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21336,
+   "retry_notice": false
+  },
+  "applied_hunks": [
+   [
+    152,
+    157
+   ]
+  ],
+  "applied_near_reference_lines": true,
+  "patch_sha256": "9ae530d051a7c5f1f1f2e6d013842193a383eb8d50c87b576f100cbf539efe10",
+  "test": {
+   "status": "COLLECTION_ERROR",
+   "verdict": "TESTS_FAILED",
+   "passed": 0,
+   "failed": 0,
+   "errors": 7,
+   "fixed_targets": 0,
+   "targets": 3,
+   "still_failing_targets": 0,
+   "new_failures": 0,
+   "removed_tests": 278,
+   "error_types": [
+    "IndentationError"
+   ]
+  }
+ },
+ {
+  "position": 63,
+  "model": "qwen2.5-7b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 2,
+  "attempt": 2,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "docstring_parser/rest.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 572,
+  "raw_output_sha256": "df7c366ecf3f0e075a556276799328fc674b42cd6bb0ad9d834b3062195596c6",
+  "identical_to_previous_output": false,
+  "output_tokens": 142,
+  "input_tokens": 5052,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21936,
+   "retry_notice": true
+  },
+  "applied_hunks": [
+   [
+    152,
+    157
+   ]
+  ],
+  "applied_near_reference_lines": true,
+  "patch_sha256": "a62f93eca79b28dc755417127b9667b5a80d2aa14fc91e4afc3608ade41568a7",
+  "test": {
+   "status": "COLLECTION_ERROR",
+   "verdict": "TESTS_FAILED",
+   "passed": 0,
+   "failed": 0,
+   "errors": 7,
+   "fixed_targets": 0,
+   "targets": 3,
+   "still_failing_targets": 0,
+   "new_failures": 0,
+   "removed_tests": 278,
+   "error_types": [
+    "IndentationError"
+   ]
+  }
+ },
+ {
+  "position": 63,
+  "model": "qwen2.5-7b",
+  "case": "docstring-rest-trailing-block",
+  "repetition": 2,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "duplicate_patch",
+  "rejection_detail": "identical patch already tried in this run",
+  "paths": [
+   "docstring_parser/rest.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 567,
+  "raw_output_sha256": "2ff18967e9fc4c5a084461aa6bb4e68d99a7222ebf9bc5fd87fe2384cc7685e5",
+  "identical_to_previous_output": false,
+  "output_tokens": 141,
+  "input_tokens": 5052,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/rest.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/rest.py": 1.0
+   },
+   "prompt_chars": 21936,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 64,
+  "model": "qwen2.5-7b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "boltons/dictutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 663,
+  "raw_output_sha256": "e03269a028ef6470582513026713c330788798439a72588f5ffc24661c5439fa",
+  "identical_to_previous_output": false,
+  "output_tokens": 177,
+  "input_tokens": 4530,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 17963,
+   "retry_notice": false
+  },
+  "applied_hunks": [
+   [
+    1010,
+    1016
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "7ff54f4af12c44d543c6c7cd8bf42974cd27bc9affb67d813428c92b7c5061df",
+  "test": {
+   "status": "FAILED",
+   "verdict": "REGRESSION",
+   "passed": 432,
+   "failed": 3,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 2,
+   "still_failing_targets": 2,
+   "new_failures": 1,
+   "removed_tests": 0,
+   "error_types": [
+    "AssertionError"
+   ]
+  }
+ },
+ {
+  "position": 64,
+  "model": "qwen2.5-7b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 2,
+  "attempt": 2,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "boltons/dictutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 768,
+  "raw_output_sha256": "e018b3d0c59739cdf68e49fb33d8d1b1be4c938839fae092f729557d98ce2a0b",
+  "identical_to_previous_output": false,
+  "output_tokens": 200,
+  "input_tokens": 4658,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 18563,
+   "retry_notice": true
+  },
+  "applied_hunks": [
+   [
+    1010,
+    1016
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "a9c874af2ce8a41da69c8118de66a84338e10b8273092415bd7092abb6d54607",
+  "test": {
+   "status": "FAILED",
+   "verdict": "REGRESSION",
+   "passed": 432,
+   "failed": 3,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 2,
+   "still_failing_targets": 2,
+   "new_failures": 1,
+   "removed_tests": 0,
+   "error_types": [
+    "AssertionError"
+   ]
+  }
+ },
+ {
+  "position": 64,
+  "model": "qwen2.5-7b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "repetition": 2,
+  "attempt": 3,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "boltons/dictutils.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 808,
+  "raw_output_sha256": "955cb27627980c4862abcaf8175bdb8e65fa3e55e6f566814e1140ca99e20b9f",
+  "identical_to_previous_output": false,
+  "output_tokens": 216,
+  "input_tokens": 4658,
+  "patch_view": {
+   "shown_files": [
+    "boltons/dictutils.py"
+   ],
+   "views": {
+    "boltons/dictutils.py": "excerpt 731-1120"
+   },
+   "reference_touched_coverage": {
+    "boltons/dictutils.py": 0.0,
+    "boltons/urlutils.py": 0.0
+   },
+   "prompt_chars": 18563,
+   "retry_notice": true
+  },
+  "applied_hunks": [
+   [
+    1010,
+    1016
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "994b117983de9184e015f23bb428647f8d682a0a3115d5e2ccf92899392d2e80",
+  "test": {
+   "status": "FAILED",
+   "verdict": "REGRESSION",
+   "passed": 432,
+   "failed": 3,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 2,
+   "still_failing_targets": 2,
+   "new_failures": 1,
+   "removed_tests": 0,
+   "error_types": [
+    "AssertionError"
+   ]
+  }
+ },
+ {
+  "position": 66,
+  "model": "qwen2.5-7b",
+  "case": "schema-wrong-key-custom-error",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 561,
+  "raw_output_sha256": "d1b847867a22257f415615247f2c8609dc6e79df0bdaa923a95ca379b517b6a7",
+  "identical_to_previous_output": false,
+  "output_tokens": 155,
+  "input_tokens": 6663,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 1-567,854-970"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 1.0
+   },
+   "prompt_chars": 29376,
+   "retry_notice": false
+  },
+  "applied_hunks": [
+   [
+    954,
+    963
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "3b014e8eede8277214d4153a01eaddae8be62c7f16de53ff9328ed531e847a31",
+  "test": {
+   "status": "COLLECTION_ERROR",
+   "verdict": "TESTS_FAILED",
+   "passed": 0,
+   "failed": 0,
+   "errors": 1,
+   "fixed_targets": 0,
+   "targets": 1,
+   "still_failing_targets": 0,
+   "new_failures": 0,
+   "removed_tests": 124,
+   "error_types": [
+    "ImportError"
+   ]
+  }
+ },
+ {
+  "position": 66,
+  "model": "qwen2.5-7b",
+  "case": "schema-wrong-key-custom-error",
+  "repetition": 2,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "duplicate_patch",
+  "rejection_detail": "identical patch already tried in this run",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 518,
+  "raw_output_sha256": "605247a21c807e588fa3b7c87a1a1d4a9c2a8e6c48edeba2f50606a950a6e107",
+  "identical_to_previous_output": false,
+  "output_tokens": 143,
+  "input_tokens": 6791,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 1-567,854-970"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 1.0
+   },
+   "prompt_chars": 29976,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 66,
+  "model": "qwen2.5-7b",
+  "case": "schema-wrong-key-custom-error",
+  "repetition": 2,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "duplicate_patch",
+  "rejection_detail": "identical patch already tried in this run",
+  "paths": [
+   "schema/__init__.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 518,
+  "raw_output_sha256": "605247a21c807e588fa3b7c87a1a1d4a9c2a8e6c48edeba2f50606a950a6e107",
+  "identical_to_previous_output": true,
+  "output_tokens": 143,
+  "input_tokens": 6791,
+  "patch_view": {
+   "shown_files": [
+    "schema/__init__.py"
+   ],
+   "views": {
+    "schema/__init__.py": "excerpt 1-567,854-970"
+   },
+   "reference_touched_coverage": {
+    "schema/__init__.py": 1.0
+   },
+   "prompt_chars": 29976,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 69,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_google.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_google.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 523,
+  "raw_output_sha256": "7ce192d6c426283ef7a269ebbeeeb9e5c6bda5b57bd13e61d204f43a5578f74d",
+  "identical_to_previous_output": false,
+  "output_tokens": 135,
+  "input_tokens": 5932,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 25987,
+   "retry_notice": false
+  }
+ },
+ {
+  "position": 69,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 2,
+  "attempt": 2,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_google.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_google.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 534,
+  "raw_output_sha256": "8a41e28494e2fa9d873b2322128cc3bc579a107920ce54ea66a6b4dade66ea0f",
+  "identical_to_previous_output": false,
+  "output_tokens": 137,
+  "input_tokens": 6060,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26587,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 69,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-multiline-param",
+  "repetition": 2,
+  "attempt": 3,
+  "outcome": "REJECTED",
+  "rejection_code": "test_file_forbidden",
+  "rejection_detail": "docstring_parser/tests/test_google.py: test files cannot be modified",
+  "paths": [
+   "docstring_parser/tests/test_google.py"
+  ],
+  "touches_test_file": true,
+  "touches_reference_file": false,
+  "changes": 1,
+  "raw_output_chars": 600,
+  "raw_output_sha256": "74aa51148f843b105ebe0d91a1efd4f219c0130b4385645a5450a9f0ee44dfc4",
+  "identical_to_previous_output": false,
+  "output_tokens": 151,
+  "input_tokens": 6060,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26587,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 70,
+  "model": "qwen2.5-7b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "REJECTED",
+  "rejection_code": "block_not_found",
+  "rejection_detail": "docstring_parser/epydoc.py change #1: old_block does not occur in the base file",
+  "paths": [
+   "docstring_parser/epydoc.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 877,
+  "raw_output_sha256": "8ee4adcadce9a2125a833cdb113d1ea911ab3a1a38411a51ad10bddec25f7b5d",
+  "identical_to_previous_output": false,
+  "output_tokens": 252,
+  "input_tokens": 5233,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/epydoc.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/epydoc.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 22433,
+   "retry_notice": false
+  },
+  "block_not_found": {
+   "change": 1,
+   "path": "docstring_parser/epydoc.py",
+   "kind": "partial",
+   "best_ratio": 0.768,
+   "line": 62,
+   "old_block_head": "meta_pattern = re.compile(r\"([_A-z][_A-z0-9]+)((\\s+[_A-z][_A-z0-9]*\\??)*)\":)"
+  }
+ },
+ {
+  "position": 70,
+  "model": "qwen2.5-7b",
+  "case": "docstring-epydoc-field-header",
+  "repetition": 2,
+  "attempt": 2,
+  "outcome": "PROVIDER_ERROR",
+  "rejection_code": "llm_timeout",
+  "rejection_detail": "ollama request timed out after 600.0s",
+  "paths": [],
+  "touches_test_file": false,
+  "touches_reference_file": false,
+  "changes": 0,
+  "raw_output_chars": 0,
+  "raw_output_sha256": null,
+  "identical_to_previous_output": false,
+  "output_tokens": null,
+  "input_tokens": null,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/epydoc.py",
+    "docstring_parser/common.py"
+   ],
+   "views": {
+    "docstring_parser/epydoc.py": "complete",
+    "docstring_parser/common.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/epydoc.py": 1.0
+   },
+   "prompt_chars": 23033,
+   "retry_notice": true
+  }
+ },
+ {
+  "position": 71,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-union-returns",
+  "repetition": 2,
+  "attempt": 1,
+  "outcome": "APPLIED",
+  "rejection_code": null,
+  "rejection_detail": "",
+  "paths": [
+   "docstring_parser/google.py"
+  ],
+  "touches_test_file": false,
+  "touches_reference_file": true,
+  "changes": 1,
+  "raw_output_chars": 1169,
+  "raw_output_sha256": "32409a561f333e105b592eb884d20b8dfd4a1988fd8b053b1045aa245fc8d116",
+  "identical_to_previous_output": false,
+  "output_tokens": 272,
+  "input_tokens": 6044,
+  "patch_view": {
+   "shown_files": [
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "views": {
+    "docstring_parser/common.py": "complete",
+    "docstring_parser/google.py": "complete"
+   },
+   "reference_touched_coverage": {
+    "docstring_parser/google.py": 1.0
+   },
+   "prompt_chars": 26348,
+   "retry_notice": false
+  },
+  "applied_hunks": [
+   [
+    181,
+    190
+   ]
+  ],
+  "applied_near_reference_lines": false,
+  "patch_sha256": "6a84d7aeb477bcad93947eb27658118dc2d7a54140956a8b0d19c8c8f864147f",
+  "test": {
+   "status": "INFRA_ERROR",
+   "verdict": "INFRA_ERROR",
+   "passed": 0,
+   "failed": 0,
+   "errors": 0,
+   "fixed_targets": 0,
+   "targets": 0,
+   "still_failing_targets": 0,
+   "new_failures": 0,
+   "removed_tests": 0,
+   "error_types": []
+  }
+ }
+]

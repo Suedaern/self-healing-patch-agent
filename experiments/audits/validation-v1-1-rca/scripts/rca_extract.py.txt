@@ -1,0 +1,449 @@
+"""FAZ 8C-0: read-only root-cause extraction for the FAZ 8B run validation-v1-1.
+
+No LLM call, no test run, no write outside <out_dir>. Inputs (all read-only):
+  experiments/archive/validation-v1-1/experiment.db   (opened immutable)
+  experiments/archive/validation-v1-1/patch_diagnostics.jsonl
+  data/benchmarks/validation-v1-1/runs/artifacts/<run_id>/*.json   (prompts, context, analysis;
+      not part of the frozen archive -> every file used is listed with its SHA-256)
+  benchmark/validation-v1/cases/<case>/{case.yaml,repo,reference}
+
+Usage (project root): python rca_extract.py <out_dir>
+"""
+
+from __future__ import annotations
+
+import csv
+import difflib
+import hashlib
+import json
+import re
+import sqlite3
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import yaml
+
+ARCH = Path("experiments/archive/validation-v1-1")
+ART = Path("data/benchmarks/validation-v1-1/runs/artifacts")
+CASES = Path("benchmark/validation-v1/cases")
+OUT = Path(sys.argv[1])
+OUT.mkdir(parents=True, exist_ok=True)
+
+db = sqlite3.connect(f"file:{(ARCH / 'experiment.db').as_posix()}?mode=ro&immutable=1", uri=True)
+db.row_factory = sqlite3.Row
+
+
+def rows(sql: str, *args: object) -> list[dict]:
+    return [dict(r) for r in db.execute(sql, args)]
+
+
+TRIALS = rows(
+    "select planned_position, model_key, case_id, repetition, run_id, run_status, outcome,"
+    " failure_reason, attempts_used from benchmark_trials order by planned_position"
+)
+ANALYSES = defaultdict(list)
+for r in rows("select * from analysis_records"):
+    ANALYSES[r["run_id"]].append(r)
+PATCHES = defaultdict(list)
+for r in rows("select * from patch_records order by attempt_number"):
+    PATCHES[r["run_id"]].append(r)
+TESTS = defaultdict(list)
+for r in rows("select * from test_records"):
+    TESTS[r["run_id"]].append(r)
+DIAGS = defaultdict(dict)
+for line in (ARCH / "patch_diagnostics.jsonl").read_text("utf-8").splitlines():
+    d = json.loads(line)
+    DIAGS[d["run_id"]][int(d["attempt_number"])] = d
+
+# ------------------------------------------------------------------ artifact manifest
+manifest = []
+for path in sorted(p for p in ART.rglob("*") if p.is_file()):
+    manifest.append((hashlib.sha256(path.read_bytes()).hexdigest(), path.relative_to(ART).as_posix()))
+(OUT / "artifacts_sha256.txt").write_text(
+    "".join(f"{h}  {p}\n" for h, p in manifest), encoding="utf-8", newline="\n"
+)
+
+
+def artifact(run_id: str, name: str) -> dict | None:
+    p = ART / run_id / name
+    return json.loads(p.read_text("utf-8")) if p.exists() else None
+
+
+def is_test_path(p: str) -> bool:
+    name = p.rsplit("/", 1)[-1]
+    return p.startswith(("tests/", "test/")) or "/tests/" in p or name.startswith("test_") or name.endswith("_test.py")
+
+
+# ------------------------------------------------------------------ reference fix: touched lines
+def touched_lines(old: list[str], new: list[str]) -> list[int]:
+    """1-based line numbers of the buggy file that the reference fix changes (insert -> anchors)."""
+    out: set[int] = set()
+    for tag, i1, i2, _j1, _j2 in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
+        if tag == "equal":
+            continue
+        if i1 == i2:  # pure insertion between line i1 and i1+1
+            out.update(x for x in (i1, i1 + 1) if 1 <= x <= len(old))
+        else:
+            out.update(range(i1 + 1, i2 + 1))
+    return sorted(out)
+
+
+CASE = {}
+for case_dir in sorted(CASES.iterdir()):
+    meta = yaml.safe_load((case_dir / "case.yaml").read_text("utf-8"))
+    if not meta.get("supported", True) and meta.get("category") != "PYTEST_ASSERTION_FAILURE":
+        pass
+    refs = {}
+    for f in sorted(p for p in (case_dir / "reference").rglob("*") if p.is_file()):
+        rel = f.relative_to(case_dir / "reference").as_posix()
+        old = (case_dir / "repo" / rel).read_text("utf-8").splitlines()
+        new = f.read_text("utf-8").splitlines()
+        refs[rel] = {"lines": len(old), "chars": len("\n".join(old)), "touched": touched_lines(old, new)}
+    CASE[case_dir.name] = {"meta": meta, "refs": refs, "dir": case_dir}
+
+
+def covered(ranges: list[tuple[int, int]], lines: list[int]) -> float | None:
+    if not lines:
+        return None
+    hit = sum(1 for n in lines if any(a <= n <= b for a, b in ranges))
+    return round(hit / len(lines), 3)
+
+
+# ------------------------------------------------------------------ analysis-stage context
+def context_view(ctx: dict, case_id: str) -> dict:
+    targets = {t.split("::", 1)[0] for t in CASE[case_id]["meta"].get("target_tests", [])}
+    refs = CASE[case_id]["refs"]
+    per_path = defaultdict(list)
+    alloc = Counter()
+    reasons = Counter()
+    for s in ctx["snippets"]:
+        n = s["content"].count("\n") + 1
+        end = s["start_line"] + n - 1 if s.get("truncated") else s["end_line"]
+        per_path[s["path"]].append((s["start_line"], end))
+        chars = len(s["content"])
+        p = s["path"]
+        kind = ("failing_test_file" if p in targets else "other_test_file" if is_test_path(p)
+                else "reference_source" if p in refs else "other_source")
+        alloc[kind] += chars
+        reasons[re.sub(r"\s*\(.*|:.*| [\w/.]+\.py.*", "", s["reason"]).strip()] += chars
+    total = sum(alloc.values()) or 1
+    snippet_rows = []
+    for s in ctx["snippets"]:
+        n = s["content"].count("\n") + 1
+        end = s["start_line"] + n - 1 if s.get("truncated") else s["end_line"]
+        hit = any(s["start_line"] <= x <= end for x in refs.get(s["path"], {}).get("touched", []))
+        snippet_rows.append({"path": s["path"], "start": s["start_line"], "end": end,
+                             "chars": len(s["content"]), "truncated": bool(s.get("truncated")),
+                             "contains_touched_line": hit, "reason": s["reason"][-90:]})
+    relevant = sum(r["chars"] for r in snippet_rows if r["contains_touched_line"])
+    ref_view = {}
+    for f, info in refs.items():
+        rng = per_path.get(f, [])
+        sel = sorted({s["reason"] for s in ctx["snippets"] if s["path"] == f})
+        ref_view[f] = {
+            "in_context": bool(rng),
+            "snippet_ranges": rng,
+            "touched_lines": info["touched"],
+            "touched_line_coverage": covered(rng, info["touched"]) if rng else 0.0,
+            "selected_by": sel,
+            "omitted_reason": next((o["reason"] for o in ctx["omitted"] if o["path"] == f), None),
+        }
+    return {
+        "estimated_tokens": ctx["estimated_tokens"],
+        "budget_tokens": ctx["budget_tokens"],
+        "files": list(dict.fromkeys(s["path"] for s in ctx["snippets"])),
+        "omitted": ctx["omitted"],
+        "allocation_chars": dict(alloc),
+        "allocation_share": {k: round(v / total, 3) for k, v in alloc.items()},
+        "allocation_by_reason_chars": dict(reasons.most_common()),
+        "share_in_snippets_containing_a_touched_line": round(relevant / total, 3),
+        "snippets": snippet_rows,
+        "reference_files": ref_view,
+    }
+
+
+def frames_view(classification: dict, case_id: str) -> dict:
+    refs = set(CASE[case_id]["refs"])
+    frame_paths, finding_files = [], []
+    for f in classification.get("findings", []):
+        if f.get("file"):
+            finding_files.append(f["file"])
+        for fr in f.get("frames", []):
+            if fr.get("repo_path"):
+                frame_paths.append(fr["repo_path"])
+    return {
+        "category": classification.get("category"),
+        "findings": len(classification.get("findings", [])),
+        "finding_files": sorted(set(finding_files)),
+        "frame_repo_paths": sorted(set(frame_paths)),
+        "reference_file_in_traceback": bool(refs & (set(frame_paths) | set(finding_files))),
+        "only_test_files_in_traceback": all(is_test_path(p) for p in set(frame_paths) | set(finding_files)),
+    }
+
+
+# ------------------------------------------------------------------ patch-stage view
+FILE_LABEL = re.compile(
+    r'<<<BEGIN_UNTRUSTED_FILE id=\w+ path="([^"]+)" (?:lines=1-(\d+) complete=true|excerpt=([\d,\-]+) complete=false)>>>'
+)
+
+
+def patch_view(prompt: dict, case_id: str) -> dict:
+    refs = CASE[case_id]["refs"]
+    shown = {}
+    for path, total, excerpt in FILE_LABEL.findall(prompt["user"]):
+        if total:
+            shown[path] = {"complete": True, "ranges": [(1, int(total))]}
+        else:
+            rng = [tuple(int(x) for x in part.split("-")) for part in excerpt.split(",")]
+            shown[path] = {"complete": False, "ranges": rng}
+    ref_cov = {}
+    for f, info in refs.items():
+        ref_cov[f] = (covered(shown[f]["ranges"], info["touched"]) if f in shown else 0.0)
+    return {
+        "shown_files": prompt.get("shown_files"),
+        "views": {p: ("complete" if v["complete"] else "excerpt " + ",".join(f"{a}-{b}" for a, b in v["ranges"]))
+                  for p, v in shown.items()},
+        "reference_touched_coverage": ref_cov,
+        "prompt_chars": len(prompt["system"]) + len(prompt["user"]),
+        "retry_notice": prompt.get("retry_notice_included"),
+    }
+
+
+# ------------------------------------------------------------------ patch proposals
+LOG_MARKERS = re.compile(r"(^|\n)\s*(>|E) {2,}|(^|\n)>\s", re.M)
+
+
+def norm(s: str) -> str:
+    return "\n".join(line.strip() for line in s.strip().splitlines() if line.strip())
+
+
+def locate(old_block: str, base: str, path: str) -> dict:
+    exact = base.count(old_block) if old_block else 0
+    if exact:
+        return {"kind": "exact", "count": exact}
+    nb = norm(old_block)
+    blines = base.splitlines()
+    nlines = [line.strip() for line in blines]
+    k = max(1, len([x for x in old_block.splitlines() if x.strip()]))
+    best, at = 0.0, None
+    nonempty = [(i, s) for i, s in enumerate(nlines) if s]
+    for w in range(0, max(1, len(nonempty) - k + 1)):
+        window = nonempty[w : w + k]
+        cand = "\n".join(s for _, s in window)
+        if nb and cand == nb:
+            return {"kind": "whitespace_only", "line": window[0][0] + 1}
+        r = difflib.SequenceMatcher(None, nb, cand, autojunk=False).quick_ratio()
+        if r > best - 1e-9 and r >= 0.5:
+            r = difflib.SequenceMatcher(None, nb, cand, autojunk=False).ratio()
+            if r > best:
+                best, at = r, window[0][0] + 1
+    kind = ("log_copy" if LOG_MARKERS.search(old_block) else
+            "near_miss" if best >= 0.8 else "partial" if best >= 0.5 else "not_in_file")
+    return {"kind": kind, "best_ratio": round(best, 3), "line": at}
+
+
+def repetition(text: str) -> dict:
+    lines = [x.strip() for x in text.splitlines() if x.strip()]
+    if not lines:
+        return {"max_line_repeat": 0}
+    line, n = Counter(lines).most_common(1)[0]
+    return {"max_line_repeat": n, "repeated_line": line[:120], "tail": text[-300:]}
+
+
+def attempt_rows(trial: dict) -> list[dict]:
+    rid, case_id = trial["run_id"], trial["case_id"]
+    out = []
+    tests = {t["attempt_number"]: t for t in TESTS[rid] if t["kind"] == "PATCHED"}
+    prev_sha = None
+    for pr in PATCHES[rid]:
+        n = pr["attempt_number"]
+        diag = DIAGS[rid].get(n, {})
+        prompt = artifact(rid, f"attempt-{n}-patch_prompt.json")
+        view = patch_view(prompt, case_id) if prompt else None
+        parsed = diag.get("parsed_output")
+        parsed = parsed if isinstance(parsed, dict) else (json.loads(parsed) if parsed and parsed != "None" else None)
+        changes = (parsed or {}).get("changes") or []
+        row = {
+            "position": trial["planned_position"], "model": trial["model_key"], "case": case_id,
+            "repetition": trial["repetition"], "attempt": n, "outcome": pr["outcome"],
+            "rejection_code": pr["rejection_code"], "rejection_detail": (pr["rejection_detail"] or "")[:300],
+            "paths": sorted({c.get("path", "") for c in changes}),
+            "touches_test_file": any(is_test_path(c.get("path", "")) for c in changes),
+            "touches_reference_file": any(c.get("path") in CASE[case_id]["refs"] for c in changes),
+            "changes": len(changes), "raw_output_chars": int(diag.get("raw_output_chars") or 0),
+            "raw_output_sha256": diag.get("raw_output_sha256"),
+            "identical_to_previous_output": diag.get("raw_output_sha256") == prev_sha and prev_sha is not None,
+            "output_tokens": pr["output_tokens"], "input_tokens": pr["input_tokens"],
+            "patch_view": view,
+        }
+        prev_sha = diag.get("raw_output_sha256") or prev_sha
+        if pr["rejection_code"] == "block_not_found":
+            m = re.search(r"change #(\d+)", pr["rejection_detail"] or "")
+            idx = int(m.group(1)) - 1 if m else 0
+            ch = changes[idx] if idx < len(changes) else (changes[0] if changes else {})
+            path = ch.get("path", "")
+            base_file = CASE[case_id]["dir"] / "repo" / path
+            if base_file.exists():
+                loc = locate(ch.get("old_block", ""), base_file.read_text("utf-8"), path)
+                if view and loc.get("line") and path in (view["views"] or {}):
+                    v = view["views"][path]
+                    if v != "complete":
+                        rng = [tuple(int(x) for x in p.split("-")) for p in v.split(" ", 1)[1].split(",")]
+                        loc["near_location_inside_shown_excerpt"] = any(a <= loc["line"] <= b for a, b in rng)
+                row["block_not_found"] = {"change": idx + 1, "path": path, **loc,
+                                          "old_block_head": (ch.get("old_block") or "")[:160]}
+            else:
+                row["block_not_found"] = {"change": idx + 1, "path": path, "kind": "file_missing"}
+        if pr["rejection_code"] == "llm_output_truncated":
+            raw = diag.get("raw_output") or ""
+            row["truncation"] = repetition(raw) if raw and raw != "None" else {"raw_output": "not stored"}
+        if pr["outcome"] == "APPLIED" and pr["proposal"]:
+            diff = json.loads(pr["proposal"]).get("canonical_diff") or ""
+            files = re.findall(r"^\+\+\+ b/(\S+)", diff, re.M)
+            hunks = [(int(a), int(a) + int(b or 1) - 1) for a, b in re.findall(r"^@@ -(\d+)(?:,(\d+))?", diff, re.M)]
+            touched = [x for f, r in CASE[case_id]["refs"].items() if f in files for x in r["touched"]]
+            row["applied_hunks"] = hunks
+            row["applied_near_reference_lines"] = any(a - 5 <= x <= b + 5 for a, b in hunks for x in touched)
+            row["patch_sha256"] = pr["patch_sha256"]
+        t = tests.get(n)
+        if t:
+            comp = json.loads(t["comparison"]) if t["comparison"] else {}
+            tail = t["output_tail"] or ""
+            err = re.findall(r"E\s+(\w+Error)\b|^(\w+Error):", tail, re.M)
+            row["test"] = {
+                "status": t["status"], "verdict": t["verdict"], "passed": t["passed"], "failed": t["failed"],
+                "errors": t["errors"], "fixed_targets": len(comp.get("fixed_targets", [])),
+                "targets": len(comp.get("target_tests", [])),
+                "still_failing_targets": len(comp.get("still_failing_targets", [])),
+                "new_failures": len(comp.get("new_failures", [])),
+                "removed_tests": len(comp.get("removed_tests", [])),
+                "error_types": sorted({a or b for a, b in err}),
+            }
+        out.append(row)
+    return out
+
+
+# ------------------------------------------------------------------ analysis validity
+TEST_FIX = re.compile(r"\b(update|modify|change|adjust|correct|fix|edit|rewrite)\w*\b[^.]{0,60}\btest", re.I)
+CONF = re.compile(r'"confidence"\s*:\s*([-\d.eE+]+)')
+
+
+def analysis_row(trial: dict) -> dict:
+    rid, case_id = trial["run_id"], trial["case_id"]
+    rec = ANALYSES[rid][-1] if ANALYSES[rid] else None
+    art = artifact(rid, "analysis.json")
+    prompt = artifact(rid, "analysis_prompt.json")
+    out = {"recorded": rec is not None}
+    if rec is None:
+        return out
+    out.update({"outcome": rec["outcome"], "error_code": rec["error_code"],
+                "error_detail": (rec["error_detail"] or "")[:200], "confidence": rec["confidence"],
+                "input_tokens": rec["input_tokens"], "output_tokens": rec["output_tokens"],
+                "context_estimated_tokens": rec["context_estimated_tokens"]})
+    if prompt:
+        raws = prompt.get("raw_outputs") or []
+        out["raw_confidences"] = [m for raw in raws for m in CONF.findall(raw)]
+        out["raw_output_chars"] = [len(raw) for raw in raws]
+        if rec["error_code"] == "llm_output_truncated" and raws:
+            out["truncation"] = repetition(raws[-1])
+    res = ((art or {}).get("analysis") or {}).get("result") or {}
+    if res:
+        aff = res.get("affected_files") or []
+        refs = set(CASE[case_id]["refs"])
+        out.update({
+            "affected_files": aff,
+            "names_reference_file": bool(refs & set(aff)),
+            "names_only_test_files": bool(aff) and all(is_test_path(p) for p in aff),
+            "suggests_test_change": bool(TEST_FIX.search(res.get("proposed_fix") or "")),
+            "declined": bool(res.get("declined") or res.get("requires_human_review") and not aff),
+            "root_cause": (res.get("root_cause") or "")[:400],
+            "proposed_fix": (res.get("proposed_fix") or "")[:400],
+        })
+    return out
+
+
+# ------------------------------------------------------------------ assemble
+STAGE_OF = {
+    "unsupported_error_category": "hata_siniflandirma", "llm_invalid_output": "llm_analizi",
+    "model_declined": "llm_analizi", "llm_output_truncated": "saglayici_model", "llm_timeout": "saglayici_model",
+    "test_file_forbidden": "patch_guvenlik_dogrulamasi", "block_not_found": "patch_uygulamasi",
+    "duplicate_patch": "patch_uretimi", "no_op_change": "patch_uretimi",
+}
+
+
+def attempt_stage(a: dict) -> str:
+    if a["outcome"] == "APPLIED":
+        t = a.get("test") or {}
+        if t.get("verdict") == "INFRA_ERROR":
+            return "docker_altyapi"
+        if t.get("verdict") == "REGRESSION":
+            return "regresyon_kontrolu"
+        if t.get("status") == "COLLECTION_ERROR":
+            return "docker_testleri_toplama_hatasi"
+        return "docker_testleri"
+    return STAGE_OF.get(a["rejection_code"] or "", a["rejection_code"] or a["outcome"])
+
+
+trial_out, attempts_out, contexts = [], [], {}
+for tr in TRIALS:
+    rid, case_id = tr["run_id"], tr["case_id"]
+    art = artifact(rid, "analysis.json")
+    ctx = (art or {}).get("context")
+    cls = (art or {}).get("classification")
+    if ctx:
+        h = hashlib.sha256(json.dumps(ctx, sort_keys=True).encode()).hexdigest()
+        contexts.setdefault(case_id, {}).setdefault(h, []).append(tr["planned_position"])
+    att = attempt_rows(tr)
+    attempts_out.extend(att)
+    an = analysis_row(tr)
+    reason = tr["failure_reason"] or ""
+    stages = []
+    if reason.startswith("unsupported_error_category"):
+        stages.append("hata_siniflandirma")
+    if an.get("error_code") or reason.startswith("model_declined"):
+        stages.append(STAGE_OF.get(an.get("error_code") or "model_declined", "llm_analizi"))
+    stages += [attempt_stage(a) for a in att]
+    if reason.startswith("test_infra_error") and "docker_altyapi" not in stages:
+        stages.append("docker_altyapi")
+    trial_out.append({
+        "position": tr["planned_position"], "model": tr["model_key"], "case": case_id,
+        "repetition": tr["repetition"], "run_status": tr["run_status"], "outcome": tr["outcome"],
+        "failure_reason": reason[:200], "attempts_used": tr["attempts_used"],
+        "stages_in_order": stages, "first_failure_stage": stages[0] if stages else None,
+        "last_failure_stage": stages[-1] if stages else None,
+        "classifier": (cls or {}).get("category") if cls else None,
+        "analysis": an,
+        "baseline": next(({"status": t["status"], "infra_error_code": t["infra_error_code"]}
+                          for t in TESTS[rid] if t["kind"] == "BASELINE"), None),
+    })
+
+case_out = {}
+for case_id, info in CASE.items():
+    if not info["meta"].get("supported", True):
+        continue
+    first = next((t for t in TRIALS if t["case_id"] == case_id
+                  and artifact(t["run_id"], "analysis.json")), None)
+    a = artifact(first["run_id"], "analysis.json") if first else None
+    case_out[case_id] = {
+        "project": case_id.split("-", 1)[0],
+        "description": info["meta"].get("description"),
+        "target_tests": info["meta"].get("target_tests"),
+        "reference_files": {f: {k: v for k, v in r.items()} for f, r in info["refs"].items()},
+        "classifier": frames_view(a["classification"], case_id) if a else None,
+        "context": context_view(a["context"], case_id) if a and a.get("context") else None,
+        "context_identical_across_trials": len(contexts.get(case_id, {})) <= 1,
+        "context_hashes": {h[:12]: p for h, p in contexts.get(case_id, {}).items()},
+    }
+
+(OUT / "rca_cases.json").write_text(json.dumps(case_out, indent=1, ensure_ascii=False) + "\n", "utf-8", newline="\n")
+(OUT / "rca_trials.json").write_text(json.dumps(trial_out, indent=1, ensure_ascii=False) + "\n", "utf-8", newline="\n")
+(OUT / "rca_attempts.json").write_text(json.dumps(attempts_out, indent=1, ensure_ascii=False) + "\n", "utf-8", newline="\n")
+with (OUT / "rca_attempts.csv").open("w", encoding="utf-8", newline="") as fh:
+    cols = ["position", "model", "case", "repetition", "attempt", "outcome", "rejection_code", "paths",
+            "touches_test_file", "touches_reference_file", "identical_to_previous_output", "stage"]
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(cols)
+    for a in attempts_out:
+        w.writerow([*(a[c] if c != "paths" else ";".join(a[c]) for c in cols[:-1]), attempt_stage(a)])
+print("trials", len(trial_out), "attempts", len(attempts_out), "cases", len(case_out), "artifacts", len(manifest))

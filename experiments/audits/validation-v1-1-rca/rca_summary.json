@@ -1,0 +1,645 @@
+{
+ "analysis_validity": {
+  "rubric": {
+   "V": "valid",
+   "P": "partially valid",
+   "T": "test-blaming",
+   "W": "wrong target",
+   "D": "irrelevant decline"
+  },
+  "coded_trials": 56,
+  "all": {
+   "P": 20,
+   "T": 18,
+   "V": 7,
+   "D": 6,
+   "W": 5
+  },
+  "by_model": {
+   "qwen2.5-3b": {
+    "P": 7,
+    "T": 14,
+    "D": 3,
+    "W": 1
+   },
+   "qwen2.5-7b": {
+    "P": 13,
+    "V": 7,
+    "D": 3,
+    "T": 4,
+    "W": 4
+   }
+  },
+  "codes_by_position": {
+   "7": "P",
+   "45": "P",
+   "57": "P",
+   "19": "P",
+   "24": "P",
+   "61": "P",
+   "1": "T",
+   "43": "T",
+   "54": "P",
+   "21": "V",
+   "25": "V",
+   "64": "V",
+   "10": "D",
+   "46": "D",
+   "50": "D",
+   "20": "D",
+   "31": "D",
+   "67": "D",
+   "2": "T",
+   "41": "T",
+   "55": "T",
+   "17": "P",
+   "35": "P",
+   "70": "P",
+   "9": "T",
+   "38": "T",
+   "58": "T",
+   "13": "P",
+   "34": "T",
+   "69": "T",
+   "6": "P",
+   "47": "P",
+   "51": "P",
+   "22": "P",
+   "26": "P",
+   "71": "P",
+   "5": "T",
+   "44": "T",
+   "53": "T",
+   "16": "V",
+   "30": "V",
+   "63": "V",
+   "4": "T",
+   "40": "T",
+   "48": "T",
+   "12": "P",
+   "32": "P",
+   "62": "V",
+   "14": "T",
+   "29": "T",
+   "60": "P",
+   "28": "W",
+   "59": "W",
+   "23": "W",
+   "27": "W",
+   "66": "W"
+  }
+ },
+ "context": {
+  "per_case": {
+   "boltons-bytes2human-boundary": {
+    "context_built": true,
+    "estimated_tokens": 1869,
+    "budget_used_share": 0.311,
+    "share": {
+     "failing_test_file": 0.115,
+     "reference_source": 0.885
+    },
+    "share_in_snippets_containing_a_touched_line": 0.0,
+    "snippets": 3,
+    "truncated_snippets": 0,
+    "reference_files_in_context": 1,
+    "reference_files": 1,
+    "touched_line_coverage": {
+     "boltons/strutils.py": 0.0
+    },
+    "reference_file_in_traceback": false,
+    "omitted": []
+   },
+   "boltons-iset-negative-index": {
+    "context_built": false,
+    "reason": "classifier UNKNOWN -> no analysis context"
+   },
+   "boltons-omd-eq-plain-mapping": {
+    "context_built": true,
+    "estimated_tokens": 3170,
+    "budget_used_share": 0.528,
+    "share": {
+     "failing_test_file": 0.129,
+     "reference_source": 0.871
+    },
+    "share_in_snippets_containing_a_touched_line": 0.0,
+    "snippets": 9,
+    "truncated_snippets": 0,
+    "reference_files_in_context": 1,
+    "reference_files": 2,
+    "touched_line_coverage": {
+     "boltons/dictutils.py": 0.0,
+     "boltons/urlutils.py": 0.0
+    },
+    "reference_file_in_traceback": false,
+    "omitted": []
+   },
+   "boltons-research-shared-subtrees": {
+    "context_built": true,
+    "estimated_tokens": 5991,
+    "budget_used_share": 0.999,
+    "share": {
+     "failing_test_file": 0.064,
+     "other_source": 0.311,
+     "reference_source": 0.625
+    },
+    "share_in_snippets_containing_a_touched_line": 0.333,
+    "snippets": 12,
+    "truncated_snippets": 2,
+    "reference_files_in_context": 1,
+    "reference_files": 1,
+    "touched_line_coverage": {
+     "boltons/iterutils.py": 0.833
+    },
+    "reference_file_in_traceback": false,
+    "omitted": [
+     "boltons/iterutils.py",
+     "boltons/namedutils.py"
+    ]
+   },
+   "docstring-epydoc-field-header": {
+    "context_built": true,
+    "estimated_tokens": 2592,
+    "budget_used_share": 0.432,
+    "share": {
+     "failing_test_file": 0.118,
+     "other_source": 0.022,
+     "reference_source": 0.861
+    },
+    "share_in_snippets_containing_a_touched_line": 0.595,
+    "snippets": 7,
+    "truncated_snippets": 0,
+    "reference_files_in_context": 1,
+    "reference_files": 1,
+    "touched_line_coverage": {
+     "docstring_parser/epydoc.py": 1.0
+    },
+    "reference_file_in_traceback": false,
+    "omitted": []
+   },
+   "docstring-google-multiline-param": {
+    "context_built": true,
+    "estimated_tokens": 3275,
+    "budget_used_share": 0.546,
+    "share": {
+     "failing_test_file": 0.074,
+     "other_source": 0.017,
+     "reference_source": 0.909
+    },
+    "share_in_snippets_containing_a_touched_line": 0.61,
+    "snippets": 9,
+    "truncated_snippets": 0,
+    "reference_files_in_context": 1,
+    "reference_files": 1,
+    "touched_line_coverage": {
+     "docstring_parser/google.py": 1.0
+    },
+    "reference_file_in_traceback": false,
+    "omitted": []
+   },
+   "docstring-google-union-returns": {
+    "context_built": true,
+    "estimated_tokens": 3384,
+    "budget_used_share": 0.564,
+    "share": {
+     "failing_test_file": 0.105,
+     "other_source": 0.017,
+     "reference_source": 0.878
+    },
+    "share_in_snippets_containing_a_touched_line": 0.0,
+    "snippets": 9,
+    "truncated_snippets": 1,
+    "reference_files_in_context": 1,
+    "reference_files": 1,
+    "touched_line_coverage": {
+     "docstring_parser/google.py": 0.0
+    },
+    "reference_file_in_traceback": false,
+    "omitted": []
+   },
+   "docstring-rest-trailing-block": {
+    "context_built": true,
+    "estimated_tokens": 2021,
+    "budget_used_share": 0.337,
+    "share": {
+     "failing_test_file": 0.274,
+     "other_source": 0.028,
+     "reference_source": 0.698
+    },
+    "share_in_snippets_containing_a_touched_line": 0.31,
+    "snippets": 7,
+    "truncated_snippets": 0,
+    "reference_files_in_context": 1,
+    "reference_files": 1,
+    "touched_line_coverage": {
+     "docstring_parser/rest.py": 1.0
+    },
+    "reference_file_in_traceback": false,
+    "omitted": []
+   },
+   "parse-microsecond-precision": {
+    "context_built": true,
+    "estimated_tokens": 1420,
+    "budget_used_share": 0.237,
+    "share": {
+     "failing_test_file": 0.126,
+     "reference_source": 0.874
+    },
+    "share_in_snippets_containing_a_touched_line": 0.0,
+    "snippets": 3,
+    "truncated_snippets": 0,
+    "reference_files_in_context": 1,
+    "reference_files": 1,
+    "touched_line_coverage": {
+     "parse.py": 0.0
+    },
+    "reference_file_in_traceback": false,
+    "omitted": []
+   },
+   "schema-json-null-type": {
+    "context_built": true,
+    "estimated_tokens": 5005,
+    "budget_used_share": 0.834,
+    "share": {
+     "failing_test_file": 0.047,
+     "reference_source": 0.953
+    },
+    "share_in_snippets_containing_a_touched_line": 0.0,
+    "snippets": 17,
+    "truncated_snippets": 1,
+    "reference_files_in_context": 1,
+    "reference_files": 1,
+    "touched_line_coverage": {
+     "schema/__init__.py": 0.0
+    },
+    "reference_file_in_traceback": false,
+    "omitted": []
+   },
+   "schema-json-subschema-title": {
+    "context_built": true,
+    "estimated_tokens": 5999,
+    "budget_used_share": 1.0,
+    "share": {
+     "failing_test_file": 0.327,
+     "reference_source": 0.673
+    },
+    "share_in_snippets_containing_a_touched_line": 0.0,
+    "snippets": 17,
+    "truncated_snippets": 1,
+    "reference_files_in_context": 1,
+    "reference_files": 1,
+    "touched_line_coverage": {
+     "schema/__init__.py": 0.0
+    },
+    "reference_file_in_traceback": false,
+    "omitted": [
+     "schema/__init__.py"
+    ]
+   },
+   "schema-wrong-key-custom-error": {
+    "context_built": true,
+    "estimated_tokens": 5359,
+    "budget_used_share": 0.893,
+    "share": {
+     "failing_test_file": 0.085,
+     "reference_source": 0.915
+    },
+    "share_in_snippets_containing_a_touched_line": 0.372,
+    "snippets": 18,
+    "truncated_snippets": 1,
+    "reference_files_in_context": 1,
+    "reference_files": 1,
+    "touched_line_coverage": {
+     "schema/__init__.py": 1.0
+    },
+    "reference_file_in_traceback": true,
+    "omitted": []
+   }
+  },
+  "cases_with_context": 11,
+  "reference_file_level_inclusion": 0.917,
+  "cases_all_touched_lines_covered": 4,
+  "cases_no_touched_line_covered": 6,
+  "reference_file_in_traceback_cases": 1
+ },
+ "patch_stage_visibility": {
+  "boltons-omd-eq-plain-mapping": {
+   "qwen2.5-3b": {
+    "views": {
+     "boltons/dictutils.py": "excerpt 731-1120"
+    },
+    "reference_touched_coverage": {
+     "boltons/dictutils.py": 0.0,
+     "boltons/urlutils.py": 0.0
+    }
+   },
+   "qwen2.5-7b": {
+    "views": {
+     "boltons/dictutils.py": "excerpt 731-1120"
+    },
+    "reference_touched_coverage": {
+     "boltons/dictutils.py": 0.0,
+     "boltons/urlutils.py": 0.0
+    }
+   }
+  },
+  "docstring-epydoc-field-header": {
+   "qwen2.5-3b": {
+    "views": {
+     "docstring_parser/common.py": "complete",
+     "docstring_parser/epydoc.py": "complete"
+    },
+    "reference_touched_coverage": {
+     "docstring_parser/epydoc.py": 1.0
+    }
+   },
+   "qwen2.5-7b": {
+    "views": {
+     "docstring_parser/epydoc.py": "complete",
+     "docstring_parser/common.py": "complete"
+    },
+    "reference_touched_coverage": {
+     "docstring_parser/epydoc.py": 1.0
+    }
+   }
+  },
+  "parse-microsecond-precision": {
+   "qwen2.5-3b": {
+    "views": {
+     "parse.py": "excerpt 1-220"
+    },
+    "reference_touched_coverage": {
+     "parse.py": 0.0
+    }
+   },
+   "qwen2.5-7b": {
+    "views": {
+     "parse.py": "excerpt 1-220"
+    },
+    "reference_touched_coverage": {
+     "parse.py": 0.0
+    }
+   }
+  },
+  "docstring-rest-trailing-block": {
+   "qwen2.5-3b": {
+    "views": {
+     "docstring_parser/common.py": "complete",
+     "docstring_parser/rest.py": "complete"
+    },
+    "reference_touched_coverage": {
+     "docstring_parser/rest.py": 1.0
+    }
+   },
+   "qwen2.5-7b": {
+    "views": {
+     "docstring_parser/common.py": "complete",
+     "docstring_parser/rest.py": "complete"
+    },
+    "reference_touched_coverage": {
+     "docstring_parser/rest.py": 1.0
+    }
+   }
+  },
+  "docstring-google-union-returns": {
+   "qwen2.5-3b": {
+    "views": {
+     "docstring_parser/google.py": "complete",
+     "docstring_parser/common.py": "complete"
+    },
+    "reference_touched_coverage": {
+     "docstring_parser/google.py": 1.0
+    }
+   },
+   "qwen2.5-7b": {
+    "views": {
+     "docstring_parser/common.py": "complete",
+     "docstring_parser/google.py": "complete"
+    },
+    "reference_touched_coverage": {
+     "docstring_parser/google.py": 1.0
+    }
+   }
+  },
+  "boltons-bytes2human-boundary": {
+   "qwen2.5-3b": {
+    "views": {
+     "boltons/strutils.py": "excerpt 1-220"
+    },
+    "reference_touched_coverage": {
+     "boltons/strutils.py": 0.0
+    }
+   },
+   "qwen2.5-7b": {
+    "views": {
+     "boltons/strutils.py": "excerpt 1-220"
+    },
+    "reference_touched_coverage": {
+     "boltons/strutils.py": 0.0
+    }
+   }
+  },
+  "docstring-google-multiline-param": {
+   "qwen2.5-3b": {
+    "views": {
+     "docstring_parser/common.py": "complete",
+     "docstring_parser/google.py": "complete"
+    },
+    "reference_touched_coverage": {
+     "docstring_parser/google.py": 1.0
+    }
+   },
+   "qwen2.5-7b": {
+    "views": {
+     "docstring_parser/common.py": "complete",
+     "docstring_parser/google.py": "complete"
+    },
+    "reference_touched_coverage": {
+     "docstring_parser/google.py": 1.0
+    }
+   }
+  },
+  "schema-json-null-type": {
+   "qwen2.5-7b": {
+    "views": {
+     "schema/__init__.py": "excerpt 37-558,842-958"
+    },
+    "reference_touched_coverage": {
+     "schema/__init__.py": 0.0
+    }
+   }
+  },
+  "schema-wrong-key-custom-error": {
+   "qwen2.5-7b": {
+    "views": {
+     "schema/__init__.py": "excerpt 1-567,854-970"
+    },
+    "reference_touched_coverage": {
+     "schema/__init__.py": 1.0
+    }
+   }
+  },
+  "schema-json-subschema-title": {
+   "qwen2.5-7b": {
+    "views": {
+     "schema/__init__.py": "excerpt 37-553"
+    },
+    "reference_touched_coverage": {
+     "schema/__init__.py": 0.0
+    }
+   }
+  }
+ },
+ "patch_attempts": {
+  "qwen2.5-3b": {
+   "block_not_found": 18,
+   "test_file_forbidden": 39,
+   "llm_output_truncated": 3,
+   "APPLIED": 1
+  },
+  "qwen2.5-7b": {
+   "llm_output_truncated": 3,
+   "block_not_found": 31,
+   "APPLIED": 22,
+   "duplicate_patch": 12,
+   "no_op_change": 1,
+   "test_file_forbidden": 6,
+   "llm_timeout": 2
+  }
+ },
+ "block_not_found_kinds": {
+  "qwen2.5-3b": {
+   "log_copy": 6,
+   "near_miss": 2,
+   "not_in_file": 7,
+   "partial": 3
+  },
+  "qwen2.5-7b": {
+   "near_miss": 3,
+   "partial": 13,
+   "whitespace_only": 2,
+   "not_in_file": 13
+  }
+ },
+ "block_not_found_on_excerpt_views": {
+  "qwen2.5-3b": 12,
+  "qwen2.5-7b": 17
+ },
+ "identical_raw_output_to_previous_attempt": {
+  "qwen2.5-3b": [
+   13,
+   40
+  ],
+  "qwen2.5-7b": [
+   11,
+   49
+  ]
+ },
+ "applied_patch_tests": {
+  "qwen2.5-7b": {
+   "COLLECTION_ERROR/TESTS_FAILED": 6,
+   "FAILED/REGRESSION": 7,
+   "FAILED/TESTS_FAILED": 8,
+   "INFRA_ERROR/INFRA_ERROR": 1
+  },
+  "qwen2.5-3b": {
+   "FAILED/REGRESSION": 1
+  }
+ },
+ "applied_patches_vs_reference_region_pm5_lines": {
+  "far": 16,
+  "fixed_any_target": 0,
+  "near": 7
+ },
+ "test_blaming_cases": [
+  "boltons-omd-eq-plain-mapping",
+  "docstring-epydoc-field-header",
+  "docstring-google-multiline-param",
+  "docstring-rest-trailing-block",
+  "parse-microsecond-precision",
+  "schema-json-null-type"
+ ],
+ "schema_invalid_analysis": [
+  [
+   "schema-json-null-type",
+   "qwen2.5-3b"
+  ],
+  [
+   "schema-json-subschema-title",
+   "qwen2.5-3b"
+  ],
+  [
+   "schema-wrong-key-custom-error",
+   "qwen2.5-3b"
+  ]
+ ],
+ "test_file_patches_3b": {
+  "trials_with_test_file_patch": 14,
+  "of_which_analysis_named_only_tests": 12
+ },
+ "failure_stages": {
+  "first": {
+   "qwen2.5-3b": {
+    "llm_analizi": 10,
+    "patch_uygulamasi": 9,
+    "patch_guvenlik_dogrulamasi": 12,
+    "hata_siniflandirma": 3,
+    "saglayici_model": 2
+   },
+   "qwen2.5-7b": {
+    "saglayici_model": 4,
+    "patch_uygulamasi": 11,
+    "regresyon_kontrolu": 3,
+    "docker_testleri": 5,
+    "hata_siniflandirma": 3,
+    "llm_analizi": 3,
+    "docker_testleri_toplama_hatasi": 3,
+    "patch_uretimi": 1,
+    "patch_guvenlik_dogrulamasi": 2,
+    "docker_altyapi": 1
+   }
+  },
+  "last": {
+   "qwen2.5-3b": {
+    "llm_analizi": 10,
+    "patch_guvenlik_dogrulamasi": 13,
+    "saglayici_model": 5,
+    "patch_uygulamasi": 4,
+    "hata_siniflandirma": 3,
+    "regresyon_kontrolu": 1
+   },
+   "qwen2.5-7b": {
+    "saglayici_model": 7,
+    "patch_uretimi": 9,
+    "patch_uygulamasi": 10,
+    "hata_siniflandirma": 3,
+    "llm_analizi": 3,
+    "patch_guvenlik_dogrulamasi": 2,
+    "regresyon_kontrolu": 1,
+    "docker_altyapi": 1
+   }
+  },
+  "any": {
+   "qwen2.5-3b": {
+    "llm_analizi": 10,
+    "patch_guvenlik_dogrulamasi": 14,
+    "patch_uygulamasi": 9,
+    "saglayici_model": 5,
+    "hata_siniflandirma": 3,
+    "regresyon_kontrolu": 1
+   },
+   "qwen2.5-7b": {
+    "saglayici_model": 7,
+    "docker_testleri_toplama_hatasi": 5,
+    "patch_uretimi": 9,
+    "patch_uygulamasi": 14,
+    "regresyon_kontrolu": 4,
+    "docker_testleri": 6,
+    "hata_siniflandirma": 3,
+    "llm_analizi": 3,
+    "patch_guvenlik_dogrulamasi": 2,
+    "docker_altyapi": 1
+   }
+  }
+ }
+}

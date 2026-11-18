@@ -1,0 +1,169 @@
+"""FAZ 8C-0: summaries over the read-only extraction (rca_extract.py output).
+
+Adds one manual, single-annotator coding of LLM analysis validity (by trial position), with
+the rubric below. Reads <dir>/rca_*.json, writes <dir>/rca_summary.json.
+
+Usage: python rca_summary.py <dir>
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+D = Path(sys.argv[1])
+cases = json.loads((D / "rca_cases.json").read_text("utf-8"))
+trials = json.loads((D / "rca_trials.json").read_text("utf-8"))
+attempts = json.loads((D / "rca_attempts.json").read_text("utf-8"))
+
+# ------------------------------------------------------------------ manual analysis coding
+# V = valid: right symptom, right source location and a mechanism consistent with the
+#     reference fix; P = partially valid: right source file/function, mechanism vague or wrong
+#     place; T = blames the test (proposes changing test expectations or test-side inputs);
+#     W = wrong target (unrelated class/code); D = declined with an irrelevant reason.
+#     Analyses that failed (schema violation, truncation) or never ran are not coded.
+RUBRIC = {"V": "valid", "P": "partially valid", "T": "test-blaming", "W": "wrong target", "D": "irrelevant decline"}
+CODES = {
+    # bytes2human: symptom and function right, no mechanism (the comparison is never shown)
+    7: "P", 45: "P", 57: "P", 19: "P", 24: "P", 61: "P",
+    # omd: 3B rep0/1 change the assertions; rep2 compare values; 7B: __eq__ compares keys only
+    1: "T", 43: "T", 54: "P", 21: "V", 25: "V", 64: "V",
+    # research: "sensitive information" / "no error in the snippets"
+    10: "D", 46: "D", 50: "D", 20: "D", 31: "D", 67: "D",
+    # epydoc: 3B rewrite the assertion; 7B parse() description handling (vague, right function)
+    2: "T", 41: "T", 55: "T", 17: "P", 35: "P", 70: "P",
+    # google multiline: 3B update the test; 7B rep0 fix GoogleParser, rep1/2 change assertion
+    9: "T", 38: "T", 58: "T", 13: "P", 34: "T", 69: "T",
+    # google union: right file, special-cases the value (3B) / names _build_multi_meta (7B);
+    # the defect is MULTIPLE_PATTERN
+    6: "P", 47: "P", 51: "P", 22: "P", 26: "P", 71: "P",
+    # rest: 3B vague / update the test; 7B trailing example block absorbed by the field
+    5: "T", 44: "T", 53: "T", 16: "V", 30: "V", 63: "V",
+    # parse: 3B relax the test tolerance; 7B parse function, rep2 names date_convert fractions
+    4: "T", 40: "T", 48: "T", 12: "P", 32: "P", 62: "V",
+    # schema null type: 7B change the schema in the test to Const(None) (rep2 vague)
+    14: "T", 29: "T", 60: "P",
+    # subschema title: "definitions not correctly defined"
+    28: "W",
+    # wrong key: 3B echoes a parser message; 7B "Const class unused / missing"
+    59: "W", 23: "W", 27: "W", 66: "W",
+}
+
+by_pos = {t["position"]: t for t in trials}
+coded = Counter()
+coded_by_model = defaultdict(Counter)
+for pos, code in CODES.items():
+    coded[code] += 1
+    coded_by_model[by_pos[pos]["model"]][code] += 1
+uncoded = [t["position"] for t in trials if t["analysis"].get("root_cause") and t["position"] not in CODES]
+assert not uncoded, uncoded
+
+# ------------------------------------------------------------------ context
+ctx_rows = {}
+for c, v in cases.items():
+    cx = v["context"]
+    if not cx:
+        ctx_rows[c] = {"context_built": False, "reason": "classifier UNKNOWN -> no analysis context"}
+        continue
+    refs = cx["reference_files"]
+    ctx_rows[c] = {
+        "context_built": True,
+        "estimated_tokens": cx["estimated_tokens"],
+        "budget_used_share": round(cx["estimated_tokens"] / cx["budget_tokens"], 3),
+        "share": cx["allocation_share"],
+        "share_in_snippets_containing_a_touched_line": cx["share_in_snippets_containing_a_touched_line"],
+        "snippets": len(cx["snippets"]),
+        "truncated_snippets": sum(s["truncated"] for s in cx["snippets"]),
+        "reference_files_in_context": sum(r["in_context"] for r in refs.values()),
+        "reference_files": len(refs),
+        "touched_line_coverage": {f: r["touched_line_coverage"] for f, r in refs.items()},
+        "reference_file_in_traceback": v["classifier"]["reference_file_in_traceback"],
+        "omitted": [o["path"] for o in cx["omitted"]],
+    }
+built = [r for r in ctx_rows.values() if r["context_built"]]
+file_level = sum(r["reference_files_in_context"] for r in built) / sum(r["reference_files"] for r in built)
+line_full = sum(1 for r in built if all(x == 1.0 for x in r["touched_line_coverage"].values()))
+line_zero = sum(1 for r in built if all(x == 0.0 for x in r["touched_line_coverage"].values()))
+
+# patch-stage visibility of the reference lines (attempt-level, constant per case/model)
+patch_vis = {}
+for a in attempts:
+    v = a["patch_view"]
+    if v:
+        patch_vis.setdefault(a["case"], {})[a["model"]] = {
+            "views": v["views"], "reference_touched_coverage": v["reference_touched_coverage"]}
+
+# ------------------------------------------------------------------ patch attempts
+rej = defaultdict(Counter)
+bnf = defaultdict(Counter)
+bnf_outside = Counter()
+identical = Counter()
+second_or_later = Counter()
+tests = defaultdict(Counter)
+applied_near = Counter()
+for a in attempts:
+    m = a["model"]
+    rej[m][a["rejection_code"] or a["outcome"]] += 1
+    if a["attempt"] > 1:
+        second_or_later[m] += 1
+        identical[m] += a["identical_to_previous_output"]
+    if a.get("block_not_found"):
+        b = a["block_not_found"]
+        bnf[m][b["kind"]] += 1
+        view = (a["patch_view"] or {}).get("views", {}).get(b["path"])
+        if view and view != "complete":
+            bnf_outside[m] += 1
+    if a.get("test"):
+        t = a["test"]
+        tests[m][t["status"] + ("/" + t["verdict"] if t["verdict"] else "")] += 1
+    if "applied_near_reference_lines" in a:
+        applied_near["near" if a["applied_near_reference_lines"] else "far"] += 1
+        applied_near["fixed_any_target"] += bool((a.get("test") or {}).get("fixed_targets"))
+
+test_blaming_3b = Counter()
+for t in trials:
+    if t["model"] != "qwen2.5-3b":
+        continue
+    atts = [a for a in attempts if a["position"] == t["position"]]
+    if any(a["touches_test_file"] for a in atts):
+        test_blaming_3b["trials_with_test_file_patch"] += 1
+        test_blaming_3b["of_which_analysis_named_only_tests"] += t["analysis"].get("names_only_test_files", False)
+
+stages_first = defaultdict(Counter)
+stages_last = defaultdict(Counter)
+stages_any = defaultdict(Counter)
+for t in trials:
+    stages_first[t["model"]][t["first_failure_stage"]] += 1
+    stages_last[t["model"]][t["last_failure_stage"]] += 1
+    for s in sorted(set(t["stages_in_order"])):
+        stages_any[t["model"]][s] += 1
+
+out = {
+    "analysis_validity": {"rubric": RUBRIC, "coded_trials": len(CODES), "all": dict(coded),
+                          "by_model": {m: dict(c) for m, c in coded_by_model.items()},
+                          "codes_by_position": CODES},
+    "context": {"per_case": ctx_rows,
+                "cases_with_context": len(built),
+                "reference_file_level_inclusion": round(file_level, 3),
+                "cases_all_touched_lines_covered": line_full,
+                "cases_no_touched_line_covered": line_zero,
+                "reference_file_in_traceback_cases": sum(r["reference_file_in_traceback"] for r in built)},
+    "patch_stage_visibility": patch_vis,
+    "patch_attempts": {m: dict(c) for m, c in rej.items()},
+    "block_not_found_kinds": {m: dict(c) for m, c in bnf.items()},
+    "block_not_found_on_excerpt_views": dict(bnf_outside),
+    "identical_raw_output_to_previous_attempt": {m: [identical[m], second_or_later[m]] for m in identical},
+    "applied_patch_tests": {m: dict(c) for m, c in tests.items()},
+    "applied_patches_vs_reference_region_pm5_lines": dict(applied_near),
+    "test_blaming_cases": sorted({by_pos[p]["case"] for p, c in CODES.items() if c == "T"}),
+    "schema_invalid_analysis": sorted({(t["case"], t["model"]) for t in trials
+                                       if t["analysis"].get("error_code") == "llm_invalid_output"}),
+    "test_file_patches_3b": dict(test_blaming_3b),
+    "failure_stages": {"first": {m: dict(c) for m, c in stages_first.items()},
+                       "last": {m: dict(c) for m, c in stages_last.items()},
+                       "any": {m: dict(c) for m, c in stages_any.items()}},
+}
+(D / "rca_summary.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", "utf-8", newline="\n")
+print(json.dumps({k: v for k, v in out.items() if k not in ("patch_stage_visibility",)}, indent=1, ensure_ascii=False)[:9000])

@@ -208,6 +208,54 @@ def test_archived_validation_run_is_complete_and_follows_the_frozen_plan() -> No
     }
 
 
+def test_root_cause_audit_is_checksummed_and_consistent_with_the_archive() -> None:
+    """FAZ 8C-0: read-only root-cause audit of validation-v1-1 (no LLM, archive untouched)."""
+    audit = ROOT / "experiments" / "audits" / "validation-v1-1-rca"
+    errata = ROOT / "experiments" / "errata" / "validation-v1-1"
+    for directory in (audit, errata):
+        entries = (directory / "SHA256SUMS").read_bytes().decode().splitlines()
+        assert entries
+        for entry in entries:
+            digest, filename = entry.split(maxsplit=1)
+            data = (directory / filename.lstrip("*")).read_bytes()
+            assert hashlib.sha256(data).hexdigest() == digest, filename
+    assert b"## E1." in (errata / "ERRATA.md").read_bytes()
+    assert b"## E2." in (errata / "ERRATA.md").read_bytes()
+
+    trials = json.loads((audit / "rca_trials.json").read_bytes())
+    attempts = json.loads((audit / "rca_attempts.json").read_bytes())
+    summary = json.loads((audit / "rca_summary.json").read_bytes())
+    cases = json.loads((audit / "rca_cases.json").read_bytes())
+    archive = ROOT / "experiments" / "archive" / "validation-v1-1"
+    with (archive / "trials.csv").open(encoding="utf-8", newline="") as handle:
+        archived = {int(r["planned_position"]): r for r in csv.DictReader(handle)}
+    assert len(trials) == 72
+    assert len(attempts) == 138
+    assert {t["position"] for t in trials} == set(archived)
+    for t in trials:
+        assert t["case"] == archived[t["position"]]["case_id"]
+        assert t["model"] == archived[t["position"]]["model_key"]
+    assert set(cases) == SUPPORTED
+    assert all(c["context_identical_across_trials"] for c in cases.values())
+    context = summary["context"]
+    assert context["cases_with_context"] == 11
+    assert context["reference_file_level_inclusion"] == 0.917
+    assert context["cases_all_touched_lines_covered"] == 4
+    assert context["cases_no_touched_line_covered"] == 6
+    assert context["reference_file_in_traceback_cases"] == 1
+    assert summary["applied_patches_vs_reference_region_pm5_lines"] == {
+        "near": 7,
+        "far": 16,
+        "fixed_any_target": 0,
+    }
+    validity = summary["analysis_validity"]
+    assert validity["coded_trials"] == 56
+    assert validity["all"] == {"P": 20, "T": 18, "V": 7, "D": 6, "W": 5}
+    # every artefact used by the audit is listed with its digest
+    listed = (audit / "artifacts_sha256.txt").read_bytes().decode().splitlines()
+    assert len(listed) == 547
+
+
 def test_validation_configuration_differs_from_model_comparison_only_where_intended() -> None:
     def load(name: str) -> dict:  # type: ignore[type-arg]
         return yaml.safe_load((ROOT / "experiments" / "configs" / name).read_bytes())

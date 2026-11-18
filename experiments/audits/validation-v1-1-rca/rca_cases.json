@@ -1,0 +1,2364 @@
+{
+ "boltons-bytes2human-boundary": {
+  "project": "boltons",
+  "description": "bytes2human(1024) returns '1024B' instead of '1K' because the unit loop compares with <= and stops one unit early at exact boundaries.",
+  "target_tests": [
+   "tests/test_strutils.py::test_bytes2human"
+  ],
+  "reference_files": {
+   "boltons/strutils.py": {
+    "lines": 1317,
+    "chars": 44536,
+    "touched": [
+     561,
+     562,
+     565
+    ]
+   }
+  },
+  "classifier": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "findings": 2,
+   "finding_files": [
+    "tests/test_strutils.py"
+   ],
+   "frame_repo_paths": [
+    "tests/test_strutils.py"
+   ],
+   "reference_file_in_traceback": false,
+   "only_test_files_in_traceback": true
+  },
+  "context": {
+   "estimated_tokens": 1869,
+   "budget_tokens": 6000,
+   "files": [
+    "tests/test_strutils.py",
+    "boltons/strutils.py"
+   ],
+   "omitted": [],
+   "allocation_chars": {
+    "failing_test_file": 858,
+    "reference_source": 6618
+   },
+   "allocation_share": {
+    "failing_test_file": 0.115,
+    "reference_source": 0.885
+   },
+   "allocation_by_reason_chars": {
+    "submodule imported by failing test": 6618,
+    "located finding of primary error location": 777,
+    "module imports": 81
+   },
+   "share_in_snippets_containing_a_touched_line": 0.0,
+   "snippets": [
+    {
+     "path": "tests/test_strutils.py",
+     "start": 1,
+     "end": 5,
+     "chars": 81,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "module imports"
+    },
+    {
+     "path": "tests/test_strutils.py",
+     "start": 257,
+     "end": 276,
+     "chars": 777,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "located finding of primary error location (AssertionError) [R1]; enclosing definition"
+    },
+    {
+     "path": "boltons/strutils.py",
+     "start": 1,
+     "end": 200,
+     "chars": 6618,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "submodule imported by failing test tests/test_strutils.py [R2]"
+    }
+   ],
+   "reference_files": {
+    "boltons/strutils.py": {
+     "in_context": true,
+     "snippet_ranges": [
+      [
+       1,
+       200
+      ]
+     ],
+     "touched_lines": [
+      561,
+      562,
+      565
+     ],
+     "touched_line_coverage": 0.0,
+     "selected_by": [
+      "submodule imported by failing test tests/test_strutils.py [R2]"
+     ],
+     "omitted_reason": null
+    }
+   }
+  },
+  "context_identical_across_trials": true,
+  "context_hashes": {
+   "14a0d4ba7c34": [
+    7,
+    19,
+    24,
+    45,
+    57,
+    61
+   ]
+  }
+ },
+ "boltons-iset-negative-index": {
+  "project": "boltons",
+  "description": "IndexedSet x[-n-k] and pop(-n-k) wrap around instead of raising IndexError.",
+  "target_tests": [
+   "tests/test_setutils.py::test_iset_scalar_index_bounds",
+   "tests/test_setutils.py::test_iset_scalar_index_multiple_dead_intervals"
+  ],
+  "reference_files": {
+   "boltons/setutils.py": {
+    "lines": 975,
+    "chars": 33931,
+    "touched": [
+     160,
+     161,
+     419,
+     420,
+     422,
+     423,
+     424,
+     425,
+     426
+    ]
+   }
+  },
+  "classifier": {
+   "category": "UNKNOWN",
+   "findings": 1,
+   "finding_files": [
+    "tests/test_setutils.py"
+   ],
+   "frame_repo_paths": [],
+   "reference_file_in_traceback": false,
+   "only_test_files_in_traceback": true
+  },
+  "context": null,
+  "context_identical_across_trials": true,
+  "context_hashes": {}
+ },
+ "boltons-omd-eq-plain-mapping": {
+  "project": "boltons",
+  "description": "OrderedMultiDict.__eq__ (and the QueryParamDict copy) evaluates other[k] == self[k] for plain mappings but discards the result, so only the keys are compared.",
+  "target_tests": [
+   "tests/test_dictutils.py::test_eq_with_dict",
+   "tests/test_urlutils.py::test_query_param_dict_eq_with_dict"
+  ],
+  "reference_files": {
+   "boltons/dictutils.py": {
+    "lines": 1120,
+    "chars": 37641,
+    "touched": [
+     361
+    ]
+   },
+   "boltons/urlutils.py": {
+    "lines": 1606,
+    "chars": 57488,
+    "touched": [
+     1267
+    ]
+   }
+  },
+  "classifier": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "findings": 2,
+   "finding_files": [
+    "tests/test_dictutils.py",
+    "tests/test_urlutils.py"
+   ],
+   "frame_repo_paths": [
+    "tests/test_dictutils.py",
+    "tests/test_urlutils.py"
+   ],
+   "reference_file_in_traceback": false,
+   "only_test_files_in_traceback": true
+  },
+  "context": {
+   "estimated_tokens": 3170,
+   "budget_tokens": 6000,
+   "files": [
+    "tests/test_dictutils.py",
+    "boltons/dictutils.py",
+    "tests/test_urlutils.py"
+   ],
+   "omitted": [],
+   "allocation_chars": {
+    "failing_test_file": 1639,
+    "reference_source": 11039
+   },
+   "allocation_share": {
+    "failing_test_file": 0.129,
+    "reference_source": 0.871
+   },
+   "allocation_by_reason_chars": {
+    "definitions imported by failing test": 11039,
+    "module imports": 999,
+    "primary error location": 421,
+    "secondary error location": 219
+   },
+   "share_in_snippets_containing_a_touched_line": 0.0,
+   "snippets": [
+    {
+     "path": "tests/test_dictutils.py",
+     "start": 1,
+     "end": 40,
+     "chars": 882,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "module imports"
+    },
+    {
+     "path": "tests/test_dictutils.py",
+     "start": 64,
+     "end": 75,
+     "chars": 421,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "primary error location (AssertionError); enclosing definition"
+    },
+    {
+     "path": "boltons/dictutils.py",
+     "start": 751,
+     "end": 893,
+     "chars": 4363,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "t_dictutils.py: OMD, OneToOne, ManyToMany, FrozenDict, subdict, FrozenHashError [OneToOne]"
+    },
+    {
+     "path": "boltons/dictutils.py",
+     "start": 900,
+     "end": 1017,
+     "chars": 3559,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "dictutils.py: OMD, OneToOne, ManyToMany, FrozenDict, subdict, FrozenHashError [ManyToMany]"
+    },
+    {
+     "path": "boltons/dictutils.py",
+     "start": 1020,
+     "end": 1049,
+     "chars": 980,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "st_dictutils.py: OMD, OneToOne, ManyToMany, FrozenDict, subdict, FrozenHashError [subdict]"
+    },
+    {
+     "path": "boltons/dictutils.py",
+     "start": 1052,
+     "end": 1053,
+     "chars": 42,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "tils.py: OMD, OneToOne, ManyToMany, FrozenDict, subdict, FrozenHashError [FrozenHashError]"
+    },
+    {
+     "path": "boltons/dictutils.py",
+     "start": 1056,
+     "end": 1117,
+     "chars": 2095,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "dictutils.py: OMD, OneToOne, ManyToMany, FrozenDict, subdict, FrozenHashError [FrozenDict]"
+    },
+    {
+     "path": "tests/test_urlutils.py",
+     "start": 1,
+     "end": 4,
+     "chars": 117,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "module imports"
+    },
+    {
+     "path": "tests/test_urlutils.py",
+     "start": 98,
+     "end": 102,
+     "chars": 219,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "secondary error location (AssertionError); enclosing definition"
+    }
+   ],
+   "reference_files": {
+    "boltons/dictutils.py": {
+     "in_context": true,
+     "snippet_ranges": [
+      [
+       751,
+       893
+      ],
+      [
+       900,
+       1017
+      ],
+      [
+       1020,
+       1049
+      ],
+      [
+       1052,
+       1053
+      ],
+      [
+       1056,
+       1117
+      ]
+     ],
+     "touched_lines": [
+      361
+     ],
+     "touched_line_coverage": 0.0,
+     "selected_by": [
+      "definitions imported by failing test tests/test_dictutils.py: OMD, OneToOne, ManyToMany, FrozenDict, subdict, FrozenHashError [FrozenDict]",
+      "definitions imported by failing test tests/test_dictutils.py: OMD, OneToOne, ManyToMany, FrozenDict, subdict, FrozenHashError [FrozenHashError]",
+      "definitions imported by failing test tests/test_dictutils.py: OMD, OneToOne, ManyToMany, FrozenDict, subdict, FrozenHashError [ManyToMany]",
+      "definitions imported by failing test tests/test_dictutils.py: OMD, OneToOne, ManyToMany, FrozenDict, subdict, FrozenHashError [OneToOne]",
+      "definitions imported by failing test tests/test_dictutils.py: OMD, OneToOne, ManyToMany, FrozenDict, subdict, FrozenHashError [subdict]"
+     ],
+     "omitted_reason": null
+    },
+    "boltons/urlutils.py": {
+     "in_context": false,
+     "snippet_ranges": [],
+     "touched_lines": [
+      1267
+     ],
+     "touched_line_coverage": 0.0,
+     "selected_by": [],
+     "omitted_reason": null
+    }
+   }
+  },
+  "context_identical_across_trials": true,
+  "context_hashes": {
+   "d27f2c1263ad": [
+    1,
+    21,
+    25,
+    43,
+    54,
+    64
+   ]
+  }
+ },
+ "boltons-research-shared-subtrees": {
+  "project": "boltons",
+  "description": "remap() caches transformed objects by id(); research() relies on remap() visiting every subtree, so equal small tuples that share one object id are visited once and later matches are lost.",
+  "target_tests": [
+   "tests/test_iterutils.py::test_research"
+  ],
+  "reference_files": {
+   "boltons/iterutils.py": {
+    "lines": 1609,
+    "chars": 57557,
+    "touched": [
+     1058,
+     1059,
+     1132,
+     1133,
+     1198,
+     1391
+    ]
+   }
+  },
+  "classifier": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "findings": 2,
+   "finding_files": [
+    "tests/test_iterutils.py"
+   ],
+   "frame_repo_paths": [
+    "tests/test_iterutils.py"
+   ],
+   "reference_file_in_traceback": false,
+   "only_test_files_in_traceback": true
+  },
+  "context": {
+   "estimated_tokens": 5991,
+   "budget_tokens": 6000,
+   "files": [
+    "tests/test_iterutils.py",
+    "boltons/dictutils.py",
+    "boltons/iterutils.py"
+   ],
+   "omitted": [
+    {
+     "path": "boltons/iterutils.py",
+     "reason": "token budget exhausted"
+    },
+    {
+     "path": "boltons/namedutils.py",
+     "reason": "token budget exhausted"
+    }
+   ],
+   "allocation_chars": {
+    "failing_test_file": 1527,
+    "other_source": 7448,
+    "reference_source": 14989
+   },
+   "allocation_share": {
+    "failing_test_file": 0.064,
+    "other_source": 0.311,
+    "reference_source": 0.625
+   },
+   "allocation_by_reason_chars": {
+    "definitions imported by failing test": 22437,
+    "located finding of primary error location": 1003,
+    "module imports": 524
+   },
+   "share_in_snippets_containing_a_touched_line": 0.333,
+   "snippets": [
+    {
+     "path": "tests/test_iterutils.py",
+     "start": 1,
+     "end": 16,
+     "chars": 524,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "module imports"
+    },
+    {
+     "path": "tests/test_iterutils.py",
+     "start": 378,
+     "end": 414,
+     "chars": 1003,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "located finding of primary error location (AssertionError) [R1]; enclosing definition"
+    },
+    {
+     "path": "boltons/dictutils.py",
+     "start": 1,
+     "end": 200,
+     "chars": 7448,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "definitions imported by failing test tests/test_iterutils.py: OMD [R1]"
+    },
+    {
+     "path": "boltons/iterutils.py",
+     "start": 415,
+     "end": 436,
+     "chars": 760,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "wed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [pairwise]"
+    },
+    {
+     "path": "boltons/iterutils.py",
+     "start": 439,
+     "end": 461,
+     "chars": 835,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [pairwise_iter]"
+    },
+    {
+     "path": "boltons/iterutils.py",
+     "start": 464,
+     "end": 469,
+     "chars": 302,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "wed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [windowed]"
+    },
+    {
+     "path": "boltons/iterutils.py",
+     "start": 472,
+     "end": 510,
+     "chars": 1249,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [windowed_iter]"
+    },
+    {
+     "path": "boltons/iterutils.py",
+     "start": 928,
+     "end": 954,
+     "chars": 990,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ndowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [first]"
+    },
+    {
+     "path": "boltons/iterutils.py",
+     "start": 1019,
+     "end": 1032,
+     "chars": 530,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [default_enter]"
+    },
+    {
+     "path": "boltons/iterutils.py",
+     "start": 1035,
+     "end": 1055,
+     "chars": 802,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": " windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [default_exit]"
+    },
+    {
+     "path": "boltons/iterutils.py",
+     "start": 1058,
+     "end": 1220,
+     "chars": 7972,
+     "truncated": true,
+     "contains_touched_line": true,
+     "reason": "ndowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [remap]"
+    },
+    {
+     "path": "boltons/iterutils.py",
+     "start": 1274,
+     "end": 1315,
+     "chars": 1549,
+     "truncated": true,
+     "contains_touched_line": false,
+     "reason": "wed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [get_path]"
+    }
+   ],
+   "reference_files": {
+    "boltons/iterutils.py": {
+     "in_context": true,
+     "snippet_ranges": [
+      [
+       415,
+       436
+      ],
+      [
+       439,
+       461
+      ],
+      [
+       464,
+       469
+      ],
+      [
+       472,
+       510
+      ],
+      [
+       928,
+       954
+      ],
+      [
+       1019,
+       1032
+      ],
+      [
+       1035,
+       1055
+      ],
+      [
+       1058,
+       1220
+      ],
+      [
+       1274,
+       1315
+      ]
+     ],
+     "touched_lines": [
+      1058,
+      1059,
+      1132,
+      1133,
+      1198,
+      1391
+     ],
+     "touched_line_coverage": 0.833,
+     "selected_by": [
+      "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [default_enter]",
+      "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [default_exit]",
+      "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [first]",
+      "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [get_path]",
+      "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [pairwise]",
+      "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [pairwise_iter]",
+      "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [remap]",
+      "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [windowed]",
+      "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [windowed_iter]"
+     ],
+     "omitted_reason": "token budget exhausted"
+    }
+   }
+  },
+  "context_identical_across_trials": true,
+  "context_hashes": {
+   "1fc04c045a6b": [
+    10,
+    20,
+    31,
+    46,
+    50,
+    67
+   ]
+  }
+ },
+ "docstring-epydoc-field-header": {
+  "project": "docstring",
+  "description": "Field patterns are searched anywhere in the field text, so text such as 'param value:' in a description replaces the real header and malformed headers are rescanned from every offset (slow).",
+  "target_tests": [
+   "docstring_parser/tests/test_epydoc.py::test_epydoc_custom_field_keyword_suffix",
+   "docstring_parser/tests/test_epydoc.py::test_epydoc_description_does_not_override_header",
+   "docstring_parser/tests/test_epydoc.py::test_epydoc_rejects_text_before_field_name"
+  ],
+  "reference_files": {
+   "docstring_parser/epydoc.py": {
+    "lines": 284,
+    "chars": 9409,
+    "touched": [
+     74,
+     75,
+     76,
+     77,
+     78
+    ]
+   }
+  },
+  "classifier": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "findings": 14,
+   "finding_files": [
+    "docstring_parser/tests/test_epydoc.py"
+   ],
+   "frame_repo_paths": [
+    "docstring_parser/tests/test_epydoc.py"
+   ],
+   "reference_file_in_traceback": false,
+   "only_test_files_in_traceback": true
+  },
+  "context": {
+   "estimated_tokens": 2592,
+   "budget_tokens": 6000,
+   "files": [
+    "docstring_parser/tests/test_epydoc.py",
+    "docstring_parser/common.py",
+    "docstring_parser/epydoc.py"
+   ],
+   "omitted": [],
+   "allocation_chars": {
+    "failing_test_file": 1222,
+    "other_source": 224,
+    "reference_source": 8920
+   },
+   "allocation_share": {
+    "failing_test_file": 0.118,
+    "other_source": 0.022,
+    "reference_source": 0.861
+   },
+   "allocation_by_reason_chars": {
+    "definitions imported by failing test": 9144,
+    "located finding of primary error location": 632,
+    "secondary error location": 442,
+    "module imports": 148
+   },
+   "share_in_snippets_containing_a_touched_line": 0.595,
+   "snippets": [
+    {
+     "path": "docstring_parser/tests/test_epydoc.py",
+     "start": 3,
+     "end": 8,
+     "chars": 148,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "module imports"
+    },
+    {
+     "path": "docstring_parser/tests/test_epydoc.py",
+     "start": 776,
+     "end": 794,
+     "chars": 632,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "R1]; enclosing definition; secondary error location (AssertionError); enclosing definition"
+    },
+    {
+     "path": "docstring_parser/tests/test_epydoc.py",
+     "start": 797,
+     "end": 804,
+     "chars": 442,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "secondary error location (AssertionError); enclosing definition"
+    },
+    {
+     "path": "docstring_parser/common.py",
+     "start": 22,
+     "end": 23,
+     "chars": 84,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "g test docstring_parser/tests/test_epydoc.py: ParseError, RenderingStyle [R1] [ParseError]"
+    },
+    {
+     "path": "docstring_parser/common.py",
+     "start": 36,
+     "end": 41,
+     "chars": 140,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "st docstring_parser/tests/test_epydoc.py: ParseError, RenderingStyle [R1] [RenderingStyle]"
+    },
+    {
+     "path": "docstring_parser/epydoc.py",
+     "start": 29,
+     "end": 208,
+     "chars": 6165,
+     "truncated": false,
+     "contains_touched_line": true,
+     "reason": "mported by failing test docstring_parser/tests/test_epydoc.py: compose, parse [R1] [parse]"
+    },
+    {
+     "path": "docstring_parser/epydoc.py",
+     "start": 211,
+     "end": 284,
+     "chars": 2755,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "orted by failing test docstring_parser/tests/test_epydoc.py: compose, parse [R1] [compose]"
+    }
+   ],
+   "reference_files": {
+    "docstring_parser/epydoc.py": {
+     "in_context": true,
+     "snippet_ranges": [
+      [
+       29,
+       208
+      ],
+      [
+       211,
+       284
+      ]
+     ],
+     "touched_lines": [
+      74,
+      75,
+      76,
+      77,
+      78
+     ],
+     "touched_line_coverage": 1.0,
+     "selected_by": [
+      "definitions imported by failing test docstring_parser/tests/test_epydoc.py: compose, parse [R1] [compose]",
+      "definitions imported by failing test docstring_parser/tests/test_epydoc.py: compose, parse [R1] [parse]"
+     ],
+     "omitted_reason": null
+    }
+   }
+  },
+  "context_identical_across_trials": true,
+  "context_hashes": {
+   "964ea5eb02c0": [
+    2,
+    17,
+    35,
+    41,
+    55,
+    70
+   ]
+  }
+ },
+ "docstring-google-multiline-param": {
+  "project": "docstring",
+  "description": "When a Google-style parameter specification spans several lines, the parser keeps the continuation lines in the argument name/type instead of joining them.",
+  "target_tests": [
+   "docstring_parser/tests/test_google.py::test_google_parser_multi_line_parameter_type"
+  ],
+  "reference_files": {
+   "docstring_parser/google.py": {
+    "lines": 408,
+    "chars": 13308,
+    "touched": [
+     115,
+     116
+    ]
+   }
+  },
+  "classifier": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "findings": 1,
+   "finding_files": [
+    "docstring_parser/tests/test_google.py"
+   ],
+   "frame_repo_paths": [
+    "docstring_parser/tests/test_google.py"
+   ],
+   "reference_file_in_traceback": false,
+   "only_test_files_in_traceback": true
+  },
+  "context": {
+   "estimated_tokens": 3275,
+   "budget_tokens": 6000,
+   "files": [
+    "docstring_parser/tests/test_google.py",
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "omitted": [],
+   "allocation_chars": {
+    "failing_test_file": 969,
+    "other_source": 224,
+    "reference_source": 11904
+   },
+   "allocation_share": {
+    "failing_test_file": 0.074,
+    "other_source": 0.017,
+    "reference_source": 0.909
+   },
+   "allocation_by_reason_chars": {
+    "definitions imported by failing test": 12128,
+    "primary error location": 761,
+    "module imports": 208
+   },
+   "share_in_snippets_containing_a_touched_line": 0.61,
+   "snippets": [
+    {
+     "path": "docstring_parser/tests/test_google.py",
+     "start": 3,
+     "end": 13,
+     "chars": 208,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "module imports"
+    },
+    {
+     "path": "docstring_parser/tests/test_google.py",
+     "start": 32,
+     "end": 51,
+     "chars": 761,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "primary error location (AssertionError); enclosing definition"
+    },
+    {
+     "path": "docstring_parser/common.py",
+     "start": 22,
+     "end": 23,
+     "chars": 84,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ailing test docstring_parser/tests/test_google.py: ParseError, RenderingStyle [ParseError]"
+    },
+    {
+     "path": "docstring_parser/common.py",
+     "start": 36,
+     "end": 41,
+     "chars": 140,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ng test docstring_parser/tests/test_google.py: ParseError, RenderingStyle [RenderingStyle]"
+    },
+    {
+     "path": "docstring_parser/google.py",
+     "start": 27,
+     "end": 37,
+     "chars": 243,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [SectionType]"
+    },
+    {
+     "path": "docstring_parser/google.py",
+     "start": 40,
+     "end": 41,
+     "chars": 90,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [Section]"
+    },
+    {
+     "path": "docstring_parser/google.py",
+     "start": 64,
+     "end": 287,
+     "chars": 7984,
+     "truncated": false,
+     "contains_touched_line": true,
+     "reason": "er/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [GoogleParser]"
+    },
+    {
+     "path": "docstring_parser/google.py",
+     "start": 290,
+     "end": 295,
+     "chars": 173,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ng_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [parse]"
+    },
+    {
+     "path": "docstring_parser/google.py",
+     "start": 298,
+     "end": 408,
+     "chars": 3414,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [compose]"
+    }
+   ],
+   "reference_files": {
+    "docstring_parser/google.py": {
+     "in_context": true,
+     "snippet_ranges": [
+      [
+       27,
+       37
+      ],
+      [
+       40,
+       41
+      ],
+      [
+       64,
+       287
+      ],
+      [
+       290,
+       295
+      ],
+      [
+       298,
+       408
+      ]
+     ],
+     "touched_lines": [
+      115,
+      116
+     ],
+     "touched_line_coverage": 1.0,
+     "selected_by": [
+      "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [GoogleParser]",
+      "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [SectionType]",
+      "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [Section]",
+      "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [compose]",
+      "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [parse]"
+     ],
+     "omitted_reason": null
+    }
+   }
+  },
+  "context_identical_across_trials": true,
+  "context_hashes": {
+   "8e5ac4ac1431": [
+    9,
+    13,
+    34,
+    38,
+    58,
+    69
+   ]
+  }
+ },
+ "docstring-google-union-returns": {
+  "project": "docstring",
+  "description": "MULTIPLE_PATTERN requires a type without whitespace, so 'int | str:' in a Returns section is not recognised as a type specification.",
+  "target_tests": [
+   "docstring_parser/tests/test_google.py::test_returns"
+  ],
+  "reference_files": {
+   "docstring_parser/google.py": {
+    "lines": 414,
+    "chars": 13549,
+    "touched": [
+     46
+    ]
+   }
+  },
+  "classifier": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "findings": 1,
+   "finding_files": [
+    "docstring_parser/tests/test_google.py"
+   ],
+   "frame_repo_paths": [
+    "docstring_parser/tests/test_google.py"
+   ],
+   "reference_file_in_traceback": false,
+   "only_test_files_in_traceback": true
+  },
+  "context": {
+   "estimated_tokens": 3384,
+   "budget_tokens": 6000,
+   "files": [
+    "docstring_parser/tests/test_google.py",
+    "docstring_parser/common.py",
+    "docstring_parser/google.py"
+   ],
+   "omitted": [],
+   "allocation_chars": {
+    "failing_test_file": 1421,
+    "other_source": 224,
+    "reference_source": 11891
+   },
+   "allocation_share": {
+    "failing_test_file": 0.105,
+    "other_source": 0.017,
+    "reference_source": 0.878
+   },
+   "allocation_by_reason_chars": {
+    "definitions imported by failing test": 12115,
+    "primary error location": 1213,
+    "module imports": 208
+   },
+   "share_in_snippets_containing_a_touched_line": 0.0,
+   "snippets": [
+    {
+     "path": "docstring_parser/tests/test_google.py",
+     "start": 3,
+     "end": 13,
+     "chars": 208,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "module imports"
+    },
+    {
+     "path": "docstring_parser/tests/test_google.py",
+     "start": 567,
+     "end": 607,
+     "chars": 1213,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "primary error location (AssertionError)"
+    },
+    {
+     "path": "docstring_parser/common.py",
+     "start": 22,
+     "end": 23,
+     "chars": 84,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ailing test docstring_parser/tests/test_google.py: ParseError, RenderingStyle [ParseError]"
+    },
+    {
+     "path": "docstring_parser/common.py",
+     "start": 36,
+     "end": 41,
+     "chars": 140,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ng test docstring_parser/tests/test_google.py: ParseError, RenderingStyle [RenderingStyle]"
+    },
+    {
+     "path": "docstring_parser/google.py",
+     "start": 27,
+     "end": 37,
+     "chars": 243,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [SectionType]"
+    },
+    {
+     "path": "docstring_parser/google.py",
+     "start": 40,
+     "end": 41,
+     "chars": 90,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [Section]"
+    },
+    {
+     "path": "docstring_parser/google.py",
+     "start": 64,
+     "end": 287,
+     "chars": 7959,
+     "truncated": true,
+     "contains_touched_line": false,
+     "reason": "er/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [GoogleParser]"
+    },
+    {
+     "path": "docstring_parser/google.py",
+     "start": 296,
+     "end": 301,
+     "chars": 185,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ng_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [parse]"
+    },
+    {
+     "path": "docstring_parser/google.py",
+     "start": 304,
+     "end": 414,
+     "chars": 3414,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [compose]"
+    }
+   ],
+   "reference_files": {
+    "docstring_parser/google.py": {
+     "in_context": true,
+     "snippet_ranges": [
+      [
+       27,
+       37
+      ],
+      [
+       40,
+       41
+      ],
+      [
+       64,
+       287
+      ],
+      [
+       296,
+       301
+      ],
+      [
+       304,
+       414
+      ]
+     ],
+     "touched_lines": [
+      46
+     ],
+     "touched_line_coverage": 0.0,
+     "selected_by": [
+      "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [GoogleParser]",
+      "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [SectionType]",
+      "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [Section]",
+      "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [compose]",
+      "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [parse]"
+     ],
+     "omitted_reason": null
+    }
+   }
+  },
+  "context_identical_across_trials": true,
+  "context_hashes": {
+   "f942db1e6e57": [
+    6,
+    22,
+    26,
+    47,
+    51,
+    71
+   ]
+  }
+ },
+ "docstring-rest-trailing-block": {
+  "project": "docstring",
+  "description": "A field runs until the next field or the end of the docstring, so a block after the field list (e.g. an example) becomes part of the last field.",
+  "target_tests": [
+   "docstring_parser/tests/test_rest.py::test_returns_does_not_absorb_trailing_block",
+   "docstring_parser/tests/test_rest.py::test_text_outside_fields"
+  ],
+  "reference_files": {
+   "docstring_parser/rest.py": {
+    "lines": 259,
+    "chars": 8300,
+    "touched": [
+     129,
+     130,
+     131,
+     132,
+     133,
+     155,
+     156
+    ]
+   }
+  },
+  "classifier": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "findings": 4,
+   "finding_files": [
+    "docstring_parser/tests/test_rest.py"
+   ],
+   "frame_repo_paths": [
+    "docstring_parser/tests/test_rest.py"
+   ],
+   "reference_file_in_traceback": false,
+   "only_test_files_in_traceback": true
+  },
+  "context": {
+   "estimated_tokens": 2021,
+   "budget_tokens": 6000,
+   "files": [
+    "docstring_parser/tests/test_rest.py",
+    "docstring_parser/common.py",
+    "docstring_parser/rest.py"
+   ],
+   "omitted": [],
+   "allocation_chars": {
+    "failing_test_file": 2218,
+    "other_source": 224,
+    "reference_source": 5640
+   },
+   "allocation_share": {
+    "failing_test_file": 0.274,
+    "other_source": 0.028,
+    "reference_source": 0.698
+   },
+   "allocation_by_reason_chars": {
+    "definitions imported by failing test": 5864,
+    "secondary error location": 1066,
+    "primary error location": 1006,
+    "module imports": 146
+   },
+   "share_in_snippets_containing_a_touched_line": 0.31,
+   "snippets": [
+    {
+     "path": "docstring_parser/tests/test_rest.py",
+     "start": 3,
+     "end": 8,
+     "chars": 146,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "module imports"
+    },
+    {
+     "path": "docstring_parser/tests/test_rest.py",
+     "start": 382,
+     "end": 412,
+     "chars": 1006,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "primary error location (AssertionError); enclosing definition"
+    },
+    {
+     "path": "docstring_parser/tests/test_rest.py",
+     "start": 415,
+     "end": 446,
+     "chars": 1066,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "secondary error location (AssertionError); enclosing definition"
+    },
+    {
+     "path": "docstring_parser/common.py",
+     "start": 22,
+     "end": 23,
+     "chars": 84,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": " failing test docstring_parser/tests/test_rest.py: ParseError, RenderingStyle [ParseError]"
+    },
+    {
+     "path": "docstring_parser/common.py",
+     "start": 36,
+     "end": 41,
+     "chars": 140,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ling test docstring_parser/tests/test_rest.py: ParseError, RenderingStyle [RenderingStyle]"
+    },
+    {
+     "path": "docstring_parser/rest.py",
+     "start": 102,
+     "end": 175,
+     "chars": 2505,
+     "truncated": false,
+     "contains_touched_line": true,
+     "reason": "tions imported by failing test docstring_parser/tests/test_rest.py: compose, parse [parse]"
+    },
+    {
+     "path": "docstring_parser/rest.py",
+     "start": 178,
+     "end": 259,
+     "chars": 3135,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ons imported by failing test docstring_parser/tests/test_rest.py: compose, parse [compose]"
+    }
+   ],
+   "reference_files": {
+    "docstring_parser/rest.py": {
+     "in_context": true,
+     "snippet_ranges": [
+      [
+       102,
+       175
+      ],
+      [
+       178,
+       259
+      ]
+     ],
+     "touched_lines": [
+      129,
+      130,
+      131,
+      132,
+      133,
+      155,
+      156
+     ],
+     "touched_line_coverage": 1.0,
+     "selected_by": [
+      "definitions imported by failing test docstring_parser/tests/test_rest.py: compose, parse [compose]",
+      "definitions imported by failing test docstring_parser/tests/test_rest.py: compose, parse [parse]"
+     ],
+     "omitted_reason": null
+    }
+   }
+  },
+  "context_identical_across_trials": true,
+  "context_hashes": {
+   "ec08f7d58e8f": [
+    5,
+    16,
+    30,
+    44,
+    53,
+    63
+   ]
+  }
+ },
+ "parse-microsecond-precision": {
+  "project": "parse",
+  "description": "Fractional seconds are converted through float, so some microsecond values are off by one (issue 162).",
+  "target_tests": [
+   "tests/test_bugs.py::test_microsecond_precision_issue162"
+  ],
+  "reference_files": {
+   "parse.py": {
+    "lines": 1090,
+    "chars": 35810,
+    "touched": [
+     222
+    ]
+   }
+  },
+  "classifier": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "findings": 1,
+   "finding_files": [
+    "tests/test_bugs.py"
+   ],
+   "frame_repo_paths": [
+    "tests/test_bugs.py"
+   ],
+   "reference_file_in_traceback": false,
+   "only_test_files_in_traceback": true
+  },
+  "context": {
+   "estimated_tokens": 1420,
+   "budget_tokens": 6000,
+   "files": [
+    "tests/test_bugs.py",
+    "parse.py"
+   ],
+   "omitted": [],
+   "allocation_chars": {
+    "failing_test_file": 713,
+    "reference_source": 4967
+   },
+   "allocation_share": {
+    "failing_test_file": 0.126,
+    "reference_source": 0.874
+   },
+   "allocation_by_reason_chars": {
+    "module imported by failing test": 4967,
+    "primary error location": 656,
+    "module imports": 57
+   },
+   "share_in_snippets_containing_a_touched_line": 0.0,
+   "snippets": [
+    {
+     "path": "tests/test_bugs.py",
+     "start": 1,
+     "end": 4,
+     "chars": 57,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "module imports"
+    },
+    {
+     "path": "tests/test_bugs.py",
+     "start": 106,
+     "end": 121,
+     "chars": 656,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "primary error location (AssertionError); enclosing definition"
+    },
+    {
+     "path": "parse.py",
+     "start": 1,
+     "end": 200,
+     "chars": 4967,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "module imported by failing test tests/test_bugs.py [R2]"
+    }
+   ],
+   "reference_files": {
+    "parse.py": {
+     "in_context": true,
+     "snippet_ranges": [
+      [
+       1,
+       200
+      ]
+     ],
+     "touched_lines": [
+      222
+     ],
+     "touched_line_coverage": 0.0,
+     "selected_by": [
+      "module imported by failing test tests/test_bugs.py [R2]"
+     ],
+     "omitted_reason": null
+    }
+   }
+  },
+  "context_identical_across_trials": true,
+  "context_hashes": {
+   "8016799f85e8": [
+    4,
+    12,
+    32,
+    40,
+    48,
+    62
+   ]
+  }
+ },
+ "schema-json-null-type": {
+  "project": "schema",
+  "description": "json_schema() emits {'type': None} for None values, which is not valid JSON Schema.",
+  "target_tests": [
+   "test_schema.py::test_json_schema_const_is_none"
+  ],
+  "reference_files": {
+   "schema/__init__.py": {
+    "lines": 958,
+    "chars": 36343,
+    "touched": [
+     704,
+     739
+    ]
+   }
+  },
+  "classifier": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "findings": 2,
+   "finding_files": [
+    "test_schema.py"
+   ],
+   "frame_repo_paths": [
+    "test_schema.py"
+   ],
+   "reference_file_in_traceback": false,
+   "only_test_files_in_traceback": true
+  },
+  "context": {
+   "estimated_tokens": 5005,
+   "budget_tokens": 6000,
+   "files": [
+    "test_schema.py",
+    "schema/__init__.py"
+   ],
+   "omitted": [],
+   "allocation_chars": {
+    "failing_test_file": 949,
+    "reference_source": 19069
+   },
+   "allocation_share": {
+    "failing_test_file": 0.047,
+    "reference_source": 0.953
+   },
+   "allocation_by_reason_chars": {
+    "definitions imported by failing test": 19069,
+    "module imports": 605,
+    "located finding of primary error location": 344
+   },
+   "share_in_snippets_containing_a_touched_line": 0.0,
+   "snippets": [
+    {
+     "path": "test_schema.py",
+     "start": 1,
+     "end": 35,
+     "chars": 605,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "module imports"
+    },
+    {
+     "path": "test_schema.py",
+     "start": 1144,
+     "end": 1153,
+     "chars": 344,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "located finding of primary error location (AssertionError) [R1]; enclosing definition"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 57,
+     "end": 86,
+     "chars": 1084,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "emaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaError]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 89,
+     "end": 93,
+     "chars": 148,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ngKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaWrongKeyError]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 96,
+     "end": 100,
+     "chars": 158,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "KeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaMissingKeyError]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 109,
+     "end": 113,
+     "chars": 208,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "yError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaForbiddenKeyError]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 116,
+     "end": 120,
+     "chars": 162,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "rror, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaUnexpectedTypeError]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 127,
+     "end": 171,
+     "chars": 1741,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ror, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [And]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 174,
+     "end": 223,
+     "chars": 1902,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "rror, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Or]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 226,
+     "end": 286,
+     "chars": 1910,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "r, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Regex]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 289,
+     "end": 319,
+     "chars": 1104,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ror, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Use]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 350,
+     "end": 538,
+     "chars": 7969,
+     "truncated": true,
+     "contains_touched_line": false,
+     "reason": ", SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Schema]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 862,
+     "end": 893,
+     "chars": 1151,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Optional]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 896,
+     "end": 900,
+     "chars": 247,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "or, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Hook]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 903,
+     "end": 912,
+     "chars": 400,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "chemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Forbidden]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 915,
+     "end": 942,
+     "chars": 736,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": " SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Literal]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 945,
+     "end": 948,
+     "chars": 149,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "r, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Const]"
+    }
+   ],
+   "reference_files": {
+    "schema/__init__.py": {
+     "in_context": true,
+     "snippet_ranges": [
+      [
+       57,
+       86
+      ],
+      [
+       89,
+       93
+      ],
+      [
+       96,
+       100
+      ],
+      [
+       109,
+       113
+      ],
+      [
+       116,
+       120
+      ],
+      [
+       127,
+       171
+      ],
+      [
+       174,
+       223
+      ],
+      [
+       226,
+       286
+      ],
+      [
+       289,
+       319
+      ],
+      [
+       350,
+       538
+      ],
+      [
+       862,
+       893
+      ],
+      [
+       896,
+       900
+      ],
+      [
+       903,
+       912
+      ],
+      [
+       915,
+       942
+      ],
+      [
+       945,
+       948
+      ]
+     ],
+     "touched_lines": [
+      704,
+      739
+     ],
+     "touched_line_coverage": 0.0,
+     "selected_by": [
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [And]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Const]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Forbidden]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Hook]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Literal]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Optional]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Or]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Regex]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaError]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaForbiddenKeyError]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaMissingKeyError]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaUnexpectedTypeError]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaWrongKeyError]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Schema]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Use]"
+     ],
+     "omitted_reason": null
+    }
+   }
+  },
+  "context_identical_across_trials": true,
+  "context_hashes": {
+   "9fd9c9d32287": [
+    0,
+    14,
+    29,
+    36,
+    49,
+    60
+   ]
+  }
+ },
+ "schema-json-subschema-title": {
+  "project": "schema",
+  "description": "json_schema() ignores the name of nested Schema objects, so sub-schemas lose their title.",
+  "target_tests": [
+   "test_schema.py::test_json_schema_definitions",
+   "test_schema.py::test_json_schema_definitions_and_literals",
+   "test_schema.py::test_json_schema_definitions_nested",
+   "test_schema.py::test_json_schema_definitions_recursive",
+   "test_schema.py::test_json_schema_ref_in_list",
+   "test_schema.py::test_json_schema_title_in_or"
+  ],
+  "reference_files": {
+   "schema/__init__.py": {
+    "lines": 958,
+    "chars": 36347,
+    "touched": [
+     673,
+     674
+    ]
+   }
+  },
+  "classifier": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "findings": 10,
+   "finding_files": [
+    "test_schema.py"
+   ],
+   "frame_repo_paths": [
+    "test_schema.py"
+   ],
+   "reference_file_in_traceback": false,
+   "only_test_files_in_traceback": true
+  },
+  "context": {
+   "estimated_tokens": 5999,
+   "budget_tokens": 6000,
+   "files": [
+    "test_schema.py",
+    "schema/__init__.py"
+   ],
+   "omitted": [
+    {
+     "path": "schema/__init__.py",
+     "reason": "token budget exhausted"
+    }
+   ],
+   "allocation_chars": {
+    "failing_test_file": 7839,
+    "reference_source": 16154
+   },
+   "allocation_share": {
+    "failing_test_file": 0.327,
+    "reference_source": 0.673
+   },
+   "allocation_by_reason_chars": {
+    "definitions imported by failing test": 16154,
+    "secondary error location": 6072,
+    "located finding of primary error location": 1162,
+    "module imports": 605
+   },
+   "share_in_snippets_containing_a_touched_line": 0.0,
+   "snippets": [
+    {
+     "path": "test_schema.py",
+     "start": 1,
+     "end": 35,
+     "chars": 605,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "module imports"
+    },
+    {
+     "path": "test_schema.py",
+     "start": 1446,
+     "end": 1483,
+     "chars": 1162,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "located finding of primary error location (AssertionError) [R1]; enclosing definition"
+    },
+    {
+     "path": "test_schema.py",
+     "start": 1620,
+     "end": 1648,
+     "chars": 881,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "secondary error location (AssertionError); enclosing definition"
+    },
+    {
+     "path": "test_schema.py",
+     "start": 1808,
+     "end": 1832,
+     "chars": 932,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "secondary error location (AssertionError); enclosing definition"
+    },
+    {
+     "path": "test_schema.py",
+     "start": 1835,
+     "end": 1880,
+     "chars": 1603,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "secondary error location (AssertionError); enclosing definition"
+    },
+    {
+     "path": "test_schema.py",
+     "start": 1883,
+     "end": 1924,
+     "chars": 1517,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "secondary error location (AssertionError); enclosing definition"
+    },
+    {
+     "path": "test_schema.py",
+     "start": 1927,
+     "end": 1961,
+     "chars": 1139,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "secondary error location (AssertionError); enclosing definition"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 57,
+     "end": 86,
+     "chars": 1084,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "emaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaError]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 89,
+     "end": 93,
+     "chars": 148,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ngKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaWrongKeyError]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 96,
+     "end": 100,
+     "chars": 158,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "KeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaMissingKeyError]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 109,
+     "end": 113,
+     "chars": 208,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "yError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaForbiddenKeyError]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 116,
+     "end": 120,
+     "chars": 162,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "rror, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaUnexpectedTypeError]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 127,
+     "end": 171,
+     "chars": 1741,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ror, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [And]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 174,
+     "end": 223,
+     "chars": 1902,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "rror, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Or]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 226,
+     "end": 286,
+     "chars": 1910,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "r, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Regex]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 289,
+     "end": 319,
+     "chars": 1104,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ror, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Use]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 350,
+     "end": 533,
+     "chars": 7737,
+     "truncated": true,
+     "contains_touched_line": false,
+     "reason": ", SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Schema]"
+    }
+   ],
+   "reference_files": {
+    "schema/__init__.py": {
+     "in_context": true,
+     "snippet_ranges": [
+      [
+       57,
+       86
+      ],
+      [
+       89,
+       93
+      ],
+      [
+       96,
+       100
+      ],
+      [
+       109,
+       113
+      ],
+      [
+       116,
+       120
+      ],
+      [
+       127,
+       171
+      ],
+      [
+       174,
+       223
+      ],
+      [
+       226,
+       286
+      ],
+      [
+       289,
+       319
+      ],
+      [
+       350,
+       533
+      ]
+     ],
+     "touched_lines": [
+      673,
+      674
+     ],
+     "touched_line_coverage": 0.0,
+     "selected_by": [
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [And]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Or]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Regex]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaError]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaForbiddenKeyError]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaMissingKeyError]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaUnexpectedTypeError]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaWrongKeyError]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Schema]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Use]"
+     ],
+     "omitted_reason": "token budget exhausted"
+    }
+   }
+  },
+  "context_identical_across_trials": true,
+  "context_hashes": {
+   "a2866bce4f41": [
+    11,
+    15,
+    28,
+    37,
+    52,
+    65
+   ]
+  }
+ },
+ "schema-wrong-key-custom-error": {
+  "project": "schema",
+  "description": "When a data key does not match a key schema with a custom error, the key is reported as wrong but the custom error message is discarded (issue #345).",
+  "target_tests": [
+   "test_schema.py::test_wrong_key_reports_key_schema_error"
+  ],
+  "reference_files": {
+   "schema/__init__.py": {
+    "lines": 970,
+    "chars": 36754,
+    "touched": [
+     461,
+     462,
+     472,
+     473,
+     528
+    ]
+   }
+  },
+  "classifier": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "findings": 2,
+   "finding_files": [
+    "schema/__init__.py",
+    "test_schema.py"
+   ],
+   "frame_repo_paths": [
+    "schema/__init__.py",
+    "test_schema.py"
+   ],
+   "reference_file_in_traceback": true,
+   "only_test_files_in_traceback": false
+  },
+  "context": {
+   "estimated_tokens": 5359,
+   "budget_tokens": 6000,
+   "files": [
+    "test_schema.py",
+    "schema/__init__.py"
+   ],
+   "omitted": [],
+   "allocation_chars": {
+    "failing_test_file": 1824,
+    "reference_source": 19611
+   },
+   "allocation_share": {
+    "failing_test_file": 0.085,
+    "reference_source": 0.915
+   },
+   "allocation_by_reason_chars": {
+    "definitions imported by failing test": 19372,
+    "primary error location": 1219,
+    "module imports": 844
+   },
+   "share_in_snippets_containing_a_touched_line": 0.372,
+   "snippets": [
+    {
+     "path": "test_schema.py",
+     "start": 1,
+     "end": 35,
+     "chars": 605,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "module imports"
+    },
+    {
+     "path": "test_schema.py",
+     "start": 449,
+     "end": 477,
+     "chars": 1219,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "primary error location (AssertionError); enclosing definition"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 5,
+     "end": 24,
+     "chars": 239,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "module imports"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 57,
+     "end": 86,
+     "chars": 1084,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": ", SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [SchemaError]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 89,
+     "end": 93,
+     "chars": 148,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "MissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [SchemaWrongKeyError]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 96,
+     "end": 100,
+     "chars": 158,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ssingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [SchemaMissingKeyError]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 109,
+     "end": 113,
+     "chars": 208,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [SchemaForbiddenKeyError]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 116,
+     "end": 120,
+     "chars": 162,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "gKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [SchemaUnexpectedTypeError]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 127,
+     "end": 171,
+     "chars": 1710,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "KeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [And]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 174,
+     "end": 223,
+     "chars": 1871,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "nKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Or]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 226,
+     "end": 286,
+     "chars": 1910,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "yError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Regex]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 289,
+     "end": 328,
+     "chars": 1466,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "KeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Use]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 359,
+     "end": 547,
+     "chars": 7972,
+     "truncated": true,
+     "contains_touched_line": true,
+     "reason": "e of primary error (AssertionError); secondary error location (schema.SchemaWrongKeyError)"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 874,
+     "end": 905,
+     "chars": 1151,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "ror, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Optional]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 908,
+     "end": 912,
+     "chars": 247,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "eyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Hook]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 915,
+     "end": 924,
+     "chars": 400,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "or, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Forbidden]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 927,
+     "end": 954,
+     "chars": 736,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "rror, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Literal]"
+    },
+    {
+     "path": "schema/__init__.py",
+     "start": 957,
+     "end": 960,
+     "chars": 149,
+     "truncated": false,
+     "contains_touched_line": false,
+     "reason": "yError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Const]"
+    }
+   ],
+   "reference_files": {
+    "schema/__init__.py": {
+     "in_context": true,
+     "snippet_ranges": [
+      [
+       5,
+       24
+      ],
+      [
+       57,
+       86
+      ],
+      [
+       89,
+       93
+      ],
+      [
+       96,
+       100
+      ],
+      [
+       109,
+       113
+      ],
+      [
+       116,
+       120
+      ],
+      [
+       127,
+       171
+      ],
+      [
+       174,
+       223
+      ],
+      [
+       226,
+       286
+      ],
+      [
+       289,
+       328
+      ],
+      [
+       359,
+       547
+      ],
+      [
+       874,
+       905
+      ],
+      [
+       908,
+       912
+      ],
+      [
+       915,
+       924
+      ],
+      [
+       927,
+       954
+      ],
+      [
+       957,
+       960
+      ]
+     ],
+     "touched_lines": [
+      461,
+      462,
+      472,
+      473,
+      528
+     ],
+     "touched_line_coverage": 1.0,
+     "selected_by": [
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [And]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Const]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Forbidden]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Hook]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Literal]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Optional]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Or]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Regex]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [SchemaError]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [SchemaForbiddenKeyError]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [SchemaMissingKeyError]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [SchemaUnexpectedTypeError]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [SchemaWrongKeyError]",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Schema]; stack frame of primary error (AssertionError); secondary error location (schema.SchemaWrongKeyError)",
+      "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Use]",
+      "module imports"
+     ],
+     "omitted_reason": null
+    }
+   }
+  },
+  "context_identical_across_trials": true,
+  "context_hashes": {
+   "dcc6742760bc": [
+    3,
+    23,
+    27,
+    42,
+    59,
+    66
+   ]
+  }
+ }
+}
