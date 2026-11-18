@@ -107,3 +107,33 @@ kaldırılır ve kaydedilir.
 - **Benchmark v1:** `benchmark/v1/` değiştirilmez.
 - **Değişiklik yasağı:** dondurmadan sonra vaka eklemek, çıkarmak veya değiştirmek için yeni
   bir sürüm (`validation-v2`) ve gerekçe gerekir.
+
+### A.9 Sonradan yapılan protokol değişiklikleri (seçim sırasında, model çalıştırılmadan)
+
+İki değişiklik de ilk 36 adayın yürütme doğrulamasından **sonra**, aşağıdaki yeni commit'ler
+incelenmeden **önce** yazıldı. Hiçbir model sonucu kullanılmadı.
+
+**A1: lisans dosyasının yeri (açıklama).**
+
+- **Sorun:** A.4/X1, `LICENSE` dosyasını snapshot içeriği olarak saymıyordu; A.5/M4 ise lisans
+  dosyasının snapshot'ta bulunmasını istiyordu. İlk uygulamada lisans `repo/` içine konunca
+  boltons ve fastjsonschema adayları yalnızca lisans dosyasının CRLF satır sonları yüzünden X4'e
+  takıldı.
+- **Karar:** lisans dosyası bütün vakalarda bayt düzeyinde değiştirilmeden vaka dizinine
+  (`UPSTREAM_LICENSE…`) konur, `repo/` içine konmaz. Ajanın gördüğü depo yalnızca kod, test ve
+  test yapılandırmasıdır. X4 yalnızca `repo/` ve `reference/` dosyalarına uygulanır.
+- **Etki:** fastjsonschema adayları yine X4'e takılır (200 KB üstü test verisi). boltons'un iki
+  adayı X ve M kurallarını geçer.
+
+**A2: proje başına aday sınırı (kullanıcı kararı).**
+
+- **Sorun:** önceden kayıtlı kuralla 8 desteklenen vaka çıktı; hedef 12–15'ti. Kalan projeler
+  proje çapındaki nedenlerle elendi.
+- **Karar:** en az bir vakası kabul edilen projelerde (boltons, docstring_parser, parse, schema)
+  C1–C4'ü geçen kalan commit'ler kronolojik sırayla değerlendirilir. Proje 4 kabul edilen
+  vakaya ulaşınca ya da commit'ler bitince durulur.
+- **Değişmeyenler:** X ve M kuralları aynı kalır.
+- **A.6'daki değişiklik:** proje başına sınır 2 yerine 4 olur. Toplam 15'i aşarsa seed
+  `20261118` ile rastgele 15 vaka seçilir.
+- **Bedeli:** küme 4 projeden oluşur; proje içi bağımlılık artar. FAZ 8B analizinde proje
+  düzeyinde gösterim ve yorum bu yüzden gereklidir.
