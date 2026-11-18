@@ -1,0 +1,59 @@
+﻿.\.venv\Scripts\python.exe : llm request failed, retrying
+At line:1 char:348
++ ... ONPATH='.'; .\.venv\Scripts\python.exe scripts\run_benchmark.py --con ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (llm request failed, retrying:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+llm request failed, retrying
+STOPPED memory_guard; resume with --resume
+{
+  "experiment": "model-comparison-v1",
+  "config_sha256": "532aae67112632b2dc799c8114acbc87c35629cacd5fa7ed0ffe805f06abefff",
+  "benchmark": "shpa-bench 1.0.0 (7b50d1f3cb04)",
+  "system_version": {
+    "context_builder": "v2",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1"
+  },
+  "cases": 49,
+  "models": [
+    "qwen2.5-3b",
+    "qwen2.5-7b"
+  ],
+  "feedback": [
+    "retry_no_feedback"
+  ],
+  "patch_formats": [
+    "block_replacement"
+  ],
+  "repetitions": 3,
+  "trials": 294,
+  "warmup": true,
+  "runner": "docker",
+  "order": "model_blocks",
+  "ollama_url": "http://127.0.0.1:11434",
+  "llm_connection": "per_request"
+}
+{
+  "experiment_run_id": "model-comparison-v1-1",
+  "directory": "data\\benchmarks\\model-comparison-v1-1",
+  "trial_status": {
+    "COMPLETED": 51,
+    "PENDING": 243
+  },
+  "overall_supported": {
+    "trials": 51,
+    "cases": 49,
+    "e2e_rsr": 0.3922,
+    "cluster_bootstrap_ci95": [
+      0.2642,
+      0.5294
+    ],
+    "median_case_success": 0.0
+  },
+  "stop_reason": "memory_guard"
+}

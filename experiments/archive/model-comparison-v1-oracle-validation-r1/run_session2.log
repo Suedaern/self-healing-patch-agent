@@ -1,0 +1,49 @@
+﻿{
+  "experiment": "model-comparison-v1-oracle-validation",
+  "config_sha256": "45add546f697a3354e8d544de6147affb9d80f30e5d94162aaaebf1af3441c0f",
+  "benchmark": "shpa-bench 1.0.0 (7b50d1f3cb04)",
+  "system_version": {
+    "context_builder": "v2",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1"
+  },
+  "cases": 49,
+  "models": [
+    "oracle-a",
+    "oracle-b"
+  ],
+  "feedback": [
+    "retry_no_feedback"
+  ],
+  "patch_formats": [
+    "block_replacement"
+  ],
+  "repetitions": 3,
+  "trials": 294,
+  "warmup": false,
+  "runner": "local",
+  "order": "model_blocks",
+  "ollama_url": "http://localhost:11434",
+  "llm_connection": "per_request"
+}
+{
+  "experiment_run_id": "model-comparison-v1-oracle-validation-r1",
+  "directory": "data\\benchmarks\\model-comparison-v1-oracle-validation-r1",
+  "trial_status": {
+    "COMPLETED": 294
+  },
+  "overall_supported": {
+    "trials": 294,
+    "cases": 49,
+    "e2e_rsr": 1.0,
+    "cluster_bootstrap_ci95": [
+      1.0,
+      1.0
+    ],
+    "median_case_success": 1.0
+  },
+  "stop_reason": null
+}
