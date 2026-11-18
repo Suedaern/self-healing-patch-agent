@@ -204,6 +204,38 @@ def test_manifest_round_trip_is_reproducible(tmp_path: Path, benchmark) -> None:
     assert digest == benchmark.sha256  # same inputs -> byte-identical manifest
 
 
+def _with(case, case_id: str, files: dict[str, str]):  # type: ignore[no-untyped-def]
+    return case.__class__(
+        **{
+            **{f: getattr(case, f) for f in case.__dataclass_fields__},
+            "meta": case.meta.model_copy(update={"case_id": case_id}),
+            "repo_files": files,
+        }
+    )
+
+
+def test_near_duplicates_of_large_sources_use_the_linear_line_comparison(benchmark) -> None:  # type: ignore[no-untyped-def]
+    import time
+
+    case = benchmark.by_id()["nam-01-variable-typo"]
+    big = "".join(
+        f"def helper_{i}(value):\n    return value * {i} + {i % 7}\n" for i in range(6000)
+    )
+    assert len(big) > 100_000  # the character-level matcher would not finish in reasonable time
+    edited = big.replace("return value * 10 + 3", "return value * 10 - 3")
+    other = "".join(f"class Other{i}:\n    size = {i * 3}\n" for i in range(6000))
+    cases = [
+        _with(case, "big-a", {"lib.py": big, "test_lib.py": "def test_x():\n    pass\n"}),
+        _with(case, "big-b", {"lib.py": edited, "test_lib.py": "def test_y():\n    pass\n"}),
+        _with(case, "big-c", {"lib.py": other, "test_lib.py": "def test_z():\n    pass\n"}),
+    ]
+    started = time.perf_counter()
+    pairs = near_duplicates(cases)
+    assert time.perf_counter() - started < 10
+    assert [(a, b) for a, b, _ in pairs] == [("big-a", "big-b")]
+    assert pairs[0][2] >= 0.99
+
+
 def test_near_duplicate_detection(benchmark) -> None:  # type: ignore[no-untyped-def]
     case = benchmark.by_id()["nam-01-variable-typo"]
     assert near_duplicates(

@@ -69,6 +69,30 @@ def test_reference_that_does_not_fix_is_detected(benchmark) -> None:  # type: ig
     assert any("not passing with fix" in p for p in check.problems)
 
 
+_PARAM_TEST = (
+    "import pytest\n\nfrom series import sum_to\n\n\n"
+    "@pytest.mark.parametrize(('n', 'expected'), [(0, 0), (1, 1), (3, 6)])\n"
+    "def test_sum_to(n, expected):\n    assert sum_to(n) == expected\n"
+)
+
+
+def test_parametrized_targets_are_matched_by_their_instances(benchmark) -> None:  # type: ignore[no-untyped-def]
+    case = benchmark.by_id()["ast-01-off-by-one-range"]
+    param = dataclasses.replace(
+        case,
+        repo_files={**case.repo_files, "test_series.py": _PARAM_TEST},
+        meta=case.meta.model_copy(update={"target_tests": ["test_series.py::test_sum_to"]}),
+    )
+    check = check_case(param, LocalPytestRunner())
+    assert check.ok, check.problems  # some instances fail before, all pass after the fix
+    partial = dataclasses.replace(
+        param,
+        reference_files={"series.py": "def sum_to(n):\n    return n if n < 2 else 0\n"},
+    )
+    check = check_case(partial, LocalPytestRunner())
+    assert any("test_sum_to not passing with fix" in p for p in check.problems)
+
+
 def test_local_runner_dependency_phase(benchmark) -> None:  # type: ignore[no-untyped-def]
     case = benchmark.by_id()["dep-01-conflicting-pins"]
     runner = LocalPytestRunner()

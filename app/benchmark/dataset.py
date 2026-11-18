@@ -22,6 +22,7 @@ import difflib
 import hashlib
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
@@ -38,6 +39,7 @@ _CASE_ID_RE = r"^[a-z0-9][a-z0-9-]{2,63}$"
 _TEST_FILE_RE = re.compile(r"(^|/)test_[^/]+\.py$|_test\.py$")
 _MAX_FILE_BYTES = 200_000
 NEAR_DUPLICATE_THRESHOLD = 0.85
+_NEAR_DUPLICATE_MAX_CHARS = 10_000
 
 
 class BenchmarkError(ValueError):
@@ -240,14 +242,40 @@ def _source_text(case: BenchmarkCase) -> str:
     return re.sub(r"\s+", " ", "\n".join(parts))
 
 
+def _source_lines(case: BenchmarkCase) -> str:
+    """Non-test source, one stripped non-empty line per line (for the line-level comparison)."""
+    parts = [c for p, c in sorted(case.repo_files.items()) if not _TEST_FILE_RE.search(p)]
+    return "\n".join(line.strip() for part in parts for line in part.splitlines() if line.strip())
+
+
+def _line_dice(a: str, b: str) -> float:
+    """Dice coefficient of the two texts' line multisets (linear time)."""
+    left, right = Counter(a.splitlines()), Counter(b.splitlines())
+    total = sum(left.values()) + sum(right.values())
+    return 2 * sum((left & right).values()) / total if total else 1.0
+
+
 def near_duplicates(
     cases: list[BenchmarkCase], threshold: float = NEAR_DUPLICATE_THRESHOLD
 ) -> list[tuple[str, str, float]]:
+    """Pairs of cases whose non-test sources are near-identical (warnings only).
+
+    Character-level ``SequenceMatcher`` is quadratic: for real-project snapshots (hundreds of
+    kilobytes) it does not finish. Above ``_NEAR_DUPLICATE_MAX_CHARS`` the similarity is the
+    Dice coefficient of the line multisets instead (sources keep their line structure here).
+    The small synthetic cases of benchmark v1 are below the limit, so their result is unchanged.
+    """
     texts = {c.case_id: _source_text(c) for c in cases}
+    lines = {c.case_id: _source_lines(c) for c in cases}
     ids = sorted(texts)
     pairs = []
     for i, a in enumerate(ids):
         for b in ids[i + 1 :]:
+            if max(len(texts[a]), len(texts[b])) > _NEAR_DUPLICATE_MAX_CHARS:
+                ratio = _line_dice(lines[a], lines[b])
+                if ratio >= threshold:
+                    pairs.append((a, b, round(ratio, 3)))
+                continue
             matcher = difflib.SequenceMatcher(None, texts[a], texts[b], autojunk=False)
             if matcher.quick_ratio() < threshold:
                 continue

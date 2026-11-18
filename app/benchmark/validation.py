@@ -48,6 +48,11 @@ def _outcomes(result: TestRunResult) -> dict[str, str]:
     return result.outcomes()
 
 
+def _instances(outcomes: dict[str, str], nodeid: str) -> list[str]:
+    """Outcomes of a target test: the test itself or its parametrized instances (``id[...]``)."""
+    return [o for n, o in outcomes.items() if n == nodeid or n.startswith(nodeid + "[")]
+
+
 def check_case(case: BenchmarkCase, runner: ProjectTestRunner) -> CaseCheck:
     check = CaseCheck(case.case_id)
     base = runner.run(make_archive(case.repo_files), ref="baseline", label=f"{case.case_id}-base")
@@ -60,7 +65,7 @@ def check_case(case: BenchmarkCase, runner: ProjectTestRunner) -> CaseCheck:
     if base.status is TestRunStatus.FAILED:
         outcomes = _outcomes(base)
         for nodeid in meta.target_tests:
-            if outcomes.get(nodeid) not in ("failed", "error"):
+            if not any(o in ("failed", "error") for o in _instances(outcomes, nodeid)):
                 check.problems.append(f"{case.case_id}: target {nodeid} not failing in baseline")
     if case.reference_files:
         fixed = runner.run(
@@ -71,7 +76,8 @@ def check_case(case: BenchmarkCase, runner: ProjectTestRunner) -> CaseCheck:
         if fixed.status is not TestRunStatus.PASSED:
             check.problems.append(f"{case.case_id}: reference fix gives {fixed.status.value}")
         for nodeid in meta.target_tests:
-            if outcomes.get(nodeid) != "passed":
+            instances = _instances(outcomes, nodeid)
+            if not instances or any(o != "passed" for o in instances):
                 check.problems.append(f"{case.case_id}: target {nodeid} not passing with fix")
         if base.status is TestRunStatus.FAILED and base.total > fixed.total:
             check.problems.append(f"{case.case_id}: tests disappear with the reference fix")
