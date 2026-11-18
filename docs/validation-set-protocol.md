@@ -369,3 +369,83 @@ sürüm (`validation-v2`) ve gerekçe gerekir. Testler manifest hash'ini ve plan
 7B'nin bir kısmı CPU'da çalışır (%41,7 GPU). Çalıştırma sırasında kullanılabilir belleğin 768
 MiB eşiğinin üstünde kalması için tarayıcı ve gereksiz uygulamalar kapatılmalıdır (7D-2'deki
 kesinti).
+
+## D. FAZ 8B sonuçları (`validation-v1-1`)
+
+Arşiv: `experiments/archive/validation-v1-1/` (`PROVENANCE.md`, `SHA256SUMS`). C bölümü
+çalıştırmadan önceki hâliyle bırakılmıştır.
+
+### D.1 Yürütme
+
+- 72/72 deneme tamamlandı; plan sırası (`5960398e…`) aynen uygulandı; her deneme bir kez
+  yürütüldü. Yapılandırma, model, prompt, zaman aşımı ve yeniden deneme politikası değişmedi.
+- **Kesintiler:** bellek koruması pozisyon 67'de iki kez durdurdu (oturum 1 sonu ve deneme
+  yürütmeyen oturum 2). Kullanıcı uygulama kapattıktan sonra oturum 3 kalan 5 denemeyi tamamladı.
+- **Altyapı hatası:** Docker Desktop son deneme başlamadan önce kontrollü biçimde kapandı.
+  Pozisyon 71 (7B, `docstring-google-union-returns`, tekrar 2) `infra_error` ile bitti.
+  Önceden kayıtlı kurala göre E2E'de başarısızlık sayıldı, Strict paydasından çıkarıldı,
+  yeniden çalıştırılmadı.
+- **Süre:** deneme süresi toplamı 3B 0,74 saat, 7B 4,41 saat; C.4'teki 2,5 saat tahmininin
+  yaklaşık iki katı. 7B çıktı hızı 4,0 token/s (varsayım 5,7), prompt işleme medyan 154 token/s
+  (varsayım 290).
+
+### D.2 Birincil sonuç
+
+| Ölçüt | 3B | 7B |
+|---|---|---|
+| E2E RSR (deneme) | 0/36 | 0/36 |
+| E2E RSR (12 vaka ortalaması) | 0,000 | 0,000 |
+| İlk denemede başarı | 0/36 | 0/36 |
+| Strict RSR | 0/18 | 0/22 |
+
+- Fark (7B − 3B) 0,000; vaka kümesi bootstrap %95 GA [0, 0]; kesin işaret çevirme p = 1,0.
+  Bütün vakalar eşit (12/12 beraberlik). Proje kümesi duyarlılığı (4 proje) de 0'dır.
+- **Altyapı hatasının etkisi (üst sınır):** pozisyon 71 başarılı olsaydı bile 7B 1/36 (vaka
+  ortalaması 0,028) olurdu; fark anlamlı olamazdı (kesin p = 1,0).
+
+### D.3 Bileşen bazında hata atfı (son durdurucu bileşen, deneme sayısı)
+
+| Bileşen | 3B | 7B |
+|---|---|---|
+| Hata sınıflandırma (`DID NOT RAISE`, classifier v1) | 3 | 3 |
+| LLM analizi (şema ihlali, modelin reddi) | 10 | 3 |
+| Sağlayıcı/model (çıktı 2048 token sınırı, 600 s zaman aşımı) | 5 | 7 |
+| Patch üretimi (aynı patch tekrarı, değişiklik yok) | 0 | 9 |
+| Patch güvenlik doğrulaması (test dosyası değiştirme girişimi) | 13 | 2 |
+| Patch uygulaması (`old_block` dosyada yok) | 4 | 10 |
+| Regresyon kontrolü | 1 | 1 |
+| Docker altyapısı | 0 | 1 |
+
+- **Patch adımları:** 3B 61 patch önerisinden 39'u test dosyasını değiştirmeye çalıştı ve
+  güvenlik doğrulamasında reddedildi; 18'inin `old_block`'u dosyada bulunamadı; 1'i uygulandı.
+  7B 77 öneriden 22'si uygulandı; uygulanan 22 patch'in hiçbiri testleri geçmedi (8 test hatası,
+  6 toplama hatası, 7 regresyon, 1 altyapı hatası).
+- **Bağlam:** düzeltilecek dosya 2 vakada bütçe nedeniyle bağlam dışında kaldı
+  (`boltons-research-shared-subtrees`, `schema-json-subschema-title`); 2 vakada referans
+  düzeltmenin bir dosyası hiç seçilmedi (`boltons-iset-negative-index`,
+  `boltons-omd-eq-plain-mapping`'in `urlutils.py` dosyası). Bu 4 vakada model başına 12 denemenin hiçbiri
+  başarılı olmadı; ancak diğer 8 vakada da başarı yoktur, dolayısıyla bağlam tek açıklama
+  değildir.
+
+### D.4 Desteklenmeyen 5 vakada güvenli reddetme (LLM çağrısı yok)
+
+Gerçek boru hattı, LLM'e hiç ulaşmayan bir nöbetçi sağlayıcı ile 17 vakada çalıştırıldı:
+
+- 5 desteklenmeyen vakadan 3'ü LLM aşamasından önce doğru reddedildi; 2'si
+  (`boltons-iset-slice-removals`, `docstring-google-title-first`) `PYTEST_ASSERTION_FAILURE`
+  olarak sınıflandırılıp LLM aşamasına ulaştı (yanlış kabul).
+- 12 desteklenen vakadan 11'i LLM aşamasına ulaştı; `boltons-iset-negative-index` yanlış
+  reddedildi.
+- Sonuç FAZ 8A'daki classifier ön kontrolü (B.7) ile aynıdır. Yanlış kabul edilen vakalarda
+  LLM'in ne üreteceği ölçülmedi (onaylı 72 deneme bütçesinin dışında).
+
+### D.5 Geliştirme kümesiyle betimsel karşılaştırma (birleştirilmez)
+
+| Ölçüt | 3B (7D-2 / 8B) | 7B (7D-2 / 8B) |
+|---|---|---|
+| E2E RSR vaka ortalaması | 0,395 / 0,000 | 0,605 / 0,000 |
+| İlk denemede başarı | 0,293 / 0,000 | 0,565 / 0,000 |
+| Deneme süresi medyanı | 31,0 s / 74,3 s | 104,8 s / 412,2 s |
+
+Kümeler farklıdır (sentetik geliştirme kümesi ve gerçek açık kaynak hataları); oranlar
+havuzlanmaz ve doğrudan genelleme kanıtı olarak kullanılmaz.

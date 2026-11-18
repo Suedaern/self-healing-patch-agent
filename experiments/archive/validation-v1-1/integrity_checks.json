@@ -1,0 +1,127 @@
+{
+ "schedule_sha256_matches_frozen": true,
+ "plan_check": {
+  "planned": 72,
+  "expected": 72,
+  "unique_combinations": 72,
+  "unique_trial_ids": 72,
+  "positions_contiguous": true,
+  "min_case_gap": 3,
+  "adjacent_same_case": 0
+ },
+ "model_block_check": {
+  "pattern": [
+   "qwen2.5-3b",
+   "qwen2.5-7b",
+   "qwen2.5-7b",
+   "qwen2.5-3b",
+   "qwen2.5-3b",
+   "qwen2.5-7b"
+  ],
+  "blocks": 6,
+  "block_models": [
+   "qwen2.5-3b",
+   "qwen2.5-7b",
+   "qwen2.5-7b",
+   "qwen2.5-3b",
+   "qwen2.5-3b",
+   "qwen2.5-7b"
+  ],
+  "pattern_matches": true,
+  "single_model_per_block": true,
+  "single_repetition_per_block": true,
+  "cases_per_block": [
+   12
+  ],
+  "blocks_contiguous": true,
+  "repeated_case_order_within_model": false,
+  "unique_case_repetitions_per_model": {
+   "qwen2.5-3b": 36,
+   "qwen2.5-7b": 36
+  }
+ },
+ "trials": 72,
+ "status": {
+  "COMPLETED": 72
+ },
+ "unique_model_case_repetition": 72,
+ "duplicate_combinations": [],
+ "missing_trials": [],
+ "executions": 72,
+ "executions_per_trial": {
+  "1": 72
+ },
+ "trials_executions_column": {
+  "1": 72
+ },
+ "planned_equals_actual_order": true,
+ "sessions": {
+  "1": 67,
+  "3": 5
+ },
+ "model_matches_block_for_every_trial": true,
+ "blocks_in_order": true,
+ "switch_positions": [
+  0,
+  12,
+  36,
+  60,
+  67
+ ],
+ "switch_positions_expected": [
+  0,
+  12,
+  36,
+  60,
+  67
+ ],
+ "switches_as_expected": true,
+ "switch_model_keys_match_block": true,
+ "memory_guard_stops": [
+  {
+   "at": "2026-11-18T12:58:31.725457+00:00",
+   "session": 1,
+   "position": 67,
+   "block": 5,
+   "model_key": "qwen2.5-7b",
+   "check": {
+    "ok": false,
+    "threshold_mib": 768,
+    "readings_mib": [
+     681,
+     661,
+     665,
+     658,
+     672
+    ],
+    "reason": "below_threshold"
+   }
+  },
+  {
+   "at": "2026-11-18T13:00:46.354043+00:00",
+   "session": 2,
+   "position": 67,
+   "block": 5,
+   "model_key": "qwen2.5-7b",
+   "check": {
+    "ok": false,
+    "threshold_mib": 768,
+    "readings_mib": [
+     638,
+     691,
+     697,
+     679,
+     663
+    ],
+    "reason": "below_threshold"
+   }
+  }
+ ],
+ "model_isolation_failures": [],
+ "resumed_at": [
+  "2026-11-18T12:59:45.311890+00:00",
+  "2026-11-18T15:44:52.965488+00:00"
+ ],
+ "all_passed": false,
+ "all_passed_except_resumed_memory_guard_stops": true
+}

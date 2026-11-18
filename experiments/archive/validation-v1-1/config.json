@@ -1,0 +1,64 @@
+{
+  "name": "validation-v1",
+  "description": "FAZ 8B independent validation, qwen2.5 3B vs 7B (Q4_K_M), retry_no_feedback, block replacement, context builder v2, 3 repetitions, model-blocks-v1 order, model isolation, memory guard; benchmark shpa-validation 1.0.0.",
+  "benchmark": "benchmark/validation-v1",
+  "cases": {
+    "ids": null,
+    "categories": null,
+    "include_unsupported": false,
+    "limit": null
+  },
+  "models": [
+    {
+      "key": "qwen2.5-3b",
+      "provider": "ollama",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "temperature": 0.0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "max_output_tokens": 2048,
+      "timeout_seconds": 600.0,
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+    },
+    {
+      "key": "qwen2.5-7b",
+      "provider": "ollama",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "temperature": 0.0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "max_output_tokens": 2048,
+      "timeout_seconds": 600.0,
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+    }
+  ],
+  "feedback": [
+    "retry_no_feedback"
+  ],
+  "patch_formats": [
+    "block_replacement"
+  ],
+  "repetitions": 3,
+  "seed_strategy": "per_repetition",
+  "runner": "docker",
+  "docker_image": "self-healing-test-runner:py3.13",
+  "test_timeout_seconds": 120,
+  "ollama_url": "http://127.0.0.1:11434",
+  "patch_prompt_version": "patch-v2",
+  "output_dir": "data/benchmarks",
+  "context_builder": "v2",
+  "warmup": true,
+  "order": "model_blocks",
+  "order_seed": 20261118,
+  "min_case_gap": 3,
+  "retry_notice": "retry-neutral-v1",
+  "llm_connection": "per_request",
+  "connection_probe": true,
+  "llm_reset": "none",
+  "model_isolation": true,
+  "memory_guard": {
+    "min_available_mib": 768,
+    "recheck_seconds": 15.0,
+    "rechecks": 4
+  }
+}

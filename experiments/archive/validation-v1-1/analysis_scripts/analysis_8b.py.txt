@@ -1,0 +1,378 @@
+"""Read-only supplementary (exploratory) analysis of validation-v1-1 (FAZ 8B).
+
+Usage: python analysis_8b.py <experiment_dir> <host_samples.jsonl> <out_dir>
+The primary analysis is model_analysis.json (model-analysis-v1, written by the report).
+"""
+import csv, json, sqlite3, sys
+import yaml
+from collections import Counter, defaultdict
+from datetime import datetime
+from pathlib import Path
+from statistics import mean, median, stdev
+
+sys.path.insert(0, ".")
+from app.benchmark.metrics import TrialRow
+from app.benchmark.model_analysis import analyse_models
+from app.benchmark.stats import percentile
+from app.benchmark.strategy_analysis import _difference
+from scripts.summarize_host_samples import load_samples, summarize_window
+
+D, HOST, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+M = ["qwen2.5-3b", "qwen2.5-7b"]
+PROJECT = lambda c: c.split("-", 1)[0]  # noqa: E731  (boltons, docstring, parse, schema)
+rows = [TrialRow(**json.loads(l)) for l in (D / "trials.jsonl").read_text("utf-8").splitlines()]
+raw = [json.loads(l) for l in (D / "trials.jsonl").read_text("utf-8").splitlines()]
+db = sqlite3.connect(f"file:{(D / 'experiment.db').as_posix()}?mode=ro&immutable=1", uri=True)
+db.row_factory = sqlite3.Row
+sched = {r["trial_id"]: r for r in json.loads((D / "schedule.json").read_text("utf-8"))["trials"]}
+env = json.loads(db.execute("select environment from experiment_runs").fetchone()[0])
+llm = {r["id"]: json.loads(r["llm_metrics"] or "{}") for r in db.execute("select id, llm_metrics from benchmark_trials")}
+patches = defaultdict(list)
+for p in db.execute("select * from patch_records"):
+    patches[p["run_id"]].append(dict(p))
+by = {(r.model_key, r.case_id, r.repetition): r for r in rows}
+cases = sorted({r.case_id for r in rows})
+out: dict = {"label": "secondary / exploratory unless stated otherwise"}
+r2 = lambda v, d=2: round(v, d) if v is not None else None  # noqa: E731
+
+
+def dist(v):
+    v = [x for x in v if x is not None]
+    return {"n": len(v), "mean": r2(mean(v), 1) if v else None, "median": r2(median(v), 1) if v else None,
+            "p90": r2(percentile(v, 90), 1) if v else None, "min": r2(min(v), 1) if v else None, "max": r2(max(v), 1) if v else None}
+
+
+# effect size on the primary contrast (case-level paired)
+diffs = [mean(by[(M[1], c, k)].success for k in range(3)) - mean(by[(M[0], c, k)].success for k in range(3)) for c in cases]
+out["effect_size"] = {"mean_case_difference": r2(mean(diffs), 4), "sd_case_difference": r2(stdev(diffs), 4),
+                      "cohen_dz": r2(mean(diffs) / stdev(diffs), 3) if stdev(diffs) else None,
+                      "cases_7b_better": sum(d > 0 for d in diffs), "cases_3b_better": sum(d < 0 for d in diffs), "ties": sum(d == 0 for d in diffs),
+                      "unit_discordance": dict(Counter(f"{int(by[(M[0], c, k)].success)}{int(by[(M[1], c, k)].success)}" for c in cases for k in range(3)))}
+
+# per model process / event counts
+ev = {}
+for m in M:
+    rs = [r for r in rows if r.model_key == m]
+    calls = [c for r in rs for c in llm[r.trial_id].get("per_call", [])]
+    attempts = [a for c in calls for a in (c.get("http_attempts") or [])]
+    ps = [p for r in rs for p in patches[r.run_id]]
+    ev[m] = {
+        "trials": len(rs), "logical_llm_calls": len(calls), "http_requests": len(attempts),
+        "calls_without_http_record": sum(1 for c in calls if c.get("http_attempts") is None),
+        "http_status": dict(Counter(str(a.get("status_code")) for a in attempts)),
+        "http_outcomes": dict(Counter(a.get("outcome") for a in attempts)),
+        "http_retries": sum(1 for a in attempts if a.get("retried")),
+        "calls_retried_then_ok": sum(1 for c in calls if not c.get("error_code") and len(c.get("http_attempts") or []) > 1),
+        "failed_logical_calls": dict(Counter(c.get("error_code") for c in calls if c.get("error_code"))),
+        "timeouts": sum(1 for c in calls if c.get("error_code") == "llm_timeout"),
+        "truncated": sum(1 for c in calls if c.get("error_code") == "llm_output_truncated"),
+        "outcome_codes": dict(Counter(r.outcome_code for r in rs).most_common()),
+        "model_declined": sum(1 for r in rs if (r.outcome_code or "").startswith("model_declined")),
+        "patch_attempts": len(ps), "patch_applied": sum(bool(p["applied"]) for p in ps),
+        "duplicate_patches": sum(p["rejection_code"] == "duplicate_patch" for p in ps),
+        "trials_with_duplicate": sum(1 for r in rs if any(p["rejection_code"] == "duplicate_patch" for p in patches[r.run_id])),
+        "rejection_codes": dict(Counter(p["rejection_code"] or ("APPLIED" if p["applied"] else p["outcome"]) for p in ps).most_common()),
+        "success_attempt": dict(Counter(r.attempts_to_success for r in rs if r.success)),
+        "regression_records": sum(r.regressions or 0 for r in rs),
+        "regression_cases": sorted({r.case_id for r in rs if r.regressions}),
+        "attempts_used": dict(Counter(r.attempts_used for r in rs)),
+    }
+out["events"] = ev
+
+# latency / tokens per model (descriptive)
+lat = {}
+for m in M:
+    rs = [r for r in rows if r.model_key == m]
+    succ = [r for r in rs if r.success]
+    calls = [c for r in rs for c in llm[r.trial_id].get("per_call", []) if not c.get("error_code")]
+    pe = [c["input_tokens"] / (c["timings_ms"]["prompt_eval"] / 1000) for c in calls if c.get("input_tokens") and (c.get("timings_ms") or {}).get("prompt_eval")]
+    ge = [c["output_tokens"] / (c["timings_ms"]["eval"] / 1000) for c in calls if c.get("output_tokens") and (c.get("timings_ms") or {}).get("eval")]
+    loads = [(c.get("timings_ms") or {}).get("load") or 0 for c in calls]
+    lat[m] = {
+        "trial_s": dist([r.trial_ms / 1000 for r in rs if r.trial_ms]),
+        "repair_s": dist([r.total_repair_ms / 1000 for r in rs if r.total_repair_ms]),
+        "llm_provider_s_per_trial": dist([(r.llm_provider_total_ms or 0) / 1000 for r in rs]),
+        "call_total_s": dist([c["timings_ms"]["total"] / 1000 for c in calls if (c.get("timings_ms") or {}).get("total")]),
+        "prompt_tokens_per_s_per_call": dist(pe), "output_tokens_per_s_per_call": dist(ge),
+        "calls_with_load_over_1s": sum(1 for x in loads if x > 1000),
+        "input_tokens_total": sum(r.input_tokens or 0 for r in rs), "output_tokens_total": sum(r.output_tokens or 0 for r in rs),
+        "input_tokens_per_trial": dist([r.input_tokens for r in rs]), "output_tokens_per_trial": dist([r.output_tokens for r in rs]),
+        "total_trial_h": r2(sum(r.trial_ms or 0 for r in rs) / 3.6e6, 2),
+        "per_success": {"trial_s": r2(sum(r.trial_ms or 0 for r in rs) / 1000 / len(succ), 1) if succ else None,
+                        "tokens": round(sum((r.input_tokens or 0) + (r.output_tokens or 0) for r in rs) / len(succ)) if succ else None,
+                        "llm_calls": r2(sum(r.llm_calls for r in rs) / len(succ), 1) if succ else None},
+        "loaded_model_mib": sorted({round((r.llm_memory_bytes or 0) / 2**20) for r in rs}),
+        "loaded_vram_mib": sorted({round((r.llm_vram_bytes or 0) / 2**20) for r in rs}),
+        "gpu_share": sorted({r2((r.llm_vram_bytes or 0) / r.llm_memory_bytes, 3) for r in rs if r.llm_memory_bytes}),
+        "gpu_used_mib": dist([(r.gpu_memory_used_bytes or 0) / 2**20 for r in rs]),
+        "cgroup_peak_mib_median": r2(median([r.cgroup_memory_peak_bytes / 2**20 for r in rs if r.cgroup_memory_peak_bytes]), 1),
+    }
+out["latency_tokens"] = lat
+out["switches"] = [{k: s.get(k) for k in ("at", "session", "position", "block", "model_key", "isolation", "unload_ms", "load_ms", "warmup_latency_ms", "total_ms")}
+                   | {"available_after_unload_mib": (s.get("memory_after_unload") or {}).get("available_mib"),
+                      "available_after_load_mib": (s.get("memory_after_load") or {}).get("available_mib"),
+                      "size_mib": round((s.get("loaded") or {}).get("size", 0) / 2**20), "size_vram_mib": round((s.get("loaded") or {}).get("size_vram", 0) / 2**20)}
+                   for s in env.get("model_switches", [])]
+
+# host resources per model over trial windows (sampler)
+samples = load_samples(HOST)
+with (D / "executions.csv").open(encoding="utf-8", newline="") as fh:
+    execs = list(csv.DictReader(fh))
+ts = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()  # noqa: E731
+model_of = {r.trial_id: r.model_key for r in rows}
+host = {m: [] for m in M}
+for e in execs:
+    if e.get("finished_at"):
+        w = summarize_window(samples, ts(e["started_at"]), ts(e["finished_at"]), 8)
+        if w.get("available"):
+            host[model_of[e["trial_id"]]].append({"trial_id": e["trial_id"], **w})
+keys = ["ollama_cpu_cores_busy", "ollama_working_set_peak_mib", "ollama_private_bytes_peak_mib", "system_memory_used_peak_mib",
+        "system_memory_available_min_mib", "pagefile_usage_peak_mib", "pages_input_per_s_mean", "gpu_memory_used_peak_mib",
+        "gpu_utilization_mean_pct", "gpu_utilization_max_pct"]
+out["host_per_model"] = {m: {"trial_windows": len(host[m]), **{k: dist([w.get(k) for w in host[m]]) for k in keys}} for m in M}
+first_exec = ts(execs[0]["started_at"])
+out["host_idle_before_run"] = summarize_window(samples, samples[0]["t"], first_exec - 1, 8)
+out["host_whole_run"] = summarize_window(samples, samples[0]["t"], samples[-1]["t"], 8)
+out["sampler_interval"] = out["host_whole_run"].get("sample_interval_s_median"), out["host_whole_run"].get("sample_interval_s_max")
+
+# memory pressure vs latency (exploratory): 7B trial time vs min available memory / page-file growth in the window
+def spearman(x, y):
+    def rank(v):
+        o = sorted(range(len(v)), key=lambda i: v[i]); r = [0.0] * len(v); i = 0
+        while i < len(o):
+            j = i
+            while j + 1 < len(o) and v[o[j + 1]] == v[o[i]]: j += 1
+            for k in range(i, j + 1): r[o[k]] = (i + j) / 2
+            i = j + 1
+        return r
+    rx, ry = rank(x), rank(y); mx, my = mean(rx), mean(ry)
+    num = sum((a - mx) * (b - my) for a, b in zip(rx, ry)); den = (sum((a - mx) ** 2 for a in rx) * sum((b - my) ** 2 for b in ry)) ** 0.5
+    return r2(num / den, 3) if den else None
+press = {}
+trial_by_id = {r.trial_id: r for r in rows}
+for m in M:
+    w = [x for x in host[m] if x.get("system_memory_available_min_mib") is not None]
+    t = [trial_by_id[x["trial_id"]] for x in w]
+    per_out = [(r.llm_eval_ms or 0) / max(1, r.output_tokens or 1) for r in t]
+    press[m] = {"n": len(w),
+                "spearman_avail_min_vs_ms_per_output_token": spearman([x["system_memory_available_min_mib"] for x in w], per_out),
+                "spearman_pagefile_peak_vs_ms_per_output_token": spearman([x["pagefile_usage_peak_mib"] or 0 for x in w], per_out),
+                "spearman_pages_input_mean_vs_ms_per_output_token": spearman([x["pages_input_per_s_mean"] or 0 for x in w], per_out),
+                "available_min_mib_overall": min((x["system_memory_available_min_mib"] for x in w), default=None)}
+out["memory_pressure_exploratory"] = press
+
+# block / order effects
+blk = defaultdict(list)
+for r in rows:
+    blk[sched[r.trial_id]["block"]].append(r)
+out["blocks"] = {b: {"model": v[0].model_key, "repetition": v[0].repetition, "successes": sum(x.success for x in v), "trials": len(v),
+                     "trial_s_median": r2(median(x.trial_ms / 1000 for x in v if x.trial_ms), 1),
+                     "output_tokens_per_s_median": r2(median(x.llm_output_tokens_per_s for x in v if x.llm_output_tokens_per_s), 2)}
+                 for b, v in sorted(blk.items())}
+# within-block position: first 10 vs rest (history after load)
+pos = defaultdict(lambda: {"first10": [], "rest": []})
+for b, v in blk.items():
+    order = sorted(v, key=lambda x: sched[x.trial_id]["position"])
+    for i, x in enumerate(order):
+        pos[x.model_key]["first10" if i < 10 else "rest"].append(x.success)
+out["within_block_position"] = {m: {k: [sum(v), len(v)] for k, v in d.items()} for m, d in pos.items()}
+
+# repetition variability
+rep = {}
+for m in M:
+    pat = Counter(sum(by[(m, c, k)].success for k in range(3)) for c in cases)
+    rep[m] = {"success_pattern_cases": dict(sorted(pat.items())),
+              "outcome_varies_cases": sum(1 for c in cases if len({by[(m, c, k)].success for k in range(3)}) > 1),
+              "analysis_output_varies_cases": sum(1 for c in cases if len({by[(m, c, k)].analysis_output_sha256 for k in range(3)}) > 1),
+              "first_patch_output_varies_cases": sum(1 for c in cases if len({by[(m, c, k)].first_patch_output_sha256 for k in range(3)}) > 1)}
+out["repetition_variability"] = rep
+# identical input -> different output within each model (history dependence)
+nd = {}
+for m in M:
+    seen = defaultdict(set)
+    for r in rows:
+        if r.model_key != m: continue
+        for c in llm[r.trial_id].get("per_call", []):
+            if c.get("input_sha256") and c.get("output_sha256"):
+                seen[c["input_sha256"]].add(c["output_sha256"])
+    multi = {k: v for k, v in seen.items() if True}
+    counts = Counter(r_in for r in rows if r.model_key == m for r_in in [c.get("input_sha256") for c in llm[r.trial_id].get("per_call", [])] if r_in)
+    rep_inputs = [k for k, n in counts.items() if n > 1]
+    nd[m] = {"inputs_seen_more_than_once": len(rep_inputs), "with_different_outputs": sum(1 for k in rep_inputs if len(seen.get(k, ())) > 1)}
+out["nondeterminism"] = nd
+
+# categories
+cat = defaultdict(lambda: defaultdict(list))
+for r in rows:
+    cat[r.category][r.model_key].append(r.success)
+out["by_category"] = {c: {m: [sum(v[m]), len(v[m])] for m in M} for c, v in sorted(cat.items())}
+
+
+
+# ---------------------------------------------------------------- FAZ 8B specific sections
+import random  # noqa: E402
+
+CONTEXT = json.loads(Path("experiments/validation-set/validation-v1/context_v2_validation.json").read_text("utf-8"))
+CONTEXT = CONTEXT.get("cases", CONTEXT)
+DEV_7D2 = json.loads(Path("experiments/archive/model-comparison-v1-1/model_analysis.json").read_text("utf-8"))
+case_meta = {}
+for c in cases:
+    meta = yaml.safe_load((Path("benchmark/validation-v1/cases") / c / "case.yaml").read_text("utf-8"))
+    ref = sorted(p.relative_to(Path("benchmark/validation-v1/cases") / c / "reference").as_posix()
+                 for p in (Path("benchmark/validation-v1/cases") / c / "reference").rglob("*") if p.is_file())
+    ctx = CONTEXT[c]
+    omitted_paths = {o["path"] for o in ctx["omitted"]}  # "files" also lists omitted paths
+    case_meta[c] = {"project": PROJECT(c), "reference_files": ref,
+                    "reference_file_in_context": all(f in ctx["files"] and f not in omitted_paths for f in ref),
+                    "reference_files_in_context": [f for f in ref if f in ctx["files"] and f not in omitted_paths],
+                    "reference_files_omitted_by_budget": [f for f in ref if f in omitted_paths],
+                    "reference_files_never_selected": [f for f in ref if f not in ctx["files"]],
+                    "context_tokens": ctx["estimated_tokens"],
+                    "omitted": [o["path"] for o in ctx["omitted"]]}
+out["case_context"] = case_meta
+
+
+def case_mean(m, c, attr="success"):
+    return mean(float(getattr(by[(m, c, k)], attr)) for k in range(3))
+
+
+# per case and per project results
+out["per_case"] = [{"case": c, "project": PROJECT(c),
+                    **{m: {"pattern": "".join("V" if by[(m, c, k)].success else "-" for k in range(3)),
+                           "e2e": r2(case_mean(m, c), 3),
+                           "first_attempt": r2(case_mean(m, c, "first_attempt_success"), 3),
+                           "trial_codes": [by[(m, c, k)].outcome_code for k in range(3)]} for m in M}}
+                   for c in cases]
+projects = sorted({PROJECT(c) for c in cases})
+proj = {}
+for p in projects:
+    pc = [c for c in cases if PROJECT(c) == p]
+    proj[p] = {"cases": len(pc), **{m: {"successes": sum(by[(m, c, k)].success for c in pc for k in range(3)),
+                                         "trials": 3 * len(pc),
+                                         "case_mean_e2e": r2(mean(case_mean(m, c) for c in pc), 3)} for m in M},
+               "mean_case_difference_7b_minus_3b": r2(mean(case_mean(M[1], c) - case_mean(M[0], c) for c in pc), 3)}
+out["per_project"] = proj
+
+# exact sign-flip over the 12 case differences (thirds -> integers)
+diff_thirds = [round(3 * (case_mean(M[1], c) - case_mean(M[0], c))) for c in cases]
+
+
+def exact_sign_flip(values):
+    vals = [abs(v) for v in values if v]
+    observed = abs(sum(values))
+    dist_ = {0: 1}
+    for v in vals:
+        nxt = defaultdict(int)
+        for s, n in dist_.items():
+            nxt[s + v] += n
+            nxt[s - v] += n
+        dist_ = nxt
+    return sum(n for s, n in dist_.items() if abs(s) >= observed) / 2 ** len(vals) if vals else 1.0
+
+
+out["case_level_exact_sign_flip_p"] = r2(exact_sign_flip(diff_thirds), 4)
+
+# project-cluster sensitivity (exploratory; 4 clusters -> very uncertain)
+pdiff = {p: mean(case_mean(M[1], c) - case_mean(M[0], c) for c in cases if PROJECT(c) == p) for p in projects}
+loo = {p: r2(mean(case_mean(M[1], c) - case_mean(M[0], c) for c in cases if PROJECT(c) != p), 3) for p in projects}
+rng = random.Random(20261118)
+boot = []
+for _ in range(20000):
+    draw = [rng.choice(projects) for _ in projects]
+    cs = [c for p in draw for c in cases if PROJECT(c) == p]
+    boot.append(mean(case_mean(M[1], c) - case_mean(M[0], c) for c in cs))
+boot.sort()
+signs = [round(3 * 1000 * v) for v in pdiff.values()]
+out["project_cluster_sensitivity"] = {
+    "note": "4 projects only: cluster-level inference is very uncertain; exploratory",
+    "project_mean_case_difference": {p: r2(v, 3) for p, v in pdiff.items()},
+    "unweighted_mean_of_project_differences": r2(mean(pdiff.values()), 3),
+    "leave_one_project_out_difference": loo,
+    "project_cluster_bootstrap_ci95_case_weighted": [r2(boot[int(0.025 * len(boot))], 3),
+                                                      r2(boot[int(0.975 * len(boot)) - 1], 3)],
+    "project_sign_flip_exact_p": r2(exact_sign_flip(signs), 4),
+    "project_sign_flip_min_attainable_p": 2 / 2 ** len(projects),
+}
+
+# failure attribution: which SHPA component stopped each failed trial / attempt
+COMPONENT = {
+    "unsupported_by_classifier": "hata_siniflandirma",
+    "not_reproduced": "docker_testleri_baseline",
+    "model_declined_analysis": "llm_analizi", "schema_invalid_analysis": "llm_analizi",
+    "model_declined_patch": "patch_uretimi", "schema_invalid_patch": "patch_uretimi",
+    "patch_apply_failed": "patch_uygulamasi",
+    "test_failure": "docker_testleri_patch_sonrasi", "patched_install_failed": "docker_testleri_patch_sonrasi",
+    "test_timeout": "docker_testleri_zaman_asimi", "infra_error": "docker_altyapi",
+    "output_truncated": "saglayici_model", "llm_timeout": "saglayici_model", "provider_error": "saglayici_model",
+    "harness_error": "deney_duzenegi",
+}
+SECURITY = {"path_unsafe", "sensitive_file", "workflow_file", "git_metadata", "file_not_in_context",
+            "test_file_forbidden", "file_not_found", "special_file", "binary_file", "unsupported_operation",
+            "limit_exceeded", "post_apply_violation", "no_editable_files"}
+GENERATION = {"no_op_change", "duplicate_patch", "target_mismatch", "schema_invalid"}  # model output itself
+
+
+def attempt_component(code, rejection):
+    if code == "invalid_patch":
+        if rejection in SECURITY:
+            return "patch_guvenlik_dogrulamasi"
+        return "patch_uretimi"
+    return COMPONENT.get(code, code)
+
+
+attr = {}
+for m in M:
+    rs = [r for r in rows if r.model_key == m]
+    trial_comp, attempt_comp, regress = Counter(), Counter(), 0
+    for r in rs:
+        ps = sorted(patches[r.run_id], key=lambda p: p.get("attempt") or 0)
+        codes = (r.attempt_codes or "").split(",") if r.attempt_codes else []
+        for i, code in enumerate(codes):
+            rej = ps[i]["rejection_code"] if i < len(ps) else None
+            attempt_comp[attempt_component(code, rej)] += 1
+        if r.success:
+            continue
+        last_rej = ps[-1]["rejection_code"] if ps else None
+        comp = attempt_component(r.outcome_code, last_rej)
+        if comp == "docker_testleri_patch_sonrasi" and r.regressions:
+            comp = "regresyon_kontrolu"
+            regress += 1
+        trial_comp[comp] += 1
+    failed_ctx = [r for r in rs if not r.success and not case_meta[r.case_id]["reference_file_in_context"]]
+    attr[m] = {"failed_trials": sum(1 for r in rs if not r.success),
+               "final_component_of_failed_trials": dict(trial_comp.most_common()),
+               "component_of_every_attempt": dict(attempt_comp.most_common()),
+               "failed_trials_with_reference_file_outside_context": len(failed_ctx),
+               "trials_with_reference_file_outside_context": sum(1 for r in rs if not case_meta[r.case_id]["reference_file_in_context"]),
+               "successes_with_reference_file_outside_context": sum(1 for r in rs if r.success and not case_meta[r.case_id]["reference_file_in_context"])}
+out["failure_attribution"] = attr
+
+# known pre-run limitations, observed
+EPY, DNR = "docstring-epydoc-field-header", "boltons-iset-negative-index"
+out["known_limitations_observed"] = {
+    "context_budget_cases": {c: {m: out["per_case"][cases.index(c)][m] for m in M}
+                             for c in cases if case_meta[c]["reference_files_omitted_by_budget"]},
+    "reference_file_never_selected_cases": {c: case_meta[c]["reference_files_never_selected"]
+                                            for c in cases if case_meta[c]["reference_files_never_selected"]},
+    "did_not_raise_case": {m: out["per_case"][cases.index(DNR)][m] for m in M} if DNR in cases else None,
+    "epydoc_case": {m: {"pattern": out["per_case"][cases.index(EPY)][m]["pattern"],
+                        "trial_s": [r2((by[(m, EPY, k)].trial_ms or 0) / 1000, 1) for k in range(3)],
+                        "test_timeouts": [by[(m, EPY, k)].test_timeouts for k in range(3)],
+                        "codes": [by[(m, EPY, k)].outcome_code for k in range(3)]} for m in M},
+}
+
+# descriptive comparison with the synthetic development benchmark (FAZ 7D-2): not pooled
+dev = DEV_7D2["summary"]
+val = json.loads((D / "model_analysis.json").read_text("utf-8"))["summary"]
+out["vs_development_7d2_descriptive"] = {
+    "note": "different benchmarks and case sets; descriptive side by side only, never pooled",
+    **{m: {"dev_e2e": dev[m]["e2e_rsr_case_mean"], "validation_e2e": val[m]["e2e_rsr_case_mean"],
+           "dev_first_attempt": round(dev[m]["first_attempt_successes"] / dev[m]["trials"], 3),
+           "validation_first_attempt": round(val[m]["first_attempt_successes"] / val[m]["trials"], 3),
+           "dev_trial_s_median": dev[m]["trial_s"]["median"], "validation_trial_s_median": val[m]["trial_s"]["median"]}
+       for m in M},
+    "dev_difference_7b_minus_3b": DEV_7D2["primary"]["success"]["difference"],
+}
+OUT.mkdir(parents=True, exist_ok=True)
+(OUT / "supplementary_analysis.json").write_bytes((json.dumps(out, indent=1, default=str) + "\n").encode())
+print(json.dumps({k: v for k, v in out.items() if k not in ("switches", "per_case", "case_context")}, indent=1, default=str)[:20000])

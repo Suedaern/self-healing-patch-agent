@@ -1,0 +1,57 @@
+﻿.\.venv\Scripts\python.exe : llm output rejected
+At line:1 char:323
++ ... ONPATH='.'; .\.venv\Scripts\python.exe scripts\run_benchmark.py --con ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (llm output rejected:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+baseline could not be evaluated; a passing patch will be unverified
+{
+  "experiment": "validation-v1",
+  "config_sha256": "a5ecd495c0d5bac7b87d6f9cdf5fe71102a6e5973eff5b17e6946c44d0c804e2",
+  "benchmark": "shpa-validation 1.0.0 (db8e18eb8759)",
+  "system_version": {
+    "context_builder": "v2",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1"
+  },
+  "cases": 12,
+  "models": [
+    "qwen2.5-3b",
+    "qwen2.5-7b"
+  ],
+  "feedback": [
+    "retry_no_feedback"
+  ],
+  "patch_formats": [
+    "block_replacement"
+  ],
+  "repetitions": 3,
+  "trials": 72,
+  "warmup": true,
+  "runner": "docker",
+  "order": "model_blocks",
+  "ollama_url": "http://127.0.0.1:11434",
+  "llm_connection": "per_request"
+}
+{
+  "experiment_run_id": "validation-v1-1",
+  "directory": "data\\benchmarks\\validation-v1-1",
+  "trial_status": {
+    "COMPLETED": 72
+  },
+  "overall_supported": {
+    "trials": 72,
+    "cases": 12,
+    "e2e_rsr": 0.0,
+    "cluster_bootstrap_ci95": [
+      0.0,
+      0.0
+    ],
+    "median_case_success": 0.0
+  },
+  "stop_reason": null
+}

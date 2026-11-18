@@ -1,0 +1,102 @@
+"""FAZ 8B safe-rejection evaluation WITHOUT any LLM call (outside the frozen 72-trial run).
+
+Runs the real SHPA pipeline (run_scenario: workspace, classifier v1, context builder v2,
+baseline tests in the frozen Docker runner) on every case of benchmark/validation-v1 with a
+sentinel provider: the first generate() call is recorded and refused, so no model is ever
+contacted and no patch can be produced.
+
+  * unsupported case stopped before any LLM call  -> correct rejection
+  * unsupported case reaching the LLM stage       -> false acceptance (would attempt a repair)
+  * supported case stopped before any LLM call    -> false rejection
+  * supported case reaching the LLM stage          -> correct acceptance
+
+Usage: python safe_rejection.py <workdir> <out.json>   (project root, PYTHONPATH=.)
+"""
+import json
+import sys
+from pathlib import Path
+
+from app.benchmark.dataset import load_benchmark
+from app.benchmark.executor import scenario_for
+from app.domain.enums import PatchFormat
+from app.experiments.runner import run_scenario
+from app.infrastructure.docker.test_runner import DockerRunnerConfig, DockerTestRunner
+from app.llm.base import GenerationConfig, LLMConfigurationError, LLMRequest, LLMResponse
+from app.services.log_analyzer import LogAnalyzer
+from app.domain.ci import JobLog, WorkflowLogs
+
+WORK, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+
+
+class SentinelProvider:
+    """Never answers: records that the pipeline asked for a model, then refuses."""
+
+    calls: list[str] = []
+
+    @property
+    def name(self) -> str:
+        return "sentinel"
+
+    @property
+    def model(self) -> str:
+        return "none"
+
+    @property
+    def config(self) -> GenerationConfig:
+        return GenerationConfig(temperature=0.0, seed=42, max_output_tokens=16)
+
+    def generate(self, request: LLMRequest) -> LLMResponse:
+        SentinelProvider.calls.append(f"messages={len(request.messages)}")
+        raise LLMConfigurationError("sentinel provider: no LLM calls in the safe-rejection check")
+
+    def close(self) -> None:
+        return None
+
+
+benchmark = load_benchmark("benchmark/validation-v1")
+runner_config = DockerRunnerConfig(image="self-healing-test-runner:py3.13", test_timeout_seconds=120)
+rows = []
+for case in benchmark.cases:
+    SentinelProvider.calls = []
+    logs = WorkflowLogs(workflow_run_id=1, jobs=[JobLog(name="test", content=case.ci_log or "",
+                        failed=True)], archive_bytes=0, uncompressed_bytes=0,
+                        matched_failed_jobs=True)
+    classification = LogAnalyzer().classify(logs)
+    result = run_scenario(
+        scenario_for(case, PatchFormat.BLOCK_REPLACEMENT),
+        workdir=WORK,
+        test_runner=DockerTestRunner(runner_config),
+        provider_factory=SentinelProvider,
+        experiment_id="safe-rejection-v1",
+        max_attempts=3,
+        patch_format=PatchFormat.BLOCK_REPLACEMENT,
+        repository=f"bench/{case.case_id}",
+        workflow_run_id=1,
+        expected_commit=case.commit_sha,
+        patch_prompt_version="patch-v2",
+        context_builder_version="v2",
+        retry_feedback="neutral_notice",
+        retry_notice_version="retry-neutral-v1",
+    )
+    reached_llm = bool(SentinelProvider.calls)
+    supported = case.meta.supported
+    verdict = ("correct acceptance" if supported and reached_llm else
+               "false rejection" if supported else
+               "false acceptance" if reached_llm else "correct rejection")
+    rows.append({
+        "case": case.case_id, "supported": supported, "label": case.meta.category.value,
+        "classifier_v1": classification.category.value,
+        "classifier_reason": classification.reason[:200],
+        "run_status": result.status.value, "failure_reason": (result.failure_reason or "")[:200],
+        "outcome": result.outcome_kind.value if result.outcome_kind else None,
+        "llm_calls_requested": len(SentinelProvider.calls), "patches_produced": 0,
+        "verdict": verdict,
+    })
+    print(rows[-1]["case"], supported, classification.category.value, result.status.value,
+          rows[-1]["outcome"], len(SentinelProvider.calls), verdict)
+summary = {}
+for r in rows:
+    summary[r["verdict"]] = summary.get(r["verdict"], 0) + 1
+OUT.write_text(json.dumps({"note": "no LLM was contacted; sentinel provider refuses every call",
+                           "summary": summary, "cases": rows}, indent=1) + "\n", "utf-8")
+print(summary)

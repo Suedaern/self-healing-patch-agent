@@ -1,0 +1,70 @@
+{
+  "experiment": "validation-v1",
+  "experiment_run_id": "validation-v1-1",
+  "config_sha256": "a5ecd495c0d5bac7b87d6f9cdf5fe71102a6e5973eff5b17e6946c44d0c804e2",
+  "benchmark": "shpa-validation 1.0.0 (db8e18eb8759)",
+  "system_version": {
+    "context_builder": "v2",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1"
+  },
+  "trials": 72,
+  "schedule_sha256": "5960398e7135738fd9abfc34253417f222f310e41e9840a85c0803b29cae9e74",
+  "plan_check": {
+    "planned": 72,
+    "expected": 72,
+    "unique_combinations": 72,
+    "unique_trial_ids": 72,
+    "positions_contiguous": true,
+    "min_case_gap": 3,
+    "adjacent_same_case": 0
+  },
+  "position_balance": {
+    "retry_no_feedback/block_replacement": {
+      "early": 24,
+      "middle": 24,
+      "late": 24
+    }
+  },
+  "order_algorithm": "model-blocks-v1",
+  "model_block_check": {
+    "pattern": [
+      "qwen2.5-3b",
+      "qwen2.5-7b",
+      "qwen2.5-7b",
+      "qwen2.5-3b",
+      "qwen2.5-3b",
+      "qwen2.5-7b"
+    ],
+    "blocks": 6,
+    "block_models": [
+      "qwen2.5-3b",
+      "qwen2.5-7b",
+      "qwen2.5-7b",
+      "qwen2.5-3b",
+      "qwen2.5-3b",
+      "qwen2.5-7b"
+    ],
+    "pattern_matches": true,
+    "single_model_per_block": true,
+    "single_repetition_per_block": true,
+    "cases_per_block": [
+      12
+    ],
+    "blocks_contiguous": true,
+    "repeated_case_order_within_model": false,
+    "unique_case_repetitions_per_model": {
+      "qwen2.5-3b": 36,
+      "qwen2.5-7b": 36
+    }
+  },
+  "model_digests": {
+    "qwen2.5-3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "qwen2.5-7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+  },
+  "analysis_version": "model-analysis-v1",
+  "taxonomy_version": "outcome-taxonomy-v1"
+}

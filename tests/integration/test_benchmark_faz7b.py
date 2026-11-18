@@ -303,6 +303,7 @@ ARCHIVE = ROOT / "experiments" / "archive"
         "model-comparison-v1-precheck-1",
         "model-comparison-v1-oracle-validation-r1",
         "model-comparison-v1-1",
+        "validation-v1-1",
     ],
 )
 def test_archived_results_are_unchanged(name: str) -> None:

@@ -150,6 +150,64 @@ def test_frozen_validation_plan_matches_the_configuration() -> None:
     assert frozen["model_block_check"]["pattern_matches"] is True
 
 
+def test_archived_validation_run_is_complete_and_follows_the_frozen_plan() -> None:
+    """FAZ 8B: the 72-trial run, archived in experiments/archive/validation-v1-1."""
+    from collections import Counter
+
+    directory = ROOT / "experiments" / "archive" / "validation-v1-1"
+    summary = json.loads((directory / "summary.json").read_bytes())
+    assert summary["git_commit"].startswith("8f7c7a9")
+    assert summary["git_dirty"] is False
+    assert summary["benchmark"]["sha256"] == MANIFEST_SHA256
+    frozen = json.loads((PLAN / "plan.json").read_bytes())
+    assert summary["config_sha256"] == frozen["config_sha256"]
+    assert summary["trial_status"] == {"COMPLETED": 72}
+    for name in ("plan.json", "schedule.json", "README.md"):
+        assert (directory / "frozen_plan" / name).read_bytes() == (PLAN / name).read_bytes()
+    schedule = json.loads((directory / "schedule.json").read_bytes())
+    assert schedule["schedule_sha256"] == frozen["schedule_sha256"]
+    with (directory / "executions.csv").open(encoding="utf-8", newline="") as handle:
+        executions = list(csv.DictReader(handle))
+    assert [e["trial_id"] for e in executions] == [t["trial_id"] for t in schedule["trials"]]
+    # session 2 stopped at the memory guard before running any trial
+    assert Counter(e["session"] for e in executions) == {"1": 67, "3": 5}
+    environment = summary["environment"]
+    assert [s["position"] for s in environment["model_switches"]] == [0, 12, 36, 60, 67]
+    assert all(s["isolation"] == "verified" for s in environment["model_switches"])
+    stops = environment["memory_guard_stops"]
+    assert [(s["session"], s["position"]) for s in stops] == [(1, 67), (2, 67)]
+    assert all(s["check"]["threshold_mib"] == 768 for s in stops)
+    assert len(environment["resumed_at"]) == 2
+    checks = json.loads((directory / "integrity_checks.json").read_bytes())
+    assert checks["all_passed"] is False  # strict check: no stop allowed
+    assert checks["all_passed_except_resumed_memory_guard_stops"] is True
+    analysis = json.loads((directory / "model_analysis.json").read_bytes())
+    assert analysis["analysis_version"] == "model-analysis-v1"
+    assert analysis["not_executed"] == []
+    primary = analysis["primary"]["success"]
+    assert (primary["cases"], primary["units"]) == (12, 36)
+    assert (primary["mean_a"], primary["mean_b"], primary["difference"]) == (0.0, 0.0, 0.0)
+    assert analysis["summary"]["qwen2.5-3b"]["strict_rsr"]["denominator"] == 18
+    assert analysis["summary"]["qwen2.5-7b"]["strict_rsr"]["denominator"] == 22
+    assert analysis["summary"]["qwen2.5-7b"]["outcome_codes"]["infra_error"] == 1
+    # safe-rejection check of all 17 cases, without any LLM call
+    rejection = json.loads((directory / "safe_rejection.json").read_bytes())
+    assert rejection["summary"] == {
+        "correct rejection": 3,
+        "correct acceptance": 11,
+        "false rejection": 1,
+        "false acceptance": 2,
+    }
+    by_case = {r["case"]: r for r in rejection["cases"]}
+    assert set(by_case) == SUPPORTED | UNSUPPORTED
+    assert all(r["patches_produced"] == 0 for r in by_case.values())
+    assert by_case["boltons-iset-negative-index"]["verdict"] == "false rejection"
+    assert {c for c, r in by_case.items() if r["verdict"] == "false acceptance"} == {
+        "boltons-iset-slice-removals",
+        "docstring-google-title-first",
+    }
+
+
 def test_validation_configuration_differs_from_model_comparison_only_where_intended() -> None:
     def load(name: str) -> dict:  # type: ignore[type-arg]
         return yaml.safe_load((ROOT / "experiments" / "configs" / name).read_bytes())
