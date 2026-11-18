@@ -10,6 +10,7 @@ import csv
 import hashlib
 import json
 import shutil
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -301,6 +302,7 @@ ARCHIVE = ROOT / "experiments" / "archive"
         "model-pilot-7b-v1-1",
         "model-comparison-v1-precheck-1",
         "model-comparison-v1-oracle-validation-r1",
+        "model-comparison-v1-1",
     ],
 )
 def test_archived_results_are_unchanged(name: str) -> None:
@@ -498,3 +500,55 @@ def test_archived_model_comparison_oracle_validation_passed() -> None:
     assert checks["switch_positions"] == [0, 49, 100, 147, 245]
     summary = json.loads((directory / "summary.json").read_bytes())
     assert summary["git_dirty"] is False
+
+
+def test_archived_model_comparison_is_complete_and_follows_the_frozen_plan() -> None:
+    directory = ARCHIVE / "model-comparison-v1-1"
+    plan_dir = ROOT / "experiments" / "plans" / "model-comparison-v1"
+    summary = json.loads((directory / "summary.json").read_bytes())
+    assert summary["git_commit"].startswith("b0b8c4b")
+    assert summary["git_dirty"] is False
+    assert summary["benchmark"]["sha256"].startswith("7b50d1f3")
+    assert (
+        summary["config_sha256"]
+        == json.loads((plan_dir / "plan.json").read_bytes())["config_sha256"]
+    )
+    assert summary["trial_status"] == {"COMPLETED": 294}
+    # the archived plan copy is byte-identical to the frozen plan
+    for name in ("plan.json", "schedule.json", "README.md"):
+        assert (directory / "frozen_plan" / name).read_bytes() == (plan_dir / name).read_bytes()
+    schedule = json.loads((directory / "schedule.json").read_bytes())
+    assert schedule["schedule_sha256"].startswith("94e589d5")
+    with (directory / "executions.csv").open(encoding="utf-8", newline="") as handle:
+        executions = list(csv.DictReader(handle))
+    assert [e["trial_id"] for e in executions] == [t["trial_id"] for t in schedule["trials"]]
+    assert Counter(e["session"] for e in executions) == {"1": 51, "2": 243}
+    rows = compare_experiments.load_rows(directory)
+    assert len({(r.model_key, r.case_id, r.repetition) for r in rows}) == 294
+    assert {r.feedback for r in rows} == {"retry_no_feedback"}
+    assert {(r.model_key, r.model_digest) for r in rows} == {
+        ("qwen2.5-3b", "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"),
+        ("qwen2.5-7b", "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"),
+    }
+    environment = summary["environment"]
+    assert [s["position"] for s in environment["model_switches"]] == [0, 49, 51, 147, 245]
+    assert all(s["isolation"] == "verified" for s in environment["model_switches"])
+    # one documented memory-guard stop before position 51, followed by one resume
+    (stop,) = environment["memory_guard_stops"]
+    assert (stop["position"], stop["check"]["threshold_mib"]) == (51, 768)
+    assert len(environment["resumed_at"]) == 1
+    checks = json.loads((directory / "integrity_checks.json").read_bytes())
+    assert checks["all_passed"] is False  # strict check: no stop allowed
+    assert checks["all_passed_except_resumed_memory_guard_stops"] is True
+    assert checks["duplicate_combinations"] == []
+    assert checks["missing_trials"] == []
+    analysis = json.loads((directory / "model_analysis.json").read_bytes())
+    assert analysis["analysis_version"] == "model-analysis-v1"
+    assert analysis["not_executed"] == []
+    primary = analysis["primary"]["success"]
+    assert (primary["cases"], primary["units"]) == (49, 147)
+    assert (primary["mean_a"], primary["mean_b"], primary["difference"]) == (
+        0.3946,
+        0.6054,
+        0.2109,
+    )

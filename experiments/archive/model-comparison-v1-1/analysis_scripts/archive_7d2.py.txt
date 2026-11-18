@@ -1,0 +1,54 @@
+"""Archive model-comparison-v1-1 (FAZ 7D-2).
+
+Raw run files are copied byte-for-byte (runs/ excluded). Derived files written by read-only
+scratch scripts are normalised to LF. SHA256SUMS is written by a separate step after
+PROVENANCE.md exists.
+
+Usage: python archive_7d2.py <scratch_dir>
+"""
+import hashlib
+import shutil
+import sys
+from pathlib import Path
+
+SRC = Path("data/benchmarks/model-comparison-v1-1")
+DST = Path("experiments/archive/model-comparison-v1-1")
+PLAN = Path("experiments/plans/model-comparison-v1")
+SCRATCH = Path(sys.argv[1])
+if DST.exists():
+    raise SystemExit("archive exists; refusing to overwrite")
+DST.mkdir(parents=True)
+
+
+def copy(src: Path, dst: Path) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dst)
+    assert hashlib.sha256(src.read_bytes()).digest() == hashlib.sha256(dst.read_bytes()).digest(), src
+
+
+def copy_lf(src: Path, dst: Path) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(src.read_bytes().replace(b"\r\n", b"\n"))
+
+
+RAW = [
+    "analysis.csv", "comparisons.json", "config.json", "executions.csv", "experiment.db",
+    "metrics.csv", "metrics.json", "model_analysis.json", "patch.csv", "patch_diagnostics.jsonl",
+    "repair.csv", "schedule.json", "summary.json", "test.csv", "trials.csv", "trials.jsonl",
+]
+for name in RAW:
+    copy(SRC / name, DST / name)
+for wal in ("experiment.db-wal",):
+    if (SRC / wal).exists():
+        assert (SRC / wal).stat().st_size == 0, "WAL not empty: database not checkpointed"
+copy(Path("experiments/configs/model-comparison-v1.yaml"), DST / "config.yaml")
+for name in ("plan.json", "schedule.json", "README.md"):
+    copy(PLAN / name, DST / "frozen_plan" / name)
+copy(Path("data/host-samples/model-comparison-v1-1.jsonl"), DST / "host" / "host_samples.jsonl")
+copy(Path("data/model-comparison-v1-1-s1.log"), DST / "logs" / "run-session1.log")
+copy(Path("data/model-comparison-v1-1-s2.log"), DST / "logs" / "run-session2.log")
+copy_lf(SCRATCH / "7d2_out" / "supplementary_analysis.json", DST / "supplementary_analysis.json")
+copy_lf(SCRATCH / "7d2_validation.json", DST / "integrity_checks.json")
+for script in ("analysis_7d2.py", "validate_model_blocks.py", "archive_7d2.py"):
+    copy_lf(SCRATCH / script, DST / "analysis_scripts" / f"{script}.txt")
+print("files:", sum(1 for p in DST.rglob("*") if p.is_file()))

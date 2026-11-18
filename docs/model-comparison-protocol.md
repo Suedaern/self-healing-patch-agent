@@ -456,3 +456,55 @@ reddedilir. Sonuçlara bakılarak değiştirilmeyecektir.
 | 8 | Yapılandırma farkı yalnızca model alanları; prompt, benchmark ve sistem sürümleri FAZ 7C-2 ile aynı | Karşılandı. `system_version` aynı; benchmark `7b50d1f3…` |
 | 9 | Eski arşivler değişmedi | Karşılandı. SHA256SUMS testleri (tüm arşivler) |
 | 10 | Analiz planı dondurulmuş | Karşılandı. `model-analysis-v1` (§8), `plan.json` → `analysis_version` |
+
+## 13. Tam deney sonucu (FAZ 7D-2: `model-comparison-v1-1`)
+
+**Arşiv:** `experiments/archive/model-comparison-v1-1/` (`PROVENANCE.md`, `SHA256SUMS`).
+Birincil analiz `model_analysis.json`; ikincil ve keşifsel analiz `supplementary_analysis.json`.
+
+### 13.1 Yürütme
+
+- **Tamamlanma:** 294/294 `COMPLETED`. Her (model, vaka, tekrar) tam bir kez yürütüldü; planlanan
+  ve gerçek sıra aynı; commit `b0b8c4b`, ağaç temiz.
+- **Kesinti:** bellek koruması pozisyon 51'den (7B) önce çalıştırmayı durdurdu. Okumalar 634–688
+  MiB, eşik 768 MiB; deneme başlatılmadı.
+- **Devam:** kullanıcı başka uygulamaları kapattıktan sonra aynı plan ve aynı eşikle `--resume`
+  yapıldı. Oturum 1: 51 deneme; oturum 2: 243 deneme.
+- **Model geçişleri:** 0, 49, 51, 147, 245. Pozisyon 51'deki geçiş, devam oturumunun başlangıcıdır.
+  Hepsi digest ile doğrulandı.
+- **Deneme süresi toplamı:** 3B 1,32 saat, 7B 4,80 saat.
+
+### 13.2 Birincil sonuç (vaka düzeyinde, 49 vaka, tekrarların ortalaması)
+
+| Ölçüt | 3B | 7B | Fark (7B − 3B) | %95 GA (küme bootstrap) | p (işaret çevirme) |
+|---|---|---|---|---|---|
+| **E2E RSR (birincil)** | 0,395 | 0,605 | **+0,211** | [0,047; 0,381] | 0,022 |
+| Strict RSR (ikincil) | 0,408 | 0,605 | +0,197 | [0,015; 0,364] | 0,030 |
+| İlk denemede başarı (ikincil) | 0,293 | 0,565 | +0,272 | [0,109; 0,435] | 0,004 |
+
+- **Etki büyüklüğü:** Cohen dz 0,35. 7B 20 vakada, 3B 7 vakada daha iyi; 22 vakada eşit.
+- **Strict RSR paydası:** 3B'de 141. Altı deneme (4 `provider_error`, 2 `output_truncated`)
+  hata sınıflarına göre dışarıda kalır.
+
+### 13.3 Maliyet
+
+- **Gecikme:** 7B denemesi ortanca 104,8 s, 3B denemesi 31,0 s.
+  - Üretim hızı: 5,7 ve 51,5 token/s.
+  - 7B'nin yalnızca %41,7'si GPU'dadır. Gecikme farkı yalnızca model boyutundan değil, CPU'ya
+    taşan katmanlardan da gelir.
+- **Başarı başına:** süre 7B'de 194 s, 3B'de 82 s. Token ise 7B'de 8 764, 3B'de 16 203; 7B daha
+  az deneme hakkı harcar.
+
+### 13.4 HTTP olayları
+
+- **7B:** hata yok.
+- **3B:** 10 HTTP 500 ("token repeat limit reached"); 6 yeniden deneme, 2'si başarılı. Dört
+  deneme `provider_error` oldu (yalnızca `mnf-03` ve `nam-02` vakaları).
+- **Diğer:** sessiz yeniden deneme, zaman aşımı veya model reddi yok.
+
+### 13.5 Yorumun sınırları
+
+- **Keşifsel analizler:** sonrasal 4 vaka çıkarılınca fark +0,178 olur (p 0,065). Kategori, blok
+  ve bellek analizleri de keşifseldir.
+- **Bağımsızlık:** 49 vaka, stratejinin seçildiği vakalarla aynıdır; bağımsız doğrulama kümesi
+  değildir.
