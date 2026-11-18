@@ -125,6 +125,21 @@ incelenmeden **önce** yazıldı. Hiçbir model sonucu kullanılmadı.
 - **Etki:** fastjsonschema adayları yine X4'e takılır (200 KB üstü test verisi). boltons'un iki
   adayı X ve M kurallarını geçer.
 
+**A1b: A1'in düzeltilmesi (A2 doğrulamasından sonra, son doğrulamadan önce).**
+
+- **Sorun:** schema projesinin testleri depo kökündeki `LICENSE-MIT` dosyasını okuyor
+  (`open("LICENSE-MIT")`). A1 lisansı `repo/` dışına aldığı için `test_complex` ve
+  `test_validate_file` hatalı ve düzeltilmiş sürümde başarısız oldu. Bu yüzden A2 turundaki
+  iki schema adayı (`27e268d`, `310a123`) yanlışlıkla elendi.
+- **Karar:** lisans dosyası her vakada bayt düzeyinde vaka dizinine konur. X4'e uyuyorsa
+  (UTF-8, LF, 200 KB altı) ayrıca `repo/` içine de konur; bu, upstream depoya daha sadıktır.
+  CRLF lisans (boltons) yalnızca vaka dizininde kalır.
+- **Etki:** schema'nın dört adayı yeniden doğrulanır; diğer projelerin X sonucu değişmez.
+
+**Uygulama düzeltmesi:** pytest-cov seçeneklerinin kaldırılması (A.4) yalnızca `addopts`
+satırlarına uygulanır. İlk uygulama schema'nın `tox.ini` dosyasındaki tox `commands` satırını
+da değiştirmişti; pytest o satırı okumadığı için X sonucu etkilenmedi.
+
 **A2: proje başına aday sınırı (kullanıcı kararı).**
 
 - **Sorun:** önceden kayıtlı kuralla 8 desteklenen vaka çıktı; hedef 12–15'ti. Kalan projeler
