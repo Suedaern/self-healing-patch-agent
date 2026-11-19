@@ -1,0 +1,53 @@
+# SHPA-v2-A (FAZ 8C-1C ablation plan; NOT run, requires separate approval).
+# FAZ 8B configuration (validation-v1.yaml) unchanged, executed by the current code:
+# fail-closed-v1 verification (FAZ 8C-1A) is always active and is the only intended
+# difference to SHPA-v1 (the archived FAZ 8B run validation-v1-1).
+# Development measurement only: benchmark/validation-v1 was inspected in FAZ 8C-0/1B.
+name: shpa-v2-a-dev
+description: >-
+  SHPA-v2-A: fail-closed-v1 verification; otherwise the FAZ 8B configuration (context builder v2, analysis-v1, patch-v2, exact-v1, no prompt budget).
+benchmark: benchmark/validation-v1
+cases:
+  include_unsupported: false
+models:
+  - key: qwen2.5-3b
+    provider: ollama
+    model: qwen2.5:3b-instruct-q4_K_M
+    digest: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 600
+  - key: qwen2.5-7b
+    provider: ollama
+    model: qwen2.5:7b-instruct-q4_K_M
+    digest: 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 600
+feedback: [retry_no_feedback]
+patch_formats: [block_replacement]
+repetitions: 3
+seed_strategy: per_repetition
+runner: docker
+docker_image: self-healing-test-runner:py3.13
+test_timeout_seconds: 120
+ollama_url: http://127.0.0.1:11434
+context_builder: v2
+warmup: true
+order: model_blocks
+order_seed: 20261118
+min_case_gap: 3
+llm_reset: none
+retry_notice: retry-neutral-v1
+llm_connection: per_request
+connection_probe: true
+model_isolation: true
+memory_guard:
+  min_available_mib: 768
+  recheck_seconds: 15
+  rechecks: 4
+output_dir: data/benchmarks

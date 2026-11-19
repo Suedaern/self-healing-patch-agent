@@ -4,9 +4,16 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import Literal, Self
+from typing import Any, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    SerializerFunctionWrapHandler,
+    model_serializer,
+    model_validator,
+)
 
 from app.domain.enums import ErrorType, PatchFormat
 
@@ -39,6 +46,9 @@ class PatchRejectionCode(StrEnum):
     DUPLICATE_PATCH = "duplicate_patch"
     BASE_CHANGED = "base_changed"
     POST_APPLY_VIOLATION = "post_apply_violation"
+    # apply policy safe-v2 (FAZ 8C-1C)
+    BLOCK_OUTSIDE_SHOWN_CONTEXT = "block_outside_shown_context"
+    SYNTAX_ERROR_AFTER_PATCH = "syntax_error_after_patch"
 
 
 class PatchRejected(Exception):  # noqa: N818 - domain name
@@ -109,6 +119,9 @@ class FileEdit:
     path: str
     original: str
     new: str
+    # safe-v2 only: where each change was applied, e.g.
+    # {"change": 1, "start_line": 10, "end_line": 12, "match": "exact"}
+    matches: tuple[dict[str, object], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -144,3 +157,16 @@ class PatchProposal(BaseModel):
     patch_sha256: str
     base_file_sha256: dict[str, str]
     new_file_sha256: dict[str, str]
+    # apply policy safe-v2 only (None for exact-v1, whose proposals are unchanged)
+    apply_policy: str | None = None
+    applied_changes: list[dict[str, object]] | None = None
+
+    @model_serializer(mode="wrap")
+    def _omit_unset_policy_fields(self, handler: SerializerFunctionWrapHandler) -> Any:
+        # exact-v1 proposals serialise byte-for-byte as before FAZ 8C-1C
+        data = handler(self)
+        if isinstance(data, dict):
+            for key in ("apply_policy", "applied_changes"):
+                if data.get(key) is None:
+                    data.pop(key, None)
+        return data

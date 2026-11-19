@@ -77,11 +77,22 @@ from app.llm.http_provider import build_http_client
 from app.llm.ollama_provider import OllamaProvider
 from app.services.patching.canonical import render_file_diff
 from app.services.patching.models import FileEdit
+from app.services.prompt_budget import PromptBudget
+from app.services.token_counter import (
+    BpeTokenizer,
+    TokenCounter,
+    TokenizerLoadError,
+    resolve_ollama_gguf,
+)
 
 logger = logging.getLogger(__name__)
 
 ProviderFactory = Callable[[ModelSpec, int | None], Callable[[], LLMProvider] | None]
 DB_NAME = "experiment.db"
+
+
+class PromptBudgetUnavailableError(RuntimeError):
+    """prompt_budget is configured but a model's exact tokenizer is unavailable."""
 
 
 class ExperimentConfigMismatchError(RuntimeError):
@@ -227,6 +238,7 @@ class BenchmarkExecutor:
         model_reset: Callable[[ModelSpec], dict[str, Any]] | None = None,
         model_manager: ModelManager | None = None,
         memory_probe: Callable[[], MemorySnapshot | None] = memory_snapshot,
+        tokenizer_factory: Callable[[ModelSpec], TokenCounter] | None = None,
         sleep: Callable[[float], None] = time.sleep,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
@@ -255,8 +267,28 @@ class BenchmarkExecutor:
         )
         self._manager: ModelManager = model_manager or OllamaModelManager(config.ollama_url)
         self._memory_probe = memory_probe
+        # prompt-budget-v1: exact tokenizer per model, loaded before the first trial
+        self._tokenizer_factory = tokenizer_factory or _ollama_tokenizer
+        self._budgets: dict[str, PromptBudget] = {}
         self._sleep = sleep
         self._now = now
+
+    def _load_budgets(self) -> None:
+        spec = self.config.prompt_budget
+        if spec is None:
+            return
+        for model in self.config.models:
+            if model.provider != "ollama" or model.key in self._budgets:
+                continue
+            try:
+                counter = self._tokenizer_factory(model)
+            except (TokenizerLoadError, OSError) as exc:
+                raise PromptBudgetUnavailableError(
+                    f"prompt_budget: no exact tokenizer for {model.key}: {exc}"
+                ) from exc
+            self._budgets[model.key] = PromptBudget(
+                counter, num_ctx=spec.num_ctx, reserve_output=spec.reserve_output
+            )
 
     def _default_runner(self) -> ProjectTestRunner:
         if self.config.runner == "local":
@@ -382,6 +414,7 @@ class BenchmarkExecutor:
                 f"planned order {planned_sha[:12]} differs from the frozen plan "
                 f"{expected_schedule_sha256[:12]}"
             )
+        self._load_budgets()  # fail closed before anything is written
         directory = self.output_dir / run_id
         database = self._database(directory)
         summary = ExecutionSummary(run_id, directory, planned=len(plan))
@@ -664,6 +697,10 @@ class BenchmarkExecutor:
                 context_builder_version=self.config.context_builder,
                 retry_feedback=trial.retry_feedback,
                 retry_notice_version=self.config.retry_notice,
+                context_max_tokens=self.config.context_max_tokens,
+                prompt_budget=self._budgets.get(trial.model.key),
+                analysis_prompt_version=self.config.analysis_prompt_version,
+                patch_apply_policy=self.config.patch_apply_policy,
             )
             memory, vram = self._resources(trial.model)
             gpu_used, gpu_status = self._gpu()
@@ -729,3 +766,16 @@ class BenchmarkExecutor:
                     updated_at=self._now(),
                     finished_at=self._now() if open_trials == 0 else None,
                 )
+
+
+_TOKENIZERS: dict[str, BpeTokenizer] = {}
+
+
+def _ollama_tokenizer(model: ModelSpec) -> TokenCounter:
+    """Exact tokenizer from the model's installed Ollama GGUF (read-only, never downloaded),
+    verified against the configured model digest."""
+    blob = resolve_ollama_gguf(model.model, expected_digest=model.digest)
+    key = str(blob)
+    if key not in _TOKENIZERS:
+        _TOKENIZERS[key] = BpeTokenizer.from_gguf(blob)
+    return _TOKENIZERS[key]

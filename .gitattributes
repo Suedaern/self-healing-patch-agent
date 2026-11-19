@@ -10,3 +10,5 @@ benchmark/validation-v1/** -text
 
 # Recorded LLM-free context evaluations (FAZ 8C-1B): checksummed, kept byte-exact.
 experiments/context-eval/** -text
+experiments/dev-eval/** -text
+experiments/errata/validation-v1-1-e3/** -text

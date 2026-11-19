@@ -18,8 +18,10 @@ every single-call analysis record (44/44, see ``docs/context-builder-v3.md``).
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
 import math
+import os
 import re
 import struct
 from collections.abc import Sequence
@@ -33,8 +35,10 @@ __all__ = [
     "CharEstimate",
     "TokenCounter",
     "TokenizerLoadError",
+    "chat_messages_text",
     "chat_prompt_text",
     "load_context_tokenizer",
+    "resolve_ollama_gguf",
 ]
 
 logger = logging.getLogger(__name__)
@@ -291,3 +295,68 @@ def chat_prompt_text(system: str, user: str) -> str:
         f"<|im_start|>user\n{user}<|im_end|>\n"
         "<|im_start|>assistant\n"
     )
+
+
+QWEN_DEFAULT_SYSTEM = "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."
+
+
+def chat_messages_text(messages: Sequence[tuple[str, str]]) -> str:
+    """Ollama's Qwen2.5 chat template for a whole conversation of ``(role, content)`` pairs
+    (no tools): system first (the model's default system text if none is given), then every
+    user/assistant turn, then the generation prompt for the assistant."""
+    system = next((content for role, content in messages if role == "system"), None)
+    parts = [f"<|im_start|>system\n{system if system is not None else QWEN_DEFAULT_SYSTEM}"]
+    parts.append("<|im_end|>\n")
+    turns = [(role, content) for role, content in messages if role != "system"]
+    for index, (role, content) in enumerate(turns):
+        last = index == len(turns) - 1
+        if role == "user":
+            parts.append(f"<|im_start|>user\n{content}<|im_end|>\n")
+        else:
+            parts.append(f"<|im_start|>assistant\n{content}")
+            if not last:
+                parts.append("<|im_end|>\n")
+    if not turns or turns[-1][0] != "assistant":
+        parts.append("<|im_start|>assistant\n")
+    return "".join(parts)
+
+
+_OLLAMA_MODEL_LAYER = "application/vnd.ollama.image.model"
+
+
+def resolve_ollama_gguf(
+    model: str, *, models_dir: str | Path | None = None, expected_digest: str | None = None
+) -> Path:
+    """Local GGUF blob of an installed Ollama model (read-only; nothing is downloaded).
+
+    ``model`` is ``name:tag`` (``library`` namespace) or ``namespace/name:tag``. If
+    ``expected_digest`` (the digest Ollama reports) is given, the manifest must contain it."""
+    root = Path(models_dir or os.environ.get("OLLAMA_MODELS") or Path.home() / ".ollama/models")
+    name, _, tag = model.partition(":")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9._/-]{0,120}", name) or not re.fullmatch(
+        r"[A-Za-z0-9._-]{0,120}", tag
+    ):
+        raise TokenizerLoadError(f"invalid model name {model!r}")
+    namespace, _, short = name.rpartition("/")
+    manifest = root / "manifests" / "registry.ollama.ai" / (namespace or "library") / short
+    manifest = manifest / (tag or "latest")
+    try:
+        raw = manifest.read_bytes()
+    except OSError as exc:
+        raise TokenizerLoadError(f"model {model!r} is not installed locally") from exc
+    try:
+        layers = json.loads(raw)["layers"]
+        digest = next(x["digest"] for x in layers if x.get("mediaType") == _OLLAMA_MODEL_LAYER)
+    except (ValueError, KeyError, TypeError, StopIteration) as exc:
+        raise TokenizerLoadError(f"model {model!r}: unreadable manifest") from exc
+    if expected_digest is not None:
+        # The digest Ollama reports (/api/tags) is recorded in the manifest's layer list.
+        known = {str(x.get("digest", "")).removeprefix("sha256:") for x in layers}
+        if expected_digest not in known and hashlib.sha256(raw).hexdigest() != expected_digest:
+            raise TokenizerLoadError(f"model {model!r}: installed digest is not {expected_digest}")
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}", str(digest)):
+        raise TokenizerLoadError(f"model {model!r}: unexpected layer digest")
+    blob = root / "blobs" / str(digest).replace(":", "-")
+    if not blob.is_file():
+        raise TokenizerLoadError(f"model {model!r}: model blob missing")
+    return blob

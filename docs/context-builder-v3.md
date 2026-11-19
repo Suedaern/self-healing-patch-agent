@@ -297,8 +297,11 @@ FAZ 8B arşivindeki v2 istemleri gerçek tokenizer ile sayıldı (salt okunur):
 | > 6144 token (2048 çıktı payıyla sığmıyor) | 24 | 34 |
 | En fazla | 9533 | 6818 |
 
-- **Yoğunlaşma:** `num_ctx`'i aşan 18 analiz isteminin hepsi 4 vakadadır: research,
-  json-null, subschema ve wrong-key. Her vakada 6 deneme vardır.
+- **Yoğunlaşma:** `num_ctx`'i aşan 18 analiz isteminin hepsi 3 vakadadır: research,
+  subschema ve wrong-key; her vakada 6 deneme. 6144'ü aşan 24 istem bu üç vakaya json-null'u
+  ekler.
+  - *Düzeltme (FAZ 8C-1C):* bu satırın ilk sürümü 18 istem için "4 vaka" diyordu; doğrusu 3
+    vakadır. Bkz. Errata E3, `experiments/errata/validation-v1-1-e3/`.
 - **Sonuçlar:** bu 18 istemin 18'i de sorunlu bitti:
   - JSON onarımı gerekti: 14 (sonuç 4 başarı, 7 model reddi, 3 geçersiz çıktı).
   - Çıktı kesildi: 4.

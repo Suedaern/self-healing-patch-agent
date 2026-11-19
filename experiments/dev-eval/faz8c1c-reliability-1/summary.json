@@ -1,0 +1,233 @@
+{
+ "tokenizer": "qwen2-bpe:f6e16ab7b947",
+ "tokenizer_vocab_sha256": "f6e16ab7b94795f0c168f1174cf234e5a0de26a8c7175bb2c071392cfbd60eda",
+ "budget": {
+  "version": "prompt-budget-v1",
+  "num_ctx": 8192,
+  "reserve_output": 2048,
+  "limit": 6144,
+  "counter": "qwen2-bpe:f6e16ab7b947"
+ },
+ "prompt_budget": {
+  "validation-v1": {
+   "cases": 11,
+   "shpa_v1_analysis": {
+    "prompts": 11,
+    "fit_without_reduction": 7,
+    "needed_reduction": 4,
+    "refused": 0,
+    "within_limit_after_budget": 11,
+    "max_tokens_initial": 9533,
+    "max_tokens_final": 6096,
+    "critical_lines_in_context": 20,
+    "critical_lines_kept": 20
+   },
+   "v2b_analysis": {
+    "prompts": 11,
+    "fit_without_reduction": 10,
+    "needed_reduction": 1,
+    "refused": 0,
+    "within_limit_after_budget": 11,
+    "max_tokens_initial": 6193,
+    "max_tokens_final": 6068,
+    "critical_lines_in_context": 18,
+    "critical_lines_kept": 18
+   },
+   "v2c_analysis": {
+    "prompts": 11,
+    "fit_without_reduction": 10,
+    "needed_reduction": 1,
+    "refused": 0,
+    "within_limit_after_budget": 11,
+    "max_tokens_initial": 6429,
+    "max_tokens_final": 5850,
+    "critical_lines_in_context": 18,
+    "critical_lines_kept": 18
+   },
+   "v2bc_patch": {
+    "prompts": 50,
+    "fit_without_reduction": 47,
+    "needed_reduction": 3,
+    "refused": 0,
+    "max_tokens_initial": 6357,
+    "max_tokens_final": 6143,
+    "critical_editable_prompts": 3,
+    "critical_kept_prompts": 3
+   }
+  },
+  "v1": {
+   "cases": 49,
+   "shpa_v1_analysis": {
+    "prompts": 49,
+    "fit_without_reduction": 49,
+    "needed_reduction": 0,
+    "refused": 0,
+    "within_limit_after_budget": 49,
+    "max_tokens_initial": 2102,
+    "max_tokens_final": 2102,
+    "critical_lines_in_context": 79,
+    "critical_lines_kept": 79
+   },
+   "v2b_analysis": {
+    "prompts": 49,
+    "fit_without_reduction": 49,
+    "needed_reduction": 0,
+    "refused": 0,
+    "within_limit_after_budget": 49,
+    "max_tokens_initial": 2128,
+    "max_tokens_final": 2128,
+    "critical_lines_in_context": 79,
+    "critical_lines_kept": 79
+   },
+   "v2c_analysis": {
+    "prompts": 49,
+    "fit_without_reduction": 49,
+    "needed_reduction": 0,
+    "refused": 0,
+    "within_limit_after_budget": 49,
+    "max_tokens_initial": 2354,
+    "max_tokens_final": 2354,
+    "critical_lines_in_context": 79,
+    "critical_lines_kept": 79
+   },
+   "v2bc_patch": {
+    "prompts": 49,
+    "fit_without_reduction": 49,
+    "needed_reduction": 0,
+    "refused": 0,
+    "max_tokens_initial": 1615,
+    "max_tokens_final": 1615,
+    "critical_editable_prompts": 34,
+    "critical_kept_prompts": 34
+   }
+  }
+ },
+ "analysis_validation": {
+  "first_outputs": 62,
+  "v1": {
+   "accepted": 44,
+   "rejected_by_category": {
+    "schema_other": 18
+   }
+  },
+  "v2": {
+   "accepted": 18,
+   "rejected_by_category": {
+    "confidence_out_of_range": 18,
+    "targets_only_test_files": 23,
+    "test_blaming": 3
+   }
+  },
+  "v2_by_manual_code": {
+   "-": {
+    "confidence_out_of_range": 6
+   },
+   "D": {
+    "confidence_out_of_range": 6
+   },
+   "P": {
+    "accepted": 13,
+    "confidence_out_of_range": 1,
+    "targets_only_test_files": 5,
+    "test_blaming": 1
+   },
+   "T": {
+    "accepted": 1,
+    "targets_only_test_files": 15,
+    "test_blaming": 2
+   },
+   "V": {
+    "accepted": 4,
+    "targets_only_test_files": 3
+   },
+   "W": {
+    "confidence_out_of_range": 5
+   }
+  },
+  "ungrounded_warnings_v2": 0
+ },
+ "patch_replay": {
+  "attempts": 138,
+  "replayable": 130,
+  "not_replayable": 8,
+  "exact_v1_reproduces_archive": {
+   "comparable": 130,
+   "same": 130
+  },
+  "exact_v1": {
+   "applied": 35,
+   "block_not_found": 49,
+   "no_op_change": 1,
+   "test_file_forbidden": 45
+  },
+  "safe_v2": {
+   "applied": 32,
+   "block_not_found": 47,
+   "no_op_change": 1,
+   "syntax_error_after_patch": 5,
+   "test_file_forbidden": 45
+  },
+  "transitions": {
+   "applied -> applied": 30,
+   "applied -> syntax_error_after_patch": 5,
+   "block_not_found -> applied": 2,
+   "block_not_found -> block_not_found": 47,
+   "no_op_change -> no_op_change": 1,
+   "test_file_forbidden -> test_file_forbidden": 45
+  },
+  "safe_v2_match_kinds": {
+   "exact": 30,
+   "indentation": 2
+  },
+  "applied_with_collection_error_in_faz8b": [
+   {
+    "position": 13,
+    "attempt": 2,
+    "error_types": [
+     "SyntaxError"
+    ],
+    "safe_v2": "syntax_error_after_patch"
+   },
+   {
+    "position": 23,
+    "attempt": 1,
+    "error_types": [
+     "ImportError"
+    ],
+    "safe_v2": "applied"
+   },
+   {
+    "position": 29,
+    "attempt": 2,
+    "error_types": [
+     "RecursionError"
+    ],
+    "safe_v2": "applied"
+   },
+   {
+    "position": 63,
+    "attempt": 1,
+    "error_types": [
+     "IndentationError"
+    ],
+    "safe_v2": "syntax_error_after_patch"
+   },
+   {
+    "position": 63,
+    "attempt": 2,
+    "error_types": [
+     "IndentationError"
+    ],
+    "safe_v2": "syntax_error_after_patch"
+   },
+   {
+    "position": 66,
+    "attempt": 1,
+    "error_types": [
+     "ImportError"
+    ],
+    "safe_v2": "applied"
+   }
+  ]
+ }
+}

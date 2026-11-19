@@ -39,8 +39,9 @@ from app.infrastructure.storage.artifacts import ArtifactStore
 from app.llm.base import LLMProvider, LLMRequest
 from app.llm.mock_provider import MockLLMProvider
 from app.services.analysis_service import AnalysisSettings, AnalysisStage
-from app.services.context_builder import ContextBuilder, ContextBuilderVersion
+from app.services.context_builder import ContextBudget, ContextBuilder, ContextBuilderVersion
 from app.services.patch_service import PatchSettings, PatchStage
+from app.services.prompt_budget import PromptBudget
 from app.services.pull_requests.stage import PullRequestSettings, PullRequestStage
 from app.services.repair_controller import RepairController, RepairSettings, RetryFeedback
 from app.services.repair_pipeline import RepairPipeline
@@ -163,6 +164,10 @@ def run_scenario(
     retry_feedback: RetryFeedback = "test_feedback",
     retry_notice_version: str = DEFAULT_RETRY_NOTICE,
     run_baseline: bool = True,
+    context_max_tokens: int | None = None,
+    prompt_budget: PromptBudget | None = None,
+    analysis_prompt_version: str = "analysis-v1",
+    patch_apply_policy: str = "exact-v1",
 ) -> ScenarioResult:
     """``pull_requests``: ``fake`` = in-memory GitHub double; ``git`` = the same double backed
     by a local bare repository that receives a REAL ``git push`` (never a real GitHub)."""
@@ -232,7 +237,9 @@ def run_scenario(
             patch_format=patch_format,
             prompt_version=patch_prompt_version,
             experiment_id=experiment_id,
+            apply_policy=patch_apply_policy,
         ),
+        prompt_budget=prompt_budget,
     )
     controller = RepairController(
         run_service=runs,
@@ -255,10 +262,18 @@ def run_scenario(
         artifacts=artifacts,
         source_factory=lambda run_obj: nullcontext(LocalRepositorySource(workspace(run_obj).path)),
         provider_factory=provider,
-        context_builder=ContextBuilder(version=context_builder_version),
-        settings=AnalysisSettings(experiment_id=experiment_id, patch_format=patch_format),
+        context_builder=ContextBuilder(
+            ContextBudget(max_tokens=context_max_tokens) if context_max_tokens else None,
+            version=context_builder_version,
+        ),
+        settings=AnalysisSettings(
+            experiment_id=experiment_id,
+            patch_format=patch_format,
+            prompt_version=analysis_prompt_version,
+        ),
         patch_stage=controller,
         preflight=lambda: check_runner_health(runner),
+        prompt_budget=prompt_budget,
     )
     workflow_run_id = workflow_run_id or 10_000 + number
     pipeline = RepairPipeline(

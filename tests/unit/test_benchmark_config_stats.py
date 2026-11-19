@@ -212,6 +212,11 @@ def test_system_version() -> None:
         "patch_prompt": "patch-v2",
         "patch_diagnostics": "patch-diag-v1",
         "verification": "fail-closed-v1",
+        # FAZ 8C-1C components at their defaults (earlier behaviour)
+        "analysis_prompt": "analysis-v1",
+        "analysis_validation": "analysis-validation-v1",
+        "patch_apply": "exact-v1",
+        "prompt_budget": "off",
     }
 
 

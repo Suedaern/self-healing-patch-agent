@@ -40,6 +40,7 @@ from app.services.log_analyzer import LogAnalyzer
 from app.services.log_archive import ArchiveLimits
 from app.services.patch_service import PatchSettings, PatchStage
 from app.services.patching.validator import PatchPolicy
+from app.services.prompt_budget import PromptBudget
 from app.services.pull_requests.stage import (
     GatewayFactory,
     PullRequestSettings,
@@ -49,7 +50,7 @@ from app.services.repair_controller import RepairController, RepairSettings
 from app.services.repair_pipeline import CIGatewayFactory, RepairPipeline, make_job_handler
 from app.services.run_actions import RunActions
 from app.services.run_service import RunService
-from app.services.token_counter import load_context_tokenizer
+from app.services.token_counter import BpeTokenizer, load_context_tokenizer
 from app.services.webhook_service import WebhookService
 from app.workers.queue import InProcessJobQueue, JobQueue, RepairJob
 
@@ -111,6 +112,21 @@ def github_source_factory(settings: Settings) -> SourceFactory:
     return factory
 
 
+def build_prompt_budget(settings: Settings) -> PromptBudget | None:
+    """prompt-budget-v1 for the product pipeline; fails at startup (never silently off) when
+    the budget is requested but the exact tokenizer cannot be loaded."""
+    if settings.prompt_budget_num_ctx is None:
+        return None
+    if not settings.context_tokenizer_gguf:
+        raise ValueError("PROMPT_BUDGET_NUM_CTX requires CONTEXT_TOKENIZER_GGUF")
+    counter = BpeTokenizer.from_gguf(settings.context_tokenizer_gguf)
+    return PromptBudget(
+        counter,
+        num_ctx=settings.prompt_budget_num_ctx,
+        reserve_output=settings.prompt_budget_reserve_output,
+    )
+
+
 def build_patch_stage(
     settings: Settings,
     *,
@@ -140,7 +156,9 @@ def build_patch_stage(
             author_name=settings.git_author_name,
             author_email=settings.git_author_email,
             experiment_id=settings.experiment_id,
+            apply_policy=settings.patch_apply_policy,
         ),
+        prompt_budget=build_prompt_budget(settings),
     )
 
 
@@ -296,6 +314,7 @@ def build_analysis_stage(
         ),
         patch_stage=patch_stage,
         preflight=(lambda: check_runner_health(test_runner)) if test_runner is not None else None,
+        prompt_budget=build_prompt_budget(settings),
     )
 
 

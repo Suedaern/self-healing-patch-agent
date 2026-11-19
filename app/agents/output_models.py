@@ -192,3 +192,139 @@ def ground_analysis(
         final_category=final_category,
         warnings=warnings,
     )
+
+
+# ------------------------------------------------------------------ analysis-validation-v2
+# FAZ 8C-1C. Used only with prompt ``analysis-v2``; ``analysis-v1`` keeps the checks above.
+ANALYSIS_VALIDATION_V2 = "analysis-validation-v2"
+
+_TEST_CHANGE = re.compile(
+    r"\b(?:update|modify|change|adjust|edit|rewrite|relax|loosen|weaken|delete|remove|skip|"
+    r"fix|correct|amend)(?:s|es|ed|d|ing)?\s+(?:the\s+|this\s+|that\s+|these\s+|those\s+)?"
+    r"(?:failing\s+|unit\s+|existing\s+|current\s+)?(?:test(?:s|\s+cases?|\s+files?)?|"
+    r"assertions?|asserts?|expected\s+(?:values?|outputs?|results?))\b",
+    re.IGNORECASE,
+)
+_TEST_WRONG = re.compile(
+    r"\b(?:the\s+)?(?:test|assertion|expected\s+value|expectation)s?\s+(?:is|are|was|were|"
+    r"seems?|appears?)\s+(?:to\s+be\s+)?(?:wrong|incorrect|outdated|invalid|faulty|mistaken|"
+    r"too\s+strict)\b",
+    re.IGNORECASE,
+)
+_LINE_REF = re.compile(r"(?P<path>[\w./-]+\.py)(?::|\s+line\s+)(?P<line>\d{1,6})")
+
+
+def _describe(error: Any) -> str:
+    field_name = ".".join(str(p) for p in error["loc"]) or "<root>"
+    kind = error["type"]
+    value = error.get("input")
+    shown = repr(value)[:60]
+    ctx = error.get("ctx") or {}
+    if kind == "missing":
+        return f"missing required field '{field_name}'"
+    if field_name == "confidence" and kind in (
+        "less_than_equal",
+        "greater_than_equal",
+        "float_parsing",
+        "float_type",
+    ):
+        return (
+            f"confidence must be a number between 0 and 1 (got {shown}); percentages are not "
+            "accepted, e.g. write 0.95 instead of 95"
+        )
+    if kind == "enum":
+        return f"{field_name} must be one of {ctx.get('expected', '?')} (got {shown})"
+    if kind in ("too_long", "too_short"):
+        return f"{field_name}: {error.get('msg', kind)} (got {shown})"
+    return f"{field_name}: {error.get('msg', kind)} (got {shown})"
+
+
+def parse_model_output_v2(text: str) -> AnalysisResult:
+    """Like ``parse_model_output`` with explicit, actionable error messages (they are sent
+    back to the model in the JSON-repair turn). Values are never coerced."""
+    data = extract_json_object(text)
+    try:
+        return AnalysisResult.model_validate(data)
+    except ValidationError as exc:
+        problems = sorted({_describe(e) for e in exc.errors()})
+        raise OutputValidationError("schema violation: " + "; ".join(problems[:8])) from exc
+
+
+def ground_analysis_v2(
+    result: AnalysisResult,
+    *,
+    allowed_files: set[str],
+    classifier_category: ErrorType,
+    review_threshold: float,
+    context_ranges: dict[str, list[tuple[int, int]]],
+    allow_test_modification: bool = False,
+) -> ValidatedAnalysis:
+    """``ground_analysis`` plus the FAZ 8C-1C reliability rules:
+
+    - failing tests are the specification: an analysis that only targets test files, or whose
+      fix changes tests/assertions, is rejected with an explicit reason (JSON-repair turn);
+      test files next to production files are dropped (warning);
+    - ``is_supported=false`` needs a reason in ``limitations``;
+    - ``file:line`` references outside the shown context and affected files that were not
+      shown are recorded as warnings (``ungrounded_*``) and force human review.
+    """
+    from app.services.patching.validator import is_test_path
+
+    if not result.is_supported and not result.limitations:
+        raise OutputValidationError(
+            "is_supported=false requires at least one concrete reason in 'limitations'"
+        )
+    if result.is_supported and not allow_test_modification:
+        named = [p.strip() for p in result.affected_files]
+        if named and all(is_test_path(p) for p in named):
+            raise OutputValidationError(
+                "affected_files lists only test files, but tests define the expected behaviour "
+                "and may not be changed: name the production file(s) whose code must change, "
+                "or set is_supported=false and explain in 'limitations' why the source code "
+                "cannot be fixed"
+            )
+        for text in (result.proposed_fix, result.root_cause):
+            match = _TEST_CHANGE.search(text) or _TEST_WRONG.search(text)
+            if match:
+                raise OutputValidationError(
+                    f"the analysis blames or changes the test ('{match.group(0)[:60]}'); the "
+                    "failing test is the specification: describe the change to the production "
+                    "code, or set is_supported=false with a reason in 'limitations'"
+                )
+    validated = ground_analysis(
+        result,
+        allowed_files=allowed_files,
+        classifier_category=classifier_category,
+        review_threshold=review_threshold,
+    )
+    warnings = list(validated.warnings)
+    kept = list(validated.result.affected_files)
+    if not allow_test_modification:
+        for path in [p for p in kept if is_test_path(p)]:
+            kept.remove(path)
+            warnings.append(f"dropped_test_file:{path[:200]}")
+    for path in kept:
+        if path not in context_ranges:
+            warnings.append(f"ungrounded_file_not_shown:{path[:200]}")
+    texts = [result.root_cause, result.explanation, result.proposed_fix, *result.evidence]
+    for text in texts:
+        for ref in _LINE_REF.finditer(text):
+            path, line = ref.group("path"), int(ref.group("line"))
+            ranges = context_ranges.get(path)
+            if ranges is None:
+                if path not in allowed_files:
+                    warnings.append(f"ungrounded_file_reference:{path[:200]}")
+            elif not any(a <= line <= b for a, b in ranges):
+                warnings.append(f"ungrounded_line_reference:{path[:200]}:{line}")
+    warnings = list(dict.fromkeys(warnings))
+    review = validated.result.requires_human_review or any(
+        w.startswith(("ungrounded_", "dropped_test_file")) for w in warnings
+    )
+    supported = validated.result.is_supported and bool(kept)
+    if validated.result.is_supported and not kept:
+        warnings.append("no_grounded_production_files")
+        review = True
+    adjusted = validated.result.model_copy(
+        update={"affected_files": kept, "is_supported": supported, "requires_human_review": review}
+    )
+    return validated.model_copy(update={"result": adjusted, "warnings": warnings})

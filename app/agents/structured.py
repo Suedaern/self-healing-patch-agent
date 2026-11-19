@@ -10,10 +10,13 @@ import logging
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from string import Template
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from app.agents.output_models import OutputValidationError
 from app.llm.base import ChatMessage, LLMError, LLMProvider, LLMRequest, LLMResponse
+
+if TYPE_CHECKING:
+    from app.services.prompt_budget import PromptBudget
 
 logger = logging.getLogger(__name__)
 
@@ -50,6 +53,8 @@ class StructuredOutcome[T]:
     provider_error: LLMError | None = None
     json_attempts: int = 0
     raw_outputs: list[str] = field(default_factory=list)
+    # prompt-budget-v1: exact prompt tokens of every request that was sent (or refused)
+    prompt_tokens: list[int] = field(default_factory=list)
 
 
 def call_structured[T](
@@ -60,11 +65,17 @@ def call_structured[T](
     parse: Callable[[str], T],
     repair_template: Template,
     repair_attempts: int,
+    budget: PromptBudget | None = None,
 ) -> StructuredOutcome[T]:
     outcome: StructuredOutcome[T] = StructuredOutcome()
     conversation = list(messages)
     for attempt in range(repair_attempts + 1):
         outcome.json_attempts = attempt + 1
+        if budget is not None:
+            conversation, refused = _fit_request(conversation, budget, outcome, attempt)
+            if refused is not None:
+                outcome.provider_error = refused
+                return outcome
         try:
             response = provider.generate(LLMRequest(messages=conversation, json_schema=schema))
         except LLMError as exc:
@@ -87,3 +98,47 @@ def call_structured[T](
                 ChatMessage(role="user", content=repair_template.substitute(error=exc.reason)),
             ]
     return outcome
+
+
+def _fit_request(
+    conversation: list[ChatMessage],
+    budget: PromptBudget,
+    outcome: StructuredOutcome[Any],
+    attempt: int,
+) -> tuple[list[ChatMessage], LLMError | None]:
+    """Check a request against the prompt budget just before it is sent. A JSON-repair turn
+    may shorten the echoed previous answer (never the original prompt); otherwise refuse."""
+    from app.services.prompt_budget import PromptBudgetExceededError
+
+    tokens = budget.count(conversation)
+    if tokens <= budget.limit:
+        outcome.prompt_tokens.append(tokens)
+        return conversation, None
+    if attempt > 0 and len(conversation) >= 3 and conversation[-2].role == "assistant":
+        echo = conversation[-2].content
+        low, high, best = 0, len(echo), -1
+        while low <= high:  # longest echo prefix that fits
+            middle = (low + high) // 2
+            trial = [
+                *conversation[:-2],
+                conversation[-2].model_copy(update={"content": echo[:middle]}),
+                conversation[-1],
+            ]
+            if budget.count(trial) <= budget.limit:
+                best, low = middle, middle + 1
+            else:
+                high = middle - 1
+        if best >= 0:
+            fitted = [
+                *conversation[:-2],
+                conversation[-2].model_copy(update={"content": echo[:best]}),
+                conversation[-1],
+            ]
+            outcome.prompt_tokens.append(budget.count(fitted))
+            return fitted, None
+    outcome.prompt_tokens.append(tokens)
+    kind = "json repair request" if attempt else "request"
+    return conversation, PromptBudgetExceededError(
+        f"{kind} needs {tokens} prompt tokens > limit {budget.limit} "
+        f"(num_ctx {budget.num_ctx} - output reserve {budget.reserve_output}); not sent"
+    )

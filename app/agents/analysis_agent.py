@@ -17,13 +17,19 @@ from app.agents.output_models import (
     ValidatedAnalysis,
     analysis_json_schema,
     ground_analysis,
+    ground_analysis_v2,
     parse_model_output,
+    parse_model_output_v2,
 )
 from app.agents.prompts import PromptTemplates
 from app.agents.structured import CallStats, call_structured
 from app.domain.analysis import Classification, RepositoryContext
 from app.llm.base import ChatMessage, LLMError, LLMProvider
 from app.services.context_builder import estimate_tokens
+from app.services.prompt_budget import PromptBudget, fit_analysis_context
+
+# Prompt version -> validation policy. analysis-v1 keeps the original checks unchanged.
+VALIDATION_POLICIES = {"analysis-v2": "analysis-validation-v2"}
 
 logger = logging.getLogger(__name__)
 
@@ -56,6 +62,10 @@ class AgentOutcome:
     provider_error: LLMError | None = None
     json_attempts: int = 0
     raw_outputs: list[str] = field(default_factory=list)
+    # prompt-budget-v1 (only with a budget): context actually rendered, fit report, tokens
+    context: RepositoryContext | None = None
+    prompt_fit: dict[str, object] | None = None
+    prompt_tokens: list[int] = field(default_factory=list)
 
 
 class AnalysisAgent:
@@ -67,6 +77,7 @@ class AnalysisAgent:
         allow_test_modification: bool = False,
         json_repair_attempts: int = 1,
         review_threshold: float = 0.5,
+        budget: PromptBudget | None = None,
     ) -> None:
         self._provider = provider
         self._prompts = prompts
@@ -74,6 +85,8 @@ class AnalysisAgent:
         self._repair_attempts = json_repair_attempts
         self._review_threshold = review_threshold
         self._schema = analysis_json_schema()
+        self._budget = budget
+        self.validation_policy = VALIDATION_POLICIES.get(prompts.version, "analysis-validation-v1")
 
     # ------------------------------------------------------------------ prompt
     def render(self, classification: Classification, context: RepositoryContext) -> RenderedPrompt:
@@ -125,16 +138,51 @@ class AnalysisAgent:
         return allowed
 
     # ------------------------------------------------------------------ run
+    @staticmethod
+    def messages(prompt: RenderedPrompt) -> list[ChatMessage]:
+        return [
+            ChatMessage(role="system", content=prompt.system),
+            ChatMessage(role="user", content=prompt.user),
+        ]
+
     def analyze(self, classification: Classification, context: RepositoryContext) -> AgentOutcome:
+        fit = None
+        if self._budget is not None:
+            context, fit = fit_analysis_context(
+                classification,
+                context,
+                self._budget,
+                lambda ctx: self.messages(self.render(classification, ctx)),
+            )
         prompt = self.render(classification, context)
         outcome = AgentOutcome(
             prompt=prompt,
             stats=CallStats(),
             estimated_input_tokens=estimate_tokens(len(prompt.system) + len(prompt.user)),
         )
+        if fit is not None:
+            outcome.context = context
+            outcome.prompt_fit = fit.to_dict()
+            if not fit.ok:
+                outcome.prompt_tokens = [fit.tokens_final]
+                outcome.provider_error = fit.error()  # no model call
+                return outcome
         allowed = self.allowed_files(classification, context)
+        ranges: dict[str, list[tuple[int, int]]] = {}
+        for snippet in context.snippets:
+            ranges.setdefault(snippet.path, []).append((snippet.start_line, snippet.end_line))
+        strict = self.validation_policy == "analysis-validation-v2"
 
         def parse(text: str) -> ValidatedAnalysis:
+            if strict:
+                return ground_analysis_v2(
+                    parse_model_output_v2(text),
+                    allowed_files=allowed,
+                    classifier_category=classification.category,
+                    review_threshold=self._review_threshold,
+                    context_ranges=ranges,
+                    allow_test_modification=self._allow_tests,
+                )
             return ground_analysis(
                 parse_model_output(text),
                 allowed_files=allowed,
@@ -152,7 +200,9 @@ class AnalysisAgent:
             parse=parse,
             repair_template=self._prompts.repair,
             repair_attempts=self._repair_attempts,
+            budget=self._budget,
         )
+        outcome.prompt_tokens = result.prompt_tokens
         outcome.stats = result.stats
         outcome.analysis = result.value
         outcome.invalid_reason = result.invalid_reason

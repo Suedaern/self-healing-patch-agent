@@ -1,0 +1,1023 @@
+[
+ {
+  "position": 0,
+  "model": "qwen2.5-3b",
+  "case": "schema-json-null-type",
+  "manual_code": null,
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 95); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 1,
+  "model": "qwen2.5-3b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "test_blaming",
+   "reason": "the analysis blames or changes the test ('fix the tests'); the failing test is the specification: describe the change to the production code, or set is_supported=false with a reason in 'limitations'"
+  }
+ },
+ {
+  "position": 2,
+  "model": "qwen2.5-3b",
+  "case": "docstring-epydoc-field-header",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 3,
+  "model": "qwen2.5-3b",
+  "case": "schema-wrong-key-custom-error",
+  "manual_code": null,
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 100); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 4,
+  "model": "qwen2.5-3b",
+  "case": "parse-microsecond-precision",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 5,
+  "model": "qwen2.5-3b",
+  "case": "docstring-rest-trailing-block",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 6,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-union-returns",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [
+    "dropped_test_file:docstring_parser/tests/test_google.py"
+   ],
+   "supported": true
+  }
+ },
+ {
+  "position": 7,
+  "model": "qwen2.5-3b",
+  "case": "boltons-bytes2human-boundary",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [
+    "dropped_test_file:tests/test_strutils.py"
+   ],
+   "supported": true
+  }
+ },
+ {
+  "position": 9,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-multiline-param",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 10,
+  "model": "qwen2.5-3b",
+  "case": "boltons-research-shared-subtrees",
+  "manual_code": "D",
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 100); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 12,
+  "model": "qwen2.5-7b",
+  "case": "parse-microsecond-precision",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [
+    "dropped_test_file:tests/test_bugs.py"
+   ],
+   "supported": true
+  }
+ },
+ {
+  "position": 13,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-multiline-param",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 14,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-null-type",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 16,
+  "model": "qwen2.5-7b",
+  "case": "docstring-rest-trailing-block",
+  "manual_code": "V",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 17,
+  "model": "qwen2.5-7b",
+  "case": "docstring-epydoc-field-header",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  }
+ },
+ {
+  "position": 19,
+  "model": "qwen2.5-7b",
+  "case": "boltons-bytes2human-boundary",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [
+    "dropped_test_file:tests/test_strutils.py"
+   ],
+   "supported": true
+  }
+ },
+ {
+  "position": 20,
+  "model": "qwen2.5-7b",
+  "case": "boltons-research-shared-subtrees",
+  "manual_code": "D",
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 80); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 21,
+  "model": "qwen2.5-7b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "manual_code": "V",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [
+    "dropped_test_file:tests/test_dictutils.py"
+   ],
+   "supported": true
+  }
+ },
+ {
+  "position": 22,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-union-returns",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 23,
+  "model": "qwen2.5-7b",
+  "case": "schema-wrong-key-custom-error",
+  "manual_code": "W",
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 100); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 24,
+  "model": "qwen2.5-7b",
+  "case": "boltons-bytes2human-boundary",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [
+    "dropped_test_file:tests/test_strutils.py"
+   ],
+   "supported": true
+  }
+ },
+ {
+  "position": 25,
+  "model": "qwen2.5-7b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "manual_code": "V",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [
+    "dropped_test_file:tests/test_dictutils.py"
+   ],
+   "supported": true
+  }
+ },
+ {
+  "position": 26,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-union-returns",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 27,
+  "model": "qwen2.5-7b",
+  "case": "schema-wrong-key-custom-error",
+  "manual_code": "W",
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 95); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 28,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-subschema-title",
+  "manual_code": "W",
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 95); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 29,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-null-type",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [
+    "dropped_test_file:test_schema.py"
+   ],
+   "supported": true
+  }
+ },
+ {
+  "position": 30,
+  "model": "qwen2.5-7b",
+  "case": "docstring-rest-trailing-block",
+  "manual_code": "V",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 31,
+  "model": "qwen2.5-7b",
+  "case": "boltons-research-shared-subtrees",
+  "manual_code": "D",
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 80); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 32,
+  "model": "qwen2.5-7b",
+  "case": "parse-microsecond-precision",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [
+    "dropped_test_file:tests/test_bugs.py"
+   ],
+   "supported": true
+  }
+ },
+ {
+  "position": 34,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-multiline-param",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 35,
+  "model": "qwen2.5-7b",
+  "case": "docstring-epydoc-field-header",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  }
+ },
+ {
+  "position": 36,
+  "model": "qwen2.5-3b",
+  "case": "schema-json-null-type",
+  "manual_code": null,
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 95); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 38,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-multiline-param",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 40,
+  "model": "qwen2.5-3b",
+  "case": "parse-microsecond-precision",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 41,
+  "model": "qwen2.5-3b",
+  "case": "docstring-epydoc-field-header",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 42,
+  "model": "qwen2.5-3b",
+  "case": "schema-wrong-key-custom-error",
+  "manual_code": null,
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 100); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 43,
+  "model": "qwen2.5-3b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "test_blaming",
+   "reason": "the analysis blames or changes the test ('fix the tests'); the failing test is the specification: describe the change to the production code, or set is_supported=false with a reason in 'limitations'"
+  }
+ },
+ {
+  "position": 44,
+  "model": "qwen2.5-3b",
+  "case": "docstring-rest-trailing-block",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 45,
+  "model": "qwen2.5-3b",
+  "case": "boltons-bytes2human-boundary",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 46,
+  "model": "qwen2.5-3b",
+  "case": "boltons-research-shared-subtrees",
+  "manual_code": "D",
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 100); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 47,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-union-returns",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [
+    "dropped_test_file:docstring_parser/tests/test_google.py"
+   ],
+   "supported": true
+  }
+ },
+ {
+  "position": 48,
+  "model": "qwen2.5-3b",
+  "case": "parse-microsecond-precision",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 49,
+  "model": "qwen2.5-3b",
+  "case": "schema-json-null-type",
+  "manual_code": null,
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 95); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 50,
+  "model": "qwen2.5-3b",
+  "case": "boltons-research-shared-subtrees",
+  "manual_code": "D",
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 100); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 51,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-union-returns",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "test_blaming",
+   "reason": "the analysis blames or changes the test ('fixing the assertion'); the failing test is the specification: describe the change to the production code, or set is_supported=false with a reason in 'limitations'"
+  }
+ },
+ {
+  "position": 52,
+  "model": "qwen2.5-3b",
+  "case": "schema-json-subschema-title",
+  "manual_code": null,
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 95); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 53,
+  "model": "qwen2.5-3b",
+  "case": "docstring-rest-trailing-block",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 54,
+  "model": "qwen2.5-3b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [
+    "dropped_test_file:tests/test_dictutils.py",
+    "dropped_test_file:tests/test_urlutils.py"
+   ],
+   "supported": true
+  }
+ },
+ {
+  "position": 55,
+  "model": "qwen2.5-3b",
+  "case": "docstring-epydoc-field-header",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 57,
+  "model": "qwen2.5-3b",
+  "case": "boltons-bytes2human-boundary",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [
+    "dropped_test_file:tests/test_strutils.py"
+   ],
+   "supported": true
+  }
+ },
+ {
+  "position": 58,
+  "model": "qwen2.5-3b",
+  "case": "docstring-google-multiline-param",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 59,
+  "model": "qwen2.5-3b",
+  "case": "schema-wrong-key-custom-error",
+  "manual_code": "W",
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 100); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 60,
+  "model": "qwen2.5-7b",
+  "case": "schema-json-null-type",
+  "manual_code": "P",
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 95); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 61,
+  "model": "qwen2.5-7b",
+  "case": "boltons-bytes2human-boundary",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  }
+ },
+ {
+  "position": 62,
+  "model": "qwen2.5-7b",
+  "case": "parse-microsecond-precision",
+  "manual_code": "V",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [
+    "dropped_test_file:tests/test_bugs.py"
+   ],
+   "supported": true
+  }
+ },
+ {
+  "position": 63,
+  "model": "qwen2.5-7b",
+  "case": "docstring-rest-trailing-block",
+  "manual_code": "V",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 64,
+  "model": "qwen2.5-7b",
+  "case": "boltons-omd-eq-plain-mapping",
+  "manual_code": "V",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [
+    "dropped_test_file:tests/test_dictutils.py"
+   ],
+   "supported": true
+  }
+ },
+ {
+  "position": 66,
+  "model": "qwen2.5-7b",
+  "case": "schema-wrong-key-custom-error",
+  "manual_code": "W",
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 100); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 67,
+  "model": "qwen2.5-7b",
+  "case": "boltons-research-shared-subtrees",
+  "manual_code": "D",
+  "v1": {
+   "accepted": false,
+   "category": "schema_other",
+   "reason": "schema violation: confidence: less_than_equal"
+  },
+  "v2": {
+   "accepted": false,
+   "category": "confidence_out_of_range",
+   "reason": "schema violation: confidence must be a number between 0 and 1 (got 80); percentages are not accepted, e.g. write 0.95 instead of 95"
+  }
+ },
+ {
+  "position": 69,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-multiline-param",
+  "manual_code": "T",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ },
+ {
+  "position": 70,
+  "model": "qwen2.5-7b",
+  "case": "docstring-epydoc-field-header",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  }
+ },
+ {
+  "position": 71,
+  "model": "qwen2.5-7b",
+  "case": "docstring-google-union-returns",
+  "manual_code": "P",
+  "v1": {
+   "accepted": true,
+   "warnings": [],
+   "supported": true
+  },
+  "v2": {
+   "accepted": false,
+   "category": "targets_only_test_files",
+   "reason": "affected_files lists only test files, but tests define the expected behaviour and may not be changed: name the production file(s) whose code must change, or set is_supported=false and explain in 'limitations' why the source code cannot be fixed"
+  }
+ }
+]

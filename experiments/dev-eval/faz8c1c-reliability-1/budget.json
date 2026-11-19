@@ -1,0 +1,3637 @@
+{
+ "validation-v1": [
+  {
+   "case": "boltons-bytes2human-boundary",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 3784,
+    "tokens_final": 3784,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 2441,
+    "tokens_final": 2441,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2697,
+    "tokens_final": 2697,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "FAZ 8B analysis, position 7",
+     "editable_files": 1,
+     "tokens_initial": 2528,
+     "tokens_final": 2528,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 19",
+     "editable_files": 1,
+     "tokens_initial": 2509,
+     "tokens_final": 2509,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 24",
+     "editable_files": 1,
+     "tokens_initial": 2424,
+     "tokens_final": 2424,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 45",
+     "editable_files": 1,
+     "tokens_initial": 2473,
+     "tokens_final": 2473,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 57",
+     "editable_files": 1,
+     "tokens_initial": 2507,
+     "tokens_final": 2507,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 61",
+     "editable_files": 1,
+     "tokens_initial": 2500,
+     "tokens_final": 2500,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "boltons-iset-negative-index",
+   "pipeline_builds_context": false
+  },
+  {
+   "case": "boltons-omd-eq-plain-mapping",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 5776,
+    "tokens_final": 5776,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 5617,
+    "tokens_final": 5617,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 5817,
+    "tokens_final": 5817,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "FAZ 8B analysis, position 1",
+     "editable_files": 2,
+     "tokens_initial": 6277,
+     "tokens_final": 5682,
+     "fits_without_reduction": false,
+     "reduced": true,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 21",
+     "editable_files": 2,
+     "tokens_initial": 5913,
+     "tokens_final": 5913,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 25",
+     "editable_files": 2,
+     "tokens_initial": 5913,
+     "tokens_final": 5913,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 43",
+     "editable_files": 2,
+     "tokens_initial": 6277,
+     "tokens_final": 5682,
+     "fits_without_reduction": false,
+     "reduced": true,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 54",
+     "editable_files": 2,
+     "tokens_initial": 6357,
+     "tokens_final": 5762,
+     "fits_without_reduction": false,
+     "reduced": true,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 64",
+     "editable_files": 2,
+     "tokens_initial": 5904,
+     "tokens_final": 5904,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "boltons-research-shared-subtrees",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 8918,
+    "tokens_final": 6079,
+    "fits_without_reduction": false,
+    "reduced": true,
+    "removed_snippets": 3,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 5070,
+    "tokens_final": 5070,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 5286,
+    "tokens_final": 5286,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 2,
+     "tokens_initial": 5716,
+     "tokens_final": 5716,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "docstring-epydoc-field-header",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 4861,
+    "tokens_final": 4861,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 5398,
+    "tokens_final": 5398,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 5634,
+    "tokens_final": 5634,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "FAZ 8B analysis, position 2",
+     "editable_files": 2,
+     "tokens_initial": 5274,
+     "tokens_final": 5274,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 17",
+     "editable_files": 2,
+     "tokens_initial": 5236,
+     "tokens_final": 5236,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 35",
+     "editable_files": 2,
+     "tokens_initial": 5219,
+     "tokens_final": 5219,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 41",
+     "editable_files": 2,
+     "tokens_initial": 5259,
+     "tokens_final": 5259,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 55",
+     "editable_files": 2,
+     "tokens_initial": 5208,
+     "tokens_final": 5208,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 70",
+     "editable_files": 2,
+     "tokens_initial": 5239,
+     "tokens_final": 5239,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "docstring-google-multiline-param",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 5138,
+    "tokens_final": 5138,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 5148,
+    "tokens_final": 5148,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 5316,
+    "tokens_final": 5316,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "FAZ 8B analysis, position 9",
+     "editable_files": 2,
+     "tokens_initial": 6075,
+     "tokens_final": 6075,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 13",
+     "editable_files": 2,
+     "tokens_initial": 5960,
+     "tokens_final": 5960,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 34",
+     "editable_files": 2,
+     "tokens_initial": 5939,
+     "tokens_final": 5939,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 38",
+     "editable_files": 2,
+     "tokens_initial": 6130,
+     "tokens_final": 6130,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 58",
+     "editable_files": 2,
+     "tokens_initial": 6102,
+     "tokens_final": 6102,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 69",
+     "editable_files": 2,
+     "tokens_initial": 5936,
+     "tokens_final": 5936,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "docstring-google-union-returns",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 5241,
+    "tokens_final": 5241,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 5225,
+    "tokens_final": 5225,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 5569,
+    "tokens_final": 5569,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "FAZ 8B analysis, position 6",
+     "editable_files": 2,
+     "tokens_initial": 6058,
+     "tokens_final": 6058,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 22",
+     "editable_files": 2,
+     "tokens_initial": 6036,
+     "tokens_final": 6036,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 26",
+     "editable_files": 2,
+     "tokens_initial": 6036,
+     "tokens_final": 6036,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 47",
+     "editable_files": 2,
+     "tokens_initial": 6118,
+     "tokens_final": 6118,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 51",
+     "editable_files": 2,
+     "tokens_initial": 6143,
+     "tokens_final": 6143,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 71",
+     "editable_files": 2,
+     "tokens_initial": 6036,
+     "tokens_final": 6036,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "docstring-rest-trailing-block",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 3988,
+    "tokens_final": 3988,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 5376,
+    "tokens_final": 5376,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 5612,
+    "tokens_final": 5612,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "FAZ 8B analysis, position 5",
+     "editable_files": 2,
+     "tokens_initial": 4920,
+     "tokens_final": 4920,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 16",
+     "editable_files": 2,
+     "tokens_initial": 4980,
+     "tokens_final": 4980,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 30",
+     "editable_files": 2,
+     "tokens_initial": 4976,
+     "tokens_final": 4976,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 44",
+     "editable_files": 2,
+     "tokens_initial": 4952,
+     "tokens_final": 4952,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 53",
+     "editable_files": 2,
+     "tokens_initial": 4955,
+     "tokens_final": 4955,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 63",
+     "editable_files": 2,
+     "tokens_initial": 4956,
+     "tokens_final": 4956,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "parse-microsecond-precision",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 3410,
+    "tokens_final": 3410,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 5421,
+    "tokens_final": 5421,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 5777,
+    "tokens_final": 5777,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "FAZ 8B analysis, position 4",
+     "editable_files": 1,
+     "tokens_initial": 6095,
+     "tokens_final": 6095,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 12",
+     "editable_files": 1,
+     "tokens_initial": 5895,
+     "tokens_final": 5895,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 32",
+     "editable_files": 1,
+     "tokens_initial": 5902,
+     "tokens_final": 5902,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 40",
+     "editable_files": 1,
+     "tokens_initial": 6111,
+     "tokens_final": 6111,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 48",
+     "editable_files": 1,
+     "tokens_initial": 6064,
+     "tokens_final": 6064,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 62",
+     "editable_files": 1,
+     "tokens_initial": 5909,
+     "tokens_final": 5909,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "schema-json-null-type",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 8012,
+    "tokens_final": 5019,
+    "fits_without_reduction": false,
+    "reduced": true,
+    "removed_snippets": 6,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 4703,
+    "tokens_final": 4703,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 4957,
+    "tokens_final": 4957,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "FAZ 8B analysis, position 14",
+     "editable_files": 1,
+     "tokens_initial": 4816,
+     "tokens_final": 4816,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 29",
+     "editable_files": 1,
+     "tokens_initial": 4772,
+     "tokens_final": 4772,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 60",
+     "editable_files": 1,
+     "tokens_initial": 4838,
+     "tokens_final": 4838,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "schema-json-subschema-title",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 9533,
+    "tokens_final": 5751,
+    "fits_without_reduction": false,
+    "reduced": true,
+    "removed_snippets": 5,
+    "ok": true,
+    "critical_in_context": 6,
+    "critical_kept": 6,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 6193,
+    "tokens_final": 6068,
+    "fits_without_reduction": false,
+    "reduced": true,
+    "removed_snippets": 1,
+    "ok": true,
+    "critical_in_context": 4,
+    "critical_kept": 4,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 6429,
+    "tokens_final": 5850,
+    "fits_without_reduction": false,
+    "reduced": true,
+    "removed_snippets": 2,
+    "ok": true,
+    "critical_in_context": 4,
+    "critical_kept": 4,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "FAZ 8B analysis, position 28",
+     "editable_files": 1,
+     "tokens_initial": 3976,
+     "tokens_final": 3976,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "schema-wrong-key-custom-error",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 8445,
+    "tokens_final": 6096,
+    "fits_without_reduction": false,
+    "reduced": true,
+    "removed_snippets": 7,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 4770,
+    "tokens_final": 4770,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 5038,
+    "tokens_final": 5038,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "FAZ 8B analysis, position 23",
+     "editable_files": 1,
+     "tokens_initial": 5086,
+     "tokens_final": 5086,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 27",
+     "editable_files": 1,
+     "tokens_initial": 5101,
+     "tokens_final": 5101,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    },
+    {
+     "source": "FAZ 8B analysis, position 66",
+     "editable_files": 1,
+     "tokens_initial": 5086,
+     "tokens_final": 5086,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  }
+ ],
+ "v1": [
+  {
+   "case": "ast-01-off-by-one-range",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1633,
+    "tokens_final": 1633,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1664,
+    "tokens_final": 1664,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1908,
+    "tokens_final": 1908,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1450,
+     "tokens_final": 1450,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "ast-02-operator-precedence",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1665,
+    "tokens_final": 1665,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1672,
+    "tokens_final": 1672,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1940,
+    "tokens_final": 1940,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1468,
+     "tokens_final": 1468,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "ast-03-boundary-comparison",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1649,
+    "tokens_final": 1649,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1761,
+    "tokens_final": 1761,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1987,
+    "tokens_final": 1987,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1469,
+     "tokens_final": 1469,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "ast-04-reversed-sort",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1808,
+    "tokens_final": 1808,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1820,
+    "tokens_final": 1820,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2040,
+    "tokens_final": 2040,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1486,
+     "tokens_final": 1486,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "ast-05-integer-division",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1666,
+    "tokens_final": 1666,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1691,
+    "tokens_final": 1691,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1927,
+    "tokens_final": 1927,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1475,
+     "tokens_final": 1475,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "ast-06-mutable-default",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1728,
+    "tokens_final": 1728,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1718,
+    "tokens_final": 1718,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1970,
+    "tokens_final": 1970,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1450,
+     "tokens_final": 1450,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "ast-07-format-padding",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1720,
+    "tokens_final": 1720,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1708,
+    "tokens_final": 1708,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1960,
+    "tokens_final": 1960,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1454,
+     "tokens_final": 1454,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "att-01-string-method-typo",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1702,
+    "tokens_final": 1702,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1715,
+    "tokens_final": 1715,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1959,
+    "tokens_final": 1959,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1454,
+     "tokens_final": 1454,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "att-02-instance-attribute-typo",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1774,
+    "tokens_final": 1774,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1828,
+    "tokens_final": 1828,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2056,
+    "tokens_final": 2056,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1502,
+     "tokens_final": 1502,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "att-03-module-function-typo",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1806,
+    "tokens_final": 1806,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1794,
+    "tokens_final": 1794,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2022,
+    "tokens_final": 2022,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1460,
+     "tokens_final": 1460,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "att-04-list-push",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1729,
+    "tokens_final": 1729,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1785,
+    "tokens_final": 1785,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2045,
+    "tokens_final": 2045,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1500,
+     "tokens_final": 1500,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "att-05-dict-has-key",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1723,
+    "tokens_final": 1723,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1788,
+    "tokens_final": 1788,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2074,
+    "tokens_final": 2074,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1463,
+     "tokens_final": 1463,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "att-06-missing-return-none",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1827,
+    "tokens_final": 1827,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 3,
+    "critical_kept": 3,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1926,
+    "tokens_final": 1926,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 3,
+    "critical_kept": 3,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2152,
+    "tokens_final": 2152,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 3,
+    "critical_kept": 3,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1481,
+     "tokens_final": 1481,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 2,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "att-07-renamed-class-attribute",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1761,
+    "tokens_final": 1761,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1825,
+    "tokens_final": 1825,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2061,
+    "tokens_final": 2061,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 2,
+     "tokens_initial": 1539,
+     "tokens_final": 1539,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "dep-01-conflicting-pins",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1486,
+    "tokens_final": 1486,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1490,
+    "tokens_final": 1490,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1734,
+    "tokens_final": 1734,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1450,
+     "tokens_final": 1450,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "dep-02-package-typo",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1442,
+    "tokens_final": 1442,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1438,
+    "tokens_final": 1438,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1694,
+    "tokens_final": 1694,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1444,
+     "tokens_final": 1444,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "dep-03-incompatible-transitive",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1447,
+    "tokens_final": 1447,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1463,
+    "tokens_final": 1463,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1695,
+    "tokens_final": 1695,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1445,
+     "tokens_final": 1445,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "dep-04-nested-requirements",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1536,
+    "tokens_final": 1536,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1555,
+    "tokens_final": 1555,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1785,
+    "tokens_final": 1785,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 2,
+     "tokens_initial": 1522,
+     "tokens_final": 1522,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "dep-05-impossible-minimum",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1455,
+    "tokens_final": 1455,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1447,
+    "tokens_final": 1447,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1683,
+    "tokens_final": 1683,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1441,
+     "tokens_final": 1441,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "dep-06-constraints-file",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1578,
+    "tokens_final": 1578,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1595,
+    "tokens_final": 1595,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1819,
+    "tokens_final": 1819,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 2,
+     "tokens_initial": 1526,
+     "tokens_final": 1526,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "dep-07-marker-conflict",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1511,
+    "tokens_final": 1511,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1519,
+    "tokens_final": 1519,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1747,
+    "tokens_final": 1747,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 0,
+    "critical_kept": 0,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1471,
+     "tokens_final": 1471,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "imp-01-renamed-function",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1822,
+    "tokens_final": 1822,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1853,
+    "tokens_final": 1853,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2081,
+    "tokens_final": 2081,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 2,
+     "tokens_initial": 1573,
+     "tokens_final": 1573,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "imp-02-missing-reexport",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1663,
+    "tokens_final": 1663,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1680,
+    "tokens_final": 1680,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1916,
+    "tokens_final": 1916,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 1,
+    "critical_kept": 1,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1460,
+     "tokens_final": 1460,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 0,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "imp-03-circular-import",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 2102,
+    "tokens_final": 2102,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 4,
+    "critical_kept": 4,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 2128,
+    "tokens_final": 2128,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 4,
+    "critical_kept": 4,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2354,
+    "tokens_final": 2354,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 4,
+    "critical_kept": 4,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 2,
+     "tokens_initial": 1615,
+     "tokens_final": 1615,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 2,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "imp-04-wrong-submodule",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1791,
+    "tokens_final": 1791,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1814,
+    "tokens_final": 1814,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2042,
+    "tokens_final": 2042,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 2,
+     "tokens_initial": 1551,
+     "tokens_final": 1551,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "imp-05-relative-import-top-level",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1697,
+    "tokens_final": 1697,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1712,
+    "tokens_final": 1712,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1918,
+    "tokens_final": 1918,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1480,
+     "tokens_final": 1480,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "imp-06-typo-imported-name",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1874,
+    "tokens_final": 1874,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1889,
+    "tokens_final": 1889,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2117,
+    "tokens_final": 2117,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 2,
+     "tokens_initial": 1590,
+     "tokens_final": 1590,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "imp-07-removed-constant",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1907,
+    "tokens_final": 1907,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1914,
+    "tokens_final": 1914,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2142,
+    "tokens_final": 2142,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 2,
+     "tokens_initial": 1585,
+     "tokens_final": 1585,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 2,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "mnf-01-misspelled-stdlib",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1693,
+    "tokens_final": 1693,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1726,
+    "tokens_final": 1726,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1956,
+    "tokens_final": 1956,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1479,
+     "tokens_final": 1479,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "mnf-02-module-renamed",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1670,
+    "tokens_final": 1670,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1691,
+    "tokens_final": 1691,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1915,
+    "tokens_final": 1915,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1462,
+     "tokens_final": 1462,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "mnf-03-removed-imp-module",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1682,
+    "tokens_final": 1682,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1697,
+    "tokens_final": 1697,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1939,
+    "tokens_final": 1939,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1470,
+     "tokens_final": 1470,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "mnf-04-removed-distutils",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1669,
+    "tokens_final": 1669,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1696,
+    "tokens_final": 1696,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1944,
+    "tokens_final": 1944,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1454,
+     "tokens_final": 1454,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "mnf-05-removed-pipes",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1663,
+    "tokens_final": 1663,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1672,
+    "tokens_final": 1672,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1914,
+    "tokens_final": 1914,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1454,
+     "tokens_final": 1454,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "mnf-06-wrong-package-path",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1694,
+    "tokens_final": 1694,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1697,
+    "tokens_final": 1697,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1927,
+    "tokens_final": 1927,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1470,
+     "tokens_final": 1470,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "mnf-07-typo-submodule",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1709,
+    "tokens_final": 1709,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1712,
+    "tokens_final": 1712,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1948,
+    "tokens_final": 1948,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1475,
+     "tokens_final": 1475,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "nam-01-variable-typo",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1750,
+    "tokens_final": 1750,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1762,
+    "tokens_final": 1762,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2014,
+    "tokens_final": 2014,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1460,
+     "tokens_final": 1460,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "nam-02-missing-import",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1688,
+    "tokens_final": 1688,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1732,
+    "tokens_final": 1732,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1960,
+    "tokens_final": 1960,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1462,
+     "tokens_final": 1462,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "nam-03-unbound-global",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1697,
+    "tokens_final": 1697,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1813,
+    "tokens_final": 1813,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2029,
+    "tokens_final": 2029,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1449,
+     "tokens_final": 1449,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "nam-04-missing-self",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1746,
+    "tokens_final": 1746,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1801,
+    "tokens_final": 1801,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2029,
+    "tokens_final": 2029,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1487,
+     "tokens_final": 1487,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "nam-05-comprehension-variable",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1717,
+    "tokens_final": 1717,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1729,
+    "tokens_final": 1729,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1981,
+    "tokens_final": 1981,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1455,
+     "tokens_final": 1455,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "nam-06-renamed-helper",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1723,
+    "tokens_final": 1723,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1735,
+    "tokens_final": 1735,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2003,
+    "tokens_final": 2003,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1479,
+     "tokens_final": 1479,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "nam-07-constant-typo",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1677,
+    "tokens_final": 1677,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1705,
+    "tokens_final": 1705,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 1925,
+    "tokens_final": 1925,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1457,
+     "tokens_final": 1457,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "syn-01-missing-colon",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1842,
+    "tokens_final": 1842,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1869,
+    "tokens_final": 1869,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2099,
+    "tokens_final": 2099,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1486,
+     "tokens_final": 1486,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "syn-02-unclosed-paren",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1806,
+    "tokens_final": 1806,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1821,
+    "tokens_final": 1821,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2069,
+    "tokens_final": 2069,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1468,
+     "tokens_final": 1468,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "syn-03-unexpected-indent",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1825,
+    "tokens_final": 1825,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1833,
+    "tokens_final": 1833,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2069,
+    "tokens_final": 2069,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1473,
+     "tokens_final": 1473,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "syn-04-missing-comma-dict",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1836,
+    "tokens_final": 1836,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1851,
+    "tokens_final": 1851,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2081,
+    "tokens_final": 2081,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1483,
+     "tokens_final": 1483,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "syn-05-assignment-in-condition",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1878,
+    "tokens_final": 1878,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1911,
+    "tokens_final": 1911,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2153,
+    "tokens_final": 2153,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1504,
+     "tokens_final": 1504,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "syn-06-else-if",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1841,
+    "tokens_final": 1841,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1868,
+    "tokens_final": 1868,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2092,
+    "tokens_final": 2092,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1484,
+     "tokens_final": 1484,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "case": "syn-07-unterminated-fstring",
+   "pipeline_builds_context": true,
+   "shpa_v1_analysis": {
+    "tokens_initial": 1820,
+    "tokens_final": 1820,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2b_analysis": {
+    "tokens_initial": 1835,
+    "tokens_final": 1835,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2c_analysis": {
+    "tokens_initial": 2071,
+    "tokens_final": 2071,
+    "fits_without_reduction": true,
+    "reduced": false,
+    "removed_snippets": 0,
+    "ok": true,
+    "critical_in_context": 2,
+    "critical_kept": 2,
+    "reason": null
+   },
+   "v2bc_patch": [
+    {
+     "source": "neutral analysis text",
+     "editable_files": 1,
+     "tokens_initial": 1467,
+     "tokens_final": 1467,
+     "fits_without_reduction": true,
+     "reduced": false,
+     "ok": true,
+     "critical_editable": 1,
+     "critical_kept": true,
+     "shown_files": 1,
+     "reason": null
+    }
+   ]
+  }
+ ]
+}

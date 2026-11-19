@@ -52,6 +52,9 @@ from app.services.context_builder import ContextBuilderVersion
 from app.services.patch_diagnostics import DIAGNOSTICS_VERSION
 from app.services.repair_controller import RetryFeedback
 from app.services.repair_feedback import FEEDBACK_RENDER_VERSION
+from app.agents.prompts import PromptNotFoundError, load_prompts
+from app.agents.analysis_agent import VALIDATION_POLICIES
+from app.services.prompt_budget import PROMPT_BUDGET_VERSION
 from app.services.verification import VERIFICATION_POLICY
 
 Strategy = Literal["single", "feedback", "retry_no_feedback", "retry_with_feedback"]
@@ -73,6 +76,11 @@ POST_V1_DEFAULTS: dict[str, Any] = {
     "llm_reset": "none",
     "model_isolation": False,
     "memory_guard": None,
+    # FAZ 8C-1C (SHPA-v2-B/C); at these defaults earlier configurations keep their hash
+    "context_max_tokens": 6000,
+    "prompt_budget": None,
+    "analysis_prompt_version": "analysis-v1",
+    "patch_apply_policy": "exact-v1",
 }
 # Only meaningful together with another setting; omitted from the identity otherwise.
 DEPENDENT_FIELDS: dict[str, Any] = {
@@ -127,6 +135,20 @@ class MemoryGuard(BaseModel):
     min_available_mib: int = Field(ge=64, le=1_048_576)
     recheck_seconds: float = Field(default=15.0, ge=0, le=600)
     rechecks: int = Field(default=4, ge=0, le=100)
+
+
+class PromptBudgetSpec(BaseModel):
+    """Full-prompt token budget (prompt-budget-v1, FAZ 8C-1C).
+
+    Every request must satisfy: exact prompt tokens <= num_ctx - reserve_output. The exact
+    tokenizer is read (read-only) from each model's locally installed Ollama GGUF blob; if it
+    cannot be found or verified against the model digest, the experiment does not start."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    num_ctx: int = Field(default=8192, ge=512, le=8192)
+    reserve_output: int = Field(default=2048, ge=0, le=8192)
+    tokenizer: Literal["ollama-model-gguf"] = "ollama-model-gguf"
 
 
 class CaseSelection(BaseModel):
@@ -196,6 +218,12 @@ class ExperimentConfig(BaseModel):
     # check that no other model is loaded. A violation stops the experiment before the trial.
     model_isolation: bool = False
     memory_guard: MemoryGuard | None = None
+    # FAZ 8C-1C: repository-context budget (ContextBuilder max_tokens), full-prompt budget,
+    # analysis prompt (analysis-v2 also selects analysis-validation-v2) and block apply policy.
+    context_max_tokens: int = Field(default=6000, ge=500, le=500_000)
+    prompt_budget: PromptBudgetSpec | None = None
+    analysis_prompt_version: str = "analysis-v1"
+    patch_apply_policy: Literal["exact-v1", "safe-v2"] = "exact-v1"
 
     @model_validator(mode="after")
     def _checks(self) -> ExperimentConfig:
@@ -212,6 +240,30 @@ class ExperimentConfig(BaseModel):
                 load_retry_notice(self.retry_notice)  # unknown versions fail at load time
             except RetryNoticeNotFoundError as exc:
                 raise ValueError(str(exc)) from exc
+        try:
+            load_prompts(self.analysis_prompt_version)
+        except PromptNotFoundError as exc:
+            raise ValueError(str(exc)) from exc
+        if self.prompt_budget is not None:
+            budget = self.prompt_budget
+            if budget.num_ctx <= budget.reserve_output:
+                raise ValueError("prompt_budget.num_ctx must exceed reserve_output")
+            for model in self.models:
+                if model.provider != "ollama":
+                    continue
+                if model.num_ctx != budget.num_ctx:
+                    raise ValueError(
+                        f"model {model.key}: num_ctx must equal prompt_budget.num_ctx "
+                        f"({budget.num_ctx})"
+                    )
+                if model.max_output_tokens > budget.reserve_output:
+                    raise ValueError(
+                        f"model {model.key}: max_output_tokens exceeds prompt_budget.reserve_output"
+                    )
+                if model.digest is None:
+                    raise ValueError(
+                        f"model {model.key}: prompt_budget needs the model digest (tokenizer check)"
+                    )
         if self.runner == "local" and any(m.provider != "oracle" for m in self.models):
             # The local runner has no isolation: model-generated code must run in Docker.
             raise ValueError("runner 'local' is only allowed with oracle models (trusted code)")
@@ -253,6 +305,15 @@ class ExperimentConfig(BaseModel):
             version["retry_notice_sha256"] = notice.sha256
         version["patch_diagnostics"] = DIAGNOSTICS_VERSION
         version["verification"] = VERIFICATION_POLICY  # FAZ 8C-1A fail-closed verification
+        # FAZ 8C-1C components (recorded always; defaults reproduce the earlier behaviour)
+        version["analysis_prompt"] = self.analysis_prompt_version
+        version["analysis_validation"] = VALIDATION_POLICIES.get(
+            self.analysis_prompt_version, "analysis-validation-v1"
+        )
+        version["patch_apply"] = self.patch_apply_policy
+        version["prompt_budget"] = PROMPT_BUDGET_VERSION if self.prompt_budget else "off"
+        if self.context_max_tokens != 6000:
+            version["context_max_tokens"] = str(self.context_max_tokens)
         if self.context_builder == "v3":  # FAZ 8C-1B: pin the v3 limits as well
             from app.services.context_builder_v3 import settings_digest
 

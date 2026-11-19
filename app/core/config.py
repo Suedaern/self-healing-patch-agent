@@ -141,6 +141,12 @@ class Settings(BaseSettings):
     patch_max_changed_lines: int = Field(default=200, ge=1, le=5_000)
     patch_max_bytes: int = Field(default=50_000, ge=500, le=1_000_000)
     patch_context_max_chars: int = Field(default=30_000, ge=1_000, le=500_000)
+    # FAZ 8C-1C: block apply policy and the optional full-prompt budget (prompt-budget-v1).
+    # PROMPT_BUDGET_NUM_CTX set -> every LLM request is counted with the exact tokenizer from
+    # CONTEXT_TOKENIZER_GGUF and must fit num_ctx - PROMPT_BUDGET_RESERVE_OUTPUT.
+    patch_apply_policy: Literal["exact-v1", "safe-v2"] = "exact-v1"
+    prompt_budget_num_ctx: int | None = Field(default=None, ge=512, le=1_048_576)
+    prompt_budget_reserve_output: int = Field(default=2048, ge=0, le=65_536)
 
     # --- git workspace -------------------------------------------------------------------
     workspaces_dir: str = "./data/workspaces"

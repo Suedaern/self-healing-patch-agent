@@ -51,7 +51,9 @@ from app.services.patching.models import (
     PatchRejectionCode,
     PatchStats,
 )
+from app.services.patching.safe_apply import APPLY_POLICIES
 from app.services.patching.validator import PatchPolicy, PatchValidator
+from app.services.prompt_budget import PromptBudget, critical_locations
 from app.services.run_service import RunService
 from app.services.stage_support import (
     PipelineStageError,
@@ -83,6 +85,8 @@ class PatchSettings:
     experiment_id: str | None = None
     # Diagnostic copy of each attempt (raw output, parsed proposal, feedback shown).
     record_diagnostics: bool = True
+    # Block application policy: exact-v1 (unchanged default) or safe-v2 (FAZ 8C-1C).
+    apply_policy: str = "exact-v1"
 
 
 @dataclass(frozen=True, slots=True)
@@ -144,12 +148,15 @@ class PatchStage:
         provider_factory: ProviderFactory,
         settings: PatchSettings | None = None,
         test_stage: TestStage | None = None,
+        prompt_budget: PromptBudget | None = None,
         clock: Callable[[], float] = time.perf_counter,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         self._runs = run_service
         self._db = database
         self._artifacts = artifacts
+        # FAZ 8C-1C prompt-budget-v1: exact full-prompt check before every patch request.
+        self._budget = prompt_budget
         self._workspace_provider = workspace_provider
         self._provider_factory = provider_factory
         self._settings = settings or PatchSettings()
@@ -158,6 +165,8 @@ class PatchStage:
         self._clock = clock
         self._now = now
         self._prompts = load_prompts(self._settings.prompt_version)
+        if self._settings.apply_policy not in APPLY_POLICIES:
+            raise ValueError(f"unknown apply policy {self._settings.apply_policy!r}")
 
     @property
     def patch_format(self) -> PatchFormat:
@@ -322,7 +331,13 @@ class PatchStage:
         validation_started = self._clock()
         try:
             proposal, stats, edits = self._validate(
-                output, outcome.shown_files, bases, handoff, workspace, rec["_diag"]
+                output,
+                outcome.shown_files,
+                bases,
+                handoff,
+                workspace,
+                rec["_diag"],
+                shown_ranges=outcome.shown_ranges,
             )
         except PatchRejected as exc:
             rec["validation_ms"] = _ms(validation_started, self._clock())
@@ -487,6 +502,7 @@ class PatchStage:
             policy=self._settings.policy,
             json_repair_attempts=self._settings.json_repair_attempts,
             max_context_chars=self._settings.max_context_chars,
+            budget=self._budget,
         )
         try:
             outcome = agent.generate(
@@ -499,6 +515,7 @@ class PatchStage:
                     attempt_number=attempt.number,
                     max_attempts=handoff.run.max_attempts,
                     retry_notice=retry_notice,
+                    critical=critical_locations(handoff.classification),
                 )
             )
         finally:
@@ -527,7 +544,7 @@ class PatchStage:
                 "schema_valid": outcome.output is not None,
             }
         )
-        prompt_record = {
+        prompt_record: dict[str, Any] = {
             "prompt_version": self._prompts.version,
             "prompt_sha256": self._prompts.sha256,
             "patch_format": self._settings.patch_format.value,
@@ -540,6 +557,10 @@ class PatchStage:
             "feedback_included": bool(feedback),
             "retry_notice_included": bool(retry_notice),
         }
+        if self._budget is not None:
+            prompt_record["prompt_budget"] = self._budget.describe()
+            prompt_record["prompt_fit"] = outcome.prompt_fit
+            prompt_record["prompt_tokens"] = outcome.prompt_tokens
         self._artifacts.write_json(handoff.run.id, PATCH_PROMPT_ARTIFACT, prompt_record)
         self._artifacts.write_json(
             handoff.run.id, f"attempt-{attempt.number}-{PATCH_PROMPT_ARTIFACT}", prompt_record
@@ -577,13 +598,16 @@ class PatchStage:
         handoff: AnalysisHandoff,
         workspace: GitWorkspace,
         diag: AttemptDiagnostics | None = None,
+        *,
+        shown_ranges: dict[str, list[tuple[int, int]]] | None = None,
     ) -> tuple[PatchProposal, PatchStats, list[FileEdit]]:
         # Only files whose verified content the model actually saw are editable.
         changed = self._validator.check_declared(output, shown_files)
         visible = {p: bases[p] for p in shown_files}
         for path in changed:
             self._validator.check_workspace_file(workspace, path)
-        edits = build_edits(output, visible)
+        policy = self._settings.apply_policy
+        edits = build_edits(output, visible, policy=policy, shown_ranges=shown_ranges)
         diff = render_unified_diff(edits)
         stats = diff_stats(diff, files_changed=len(edits))
         if diag is not None:
@@ -609,6 +633,12 @@ class PatchStage:
             patch_sha256=stats.patch_sha256,
             base_file_sha256={e.path: sha256_bytes(e.original.encode("utf-8")) for e in edits},
             new_file_sha256={e.path: sha256_bytes(e.new.encode("utf-8")) for e in edits},
+            apply_policy=policy if policy != "exact-v1" else None,
+            applied_changes=(
+                [{"path": e.path, **m} for e in edits for m in e.matches]
+                if policy != "exact-v1"
+                else None
+            ),
         )
         return proposal, stats, edits
 

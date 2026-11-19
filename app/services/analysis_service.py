@@ -39,6 +39,7 @@ from app.infrastructure.storage.artifacts import ArtifactStore
 from app.llm.base import LLMError, LLMProvider
 from app.services.context_builder import ContextBuilder
 from app.services.log_analyzer import LogAnalyzer
+from app.services.prompt_budget import PromptBudget
 from app.services.run_service import RunService
 from app.services.stage_support import (
     PipelineStageError,
@@ -101,6 +102,7 @@ class AnalysisStage:
         settings: AnalysisSettings | None = None,
         patch_stage: PatchStage | None = None,
         preflight: Callable[[], InfraHealth] | None = None,
+        prompt_budget: PromptBudget | None = None,
         clock: Callable[[], float] = time.perf_counter,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
@@ -108,6 +110,8 @@ class AnalysisStage:
         # FAZ 8C-1A: test-infrastructure preflight before any LLM call. An unhealthy
         # infrastructure ends the run FAILED (infra_preflight_failed) without contacting a model.
         self._preflight = preflight
+        # FAZ 8C-1C prompt-budget-v1: exact full-prompt check before every model request.
+        self._budget = prompt_budget
         self._db = database
         self._artifacts = artifacts
         self._source_factory = source_factory
@@ -166,6 +170,8 @@ class AnalysisStage:
         base["attempt_id"] = attempt.id
 
         outcome = self._call_model(run, attempt, base, classification, context, started)
+        if outcome.context is not None:
+            context = outcome.context  # reduced by the prompt budget: what the model saw
         analysis = outcome.analysis
         assert analysis is not None  # noqa: S101 - _call_model raises otherwise
 
@@ -255,6 +261,7 @@ class AnalysisStage:
             allow_test_modification=self._settings.allow_test_modification,
             json_repair_attempts=self._settings.json_repair_attempts,
             review_threshold=self._settings.review_threshold,
+            budget=self._budget,
         )
         try:
             outcome = agent.analyze(classification, context)
@@ -273,6 +280,15 @@ class AnalysisStage:
                 "system": outcome.prompt.system,
                 "user": outcome.prompt.user,
                 "raw_outputs": outcome.raw_outputs,
+                **(
+                    {
+                        "prompt_budget": self._budget.describe(),
+                        "prompt_fit": outcome.prompt_fit,
+                        "prompt_tokens": outcome.prompt_tokens,
+                    }
+                    if self._budget is not None
+                    else {}
+                ),
             },
         )
 
