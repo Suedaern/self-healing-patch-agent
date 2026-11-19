@@ -257,8 +257,11 @@ def test_root_cause_audit_is_checksummed_and_consistent_with_the_archive() -> No
 
 
 def test_validation_configuration_differs_from_model_comparison_only_where_intended() -> None:
-    def load(name: str) -> dict:  # type: ignore[type-arg]
-        return yaml.safe_load((ROOT / "experiments" / "configs" / name).read_bytes())
+    def load(name: str) -> dict[str, object]:
+        data: dict[str, object] = yaml.safe_load(
+            (ROOT / "experiments" / "configs" / name).read_bytes()
+        )
+        return data
 
     base, validation = load("model-comparison-v1.yaml"), load("validation-v1.yaml")
     changed = {k for k in base.keys() | validation.keys() if base.get(k) != validation.get(k)}

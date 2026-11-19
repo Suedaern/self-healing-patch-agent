@@ -253,6 +253,10 @@ class ExperimentConfig(BaseModel):
             version["retry_notice_sha256"] = notice.sha256
         version["patch_diagnostics"] = DIAGNOSTICS_VERSION
         version["verification"] = VERIFICATION_POLICY  # FAZ 8C-1A fail-closed verification
+        if self.context_builder == "v3":  # FAZ 8C-1B: pin the v3 limits as well
+            from app.services.context_builder_v3 import settings_digest
+
+            version["context_builder_settings"] = settings_digest()
         return version
 
     def sha256(self) -> str:

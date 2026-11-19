@@ -1,0 +1,102 @@
+{
+ "boltons-bytes2human-boundary": {
+  "run_id": "c481a517ce2e4a87be1ab422fea1b853",
+  "snippets_identical": true,
+  "line_coverage_recomputed": 0.0,
+  "line_coverage_archived_context": 0.0,
+  "rca_per_file_coverage": [
+   0.0
+  ]
+ },
+ "boltons-omd-eq-plain-mapping": {
+  "run_id": "59230f8f5de0422787c72c8adaf49bfb",
+  "snippets_identical": true,
+  "line_coverage_recomputed": 0.0,
+  "line_coverage_archived_context": 0.0,
+  "rca_per_file_coverage": [
+   0.0,
+   0.0
+  ]
+ },
+ "boltons-research-shared-subtrees": {
+  "run_id": "588c554c4aba4d28bf43a748d7bdd890",
+  "snippets_identical": true,
+  "line_coverage_recomputed": 0.833,
+  "line_coverage_archived_context": 0.833,
+  "rca_per_file_coverage": [
+   0.833
+  ]
+ },
+ "docstring-epydoc-field-header": {
+  "run_id": "7e51716078ec46b88ecaf3d87ccb31a3",
+  "snippets_identical": true,
+  "line_coverage_recomputed": 1.0,
+  "line_coverage_archived_context": 1.0,
+  "rca_per_file_coverage": [
+   1.0
+  ]
+ },
+ "docstring-google-multiline-param": {
+  "run_id": "07fb800517d545f09498528adaa87e4a",
+  "snippets_identical": true,
+  "line_coverage_recomputed": 1.0,
+  "line_coverage_archived_context": 1.0,
+  "rca_per_file_coverage": [
+   1.0
+  ]
+ },
+ "docstring-google-union-returns": {
+  "run_id": "5c038bbbb6644875937e38f7c5c08d77",
+  "snippets_identical": true,
+  "line_coverage_recomputed": 0.0,
+  "line_coverage_archived_context": 0.0,
+  "rca_per_file_coverage": [
+   0.0
+  ]
+ },
+ "docstring-rest-trailing-block": {
+  "run_id": "0c7dbe8e94994d76ab1daa2451f466d5",
+  "snippets_identical": true,
+  "line_coverage_recomputed": 1.0,
+  "line_coverage_archived_context": 1.0,
+  "rca_per_file_coverage": [
+   1.0
+  ]
+ },
+ "parse-microsecond-precision": {
+  "run_id": "130baf73fda54acc87d8204ec6f39672",
+  "snippets_identical": true,
+  "line_coverage_recomputed": 0.0,
+  "line_coverage_archived_context": 0.0,
+  "rca_per_file_coverage": [
+   0.0
+  ]
+ },
+ "schema-json-null-type": {
+  "run_id": "1f5c1519b8a6403893188d87c49c9f6a",
+  "snippets_identical": true,
+  "line_coverage_recomputed": 0.0,
+  "line_coverage_archived_context": 0.0,
+  "rca_per_file_coverage": [
+   0.0
+  ]
+ },
+ "schema-json-subschema-title": {
+  "run_id": "e06933a3387246279a27fbfaf2edbf8a",
+  "snippets_identical": true,
+  "line_coverage_recomputed": 0.0,
+  "line_coverage_archived_context": 0.0,
+  "rca_per_file_coverage": [
+   0.0
+  ]
+ },
+ "schema-wrong-key-custom-error": {
+  "run_id": "0f65c9827c464f9f8b491148cbb918c5",
+  "snippets_identical": true,
+  "line_coverage_recomputed": 1.0,
+  "line_coverage_archived_context": 1.0,
+  "rca_per_file_coverage": [
+   1.0
+  ]
+ }
+}

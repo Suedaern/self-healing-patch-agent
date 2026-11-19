@@ -63,12 +63,33 @@ class OmittedFile(_Frozen):
     reason: str
 
 
+class DroppedRange(_Frozen):
+    """Lines of a selected candidate that were left out (context builder v3; never silent)."""
+
+    path: str
+    start_line: int
+    end_line: int
+    reason: str
+
+
 class RepositoryContext(_Frozen):
     snippets: list[ContextSnippet]
     omitted: list[OmittedFile]
     total_chars: int
     estimated_tokens: int = Field(description="Estimate (chars/4), NOT a tokenizer count")
     budget_tokens: int
+    # Context builder v3 only (``None``/empty for v1 and v2, whose output is unchanged).
+    builder_version: str | None = None
+    budget_counter: str | None = Field(
+        default=None, description="Counter used to pack the budget (estimate or tokenizer)"
+    )
+    budget_tokens_used: int | None = None
+    measured_tokens: int | None = Field(
+        default=None, description="Exact tokenizer count of the snippet contents, if available"
+    )
+    tokenizer: str | None = None
+    dropped: list[DroppedRange] = Field(default_factory=list)
+    unresolved: list[str] = Field(default_factory=list)
 
     @property
     def files(self) -> list[str]:

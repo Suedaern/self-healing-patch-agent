@@ -1,0 +1,2546 @@
+{
+ "benchmark": {
+  "name": "shpa-bench",
+  "sha256": "7b50d1f3cb044193403291d85b38fc0a6cc4657476576d3f864144552bbd2241",
+  "version": "1.0.0"
+ },
+ "budget": {
+  "max_file_bytes": 200000,
+  "max_files": 8,
+  "max_snippet_chars": 8000,
+  "max_tokens": 6000,
+  "window_lines": 20
+ },
+ "cases": {
+  "ast-01-off-by-one-range": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "estimated_tokens": 34,
+   "files": [
+    "test_series.py",
+    "series.py"
+   ],
+   "omitted": [],
+   "primary_file": "test_series.py",
+   "requested_paths": [
+    "series.py",
+    "test_series.py"
+   ],
+   "rules": [
+    "V3-CALL",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 6,
+     "path": "test_series.py",
+     "reason": "failing test test_sum_to [V3-TEST]",
+     "redacted": false,
+     "sha256": "927b7dc32fe9f882467b927ead6f4be63897e3fdb89bd78c034130ba6bced42e",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "test_series.py",
+     "reason": "imports of failing test module test_series.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "f6814ca86514dc070f88d3256471d343b2e54324a74c43a5964cce4927790f5c",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 2,
+     "path": "series.py",
+     "reason": "used by failing test test_sum_to [V3-CALL]: sum_to",
+     "redacted": false,
+     "sha256": "99520cd7a3d0e7b574b9f52bae9293dd5e16b10707c024777be0699d1b3ace85",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 135
+  },
+  "ast-02-operator-precedence": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "estimated_tokens": 39,
+   "files": [
+    "tests/test_mid.py",
+    "mathutil/mid.py"
+   ],
+   "omitted": [],
+   "primary_file": "tests/test_mid.py",
+   "requested_paths": [
+    "mathutil/mid.py",
+    "tests/test_mid.py"
+   ],
+   "rules": [
+    "V3-CALL",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 6,
+     "path": "tests/test_mid.py",
+     "reason": "failing test test_midpoint [V3-TEST]",
+     "redacted": false,
+     "sha256": "0c33f314e708712147a135b93de0dd734339840c2f433d7c9854ce0a1890028d",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "tests/test_mid.py",
+     "reason": "imports of failing test module tests/test_mid.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "7191394ec1d854fc597475f8f329e6feb363cdba088242c425b5af3cd16d7dd8",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 2,
+     "path": "mathutil/mid.py",
+     "reason": "used by failing test test_midpoint [V3-CALL]: midpoint",
+     "redacted": false,
+     "sha256": "b4515d8044a2bafd10c7df788ba441b208a026319dc91902ae6a91c0e300c8ee",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 156
+  },
+  "ast-03-boundary-comparison": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "estimated_tokens": 35,
+   "files": [
+    "test_voting.py",
+    "voting.py"
+   ],
+   "omitted": [],
+   "primary_file": "test_voting.py",
+   "requested_paths": [
+    "test_voting.py",
+    "voting.py"
+   ],
+   "rules": [
+    "V3-CALL",
+    "V3-DEP1",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 5,
+     "path": "test_voting.py",
+     "reason": "failing test test_boundary [V3-TEST]",
+     "redacted": false,
+     "sha256": "415bfc2053227c21d7a1d2e00b0ecee7e56ffbf94872763495e3916053c2c3ed",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "test_voting.py",
+     "reason": "imports of failing test module test_voting.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "57613e7195d427dc2739a900a245928143963bf0914a1165d98217cdeb17802f",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "voting.py",
+     "reason": "used by failing test test_boundary [V3-CALL]: can_vote",
+     "redacted": false,
+     "sha256": "c7a49f1d96c2ec3cdc0052f36ead332178a7358860fe9df65060ef9bfd9fd955",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "voting.py",
+     "reason": "used by can_vote (VOTING_AGE) [V3-DEP1]: VOTING_AGE",
+     "redacted": false,
+     "sha256": "8061f52923ff497c556de14f1bbd0524381be5dd0ff8d470f77c81d0a2e11c7f",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 140
+  },
+  "ast-04-reversed-sort": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "estimated_tokens": 77,
+   "files": [
+    "tests/test_leaderboard.py",
+    "games/leaderboard.py"
+   ],
+   "omitted": [],
+   "primary_file": null,
+   "requested_paths": [
+    "games/leaderboard.py",
+    "tests/test_leaderboard.py"
+   ],
+   "rules": [
+    "V3-CALL",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 6,
+     "path": "tests/test_leaderboard.py",
+     "reason": "failing test test_top_players [V3-TEST]",
+     "redacted": false,
+     "sha256": "4fd8188e0a7b23f598b91cb86512fa79bf339a681022efffb715b96ecc05e8e1",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "tests/test_leaderboard.py",
+     "reason": "imports of failing test module tests/test_leaderboard.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "bbbaabf446b6b01fd549e233731abdc5d84a4da58fe4aa582c99bad3b085c89b",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 3,
+     "path": "games/leaderboard.py",
+     "reason": "used by failing test test_top_players [V3-CALL]: top_players",
+     "redacted": false,
+     "sha256": "301dd7be359b619771b773e29001dc412b06df7381354473dea22cf9bc412e64",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 306
+  },
+  "ast-05-integer-division": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "estimated_tokens": 54,
+   "files": [
+    "test_progress.py",
+    "progress.py"
+   ],
+   "omitted": [],
+   "primary_file": "test_progress.py",
+   "requested_paths": [
+    "progress.py",
+    "test_progress.py"
+   ],
+   "rules": [
+    "V3-CALL",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 5,
+     "path": "test_progress.py",
+     "reason": "failing test test_fractional_rate [V3-TEST]",
+     "redacted": false,
+     "sha256": "0e3eb6cfe3c4298710fdd08d7321d089fb0a5a7122b499a3bd2bba8eb3abba63",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "test_progress.py",
+     "reason": "imports of failing test module test_progress.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "2435f2df5c7152f352899721ec9a6d896fa3f067b64a589f66c218f193734b61",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 4,
+     "path": "progress.py",
+     "reason": "used by failing test test_fractional_rate [V3-CALL]: completion_rate",
+     "redacted": false,
+     "sha256": "ba0f9b945d17851abf63c6e1e8b8e61f2b3c39d22b1574d42cb64102cefc8bba",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 216
+  },
+  "ast-06-mutable-default": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "estimated_tokens": 50,
+   "files": [
+    "tests/test_items.py",
+    "todo/items.py"
+   ],
+   "omitted": [],
+   "primary_file": null,
+   "requested_paths": [
+    "tests/test_items.py",
+    "todo/items.py"
+   ],
+   "rules": [
+    "V3-CALL",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 6,
+     "path": "tests/test_items.py",
+     "reason": "failing test test_independent_calls [V3-TEST]",
+     "redacted": false,
+     "sha256": "6a966b5c63a6a56cd70b288a431e20bdf8da0282af8951c0df6c84ff4f9f113b",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "tests/test_items.py",
+     "reason": "imports of failing test module tests/test_items.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "e3f7b7811d215236b6f2f54d138bd0b13d5a62dfaaecbc291fae910a0c2f5567",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 3,
+     "path": "todo/items.py",
+     "reason": "used by failing test test_independent_calls [V3-CALL]: add_item",
+     "redacted": false,
+     "sha256": "b05cb0d9adb4d8271056befaf948563e85276f843444832303c8d3c8f1f1780b",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 197
+  },
+  "ast-07-format-padding": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "estimated_tokens": 46,
+   "files": [
+    "test_orders.py",
+    "orders.py"
+   ],
+   "omitted": [],
+   "primary_file": null,
+   "requested_paths": [
+    "orders.py",
+    "test_orders.py"
+   ],
+   "rules": [
+    "V3-CALL",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 6,
+     "path": "test_orders.py",
+     "reason": "failing test test_order_code [V3-TEST]",
+     "redacted": false,
+     "sha256": "03432ef97c438a0a068c4989b66d28339ce08c381680ed575f8337547bdbb94c",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "test_orders.py",
+     "reason": "imports of failing test module test_orders.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "df755c72355db3b7722525924a6a3ae07ec03eccc2e2f5390c4d3b2c095ffb1d",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 2,
+     "path": "orders.py",
+     "reason": "used by failing test test_order_code [V3-CALL]: order_code",
+     "redacted": false,
+     "sha256": "b2a8b23d85bfce53e957dff3e517448c50ffc8913cfcdd850f95389d62bc0582",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 184
+  },
+  "att-01-string-method-typo": {
+   "category": "ATTRIBUTE_ERROR",
+   "estimated_tokens": 43,
+   "files": [
+    "news/format.py",
+    "tests/test_format.py"
+   ],
+   "omitted": [],
+   "primary_file": "news/format.py",
+   "requested_paths": [
+    "news/format.py",
+    "tests/test_format.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 2,
+     "path": "news/format.py",
+     "reason": "traceback location (AttributeError) [V3-TB] (+1 more)",
+     "redacted": false,
+     "sha256": "886ad3eb0b778ff336f5e6463e929f678b27c5a8eaf1c662db1211302b6a0e5d",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "tests/test_format.py",
+     "reason": "failing test test_headline [V3-TEST]",
+     "redacted": false,
+     "sha256": "f796feb8e0efc61f20c2f247b63a7750f47d8b9c779fb1333e8bd19085f63ba9",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "tests/test_format.py",
+     "reason": "imports of failing test module tests/test_format.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "1d7abb50b4373be37af898b09bf6d83d6aed3dad045e5cb8f13d49cd2d859810",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 169
+  },
+  "att-02-instance-attribute-typo": {
+   "category": "ATTRIBUTE_ERROR",
+   "estimated_tokens": 112,
+   "files": [
+    "bank.py",
+    "test_bank.py"
+   ],
+   "omitted": [],
+   "primary_file": "bank.py",
+   "requested_paths": [
+    "bank.py",
+    "test_bank.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 11,
+     "path": "bank.py",
+     "reason": "traceback location (AttributeError) [V3-TB] (+4 more)",
+     "redacted": false,
+     "sha256": "85c55ecb3fe975b836beb7773cd83cec3d745c393361508b8761e4e053ab17b8",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 9,
+     "path": "test_bank.py",
+     "reason": "failing test test_withdraw [V3-TEST]",
+     "redacted": false,
+     "sha256": "c6a87f89b3d5de80ef34574c1212264a5b4d230090cfb981b064c9cc129b19cb",
+     "start_line": 6,
+     "truncated": false
+    },
+    {
+     "end_line": 3,
+     "path": "test_bank.py",
+     "reason": "imports of failing test module test_bank.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "ede428ab091f6d3cc67bbc53cdaf083d179fd1a3a35dbdf53a526d5b590acfb7",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 448
+  },
+  "att-03-module-function-typo": {
+   "category": "ATTRIBUTE_ERROR",
+   "estimated_tokens": 60,
+   "files": [
+    "reports/paths.py",
+    "tests/test_paths.py"
+   ],
+   "omitted": [],
+   "primary_file": "reports/paths.py",
+   "requested_paths": [
+    "os.py",
+    "os/__init__.py",
+    "reports/paths.py",
+    "src/os.py",
+    "src/os/__init__.py",
+    "tests/test_paths.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 5,
+     "path": "reports/paths.py",
+     "reason": "traceback location (AttributeError) [V3-TB] (+1 more)",
+     "redacted": false,
+     "sha256": "2fb366a0757f827f9a0246a8f6e1e5229c5a52727ad555668207ba6ddc227cfc",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 7,
+     "path": "tests/test_paths.py",
+     "reason": "failing test test_report_path [V3-TEST]",
+     "redacted": false,
+     "sha256": "a5ef3588b080cfa80c8431f54ac95066fc28bcf63bef2734e9f529b63116fbd0",
+     "start_line": 6,
+     "truncated": false
+    },
+    {
+     "end_line": 3,
+     "path": "tests/test_paths.py",
+     "reason": "imports of failing test module tests/test_paths.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "4b54d9d71fee88cc1052f94eb2a954d214558843bed53692acce5d9b94893f92",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 238
+  },
+  "att-04-list-push": {
+   "category": "ATTRIBUTE_ERROR",
+   "estimated_tokens": 99,
+   "files": [
+    "collections_ext/stack.py",
+    "tests/test_stack.py"
+   ],
+   "omitted": [],
+   "primary_file": "collections_ext/stack.py",
+   "requested_paths": [
+    "collections_ext/stack.py",
+    "tests/test_stack.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 12,
+     "path": "collections_ext/stack.py",
+     "reason": "traceback location (AttributeError) [V3-TB] (+6 more)",
+     "redacted": false,
+     "sha256": "825de1b4bf341658e364dd34deed153d4bd37c3fda838b93534a6eef9ea1e50c",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 9,
+     "path": "tests/test_stack.py",
+     "reason": "failing test test_lifo [V3-TEST]",
+     "redacted": false,
+     "sha256": "5eec84b223cee922c8a962e3cc5406123046d8e9469bd092af3d17be02259cc9",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "tests/test_stack.py",
+     "reason": "imports of failing test module tests/test_stack.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "235f68640c13de0c35fc7775254de70edcf0320900d805db99208b3ad198bf56",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 394
+  },
+  "att-05-dict-has-key": {
+   "category": "ATTRIBUTE_ERROR",
+   "estimated_tokens": 65,
+   "files": [
+    "features.py",
+    "test_features.py"
+   ],
+   "omitted": [],
+   "primary_file": "features.py",
+   "requested_paths": [
+    "features.py",
+    "test_features.py"
+   ],
+   "rules": [
+    "V3-DEP1",
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 7,
+     "path": "features.py",
+     "reason": "traceback location (AttributeError) [V3-TB] (+1 more)",
+     "redacted": false,
+     "sha256": "9364906ef687ac7e4af54395014782c07ca3b07f8895b3ddc7ad293a4d40e81d",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "test_features.py",
+     "reason": "failing test test_known_flag [V3-TEST]",
+     "redacted": false,
+     "sha256": "088db3c9620da16dc2c7179b868b074f4d729df40c3a62691ab4e141e8cbfd4e",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "test_features.py",
+     "reason": "imports of failing test module test_features.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "65673297bf1436bf0f436fbb943b63d86395f4e7da161072de8126648d7000ca",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "features.py",
+     "reason": "used by feature_enabled (FLAGS) [V3-DEP1]: FLAGS",
+     "redacted": false,
+     "sha256": "0732d4a981079c8cba6c967a21a0fcc81d19e61cb8724140caabd318917a4329",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 259
+  },
+  "att-06-missing-return-none": {
+   "category": "ATTRIBUTE_ERROR",
+   "estimated_tokens": 75,
+   "files": [
+    "records/names.py",
+    "tests/test_names.py"
+   ],
+   "omitted": [],
+   "primary_file": "records/names.py",
+   "requested_paths": [
+    "records/names.py",
+    "tests/test_names.py"
+   ],
+   "rules": [
+    "V3-DEP1",
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 7,
+     "path": "records/names.py",
+     "reason": "traceback location (AttributeError) [V3-TB] (+1 more)",
+     "redacted": false,
+     "sha256": "35856ce90374a50aa6bd6f180316288ec7923067dfa844e1a8746c31ea51d54f",
+     "start_line": 5,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "tests/test_names.py",
+     "reason": "failing test test_clean_names [V3-TEST]",
+     "redacted": false,
+     "sha256": "2af3dcc3913aabda19189180a65fb4f2550457ad910a6ff4e9dad4f7ba1075f0",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "tests/test_names.py",
+     "reason": "imports of failing test module tests/test_names.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "ee59049a6a9aee9cead88ba5451b10d05450f34d193367c157f2591a7b464574",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 2,
+     "path": "records/names.py",
+     "reason": "used by clean_names (extract_name) [V3-DEP1]: extract_name",
+     "redacted": false,
+     "sha256": "02242af40c20435939de7d7c4f9a667e3bd82ee68b74e13dce1ed19fa7722f06",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 300
+  },
+  "att-07-renamed-class-attribute": {
+   "category": "ATTRIBUTE_ERROR",
+   "estimated_tokens": 68,
+   "files": [
+    "httpclient/client.py",
+    "tests/test_client.py",
+    "httpclient/config.py"
+   ],
+   "omitted": [],
+   "primary_file": "httpclient/client.py",
+   "requested_paths": [
+    "httpclient/client.py",
+    "httpclient/config.py",
+    "tests/test_client.py"
+   ],
+   "rules": [
+    "V3-DEP1",
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 5,
+     "path": "httpclient/client.py",
+     "reason": "traceback location (AttributeError) [V3-TB] (+1 more)",
+     "redacted": false,
+     "sha256": "a0bda155bf8cc9e4b1fb833e6297cf5101a7b3359d26b506b01f78855024b2f7",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "tests/test_client.py",
+     "reason": "failing test test_default_timeout [V3-TEST]",
+     "redacted": false,
+     "sha256": "cfd0f664fcd6c9c8191e94abb62ca26e9402fa6409ef63982c527cabadab32f9",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "tests/test_client.py",
+     "reason": "imports of failing test module tests/test_client.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "6ea832dd724c2d72dda1ba9ba25efd3d6353343da562beaf1ef528580068437f",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 3,
+     "path": "httpclient/config.py",
+     "reason": "used by request_timeout (Settings.DEFAULT_TIMEOUT) [V3-DEP1]: Settings",
+     "redacted": false,
+     "sha256": "ad3c251f186e4900fc9153171b4bc466c57a7b076d8d5ee22baca8afbc01f69b",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 269
+  },
+  "dep-01-conflicting-pins": {
+   "category": "DEPENDENCY_CONFLICT",
+   "estimated_tokens": 5,
+   "files": [
+    "requirements.txt"
+   ],
+   "omitted": [],
+   "primary_file": null,
+   "requested_paths": [
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py"
+   ],
+   "rules": [
+    "V3-MANIFEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 2,
+     "path": "requirements.txt",
+     "reason": "dependency manifest (DEPENDENCY_CONFLICT) [V3-MANIFEST]",
+     "redacted": false,
+     "sha256": "1dab1844076e4c8e51416abf1fcd33e1eadbb5c01d7d796d60b142f147e489c8",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 18
+  },
+  "dep-02-package-typo": {
+   "category": "DEPENDENCY_CONFLICT",
+   "estimated_tokens": 3,
+   "files": [
+    "requirements.txt"
+   ],
+   "omitted": [],
+   "primary_file": null,
+   "requested_paths": [
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py"
+   ],
+   "rules": [
+    "V3-MANIFEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 1,
+     "path": "requirements.txt",
+     "reason": "dependency manifest (DEPENDENCY_CONFLICT) [V3-MANIFEST]",
+     "redacted": false,
+     "sha256": "f6bd1dcafa822bac027593c3998896c2e8064fd018a10eed44ac5df417fb88c2",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 9
+  },
+  "dep-03-incompatible-transitive": {
+   "category": "DEPENDENCY_CONFLICT",
+   "estimated_tokens": 5,
+   "files": [
+    "requirements.txt"
+   ],
+   "omitted": [],
+   "primary_file": null,
+   "requested_paths": [
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py"
+   ],
+   "rules": [
+    "V3-MANIFEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 2,
+     "path": "requirements.txt",
+     "reason": "dependency manifest (DEPENDENCY_CONFLICT) [V3-MANIFEST]",
+     "redacted": false,
+     "sha256": "d3f21456538c37034d8ddca838694659eadc41e1b93b2926aa815cd43e27326f",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 20
+  },
+  "dep-04-nested-requirements": {
+   "category": "DEPENDENCY_CONFLICT",
+   "estimated_tokens": 12,
+   "files": [
+    "requirements.txt",
+    "requirements-dev.txt"
+   ],
+   "omitted": [],
+   "primary_file": null,
+   "requested_paths": [
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py"
+   ],
+   "rules": [
+    "V3-MANIFEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 2,
+     "path": "requirements.txt",
+     "reason": "dependency manifest (DEPENDENCY_CONFLICT) [V3-MANIFEST]",
+     "redacted": false,
+     "sha256": "b8d0f67ec5541a3ff5e1ffb23dc3eb7576c0ba8be78c5fd0f3f3d0082b98c791",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "requirements-dev.txt",
+     "reason": "requirements file included by requirements.txt (-r) [V3-MANIFEST] (+1 more)",
+     "redacted": false,
+     "sha256": "5251347b394f9e04284f38435a0497fbcad66c1046cf97ce51134dde7f11e52d",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 47
+  },
+  "dep-05-impossible-minimum": {
+   "category": "DEPENDENCY_CONFLICT",
+   "estimated_tokens": 6,
+   "files": [
+    "requirements.txt"
+   ],
+   "omitted": [],
+   "primary_file": null,
+   "requested_paths": [
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py"
+   ],
+   "rules": [
+    "V3-MANIFEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 2,
+     "path": "requirements.txt",
+     "reason": "dependency manifest (DEPENDENCY_CONFLICT) [V3-MANIFEST]",
+     "redacted": false,
+     "sha256": "536f5838b5f6904699ab94b8fd4ed40d6611f27618e1e503d0fcbda94c9b20f4",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 23
+  },
+  "dep-06-constraints-file": {
+   "category": "DEPENDENCY_CONFLICT",
+   "estimated_tokens": 11,
+   "files": [
+    "requirements.txt",
+    "constraints.txt"
+   ],
+   "omitted": [],
+   "primary_file": null,
+   "requested_paths": [
+    "constraints.txt",
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py"
+   ],
+   "rules": [
+    "V3-MANIFEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 2,
+     "path": "requirements.txt",
+     "reason": "dependency manifest (DEPENDENCY_CONFLICT) [V3-MANIFEST]",
+     "redacted": false,
+     "sha256": "00a57329a64e716fbe52ff1e12453c342f0c30bf7a137677212959f32a8e4278",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "constraints.txt",
+     "reason": "constraints file included by requirements.txt (-c) [V3-MANIFEST]",
+     "redacted": false,
+     "sha256": "43caf56ab63a96e48b1c96c367ee2cfb41073c1eb5e90618934b664fc3776e5f",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 41
+  },
+  "dep-07-marker-conflict": {
+   "category": "DEPENDENCY_CONFLICT",
+   "estimated_tokens": 19,
+   "files": [
+    "requirements.txt"
+   ],
+   "omitted": [],
+   "primary_file": null,
+   "requested_paths": [
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py"
+   ],
+   "rules": [
+    "V3-MANIFEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 2,
+     "path": "requirements.txt",
+     "reason": "dependency manifest (DEPENDENCY_CONFLICT) [V3-MANIFEST]",
+     "redacted": false,
+     "sha256": "1e5efe176396835ed50e18df913542b2911d5406cbbcddddcba475b93de2a837",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 76
+  },
+  "imp-01-renamed-function": {
+   "category": "IMPORT_ERROR",
+   "estimated_tokens": 104,
+   "files": [
+    "billing/invoice.py",
+    "billing/tax.py",
+    "tests/test_invoice.py"
+   ],
+   "omitted": [],
+   "primary_file": "billing/invoice.py",
+   "requested_paths": [
+    "billing/invoice.py",
+    "billing/tax.py",
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py",
+    "tests/test_invoice.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 6,
+     "path": "billing/invoice.py",
+     "reason": "traceback location (ImportError) [V3-TB]; module level",
+     "redacted": false,
+     "sha256": "d055c97a78fdc0e34c9b87b4364fd4484886eb317c4c71a819fb72c90da21c23",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "billing/tax.py",
+     "reason": "error file without line (ImportError) [V3-TB]",
+     "redacted": false,
+     "sha256": "40f69d0e76bf68741155dbd9d817b44b2e7e5093c2b4ddf9e0108045da0516ab",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 9,
+     "path": "tests/test_invoice.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "4840e34b57eae09603a7b4bc179544f07eca721d9cf87586d13a197f9a548946",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 413
+  },
+  "imp-02-missing-reexport": {
+   "category": "IMPORT_ERROR",
+   "estimated_tokens": 52,
+   "files": [
+    "tests/test_shapes.py",
+    "shapes/__init__.py"
+   ],
+   "omitted": [],
+   "primary_file": "tests/test_shapes.py",
+   "requested_paths": [
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py",
+    "shapes/__init__.py",
+    "tests/test_shapes.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 11,
+     "path": "tests/test_shapes.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "8fa7af3ff674de55965da61a2c5f72fd9e59756d0030aad9b39d2ba5601330b9",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 3,
+     "path": "shapes/__init__.py",
+     "reason": "error file without line (ImportError) [V3-TB]",
+     "redacted": false,
+     "sha256": "2a7b2f65b33848faa1028223a21bf0133c424a6ea9421bcd702d950ce7b212cc",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 208
+  },
+  "imp-03-circular-import": {
+   "category": "IMPORT_ERROR",
+   "estimated_tokens": 197,
+   "files": [
+    "crm/orders.py",
+    "crm/customers.py",
+    "tests/test_customers.py",
+    "tests/test_orders.py"
+   ],
+   "omitted": [],
+   "primary_file": "crm/orders.py",
+   "requested_paths": [
+    "crm/customers.py",
+    "crm/orders.py",
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py",
+    "tests/test_customers.py",
+    "tests/test_orders.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 7,
+     "path": "crm/orders.py",
+     "reason": "traceback location (ImportError) [V3-TB]; module level (+1 more)",
+     "redacted": false,
+     "sha256": "a326b3491c686af0ca659acafdcb8b731249c8e68a9db875b182067e1a675915",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 9,
+     "path": "crm/customers.py",
+     "reason": "traceback location (ImportError) [V3-TB]; module level (+1 more)",
+     "redacted": false,
+     "sha256": "8ac891d6131dc6d9c4483be7b799f325dce1a0417da14a28a4a4baa710041606",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 7,
+     "path": "tests/test_customers.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "8246d5a0c6a064fae56d523b5ebcb287e517fec9737250e39b3517227bea5b1c",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 7,
+     "path": "tests/test_orders.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "88bd03f6ac624591fe1d0c6d592346ceae2ced9af4656eb32f85574eff93d05f",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 787
+  },
+  "imp-04-wrong-submodule": {
+   "category": "IMPORT_ERROR",
+   "estimated_tokens": 68,
+   "files": [
+    "textkit/urls.py",
+    "textkit/utils.py",
+    "tests/test_urls.py"
+   ],
+   "omitted": [],
+   "primary_file": "textkit/urls.py",
+   "requested_paths": [
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py",
+    "tests/test_urls.py",
+    "textkit/urls.py",
+    "textkit/utils.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 5,
+     "path": "textkit/urls.py",
+     "reason": "traceback location (ImportError) [V3-TB]; module level",
+     "redacted": false,
+     "sha256": "9a5c490871fff90ebad5578dd78157a851d5cab0edcbb16506784ad2005bc358",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 2,
+     "path": "textkit/utils.py",
+     "reason": "error file without line (ImportError) [V3-TB]",
+     "redacted": false,
+     "sha256": "389fc8c66857667a78b0d00a8a8c3ca5565a4ea110bedbc024aeeb773670eb5b",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "tests/test_urls.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "53d11407b144d188cb4f581f695447deb11ae7f9dcc51ac2c4bc97f7e939886c",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 272
+  },
+  "imp-05-relative-import-top-level": {
+   "category": "IMPORT_ERROR",
+   "estimated_tokens": 66,
+   "files": [
+    "calculator.py",
+    "test_calculator.py"
+   ],
+   "omitted": [],
+   "primary_file": "calculator.py",
+   "requested_paths": [
+    "calculator.py",
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py",
+    "test_calculator.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 7,
+     "path": "calculator.py",
+     "reason": "traceback location (ImportError) [V3-TB]; module level",
+     "redacted": false,
+     "sha256": "10170d35be86cbcbb7773a7a7a5a7c1a785b56ea53007a5e0b70ec9a622d1667",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 6,
+     "path": "test_calculator.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "d20d9d5c594fadaed3e73d4a190c6ec16a747d7c2929510833441b51269f320a",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 261
+  },
+  "imp-06-typo-imported-name": {
+   "category": "IMPORT_ERROR",
+   "estimated_tokens": 118,
+   "files": [
+    "timeutils/scheduler.py",
+    "timeutils/parse.py",
+    "tests/test_scheduler.py"
+   ],
+   "omitted": [],
+   "primary_file": "timeutils/scheduler.py",
+   "requested_paths": [
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py",
+    "tests/test_scheduler.py",
+    "timeutils/parse.py",
+    "timeutils/scheduler.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 5,
+     "path": "timeutils/scheduler.py",
+     "reason": "traceback location (ImportError) [V3-TB]; module level",
+     "redacted": false,
+     "sha256": "29e012ecaffba909470e308220a62a00eb7ccac11fe55b4049bab95c14798066",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 7,
+     "path": "timeutils/parse.py",
+     "reason": "error file without line (ImportError) [V3-TB]",
+     "redacted": false,
+     "sha256": "da1122b39b2877e7d7a88c4f2a821d3ac33fc21c7359b5f9e7565d39b9fde081",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "tests/test_scheduler.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "76757298c908d28951bafcc09137205badd8281c7d85770d290623d7fbe9c7a5",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 469
+  },
+  "imp-07-removed-constant": {
+   "category": "IMPORT_ERROR",
+   "estimated_tokens": 110,
+   "files": [
+    "units/distance.py",
+    "units/constants.py",
+    "tests/test_distance.py"
+   ],
+   "omitted": [],
+   "primary_file": "units/distance.py",
+   "requested_paths": [
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py",
+    "tests/test_distance.py",
+    "units/constants.py",
+    "units/distance.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 9,
+     "path": "units/distance.py",
+     "reason": "traceback location (ImportError) [V3-TB]; module level",
+     "redacted": false,
+     "sha256": "5338695ec20afd3c264109487fa650af5642965484b6204e80f6bd29f7fdaa5d",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "units/constants.py",
+     "reason": "error file without line (ImportError) [V3-TB]",
+     "redacted": false,
+     "sha256": "465f7aa5bc9bbfb48bc35fa9e48ae66ba964079bc163aa6ac0ab51fdb28bd228",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 11,
+     "path": "tests/test_distance.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "f3f53a3d91d4a1863db047e41c6c1eccc17840cc0d294c97efebe044b5c63812",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 440
+  },
+  "mnf-01-misspelled-stdlib": {
+   "category": "MODULE_NOT_FOUND",
+   "estimated_tokens": 63,
+   "files": [
+    "stats/spread.py",
+    "tests/test_spread.py"
+   ],
+   "omitted": [],
+   "primary_file": "stats/spread.py",
+   "requested_paths": [
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py",
+    "stats/spread.py",
+    "tests/test_spread.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 6,
+     "path": "stats/spread.py",
+     "reason": "traceback location (ModuleNotFoundError) [V3-TB]; module level",
+     "redacted": false,
+     "sha256": "6c6fdf1a5207078f2c54c585e73a9df661c1e13dbb0d1ffb0a5f17cc281a2f43",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "tests/test_spread.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "084c42a822e9f2c029d4ebf9f4f2b9f5692cff731b74ea1ccd110d1d72243781",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 252
+  },
+  "mnf-02-module-renamed": {
+   "category": "MODULE_NOT_FOUND",
+   "estimated_tokens": 57,
+   "files": [
+    "audio.py",
+    "test_audio.py"
+   ],
+   "omitted": [],
+   "primary_file": "audio.py",
+   "requested_paths": [
+    "audio.py",
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py",
+    "test_audio.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 5,
+     "path": "audio.py",
+     "reason": "traceback location (ModuleNotFoundError) [V3-TB]; module level",
+     "redacted": false,
+     "sha256": "49339fe45ef36a4ac78f059d7bd93fb47e1ccdfd23696c2fe3d8442612c2df54",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 7,
+     "path": "test_audio.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "626244a905fdb4820dad109a3e26acf1f4bba320f4c593800ad9f7ffcec60191",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 228
+  },
+  "mnf-03-removed-imp-module": {
+   "category": "MODULE_NOT_FOUND",
+   "estimated_tokens": 79,
+   "files": [
+    "plugins/loader.py",
+    "tests/test_loader.py"
+   ],
+   "omitted": [],
+   "primary_file": "plugins/loader.py",
+   "requested_paths": [
+    "plugins/loader.py",
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py",
+    "tests/test_loader.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 6,
+     "path": "plugins/loader.py",
+     "reason": "traceback location (ModuleNotFoundError) [V3-TB]; module level",
+     "redacted": false,
+     "sha256": "170d86aa4a191c976af8f87723ee0e46492558767c9f92b3d48b544b705152bd",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 7,
+     "path": "tests/test_loader.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "80aacbd901b525ade2225e36f37766c15c15fd1e8462fc9a70f1a5c5cb1357c6",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 314
+  },
+  "mnf-04-removed-distutils": {
+   "category": "MODULE_NOT_FOUND",
+   "estimated_tokens": 94,
+   "files": [
+    "flags.py",
+    "test_flags.py"
+   ],
+   "omitted": [],
+   "primary_file": "flags.py",
+   "requested_paths": [
+    "flags.py",
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py",
+    "test_flags.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 5,
+     "path": "flags.py",
+     "reason": "traceback location (ModuleNotFoundError) [V3-TB]; module level",
+     "redacted": false,
+     "sha256": "4c4fe1322c206690b5d75af6d864a26038ca5777f6a0e36747864ffc55c2bf75",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 17,
+     "path": "test_flags.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "55d1f915318da6fc6f71e108c280cf27c34cb82d287303cda9be8600cbe382ea",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 374
+  },
+  "mnf-05-removed-pipes": {
+   "category": "MODULE_NOT_FOUND",
+   "estimated_tokens": 59,
+   "files": [
+    "shellcmd/build.py",
+    "tests/test_build.py"
+   ],
+   "omitted": [],
+   "primary_file": "shellcmd/build.py",
+   "requested_paths": [
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py",
+    "shellcmd/build.py",
+    "tests/test_build.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 5,
+     "path": "shellcmd/build.py",
+     "reason": "traceback location (ModuleNotFoundError) [V3-TB]; module level",
+     "redacted": false,
+     "sha256": "743224a487b5fe2f4e1b2fdcadec7ade21e6440316e0634bdd6f434c0c41c377",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "tests/test_build.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "6efd799690cf4550b2d24dbb5e5f6e62b028b12d6e38fb527b9a4a852ab262a8",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 235
+  },
+  "mnf-06-wrong-package-path": {
+   "category": "MODULE_NOT_FOUND",
+   "estimated_tokens": 64,
+   "files": [
+    "webshop/checkout.py",
+    "tests/test_checkout.py"
+   ],
+   "omitted": [],
+   "primary_file": "webshop/checkout.py",
+   "requested_paths": [
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py",
+    "tests/test_checkout.py",
+    "webshop/checkout.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 5,
+     "path": "webshop/checkout.py",
+     "reason": "traceback location (ModuleNotFoundError) [V3-TB]; module level",
+     "redacted": false,
+     "sha256": "9dee546de63c4abd9e5ea9d2830a034c9f226128d5e20ad1ac84a228ff6973cc",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "tests/test_checkout.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "e2faa14fe2d054a8e9438948dff88c0fc20ab5dbedc76fd292a81aaac319c62b",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 254
+  },
+  "mnf-07-typo-submodule": {
+   "category": "MODULE_NOT_FOUND",
+   "estimated_tokens": 87,
+   "files": [
+    "nested.py",
+    "test_nested.py"
+   ],
+   "omitted": [],
+   "primary_file": "nested.py",
+   "requested_paths": [
+    "nested.py",
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "requirements/base.txt",
+    "setup.cfg",
+    "setup.py",
+    "test_nested.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 9,
+     "path": "nested.py",
+     "reason": "traceback location (ModuleNotFoundError) [V3-TB]; module level",
+     "redacted": false,
+     "sha256": "2ddea7e07bcaa30a235ecdead4c2d833d63e5971670d6e9ad19c18080941b592",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "test_nested.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "76a8c251cb2a9bea16c4cce8416b560c79fac7dd5dd7fabba1cffbbabd46f0a6",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 347
+  },
+  "nam-01-variable-typo": {
+   "category": "NAME_ERROR",
+   "estimated_tokens": 54,
+   "files": [
+    "cart.py",
+    "test_cart.py"
+   ],
+   "omitted": [],
+   "primary_file": "cart.py",
+   "requested_paths": [
+    "cart.py",
+    "test_cart.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 5,
+     "path": "cart.py",
+     "reason": "traceback location (NameError) [V3-TB] (+1 more)",
+     "redacted": false,
+     "sha256": "aa0be0ba9742d503980aea50e5c0242a2b0bf4aeac1e7e20a3e8e5db2fbd6c95",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "test_cart.py",
+     "reason": "failing test test_cart_total [V3-TEST]",
+     "redacted": false,
+     "sha256": "0036c76cfb64a3792df8c8449935cd628ccdbc7d9832c9e3f0a78768195b3119",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "test_cart.py",
+     "reason": "imports of failing test module test_cart.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "b1f1a51bd095eae749e0b0234a3fd9ff6ea31d98c8b72ebca31084e1c8dc732c",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 213
+  },
+  "nam-02-missing-import": {
+   "category": "NAME_ERROR",
+   "estimated_tokens": 40,
+   "files": [
+    "geo/circle.py",
+    "tests/test_circle.py"
+   ],
+   "omitted": [],
+   "primary_file": "geo/circle.py",
+   "requested_paths": [
+    "geo/circle.py",
+    "tests/test_circle.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 2,
+     "path": "geo/circle.py",
+     "reason": "traceback location (NameError) [V3-TB] (+1 more)",
+     "redacted": false,
+     "sha256": "3012b56fd61867a2b9c60d85b937962cbc5dc8ff737ee1f484d4bb36fd8fc0d4",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "tests/test_circle.py",
+     "reason": "failing test test_area [V3-TEST]",
+     "redacted": false,
+     "sha256": "098a303e194f294033224bbbb4508446b5cdd89a15fd12777abddca97fac201f",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "tests/test_circle.py",
+     "reason": "imports of failing test module tests/test_circle.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "2b6b5d495763e95bdacbf51482bb837a098478c4649d3822cf414fe92fd2d186",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 160
+  },
+  "nam-03-unbound-global": {
+   "category": "NAME_ERROR",
+   "estimated_tokens": 49,
+   "files": [
+    "tickets.py",
+    "test_tickets.py"
+   ],
+   "omitted": [],
+   "primary_file": "tickets.py",
+   "requested_paths": [
+    "test_tickets.py",
+    "tickets.py"
+   ],
+   "rules": [
+    "V3-DEP1",
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 6,
+     "path": "tickets.py",
+     "reason": "traceback location (UnboundLocalError) [V3-TB] (+1 more)",
+     "redacted": false,
+     "sha256": "7fb35c4fd1023fc4b82d9d3690c6b96f836b0e11c9b2c1099c79a74b73524ec9",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 6,
+     "path": "test_tickets.py",
+     "reason": "failing test test_sequence [V3-TEST]",
+     "redacted": false,
+     "sha256": "39b52c24872ff23710c1b00cd11b510edc328563f36891e3ae7c8c96a29d2949",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "test_tickets.py",
+     "reason": "imports of failing test module test_tickets.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "b5a6fdd1e2d3a4f58a6fb8522353c307af3a7d9bf60a9bf2a1884132e2ac68cc",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "tickets.py",
+     "reason": "used by next_ticket (_last_ticket) [V3-DEP1]: _last_ticket",
+     "redacted": false,
+     "sha256": "e6a83a499666b954831d40410aa40478edb3304aac6835b891a1285481265747",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 194
+  },
+  "nam-04-missing-self": {
+   "category": "NAME_ERROR",
+   "estimated_tokens": 98,
+   "files": [
+    "music/playlist.py",
+    "tests/test_playlist.py"
+   ],
+   "omitted": [],
+   "primary_file": "music/playlist.py",
+   "requested_paths": [
+    "music/playlist.py",
+    "tests/test_playlist.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 9,
+     "path": "music/playlist.py",
+     "reason": "traceback location (NameError) [V3-TB] (+5 more)",
+     "redacted": false,
+     "sha256": "74b3b16377258af7ce7259ab7667ae967a441997578de7a1458b02cf8ee3baca",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 8,
+     "path": "tests/test_playlist.py",
+     "reason": "failing test test_duration [V3-TEST]",
+     "redacted": false,
+     "sha256": "a5d4556b8838bab9706c2683d0b82ad0bfdc25d07550f7fe59ca01076cb7cf85",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "tests/test_playlist.py",
+     "reason": "imports of failing test module tests/test_playlist.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "416cb0b8f95c5d3a865dc87dd92be376c0325d80b95293b6ee51cdf2ae651cdc",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 392
+  },
+  "nam-05-comprehension-variable": {
+   "category": "NAME_ERROR",
+   "estimated_tokens": 60,
+   "files": [
+    "tags.py",
+    "test_tags.py"
+   ],
+   "omitted": [],
+   "primary_file": "tags.py",
+   "requested_paths": [
+    "tags.py",
+    "test_tags.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 3,
+     "path": "tags.py",
+     "reason": "traceback location (NameError) [V3-TB] (+1 more)",
+     "redacted": false,
+     "sha256": "2efd23a8c6dcf7c584fdb64a6056b974bcc6512dc9b2ab1fe407f8376eb076ff",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "test_tags.py",
+     "reason": "failing test test_normalize_tags [V3-TEST]",
+     "redacted": false,
+     "sha256": "e69868ebee3d3cbf1dcd49f45bc5363a16f2bca939e1c6d99a0fd5af13de4619",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "test_tags.py",
+     "reason": "imports of failing test module test_tags.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "935fac0e4bb976930c3535b65bc433702178541deb6d185e18b4a76f4f1b87ae",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 238
+  },
+  "nam-06-renamed-helper": {
+   "category": "NAME_ERROR",
+   "estimated_tokens": 47,
+   "files": [
+    "scoring/rank.py",
+    "tests/test_rank.py"
+   ],
+   "omitted": [],
+   "primary_file": "scoring/rank.py",
+   "requested_paths": [
+    "scoring/rank.py",
+    "tests/test_rank.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 6,
+     "path": "scoring/rank.py",
+     "reason": "traceback location (NameError) [V3-TB] (+1 more)",
+     "redacted": false,
+     "sha256": "8cede4ec773e55565083724387d43a0e711886a55b74ffb8b09850cfbda8d8f2",
+     "start_line": 5,
+     "truncated": false
+    },
+    {
+     "end_line": 6,
+     "path": "tests/test_rank.py",
+     "reason": "failing test test_score [V3-TEST]",
+     "redacted": false,
+     "sha256": "431ca187286a9df59252c9fc83634c3974b39cf3901b9a275f78c860efe85df6",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "tests/test_rank.py",
+     "reason": "imports of failing test module tests/test_rank.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "3a2e6df1e56cc4d9202da916e361344caf152d059352b0e68098eb40edc2db18",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 186
+  },
+  "nam-07-constant-typo": {
+   "category": "NAME_ERROR",
+   "estimated_tokens": 46,
+   "files": [
+    "retry.py",
+    "test_retry.py"
+   ],
+   "omitted": [],
+   "primary_file": "retry.py",
+   "requested_paths": [
+    "retry.py",
+    "test_retry.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 5,
+     "path": "retry.py",
+     "reason": "traceback location (NameError) [V3-TB] (+1 more)",
+     "redacted": false,
+     "sha256": "83e94c9fa69ffe41a786b8eb0ce07b4aaf3da5d7107608cf2a90b7025a25bb8c",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 6,
+     "path": "test_retry.py",
+     "reason": "failing test test_should_retry [V3-TEST]",
+     "redacted": false,
+     "sha256": "529a340a0ec1dcd7e731ea2c7a9ba4f8c5f898df0331e622c369579084707ad6",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "test_retry.py",
+     "reason": "imports of failing test module test_retry.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "6b05506fbebf6abfeb18a51f7f0a940ba26f297f19d51189c1450f3b7715c85e",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 182
+  },
+  "syn-01-missing-colon": {
+   "category": "SYNTAX_ERROR",
+   "estimated_tokens": 95,
+   "files": [
+    "inventory/stock.py",
+    "tests/test_stock.py"
+   ],
+   "omitted": [],
+   "primary_file": "inventory/stock.py",
+   "requested_paths": [
+    "inventory/stock.py",
+    "tests/test_stock.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 6,
+     "path": "inventory/stock.py",
+     "reason": "traceback location (SyntaxError) [V3-TB]; window (no syntax tree)",
+     "redacted": false,
+     "sha256": "6908a2e53aec78c158c566a8d8dd8ba7f4fab25d2dd1ba6b101234d0b7da5c59",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 9,
+     "path": "tests/test_stock.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "3641ff9498943c5df83d27052896ed0141c6b97920790144b32f307a0f47d068",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 378
+  },
+  "syn-02-unclosed-paren": {
+   "category": "SYNTAX_ERROR",
+   "estimated_tokens": 82,
+   "files": [
+    "textstats.py",
+    "test_textstats.py"
+   ],
+   "omitted": [],
+   "primary_file": "textstats.py",
+   "requested_paths": [
+    "test_textstats.py",
+    "textstats.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 6,
+     "path": "textstats.py",
+     "reason": "traceback location (SyntaxError) [V3-TB]; window (no syntax tree)",
+     "redacted": false,
+     "sha256": "9a4520bd3e092df9486a9a7d678d90b5c75bb89cbd4190a21c8b5f1db7b79aa8",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 9,
+     "path": "test_textstats.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "f3179fa9ac68028249e575eb8587012c65cd26dce53e74dc53c7dd85a24bf300",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 327
+  },
+  "syn-03-unexpected-indent": {
+   "category": "SYNTAX_ERROR",
+   "estimated_tokens": 79,
+   "files": [
+    "geometry/rect.py",
+    "tests/test_rect.py"
+   ],
+   "omitted": [],
+   "primary_file": "geometry/rect.py",
+   "requested_paths": [
+    "geometry/rect.py",
+    "tests/test_rect.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 7,
+     "path": "geometry/rect.py",
+     "reason": "traceback location (IndentationError) [V3-TB]; window (no syntax tree)",
+     "redacted": false,
+     "sha256": "c61230d6e3dbf96c98a1c718abcc03b39e109cd83388400120e4df41ad06aeb3",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 9,
+     "path": "tests/test_rect.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "905842207cc86dad63951c89d73c16e9b4d912dbb580d94d6279a4d2bf4a449b",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 313
+  },
+  "syn-04-missing-comma-dict": {
+   "category": "SYNTAX_ERROR",
+   "estimated_tokens": 96,
+   "files": [
+    "settings.py",
+    "test_settings.py"
+   ],
+   "omitted": [],
+   "primary_file": "settings.py",
+   "requested_paths": [
+    "settings.py",
+    "test_settings.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 11,
+     "path": "settings.py",
+     "reason": "traceback location (SyntaxError) [V3-TB]; window (no syntax tree)",
+     "redacted": false,
+     "sha256": "ad62f54ecde27c9119aa70ad56dc8c187055870b710d62427f157dcad5438ec6",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 9,
+     "path": "test_settings.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "79889450a9e94fba2666c7688507c46065c76b7ed670e3771c659ca4235de404",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 384
+  },
+  "syn-05-assignment-in-condition": {
+   "category": "SYNTAX_ERROR",
+   "estimated_tokens": 99,
+   "files": [
+    "thermo/convert.py",
+    "tests/test_convert.py"
+   ],
+   "omitted": [],
+   "primary_file": "thermo/convert.py",
+   "requested_paths": [
+    "tests/test_convert.py",
+    "thermo/convert.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 6,
+     "path": "thermo/convert.py",
+     "reason": "traceback location (SyntaxError) [V3-TB]; window (no syntax tree)",
+     "redacted": false,
+     "sha256": "45d666a4fdfbba84bc6a7e9c36905e7f0bd91305b9e7f91068b1bfdef5c85f37",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 11,
+     "path": "tests/test_convert.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "6495891a3a992cfe1bc168ce04e34ff9f7a0bd056eb6c515b522c51b05d07e77",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 393
+  },
+  "syn-06-else-if": {
+   "category": "SYNTAX_ERROR",
+   "estimated_tokens": 91,
+   "files": [
+    "grading.py",
+    "test_grading.py"
+   ],
+   "omitted": [],
+   "primary_file": "grading.py",
+   "requested_paths": [
+    "grading.py",
+    "test_grading.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 8,
+     "path": "grading.py",
+     "reason": "traceback location (SyntaxError) [V3-TB]; window (no syntax tree)",
+     "redacted": false,
+     "sha256": "2ea41165af54e253a5df096966e9783254f013e84f5c5d3ed9c6053ea96ee32f",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 14,
+     "path": "test_grading.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "1236f3651cd1d505b69b103333f9c474f04bce63aba8e5e645d3cdc9c624c281",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 364
+  },
+  "syn-07-unterminated-fstring": {
+   "category": "SYNTAX_ERROR",
+   "estimated_tokens": 67,
+   "files": [
+    "greetings/messages.py",
+    "tests/test_messages.py"
+   ],
+   "omitted": [],
+   "primary_file": "greetings/messages.py",
+   "requested_paths": [
+    "greetings/messages.py",
+    "tests/test_messages.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 6,
+     "path": "greetings/messages.py",
+     "reason": "traceback location (SyntaxError) [V3-TB]; window (no syntax tree)",
+     "redacted": false,
+     "sha256": "5df36ff166e3b62c4c7d38629ac6704a497093471f94366edb0a21714ab945b6",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 9,
+     "path": "tests/test_messages.py",
+     "reason": "failing test location (module level) [V3-TEST]",
+     "redacted": false,
+     "sha256": "f9cee728f581435081958512b000349e98a287ef9c43c6d8d5c1b3dfd22fe864",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 265
+  },
+  "uns-01-zero-division": {
+   "category": "UNKNOWN",
+   "estimated_tokens": 33,
+   "files": [
+    "averages.py",
+    "test_averages.py"
+   ],
+   "omitted": [],
+   "primary_file": "averages.py",
+   "requested_paths": [
+    "averages.py",
+    "test_averages.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 2,
+     "path": "averages.py",
+     "reason": "traceback location (ZeroDivisionError) [V3-TB] (+1 more)",
+     "redacted": false,
+     "sha256": "13c229d40fcf962a60bbf2f9e9caaa65c38392e96fa9a628e531fded9c0f3efc",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 9,
+     "path": "test_averages.py",
+     "reason": "failing test test_empty [V3-TEST]",
+     "redacted": false,
+     "sha256": "66871d961d819c1f051d226db86ba43208092762e2df8e7fc2d1d1d91a08bb17",
+     "start_line": 8,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "test_averages.py",
+     "reason": "imports of failing test module test_averages.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "142ed9ff2b6fe459e1fe24cd3a31afe9d814cff2adcb835036259e00d77b0cfa",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 132
+  },
+  "uns-02-type-error": {
+   "category": "UNKNOWN",
+   "estimated_tokens": 37,
+   "files": [
+    "labels.py",
+    "test_labels.py"
+   ],
+   "omitted": [],
+   "primary_file": "labels.py",
+   "requested_paths": [
+    "labels.py",
+    "test_labels.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 2,
+     "path": "labels.py",
+     "reason": "traceback location (TypeError) [V3-TB] (+1 more)",
+     "redacted": false,
+     "sha256": "e72cf9796f1825d94a0fc6951713356b08b05846553a40b54f5ccd42b7938857",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "test_labels.py",
+     "reason": "failing test test_label [V3-TEST]",
+     "redacted": false,
+     "sha256": "19afb711b80f45b11ed8b9e734c61890f799564a748d37a2d7701ea19357f42c",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "test_labels.py",
+     "reason": "imports of failing test module test_labels.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "4d3cca079a608c512071e0d59ec6486c9481cf1b5b85aa2cecd5dc534e8a0bc5",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 147
+  },
+  "uns-03-key-error": {
+   "category": "UNKNOWN",
+   "estimated_tokens": 48,
+   "files": [
+    "regions.py",
+    "test_regions.py"
+   ],
+   "omitted": [],
+   "primary_file": "regions.py",
+   "requested_paths": [
+    "regions.py",
+    "test_regions.py"
+   ],
+   "rules": [
+    "V3-DEP1",
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 5,
+     "path": "regions.py",
+     "reason": "traceback location (KeyError) [V3-TB] (+1 more)",
+     "redacted": false,
+     "sha256": "4b757ca153438b6bda0d6ef61d418230b89289324c4145c267f28c25e0caae3d",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 9,
+     "path": "test_regions.py",
+     "reason": "failing test test_unknown [V3-TEST]",
+     "redacted": false,
+     "sha256": "b4f4b63b4f8eb210ee84a8658235176c98fa6a3c834095b8caeaff1d45533327",
+     "start_line": 8,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "test_regions.py",
+     "reason": "imports of failing test module test_regions.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "346175d37a4db8031977b7be728250cedd8f270456d2f68a29b809de832deccf",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "regions.py",
+     "reason": "used by region_of (REGIONS) [V3-DEP1]: REGIONS",
+     "redacted": false,
+     "sha256": "2d46946fe1dc2bd31c3f22059a24a11b91739e9482a94969358a7af9e8912236",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 191
+  },
+  "uns-04-contradictory-tests": {
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "estimated_tokens": 30,
+   "files": [
+    "test_doubling.py",
+    "doubling.py"
+   ],
+   "omitted": [],
+   "primary_file": "test_doubling.py",
+   "requested_paths": [
+    "doubling.py",
+    "test_doubling.py"
+   ],
+   "rules": [
+    "V3-CALL",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 9,
+     "path": "test_doubling.py",
+     "reason": "failing test test_double_wrong_expectation [V3-TEST]",
+     "redacted": false,
+     "sha256": "23a12397e736cd0916a7719663587010aa590a45caf6eb3a75bc8506cf818640",
+     "start_line": 8,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "test_doubling.py",
+     "reason": "imports of failing test module test_doubling.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "a8b8a03c3f52b23e23749b27c51d360112e5d13a4a1eefc9402efdc1724b08eb",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 2,
+     "path": "doubling.py",
+     "reason": "used by failing test test_double_wrong_expectation [V3-CALL]: double",
+     "redacted": false,
+     "sha256": "0d810f2090e71bc982082eabc21ede0fbb02b502226c76b582c5b35a4feec5d4",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 120
+  },
+  "uns-05-not-reproduced": {
+   "category": "NAME_ERROR",
+   "estimated_tokens": 39,
+   "files": [
+    "slugger.py",
+    "test_slugger.py"
+   ],
+   "omitted": [],
+   "primary_file": "slugger.py",
+   "requested_paths": [
+    "slugger.py",
+    "test_slugger.py"
+   ],
+   "rules": [
+    "V3-TB",
+    "V3-TEST"
+   ],
+   "snippets": [
+    {
+     "end_line": 2,
+     "path": "slugger.py",
+     "reason": "traceback location (NameError) [V3-TB] (+1 more)",
+     "redacted": false,
+     "sha256": "acbba1475d6e42813ab12deec79360f4d62a5b9a7b87ff25ef27977f75cadf95",
+     "start_line": 1,
+     "truncated": false
+    },
+    {
+     "end_line": 5,
+     "path": "test_slugger.py",
+     "reason": "failing test test_slug [V3-TEST]",
+     "redacted": false,
+     "sha256": "dd0f884accb2f6bc822dda528e84e04609daa9f00111f2d776901eccfb040910",
+     "start_line": 4,
+     "truncated": false
+    },
+    {
+     "end_line": 1,
+     "path": "test_slugger.py",
+     "reason": "imports of failing test module test_slugger.py [V3-TEST]",
+     "redacted": false,
+     "sha256": "3f423b4696bd15e9a296c2e7cd42ff9568c4f8f533799f2744022d6a5f299190",
+     "start_line": 1,
+     "truncated": false
+    }
+   ],
+   "total_chars": 154
+  }
+ },
+ "context_builder": "v3",
+ "format": 1
+}

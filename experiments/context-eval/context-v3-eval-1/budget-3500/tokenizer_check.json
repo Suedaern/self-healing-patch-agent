@@ -1,0 +1,19 @@
+{
+ "tokenizer": "qwen2-bpe:f6e16ab7b947",
+ "analysis": {
+  "records": 62,
+  "single_call_records": 44,
+  "single_call_exact": 44,
+  "single_call_max_abs_diff": 0,
+  "multi_call_records": 18,
+  "note": "multi-call records sum several requests (JSON repair), not comparable"
+ },
+ "patch": {
+  "records": 130,
+  "single_call_records": 130,
+  "single_call_exact": 130,
+  "single_call_max_abs_diff": 0,
+  "multi_call_records": 0,
+  "note": "multi-call records sum several requests (JSON repair), not comparable"
+ }
+}

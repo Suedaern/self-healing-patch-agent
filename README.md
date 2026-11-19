@@ -370,6 +370,18 @@ python scripts/compare_experiments.py --a experiments/archive/oracle-docker-v1-c
     --b experiments/archive/oracle-docker-v2 --output data/comparisons/v1-vs-v2
 ```
 
+**Bağlam oluşturucu v3 (FAZ 8C-1B):**
+- Sembol düzeyinde ve ilgi sırasına göre seçim yapar.
+- Dışarıda kalan satırları açıkça kaydeder.
+- Bütçeyi gerçek Qwen2 tokenizer'ıyla ölçebilir.
+- Ayrıntılar ve LLM'siz v2/v3 karşılaştırması:
+  [docs/context-builder-v3.md](docs/context-builder-v3.md).
+
+```bash
+python scripts/context_snapshot.py --version v3 --check tests/fixtures/context/context_v3_golden.json
+python scripts/context_eval.py --out <dizin> --benchmark benchmark/validation-v1 --benchmark benchmark/v1
+```
+
 Gerçek LLM smoke testi (`smoke-llm-1`) ve geri bildirim ablasyonu (`feedback-ablation-v2-1`)
 tamamlanmış ve `experiments/archive/` altında dondurulmuştur. İstatistiksel birim vakadır;
 tekrarlar bağımsız gözlem sayılmaz.

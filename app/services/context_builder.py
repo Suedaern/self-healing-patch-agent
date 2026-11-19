@@ -24,6 +24,9 @@ Versions (a *system version* for experiments; ``v1`` stays byte-for-byte unchang
     Include targets must be relative repository paths: absolute paths, ``..`` escapes, URLs,
     environment variables and sensitive files are rejected and listed as omitted.
 
+- ``v3``: symbol-level selection with relevance ordering and explicit dropped ranges; see
+  ``context_builder_v3.py``. Selecting it does not change v1/v2 in any way.
+
 All rules depend only on the CI log classification and the repository files; nothing is
 derived from benchmark metadata or reference fixes.
 """
@@ -48,6 +51,7 @@ from app.domain.analysis import (
 )
 from app.domain.enums import ErrorType
 from app.domain.source import SourceAccessError, SourceProvider, SourceTooLargeError
+from app.services.token_counter import TokenCounter
 
 DEPENDENCY_FILES = (
     "requirements.txt",
@@ -61,7 +65,7 @@ _MAX_FUNCTION_LINES = 80
 _MAX_IMPORT_BLOCK_LINES = 40
 _MIN_USEFUL_CHARS = 200
 
-ContextBuilderVersion = Literal["v1", "v2"]
+ContextBuilderVersion = Literal["v1", "v2", "v3"]
 CONTEXT_BUILDER_VERSIONS: tuple[str, ...] = get_args(ContextBuilderVersion)
 _MAX_R2_MODULES = 3  # additional modules R2 may add per failing test file
 _MAX_INCLUDE_DEPTH = 2  # R3: requirements.txt -> include -> include
@@ -108,15 +112,25 @@ class _Range:
 
 class ContextBuilder:
     def __init__(
-        self, budget: ContextBudget | None = None, *, version: ContextBuilderVersion = "v1"
+        self,
+        budget: ContextBudget | None = None,
+        *,
+        version: ContextBuilderVersion = "v1",
+        tokenizer: TokenCounter | None = None,
     ) -> None:
         if version not in CONTEXT_BUILDER_VERSIONS:
             raise ValueError(f"unknown context builder version {version!r}")
         self.budget = budget or ContextBudget()
         self.version: ContextBuilderVersion = version
+        # v3 only: exact tokenizer used to *measure* the context (packing uses the estimate).
+        self.tokenizer = tokenizer
 
     # ------------------------------------------------------------------ public
     def build(self, classification: Classification, source: SourceProvider) -> RepositoryContext:
+        if self.version == "v3":
+            from app.services.context_builder_v3 import build_v3
+
+            return build_v3(classification, source, self.budget, tokenizer=self.tokenizer)
         cache: dict[str, str] = {}  # read cache (may hold files that are never selected)
         texts: dict[str, str] = {}  # selected files, bounded by max_files
         omitted: dict[str, str] = {}

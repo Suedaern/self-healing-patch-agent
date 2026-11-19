@@ -149,15 +149,15 @@ def test_call_sequence_marks_repeated_inputs_and_resets() -> None:
     sequence, log = CallSequence(), CallLog()
     a = LLMRequest(messages=[ChatMessage(role="user", content="a")])
     b = LLMRequest(messages=[ChatMessage(role="user", content="b")])
-    provider = RecordingProvider(_Echo(), log, sequence)  # type: ignore[arg-type]
+    provider = RecordingProvider(_Echo(), log, sequence)
     for request in (a, a, b, a):
         provider.generate(request)
     sequence.reset()  # model unloaded
     provider.generate(a)
     assert [c.global_sequence for c in log.calls] == [1, 2, 3, 4, 5]
     assert [c.same_input_as_previous_call for c in log.calls] == [False, True, False, False, False]
-    assert RecordingProvider(_Echo(), CallLog()).generate(a)  # type: ignore[arg-type]
-    record = warm_up(_Echo(), now_iso="t", sequence=sequence)  # type: ignore[arg-type]
+    assert RecordingProvider(_Echo(), CallLog()).generate(a)
+    record = warm_up(_Echo(), now_iso="t", sequence=sequence)
     assert record["status"] == "ok"
     assert sequence.count == 6  # the warm-up is part of the session's call order
 

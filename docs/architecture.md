@@ -1043,6 +1043,17 @@ tek hatayı iki bulguya böler: konumsuz bir `AssertionError` bulgusu (birincil 
 durumu bağlam tarafında telafi eder; sınıflandırıcının düzeltilmesi bağlam değişikliğinin
 etkisini izole etmek için ileride ayrı bir `classifier-v2` çalışmasıdır.
 
+### 16.2a Bağlam oluşturucu v3 (FAZ 8C-1B, `services/context_builder_v3.py`)
+
+`CONTEXT_BUILDER_VERSION=v3` (deneylerde `context_builder: v3`) sembol düzeyinde, ilgi
+sırasına göre seçim yapar:
+- traceback, başarısız testler ve testin çağırdığı tanımlar (AST, import ve alias çözümleme);
+- tanım sınırları;
+- açıkça kaydedilen dışarıda kalan satırlar;
+- parça başlıklarını da sayan token bütçesi.
+
+v1 ve v2 değişmedi. Tasarım ve LLM'siz değerlendirme: `docs/context-builder-v3.md`.
+
 ### 16.3 Ölçüm altyapısı
 
 - `LLMResponse.provider_timings_ms`: Ollama `load/prompt_eval/eval/total` süreleri (ns → ms);

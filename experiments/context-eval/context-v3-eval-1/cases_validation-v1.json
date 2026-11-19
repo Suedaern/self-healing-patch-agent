@@ -1,0 +1,4999 @@
+[
+ {
+  "case_id": "boltons-bytes2human-boundary",
+  "versions": {
+   "v2": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "tests/test_strutils.py",
+     "boltons/strutils.py"
+    ],
+    "snippets": [
+     {
+      "path": "tests/test_strutils.py",
+      "start": 1,
+      "end": 5,
+      "truncated": false,
+      "reason": "module imports",
+      "sha256": "a4930e86b2844a8b"
+     },
+     {
+      "path": "tests/test_strutils.py",
+      "start": 257,
+      "end": 276,
+      "truncated": false,
+      "reason": "located finding of primary error location (AssertionError) [R1]; enclosing definition",
+      "sha256": "9968db784b4d4006"
+     },
+     {
+      "path": "boltons/strutils.py",
+      "start": 1,
+      "end": 200,
+      "truncated": false,
+      "reason": "submodule imported by failing test tests/test_strutils.py [R2]",
+      "sha256": "cf215163998f578d"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "boltons/strutils.py"
+     ],
+     "reference_files_present": [
+      "boltons/strutils.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 3,
+     "touched_lines_covered": 0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "relevant_symbols": [
+      "boltons/strutils.py:bytes2human (551-570)"
+     ],
+     "symbols_complete": 0,
+     "symbols_touched": 0,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 0,
+      "test": 860,
+      "other": 6619
+     },
+     "share": {
+      "relevant_source": 0.0,
+      "test": 0.115,
+      "other": 0.885
+     },
+     "unnecessary_share": 0.885,
+     "non_reference_production_files": [],
+     "reference_file_without_relevant_symbol": [
+      "boltons/strutils.py"
+     ]
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 1869,
+     "packed_tokens": null,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 2034,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 20,
+    "analysis_prompt_tokens": 3784,
+    "patch_A1": {
+     "shown_files": [
+      "boltons/strutils.py"
+     ],
+     "views": {
+      "boltons/strutils.py": "excerpt 1-220"
+     },
+     "chars": 7275,
+     "tokens": 1935,
+     "file_recall": 1.0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "patch_A0": {
+     "shown_files": [
+      "boltons/strutils.py"
+     ],
+     "views": {
+      "boltons/strutils.py": "excerpt 1-220"
+     },
+     "chars": 7275,
+     "tokens": 1935,
+     "file_recall": 1.0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "latency_ms": 21.42
+   },
+   "v3": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "tests/test_strutils.py",
+     "boltons/strutils.py"
+    ],
+    "snippets": [
+     {
+      "path": "tests/test_strutils.py",
+      "start": 257,
+      "end": 276,
+      "truncated": false,
+      "reason": "failing test test_bytes2human [V3-TEST]",
+      "sha256": "9968db784b4d4006"
+     },
+     {
+      "path": "tests/test_strutils.py",
+      "start": 1,
+      "end": 5,
+      "truncated": false,
+      "reason": "imports of failing test module tests/test_strutils.py [V3-TEST]",
+      "sha256": "a4930e86b2844a8b"
+     },
+     {
+      "path": "boltons/strutils.py",
+      "start": 551,
+      "end": 570,
+      "truncated": false,
+      "reason": "used by failing test test_bytes2human [V3-CALL]: bytes2human via strutils.bytes2human -> bytes2human",
+      "sha256": "5af311db3820f548"
+     },
+     {
+      "path": "boltons/strutils.py",
+      "start": 546,
+      "end": 548,
+      "truncated": false,
+      "reason": "used by bytes2human (_SIZE_RANGES) [V3-DEP1]: _SIZE_RANGES (+2 more)",
+      "sha256": "eefa8fc0c38c7661"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "boltons/strutils.py"
+     ],
+     "reference_files_present": [
+      "boltons/strutils.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 3,
+     "touched_lines_covered": 3,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "relevant_symbols": [
+      "boltons/strutils.py:bytes2human (551-570)"
+     ],
+     "symbols_complete": 1,
+     "symbols_touched": 1,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 722,
+      "test": 860,
+      "other": 192
+     },
+     "share": {
+      "relevant_source": 0.407,
+      "test": 0.485,
+      "other": 0.108
+     },
+     "unnecessary_share": 0.108,
+     "non_reference_production_files": [],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 443,
+     "packed_tokens": 672,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 614,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 4,
+    "analysis_prompt_tokens": 2441,
+    "patch_A1": {
+     "shown_files": [
+      "boltons/strutils.py"
+     ],
+     "views": {
+      "boltons/strutils.py": "excerpt 526-590"
+     },
+     "chars": 2404,
+     "tokens": 795,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "patch_A0": {
+     "shown_files": [
+      "boltons/strutils.py"
+     ],
+     "views": {
+      "boltons/strutils.py": "excerpt 526-590"
+     },
+     "chars": 2404,
+     "tokens": 795,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "latency_ms": 12.14
+   }
+  }
+ },
+ {
+  "case_id": "boltons-iset-negative-index",
+  "versions": {
+   "v2": {
+    "category": "UNKNOWN",
+    "pipeline_builds_context": false,
+    "files": [
+     "tests/test_setutils.py"
+    ],
+    "snippets": [
+     {
+      "path": "tests/test_setutils.py",
+      "start": 1,
+      "end": 200,
+      "truncated": false,
+      "reason": "primary error location (UNKNOWN)",
+      "sha256": "763684f8b827723c"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "boltons/setutils.py"
+     ],
+     "reference_files_present": [],
+     "file_recall": 0.0,
+     "touched_lines": 9,
+     "touched_lines_covered": 0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "relevant_symbols": [
+      "boltons/setutils.py:IndexedSet._get_real_index (158-168)",
+      "boltons/setutils.py:IndexedSet.__getitem__ (411-426)"
+     ],
+     "symbols_complete": 0,
+     "symbols_touched": 0,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 0,
+      "test": 6212,
+      "other": 0
+     },
+     "share": {
+      "relevant_source": 0.0,
+      "test": 1.0,
+      "other": 0.0
+     },
+     "unnecessary_share": 0.0,
+     "non_reference_production_files": [],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 1553,
+     "packed_tokens": null,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 1955,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 1,
+    "analysis_prompt_tokens": 3376,
+    "patch_A1": {
+     "shown_files": [],
+     "views": {},
+     "chars": 0,
+     "tokens": 0,
+     "file_recall": 0.0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "patch_A0": {
+     "shown_files": [],
+     "views": {},
+     "chars": 0,
+     "tokens": 0,
+     "file_recall": 0.0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "latency_ms": 4.51
+   },
+   "v3": {
+    "category": "UNKNOWN",
+    "pipeline_builds_context": false,
+    "files": [],
+    "snippets": [],
+    "coverage": {
+     "reference_files": [
+      "boltons/setutils.py"
+     ],
+     "reference_files_present": [],
+     "file_recall": 0.0,
+     "touched_lines": 9,
+     "touched_lines_covered": 0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "relevant_symbols": [
+      "boltons/setutils.py:IndexedSet._get_real_index (158-168)",
+      "boltons/setutils.py:IndexedSet.__getitem__ (411-426)"
+     ],
+     "symbols_complete": 0,
+     "symbols_touched": 0,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 0,
+      "test": 0,
+      "other": 0
+     },
+     "share": {
+      "relevant_source": 0.0,
+      "test": 0.0,
+      "other": 0.0
+     },
+     "unnecessary_share": 0.0,
+     "non_reference_production_files": [],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 0,
+     "packed_tokens": 0,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 0,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 1,
+    "analysis_prompt_tokens": 1358,
+    "patch_A1": {
+     "shown_files": [],
+     "views": {},
+     "chars": 0,
+     "tokens": 0,
+     "file_recall": 0.0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "patch_A0": {
+     "shown_files": [],
+     "views": {},
+     "chars": 0,
+     "tokens": 0,
+     "file_recall": 0.0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "latency_ms": 3.05
+   }
+  }
+ },
+ {
+  "case_id": "boltons-omd-eq-plain-mapping",
+  "versions": {
+   "v2": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "tests/test_dictutils.py",
+     "boltons/dictutils.py",
+     "tests/test_urlutils.py"
+    ],
+    "snippets": [
+     {
+      "path": "tests/test_dictutils.py",
+      "start": 1,
+      "end": 40,
+      "truncated": false,
+      "reason": "module imports",
+      "sha256": "dc893f2df6291a57"
+     },
+     {
+      "path": "tests/test_dictutils.py",
+      "start": 64,
+      "end": 75,
+      "truncated": false,
+      "reason": "primary error location (AssertionError); enclosing definition",
+      "sha256": "2da7a14cbfce09c5"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 751,
+      "end": 893,
+      "truncated": false,
+      "reason": "definitions imported by failing test tests/test_dictutils.py: OMD, OneToOne, ManyToMany, FrozenDict, subdict, FrozenHashError [OneToOne]",
+      "sha256": "4cccb22c5cbad993"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 900,
+      "end": 1017,
+      "truncated": false,
+      "reason": "definitions imported by failing test tests/test_dictutils.py: OMD, OneToOne, ManyToMany, FrozenDict, subdict, FrozenHashError [ManyToMany]",
+      "sha256": "4cf30d3d7816641e"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 1020,
+      "end": 1049,
+      "truncated": false,
+      "reason": "definitions imported by failing test tests/test_dictutils.py: OMD, OneToOne, ManyToMany, FrozenDict, subdict, FrozenHashError [subdict]",
+      "sha256": "96fbac544e501545"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 1052,
+      "end": 1053,
+      "truncated": false,
+      "reason": "definitions imported by failing test tests/test_dictutils.py: OMD, OneToOne, ManyToMany, FrozenDict, subdict, FrozenHashError [FrozenHashError]",
+      "sha256": "a8664b051ccd0dc8"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 1056,
+      "end": 1117,
+      "truncated": false,
+      "reason": "definitions imported by failing test tests/test_dictutils.py: OMD, OneToOne, ManyToMany, FrozenDict, subdict, FrozenHashError [FrozenDict]",
+      "sha256": "8048484339f5e631"
+     },
+     {
+      "path": "tests/test_urlutils.py",
+      "start": 1,
+      "end": 4,
+      "truncated": false,
+      "reason": "module imports",
+      "sha256": "6603339338a0e3b8"
+     },
+     {
+      "path": "tests/test_urlutils.py",
+      "start": 98,
+      "end": 102,
+      "truncated": false,
+      "reason": "secondary error location (AssertionError); enclosing definition",
+      "sha256": "c0b0b7ae58a262e5"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "boltons/dictutils.py",
+      "boltons/urlutils.py"
+     ],
+     "reference_files_present": [
+      "boltons/dictutils.py"
+     ],
+     "file_recall": 0.5,
+     "touched_lines": 2,
+     "touched_lines_covered": 0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "relevant_symbols": [
+      "boltons/dictutils.py:OrderedMultiDict.__eq__ (338-365)",
+      "boltons/urlutils.py:OrderedMultiDict.__eq__ (1244-1271)"
+     ],
+     "symbols_complete": 0,
+     "symbols_touched": 0,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 0,
+      "test": 1643,
+      "other": 11044
+     },
+     "share": {
+      "relevant_source": 0.0,
+      "test": 0.13,
+      "other": 0.87
+     },
+     "unnecessary_share": 0.87,
+     "non_reference_production_files": [],
+     "reference_file_without_relevant_symbol": [
+      "boltons/dictutils.py"
+     ]
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 3170,
+     "packed_tokens": null,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 3330,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 39,
+    "analysis_prompt_tokens": 5776,
+    "patch_A1": {
+     "shown_files": [
+      "boltons/dictutils.py"
+     ],
+     "views": {
+      "boltons/dictutils.py": "excerpt 731-1120"
+     },
+     "chars": 11809,
+     "tokens": 2974,
+     "file_recall": 0.5,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "patch_A0": {
+     "shown_files": [
+      "boltons/dictutils.py"
+     ],
+     "views": {
+      "boltons/dictutils.py": "excerpt 731-1120"
+     },
+     "chars": 11809,
+     "tokens": 2974,
+     "file_recall": 0.5,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "latency_ms": 44.92
+   },
+   "v3": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "tests/test_dictutils.py",
+     "tests/test_urlutils.py",
+     "boltons/dictutils.py",
+     "boltons/urlutils.py",
+     "boltons/typeutils.py"
+    ],
+    "snippets": [
+     {
+      "path": "tests/test_dictutils.py",
+      "start": 64,
+      "end": 75,
+      "truncated": false,
+      "reason": "failing test test_eq_with_dict [V3-TEST]",
+      "sha256": "2da7a14cbfce09c5"
+     },
+     {
+      "path": "tests/test_dictutils.py",
+      "start": 1,
+      "end": 20,
+      "truncated": false,
+      "reason": "imports of failing test module tests/test_dictutils.py [V3-TEST]",
+      "sha256": "127e51456ecd9b60"
+     },
+     {
+      "path": "tests/test_urlutils.py",
+      "start": 98,
+      "end": 102,
+      "truncated": false,
+      "reason": "failing test test_query_param_dict_eq_with_dict [V3-TEST]",
+      "sha256": "c0b0b7ae58a262e5"
+     },
+     {
+      "path": "tests/test_urlutils.py",
+      "start": 1,
+      "end": 4,
+      "truncated": false,
+      "reason": "imports of failing test module tests/test_urlutils.py [V3-TEST]",
+      "sha256": "6603339338a0e3b8"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 86,
+      "end": 110,
+      "truncated": false,
+      "reason": "used by failing test test_eq_with_dict [V3-CALL]: OrderedMultiDict via OMD -> OrderedMultiDict [class header] (+3 more)",
+      "sha256": "d90f1112e5fae512"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 165,
+      "end": 174,
+      "truncated": false,
+      "reason": "used by failing test test_eq_with_dict [V3-CALL]: OrderedMultiDict via OMD -> OrderedMultiDict.__init__ (+2 more)",
+      "sha256": "6f90b965f08b0c23"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 338,
+      "end": 365,
+      "truncated": false,
+      "reason": "used by failing test test_eq_with_dict [V3-CALL] (OMD.__eq__): OrderedMultiDict.__eq__ via OMD -> OrderedMultiDict -> __eq__",
+      "sha256": "9f3b87fde329e2cb"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 367,
+      "end": 368,
+      "truncated": false,
+      "reason": "used by failing test test_eq_with_dict [V3-CALL] (OMD.__ne__): OrderedMultiDict.__ne__ via OMD -> OrderedMultiDict -> __ne__",
+      "sha256": "48f42aaaef579218"
+     },
+     {
+      "path": "boltons/urlutils.py",
+      "start": 1560,
+      "end": 1604,
+      "truncated": false,
+      "reason": "used by failing test test_query_param_dict_eq_with_dict [V3-CALL]: QueryParamDict",
+      "sha256": "9ec22b00791f56b8"
+     },
+     {
+      "path": "boltons/urlutils.py",
+      "start": 1244,
+      "end": 1271,
+      "truncated": false,
+      "reason": "used by failing test test_query_param_dict_eq_with_dict [V3-CALL] (QueryParamDict.__eq__): OrderedMultiDict.__eq__ via OrderedMultiDict -> __eq__",
+      "sha256": "9f3b87fde329e2cb"
+     },
+     {
+      "path": "boltons/urlutils.py",
+      "start": 1273,
+      "end": 1274,
+      "truncated": false,
+      "reason": "used by failing test test_query_param_dict_eq_with_dict [V3-CALL] (QueryParamDict.__ne__): OrderedMultiDict.__ne__ via OrderedMultiDict -> __ne__",
+      "sha256": "48f42aaaef579218"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 306,
+      "end": 323,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.__init__ (self.update_extend) [V3-DEP1]: OrderedMultiDict.update_extend",
+      "sha256": "8bab395d723a4341"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 276,
+      "end": 304,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.__init__ (self.update) [V3-DEP1]: OrderedMultiDict.update",
+      "sha256": "3d4a6286e049dedb"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 75,
+      "end": 75,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.__eq__ (_MISSING) [V3-DEP1]: _MISSING",
+      "sha256": "b72c5e3b7c21363d"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 438,
+      "end": 451,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.__eq__ (self.iteritems) [V3-DEP1]: OrderedMultiDict.iteritems",
+      "sha256": "f403b0b1905acbc4"
+     },
+     {
+      "path": "boltons/urlutils.py",
+      "start": 992,
+      "end": 1016,
+      "truncated": false,
+      "reason": "class of used by failing test test_query_param_dict_eq_with_dict [V3-CALL] (QueryParamDict.__eq__): OrderedMultiDict.__eq__ via OrderedMultiDict -> __eq__ [c... (+2 more)",
+      "sha256": "d90f1112e5fae512"
+     },
+     {
+      "path": "boltons/urlutils.py",
+      "start": 1071,
+      "end": 1080,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.__eq__ (OrderedMultiDict) [V3-DEP1]: OrderedMultiDict.__init__ (+1 more)",
+      "sha256": "6f90b965f08b0c23"
+     },
+     {
+      "path": "boltons/urlutils.py",
+      "start": 984,
+      "end": 984,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.__eq__ (_MISSING) [V3-DEP1]: _MISSING",
+      "sha256": "b72c5e3b7c21363d"
+     },
+     {
+      "path": "boltons/urlutils.py",
+      "start": 1344,
+      "end": 1357,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.__eq__ (self.iteritems) [V3-DEP1]: OrderedMultiDict.iteritems",
+      "sha256": "f403b0b1905acbc4"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 200,
+      "end": 206,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.update_extend (self.add) [V3-DEP2]: OrderedMultiDict.add",
+      "sha256": "00e1a018c29fc99a"
+     },
+     {
+      "path": "boltons/typeutils.py",
+      "start": 42,
+      "end": 105,
+      "truncated": false,
+      "reason": "used by _MISSING (make_sentinel) [V3-DEP2]: make_sentinel",
+      "sha256": "1bf66f70e0758032"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 80,
+      "end": 80,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.iteritems (KEY) [V3-DEP2]: KEY (+3 more)",
+      "sha256": "57fad5bb4a959698"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 453,
+      "end": 473,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.iteritems (self.iterkeys) [V3-DEP2]: OrderedMultiDict.iterkeys",
+      "sha256": "02a61f028f17dbcd"
+     },
+     {
+      "path": "boltons/urlutils.py",
+      "start": 1212,
+      "end": 1229,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.__init__ (self.update_extend) [V3-DEP2]: OrderedMultiDict.update_extend",
+      "sha256": "8bab395d723a4341"
+     },
+     {
+      "path": "boltons/urlutils.py",
+      "start": 1182,
+      "end": 1210,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.__init__ (self.update) [V3-DEP2]: OrderedMultiDict.update",
+      "sha256": "3d4a6286e049dedb"
+     },
+     {
+      "path": "boltons/urlutils.py",
+      "start": 989,
+      "end": 989,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.iteritems (NEXT) [V3-DEP2]: NEXT (+2 more)",
+      "sha256": "57fad5bb4a959698"
+     },
+     {
+      "path": "boltons/urlutils.py",
+      "start": 1359,
+      "end": 1379,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.iteritems (self.iterkeys) [V3-DEP2]: OrderedMultiDict.iterkeys",
+      "sha256": "02a61f028f17dbcd"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 192,
+      "end": 198,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.add (self._insert) [V3-DEP3]: OrderedMultiDict._insert",
+      "sha256": "6d9d5f55d1bc83f5"
+     },
+     {
+      "path": "boltons/urlutils.py",
+      "start": 1106,
+      "end": 1112,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.update_extend (self.add) [V3-DEP3]: OrderedMultiDict.add",
+      "sha256": "00e1a018c29fc99a"
+     },
+     {
+      "path": "boltons/urlutils.py",
+      "start": 1098,
+      "end": 1104,
+      "truncated": false,
+      "reason": "used by OrderedMultiDict.add (self._insert) [V3-DEP4]: OrderedMultiDict._insert",
+      "sha256": "6d9d5f55d1bc83f5"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "boltons/dictutils.py",
+      "boltons/urlutils.py"
+     ],
+     "reference_files_present": [
+      "boltons/dictutils.py",
+      "boltons/urlutils.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 2,
+     "touched_lines_covered": 2,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "relevant_symbols": [
+      "boltons/dictutils.py:OrderedMultiDict.__eq__ (338-365)",
+      "boltons/urlutils.py:OrderedMultiDict.__eq__ (1244-1271)"
+     ],
+     "symbols_complete": 2,
+     "symbols_touched": 2,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 2128,
+      "test": 1248,
+      "other": 13050
+     },
+     "share": {
+      "relevant_source": 0.13,
+      "test": 0.076,
+      "other": 0.794
+     },
+     "unnecessary_share": 0.794,
+     "non_reference_production_files": [
+      "boltons/typeutils.py"
+     ],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 4099,
+     "packed_tokens": 5986,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 3941,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 7,
+     "dropped": [
+      {
+       "path": "boltons/dictutils.py",
+       "start_line": 111,
+       "end_line": 159,
+       "reason": "class header of OrderedMultiDict longer than 25 lines"
+      },
+      {
+       "path": "boltons/dictutils.py",
+       "start_line": 111,
+       "end_line": 159,
+       "reason": "class header of OrderedMultiDict longer than 25 lines"
+      },
+      {
+       "path": "boltons/dictutils.py",
+       "start_line": 111,
+       "end_line": 159,
+       "reason": "class header of OrderedMultiDict longer than 25 lines"
+      },
+      {
+       "path": "boltons/dictutils.py",
+       "start_line": 111,
+       "end_line": 159,
+       "reason": "class header of OrderedMultiDict longer than 25 lines"
+      },
+      {
+       "path": "boltons/urlutils.py",
+       "start_line": 1017,
+       "end_line": 1065,
+       "reason": "class header of OrderedMultiDict longer than 25 lines"
+      },
+      {
+       "path": "boltons/urlutils.py",
+       "start_line": 1017,
+       "end_line": 1065,
+       "reason": "class header of OrderedMultiDict longer than 25 lines"
+      },
+      {
+       "path": "boltons/urlutils.py",
+       "start_line": 1017,
+       "end_line": 1065,
+       "reason": "class header of OrderedMultiDict longer than 25 lines"
+      }
+     ]
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 17,
+    "analysis_prompt_tokens": 8484,
+    "patch_A1": {
+     "shown_files": [
+      "boltons/dictutils.py",
+      "boltons/urlutils.py",
+      "boltons/typeutils.py"
+     ],
+     "views": {
+      "boltons/dictutils.py": "excerpt 55-130,145-226,256-388,418-493",
+      "boltons/urlutils.py": "excerpt 964-1036,1051-1132,1162-1294,1324-1399,1540-1606",
+      "boltons/typeutils.py": "excerpt 22-125"
+     },
+     "chars": 30133,
+     "tokens": 7522,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "patch_A0": {
+     "shown_files": [
+      "boltons/dictutils.py",
+      "boltons/typeutils.py"
+     ],
+     "views": {
+      "boltons/dictutils.py": "excerpt 55-130,145-226,256-388,418-493",
+      "boltons/typeutils.py": "complete"
+     },
+     "chars": 18305,
+     "tokens": 4543,
+     "file_recall": 0.5,
+     "line_coverage": 0.5,
+     "any_touched_line": true,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.5,
+     "all_symbols_complete": false
+    },
+    "latency_ms": 48.46
+   }
+  }
+ },
+ {
+  "case_id": "boltons-research-shared-subtrees",
+  "versions": {
+   "v2": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "tests/test_iterutils.py",
+     "boltons/dictutils.py",
+     "boltons/iterutils.py"
+    ],
+    "snippets": [
+     {
+      "path": "tests/test_iterutils.py",
+      "start": 1,
+      "end": 16,
+      "truncated": false,
+      "reason": "module imports",
+      "sha256": "1446b43d207b623d"
+     },
+     {
+      "path": "tests/test_iterutils.py",
+      "start": 378,
+      "end": 414,
+      "truncated": false,
+      "reason": "located finding of primary error location (AssertionError) [R1]; enclosing definition",
+      "sha256": "9316cab749b5ad48"
+     },
+     {
+      "path": "boltons/dictutils.py",
+      "start": 1,
+      "end": 200,
+      "truncated": false,
+      "reason": "definitions imported by failing test tests/test_iterutils.py: OMD [R1]",
+      "sha256": "d8afbdf9b111324e"
+     },
+     {
+      "path": "boltons/iterutils.py",
+      "start": 415,
+      "end": 436,
+      "truncated": false,
+      "reason": "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [pairwise]",
+      "sha256": "66ab37f159f8cc44"
+     },
+     {
+      "path": "boltons/iterutils.py",
+      "start": 439,
+      "end": 461,
+      "truncated": false,
+      "reason": "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [pairwise_iter]",
+      "sha256": "753711beeb5f6251"
+     },
+     {
+      "path": "boltons/iterutils.py",
+      "start": 464,
+      "end": 469,
+      "truncated": false,
+      "reason": "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [windowed]",
+      "sha256": "a2d729979f366a01"
+     },
+     {
+      "path": "boltons/iterutils.py",
+      "start": 472,
+      "end": 510,
+      "truncated": false,
+      "reason": "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [windowed_iter]",
+      "sha256": "2400006d0caef7f8"
+     },
+     {
+      "path": "boltons/iterutils.py",
+      "start": 928,
+      "end": 954,
+      "truncated": false,
+      "reason": "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [first]",
+      "sha256": "9aa336c60e8f9ead"
+     },
+     {
+      "path": "boltons/iterutils.py",
+      "start": 1019,
+      "end": 1032,
+      "truncated": false,
+      "reason": "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [default_enter]",
+      "sha256": "40147a81cd91a81a"
+     },
+     {
+      "path": "boltons/iterutils.py",
+      "start": 1035,
+      "end": 1055,
+      "truncated": false,
+      "reason": "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [default_exit]",
+      "sha256": "0821ad928ab440df"
+     },
+     {
+      "path": "boltons/iterutils.py",
+      "start": 1058,
+      "end": 1220,
+      "truncated": true,
+      "reason": "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [remap]",
+      "sha256": "b2bda5e07294edc9"
+     },
+     {
+      "path": "boltons/iterutils.py",
+      "start": 1274,
+      "end": 1315,
+      "truncated": true,
+      "reason": "definitions imported by failing test tests/test_iterutils.py: first, pairwise, pairwise_iter, windowed, windowed_iter, remap, research, default_enter, default_exit, get_path [R1] [get_path]",
+      "sha256": "07c269d00aa4f5db"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "boltons/iterutils.py"
+     ],
+     "reference_files_present": [
+      "boltons/iterutils.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 6,
+     "touched_lines_covered": 5,
+     "line_coverage": 0.833,
+     "any_touched_line": true,
+     "all_touched_lines": false,
+     "relevant_symbols": [
+      "boltons/iterutils.py:remap (1058-1251)",
+      "boltons/iterutils.py:research (1335-1392)"
+     ],
+     "symbols_complete": 0,
+     "symbols_touched": 1,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 7973,
+      "test": 1529,
+      "other": 14474
+     },
+     "share": {
+      "relevant_source": 0.333,
+      "test": 0.064,
+      "other": 0.604
+     },
+     "unnecessary_share": 0.604,
+     "non_reference_production_files": [
+      "boltons/dictutils.py"
+     ],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 5991,
+     "packed_tokens": null,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 5941,
+     "silent_truncations": 2,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [
+     {
+      "path": "boltons/iterutils.py",
+      "reason": "token budget exhausted"
+     },
+     {
+      "path": "boltons/namedutils.py",
+      "reason": "token budget exhausted"
+     }
+    ],
+    "unresolved": [],
+    "requested_paths": 60,
+    "analysis_prompt_tokens": 8918,
+    "patch_A1": {
+     "shown_files": [
+      "boltons/iterutils.py",
+      "boltons/dictutils.py"
+     ],
+     "views": {
+      "boltons/iterutils.py": "excerpt 395-530,908-974,999-1240,1254-1335",
+      "boltons/dictutils.py": "excerpt 1-220"
+     },
+     "chars": 28431,
+     "tokens": 7280,
+     "file_recall": 1.0,
+     "line_coverage": 0.833,
+     "any_touched_line": true,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "patch_A0": {
+     "shown_files": [
+      "boltons/dictutils.py",
+      "boltons/iterutils.py"
+     ],
+     "views": {
+      "boltons/dictutils.py": "excerpt 1-220",
+      "boltons/iterutils.py": "excerpt 395-530,908-974,999-1240,1254-1335"
+     },
+     "chars": 28431,
+     "tokens": 7280,
+     "file_recall": 1.0,
+     "line_coverage": 0.833,
+     "any_touched_line": true,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "latency_ms": 73.79
+   },
+   "v3": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "tests/test_iterutils.py",
+     "boltons/iterutils.py",
+     "boltons/typeutils.py"
+    ],
+    "snippets": [
+     {
+      "path": "tests/test_iterutils.py",
+      "start": 378,
+      "end": 414,
+      "truncated": false,
+      "reason": "failing test test_research [V3-TEST]",
+      "sha256": "9316cab749b5ad48"
+     },
+     {
+      "path": "tests/test_iterutils.py",
+      "start": 1,
+      "end": 16,
+      "truncated": false,
+      "reason": "imports of failing test module tests/test_iterutils.py [V3-TEST]",
+      "sha256": "1446b43d207b623d"
+     },
+     {
+      "path": "boltons/iterutils.py",
+      "start": 1335,
+      "end": 1392,
+      "truncated": false,
+      "reason": "used by failing test test_research [V3-CALL]: research",
+      "sha256": "e2998ea27c7dc687"
+     },
+     {
+      "path": "boltons/iterutils.py",
+      "start": 1058,
+      "end": 1251,
+      "truncated": false,
+      "reason": "used by research (remap) [V3-DEP1]: remap",
+      "sha256": "c4919883f7779822"
+     },
+     {
+      "path": "boltons/iterutils.py",
+      "start": 1010,
+      "end": 1012,
+      "truncated": false,
+      "reason": "used by remap (default_visit) [V3-DEP2]: default_visit",
+      "sha256": "bee33b543f05b119"
+     },
+     {
+      "path": "boltons/iterutils.py",
+      "start": 1019,
+      "end": 1032,
+      "truncated": false,
+      "reason": "used by remap (default_enter) [V3-DEP2]: default_enter",
+      "sha256": "40147a81cd91a81a"
+     },
+     {
+      "path": "boltons/iterutils.py",
+      "start": 1035,
+      "end": 1055,
+      "truncated": false,
+      "reason": "used by remap (default_exit) [V3-DEP2]: default_exit",
+      "sha256": "0821ad928ab440df"
+     },
+     {
+      "path": "boltons/iterutils.py",
+      "start": 55,
+      "end": 55,
+      "truncated": false,
+      "reason": "used by remap (_REMAP_EXIT) [V3-DEP2]: _REMAP_EXIT",
+      "sha256": "8f4610eb845ec36b"
+     },
+     {
+      "path": "boltons/typeutils.py",
+      "start": 42,
+      "end": 105,
+      "truncated": false,
+      "reason": "used by _REMAP_EXIT (make_sentinel) [V3-DEP3]: make_sentinel",
+      "sha256": "1bf66f70e0758032"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "boltons/iterutils.py"
+     ],
+     "reference_files_present": [
+      "boltons/iterutils.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 6,
+     "touched_lines_covered": 6,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "relevant_symbols": [
+      "boltons/iterutils.py:remap (1058-1251)",
+      "boltons/iterutils.py:research (1335-1392)"
+     ],
+     "symbols_complete": 2,
+     "symbols_touched": 2,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 11660,
+      "test": 1529,
+      "other": 3573
+     },
+     "share": {
+      "relevant_source": 0.696,
+      "test": 0.091,
+      "other": 0.213
+     },
+     "unnecessary_share": 0.213,
+     "non_reference_production_files": [
+      "boltons/typeutils.py"
+     ],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 4189,
+     "packed_tokens": 4672,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 3809,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 31,
+    "analysis_prompt_tokens": 6216,
+    "patch_A1": {
+     "shown_files": [
+      "boltons/iterutils.py",
+      "boltons/typeutils.py"
+     ],
+     "views": {
+      "boltons/iterutils.py": "excerpt 35-75,990-1271,1315-1412",
+      "boltons/typeutils.py": "complete"
+     },
+     "chars": 22771,
+     "tokens": 5415,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "patch_A0": {
+     "shown_files": [
+      "boltons/iterutils.py",
+      "boltons/typeutils.py"
+     ],
+     "views": {
+      "boltons/iterutils.py": "excerpt 35-75,990-1271,1315-1412",
+      "boltons/typeutils.py": "complete"
+     },
+     "chars": 22771,
+     "tokens": 5415,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "latency_ms": 35.24
+   }
+  }
+ },
+ {
+  "case_id": "docstring-epydoc-field-header",
+  "versions": {
+   "v2": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "docstring_parser/tests/test_epydoc.py",
+     "docstring_parser/common.py",
+     "docstring_parser/epydoc.py"
+    ],
+    "snippets": [
+     {
+      "path": "docstring_parser/tests/test_epydoc.py",
+      "start": 3,
+      "end": 8,
+      "truncated": false,
+      "reason": "module imports",
+      "sha256": "531e567b350b6c2f"
+     },
+     {
+      "path": "docstring_parser/tests/test_epydoc.py",
+      "start": 776,
+      "end": 794,
+      "truncated": false,
+      "reason": "located finding of primary error location (AssertionError) [R1]; enclosing definition; secondary error location (AssertionError); enclosing definition",
+      "sha256": "e4f7d0cba6cc74cb"
+     },
+     {
+      "path": "docstring_parser/tests/test_epydoc.py",
+      "start": 797,
+      "end": 804,
+      "truncated": false,
+      "reason": "secondary error location (AssertionError); enclosing definition",
+      "sha256": "79e278f949e8eba7"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 22,
+      "end": 23,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_epydoc.py: ParseError, RenderingStyle [R1] [ParseError]",
+      "sha256": "e468636edd51f1ea"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 36,
+      "end": 41,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_epydoc.py: ParseError, RenderingStyle [R1] [RenderingStyle]",
+      "sha256": "652cb525dbf3942c"
+     },
+     {
+      "path": "docstring_parser/epydoc.py",
+      "start": 29,
+      "end": 208,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_epydoc.py: compose, parse [R1] [parse]",
+      "sha256": "4737bbec9795046f"
+     },
+     {
+      "path": "docstring_parser/epydoc.py",
+      "start": 211,
+      "end": 284,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_epydoc.py: compose, parse [R1] [compose]",
+      "sha256": "094d087f9c84d589"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "docstring_parser/epydoc.py"
+     ],
+     "reference_files_present": [
+      "docstring_parser/epydoc.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 5,
+     "touched_lines_covered": 5,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "relevant_symbols": [
+      "docstring_parser/epydoc.py:parse (29-208)"
+     ],
+     "symbols_complete": 1,
+     "symbols_touched": 1,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 6166,
+      "test": 1225,
+      "other": 2982
+     },
+     "share": {
+      "relevant_source": 0.594,
+      "test": 0.118,
+      "other": 0.287
+     },
+     "unnecessary_share": 0.287,
+     "non_reference_production_files": [
+      "docstring_parser/common.py"
+     ],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 2592,
+     "packed_tokens": null,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 2353,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 27,
+    "analysis_prompt_tokens": 4861,
+    "patch_A1": {
+     "shown_files": [
+      "docstring_parser/epydoc.py",
+      "docstring_parser/common.py"
+     ],
+     "views": {
+      "docstring_parser/epydoc.py": "complete",
+      "docstring_parser/common.py": "complete"
+     },
+     "chars": 16034,
+     "tokens": 3639,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "patch_A0": {
+     "shown_files": [
+      "docstring_parser/common.py",
+      "docstring_parser/epydoc.py"
+     ],
+     "views": {
+      "docstring_parser/common.py": "complete",
+      "docstring_parser/epydoc.py": "complete"
+     },
+     "chars": 16034,
+     "tokens": 3639,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "latency_ms": 55.16
+   },
+   "v3": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "docstring_parser/tests/test_epydoc.py",
+     "docstring_parser/epydoc.py",
+     "docstring_parser/common.py"
+    ],
+    "snippets": [
+     {
+      "path": "docstring_parser/tests/test_epydoc.py",
+      "start": 776,
+      "end": 794,
+      "truncated": false,
+      "reason": "failing test test_epydoc_description_does_not_override_header [V3-TEST]",
+      "sha256": "e4f7d0cba6cc74cb"
+     },
+     {
+      "path": "docstring_parser/tests/test_epydoc.py",
+      "start": 3,
+      "end": 8,
+      "truncated": false,
+      "reason": "imports of failing test module docstring_parser/tests/test_epydoc.py [V3-TEST]",
+      "sha256": "531e567b350b6c2f"
+     },
+     {
+      "path": "docstring_parser/tests/test_epydoc.py",
+      "start": 797,
+      "end": 804,
+      "truncated": false,
+      "reason": "failing test test_epydoc_custom_field_keyword_suffix [V3-TEST]",
+      "sha256": "79e278f949e8eba7"
+     },
+     {
+      "path": "docstring_parser/epydoc.py",
+      "start": 29,
+      "end": 208,
+      "truncated": false,
+      "reason": "used by failing test test_epydoc_description_does_not_override_header [V3-CALL]: parse",
+      "sha256": "4737bbec9795046f"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 150,
+      "end": 163,
+      "truncated": false,
+      "reason": "used by parse (Docstring) [V3-DEP1]: Docstring [class header] (+2 more)",
+      "sha256": "bc54461901fb4ca7"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 22,
+      "end": 23,
+      "truncated": false,
+      "reason": "used by parse (ParseError) [V3-DEP1]: ParseError",
+      "sha256": "e468636edd51f1ea"
+     },
+     {
+      "path": "docstring_parser/epydoc.py",
+      "start": 22,
+      "end": 26,
+      "truncated": false,
+      "reason": "used by parse (_clean_str) [V3-DEP1]: _clean_str",
+      "sha256": "f4fdf6526ee81d59"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 67,
+      "end": 84,
+      "truncated": false,
+      "reason": "used by parse (DocstringParam) [V3-DEP1]: DocstringParam",
+      "sha256": "3fed4c88c16256d7"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 87,
+      "end": 102,
+      "truncated": false,
+      "reason": "used by parse (DocstringReturns) [V3-DEP1]: DocstringReturns",
+      "sha256": "40b6d51dc67a7c3f"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 105,
+      "end": 117,
+      "truncated": false,
+      "reason": "used by parse (DocstringRaises) [V3-DEP1]: DocstringRaises",
+      "sha256": "13c812a84a9a5f4d"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 44,
+      "end": 64,
+      "truncated": false,
+      "reason": "used by parse (DocstringMeta) [V3-DEP1]: DocstringMeta",
+      "sha256": "01583a42cb757388"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 26,
+      "end": 33,
+      "truncated": false,
+      "reason": "used by parse (DocstringStyle.EPYDOC) [V3-DEP1]: DocstringStyle",
+      "sha256": "e3262c3a97f9e56d"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "docstring_parser/epydoc.py"
+     ],
+     "reference_files_present": [
+      "docstring_parser/epydoc.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 5,
+     "touched_lines_covered": 5,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "relevant_symbols": [
+      "docstring_parser/epydoc.py:parse (29-208)"
+     ],
+     "symbols_complete": 1,
+     "symbols_touched": 1,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 6166,
+      "test": 1225,
+      "other": 3006
+     },
+     "share": {
+      "relevant_source": 0.593,
+      "test": 0.118,
+      "other": 0.289
+     },
+     "unnecessary_share": 0.289,
+     "non_reference_production_files": [
+      "docstring_parser/common.py"
+     ],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 2597,
+     "packed_tokens": 3293,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 2390,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 23,
+    "analysis_prompt_tokens": 5398,
+    "patch_A1": {
+     "shown_files": [
+      "docstring_parser/epydoc.py",
+      "docstring_parser/common.py"
+     ],
+     "views": {
+      "docstring_parser/epydoc.py": "complete",
+      "docstring_parser/common.py": "complete"
+     },
+     "chars": 16034,
+     "tokens": 3639,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "patch_A0": {
+     "shown_files": [
+      "docstring_parser/common.py",
+      "docstring_parser/epydoc.py"
+     ],
+     "views": {
+      "docstring_parser/common.py": "complete",
+      "docstring_parser/epydoc.py": "complete"
+     },
+     "chars": 16034,
+     "tokens": 3639,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "latency_ms": 21.68
+   }
+  }
+ },
+ {
+  "case_id": "docstring-google-multiline-param",
+  "versions": {
+   "v2": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "docstring_parser/tests/test_google.py",
+     "docstring_parser/common.py",
+     "docstring_parser/google.py"
+    ],
+    "snippets": [
+     {
+      "path": "docstring_parser/tests/test_google.py",
+      "start": 3,
+      "end": 13,
+      "truncated": false,
+      "reason": "module imports",
+      "sha256": "f459e58ef6d8b0c2"
+     },
+     {
+      "path": "docstring_parser/tests/test_google.py",
+      "start": 32,
+      "end": 51,
+      "truncated": false,
+      "reason": "primary error location (AssertionError); enclosing definition",
+      "sha256": "7079df1d182be97b"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 22,
+      "end": 23,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_google.py: ParseError, RenderingStyle [ParseError]",
+      "sha256": "e468636edd51f1ea"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 36,
+      "end": 41,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_google.py: ParseError, RenderingStyle [RenderingStyle]",
+      "sha256": "652cb525dbf3942c"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 27,
+      "end": 37,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [SectionType]",
+      "sha256": "82363d572e431f48"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 40,
+      "end": 41,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [Section]",
+      "sha256": "b17d0fd50b606cea"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 64,
+      "end": 287,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [GoogleParser]",
+      "sha256": "00064e0d8975cbef"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 290,
+      "end": 295,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [parse]",
+      "sha256": "437c65a1f9947499"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 298,
+      "end": 408,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [compose]",
+      "sha256": "385d6a2031a04b91"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "docstring_parser/google.py"
+     ],
+     "reference_files_present": [
+      "docstring_parser/google.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 2,
+     "touched_lines_covered": 2,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "relevant_symbols": [
+      "docstring_parser/google.py:GoogleParser._build_meta (95-123)"
+     ],
+     "symbols_complete": 1,
+     "symbols_touched": 1,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 1001,
+      "test": 971,
+      "other": 11134
+     },
+     "share": {
+      "relevant_source": 0.076,
+      "test": 0.074,
+      "other": 0.85
+     },
+     "unnecessary_share": 0.85,
+     "non_reference_production_files": [
+      "docstring_parser/common.py"
+     ],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 3275,
+     "packed_tokens": null,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 2821,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 39,
+    "analysis_prompt_tokens": 5138,
+    "patch_A1": {
+     "shown_files": [
+      "docstring_parser/google.py",
+      "docstring_parser/common.py"
+     ],
+     "views": {
+      "docstring_parser/google.py": "complete",
+      "docstring_parser/common.py": "complete"
+     },
+     "chars": 19933,
+     "tokens": 4436,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "patch_A0": {
+     "shown_files": [
+      "docstring_parser/common.py",
+      "docstring_parser/google.py"
+     ],
+     "views": {
+      "docstring_parser/common.py": "complete",
+      "docstring_parser/google.py": "complete"
+     },
+     "chars": 19933,
+     "tokens": 4436,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "latency_ms": 33.01
+   },
+   "v3": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "docstring_parser/tests/test_google.py",
+     "docstring_parser/google.py",
+     "docstring_parser/common.py"
+    ],
+    "snippets": [
+     {
+      "path": "docstring_parser/tests/test_google.py",
+      "start": 32,
+      "end": 51,
+      "truncated": false,
+      "reason": "failing test test_google_parser_multi_line_parameter_type [V3-TEST]",
+      "sha256": "7079df1d182be97b"
+     },
+     {
+      "path": "docstring_parser/tests/test_google.py",
+      "start": 3,
+      "end": 13,
+      "truncated": false,
+      "reason": "imports of failing test module docstring_parser/tests/test_google.py [V3-TEST]",
+      "sha256": "f459e58ef6d8b0c2"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 64,
+      "end": 79,
+      "truncated": false,
+      "reason": "used by failing test test_google_parser_multi_line_parameter_type [V3-CALL]: GoogleParser [class header] (+4 more)",
+      "sha256": "22355f724a44dd69"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 199,
+      "end": 287,
+      "truncated": false,
+      "reason": "used by failing test test_google_parser_multi_line_parameter_type [V3-CALL] (GoogleParser.parse): GoogleParser.parse via GoogleParser -> parse",
+      "sha256": "95e74a5529d35ce4"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 40,
+      "end": 41,
+      "truncated": false,
+      "reason": "used by GoogleParser.__init__ (Section) [V3-DEP1]: Section",
+      "sha256": "b17d0fd50b606cea"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 48,
+      "end": 61,
+      "truncated": false,
+      "reason": "used by GoogleParser.__init__ (DEFAULT_SECTIONS) [V3-DEP1]: DEFAULT_SECTIONS",
+      "sha256": "364184282665ea4e"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 81,
+      "end": 93,
+      "truncated": false,
+      "reason": "used by GoogleParser.__init__ (self._setup) [V3-DEP1]: GoogleParser._setup",
+      "sha256": "0bae895dcd484cdd"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 150,
+      "end": 163,
+      "truncated": false,
+      "reason": "used by GoogleParser.parse (Docstring) [V3-DEP1]: Docstring [class header] (+2 more)",
+      "sha256": "bc54461901fb4ca7"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 22,
+      "end": 23,
+      "truncated": false,
+      "reason": "used by GoogleParser.parse (ParseError) [V3-DEP1]: ParseError",
+      "sha256": "e468636edd51f1ea"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 26,
+      "end": 33,
+      "truncated": false,
+      "reason": "used by GoogleParser.parse (DocstringStyle.GOOGLE) [V3-DEP1]: DocstringStyle",
+      "sha256": "e3262c3a97f9e56d"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 95,
+      "end": 123,
+      "truncated": false,
+      "reason": "used by GoogleParser.parse (self._build_meta) [V3-DEP1]: GoogleParser._build_meta",
+      "sha256": "66abedffea64398f"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 27,
+      "end": 37,
+      "truncated": false,
+      "reason": "used by DEFAULT_SECTIONS (SectionType.MULTIPLE) [V3-DEP2]: SectionType",
+      "sha256": "82363d572e431f48"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 44,
+      "end": 46,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_meta (MULTIPLE_PATTERN.match) [V3-DEP2]: MULTIPLE_PATTERN (+2 more)",
+      "sha256": "0663eabf623598a7"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 44,
+      "end": 64,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_meta (DocstringMeta) [V3-DEP2]: DocstringMeta",
+      "sha256": "01583a42cb757388"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 125,
+      "end": 144,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_meta (self._build_single_meta) [V3-DEP2]: GoogleParser._build_single_meta",
+      "sha256": "c959fc7f3edc1447"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 146,
+      "end": 188,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_meta (self._build_multi_meta) [V3-DEP2]: GoogleParser._build_multi_meta",
+      "sha256": "32b08bc4bfb8f801"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 87,
+      "end": 102,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_single_meta (DocstringReturns) [V3-DEP3]: DocstringReturns",
+      "sha256": "40b6d51dc67a7c3f"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 105,
+      "end": 117,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_single_meta (DocstringRaises) [V3-DEP3]: DocstringRaises",
+      "sha256": "13c812a84a9a5f4d"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 135,
+      "end": 147,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_single_meta (DocstringExample) [V3-DEP3]: DocstringExample",
+      "sha256": "8c0c3d4e98afbb4f"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 17,
+      "end": 19,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_single_meta (RETURNS_KEYWORDS) [V3-DEP3]: RETURNS_KEYWORDS (+2 more)",
+      "sha256": "c05f026c921bba03"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 6,
+      "end": 15,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_single_meta (RAISES_KEYWORDS) [V3-DEP3]: RAISES_KEYWORDS (+1 more)",
+      "sha256": "df9ac02fde6b7764"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 67,
+      "end": 84,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_multi_meta (DocstringParam) [V3-DEP3]: DocstringParam",
+      "sha256": "3fed4c88c16256d7"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "docstring_parser/google.py"
+     ],
+     "reference_files_present": [
+      "docstring_parser/google.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 2,
+     "touched_lines_covered": 2,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "relevant_symbols": [
+      "docstring_parser/google.py:GoogleParser._build_meta (95-123)"
+     ],
+     "symbols_complete": 1,
+     "symbols_touched": 1,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 1001,
+      "test": 971,
+      "other": 11589
+     },
+     "share": {
+      "relevant_source": 0.074,
+      "test": 0.072,
+      "other": 0.855
+     },
+     "unnecessary_share": 0.855,
+     "non_reference_production_files": [
+      "docstring_parser/common.py"
+     ],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 3385,
+     "packed_tokens": 4775,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 2969,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 31,
+    "analysis_prompt_tokens": 6461,
+    "patch_A1": {
+     "shown_files": [
+      "docstring_parser/google.py",
+      "docstring_parser/common.py"
+     ],
+     "views": {
+      "docstring_parser/google.py": "complete",
+      "docstring_parser/common.py": "complete"
+     },
+     "chars": 19933,
+     "tokens": 4436,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "patch_A0": {
+     "shown_files": [
+      "docstring_parser/common.py",
+      "docstring_parser/google.py"
+     ],
+     "views": {
+      "docstring_parser/common.py": "complete",
+      "docstring_parser/google.py": "complete"
+     },
+     "chars": 19933,
+     "tokens": 4436,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "latency_ms": 32.27
+   }
+  }
+ },
+ {
+  "case_id": "docstring-google-union-returns",
+  "versions": {
+   "v2": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "docstring_parser/tests/test_google.py",
+     "docstring_parser/common.py",
+     "docstring_parser/google.py"
+    ],
+    "snippets": [
+     {
+      "path": "docstring_parser/tests/test_google.py",
+      "start": 3,
+      "end": 13,
+      "truncated": false,
+      "reason": "module imports",
+      "sha256": "f459e58ef6d8b0c2"
+     },
+     {
+      "path": "docstring_parser/tests/test_google.py",
+      "start": 567,
+      "end": 607,
+      "truncated": false,
+      "reason": "primary error location (AssertionError)",
+      "sha256": "05ff6ba633a0bb13"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 22,
+      "end": 23,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_google.py: ParseError, RenderingStyle [ParseError]",
+      "sha256": "e468636edd51f1ea"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 36,
+      "end": 41,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_google.py: ParseError, RenderingStyle [RenderingStyle]",
+      "sha256": "652cb525dbf3942c"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 27,
+      "end": 37,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [SectionType]",
+      "sha256": "82363d572e431f48"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 40,
+      "end": 41,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [Section]",
+      "sha256": "b17d0fd50b606cea"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 64,
+      "end": 287,
+      "truncated": true,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [GoogleParser]",
+      "sha256": "0f9087a090aa395e"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 296,
+      "end": 301,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [parse]",
+      "sha256": "7df1a7b36e315b0b"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 304,
+      "end": 414,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_google.py: GoogleParser, Section, SectionType, compose, parse [compose]",
+      "sha256": "385d6a2031a04b91"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "docstring_parser/google.py"
+     ],
+     "reference_files_present": [
+      "docstring_parser/google.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 1,
+     "touched_lines_covered": 0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "relevant_symbols": [
+      "docstring_parser/google.py:MULTIPLE_PATTERN (46-46)"
+     ],
+     "symbols_complete": 0,
+     "symbols_touched": 0,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 0,
+      "test": 1423,
+      "other": 12122
+     },
+     "share": {
+      "relevant_source": 0.0,
+      "test": 0.105,
+      "other": 0.895
+     },
+     "unnecessary_share": 0.895,
+     "non_reference_production_files": [
+      "docstring_parser/common.py"
+     ],
+     "reference_file_without_relevant_symbol": [
+      "docstring_parser/google.py"
+     ]
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 3384,
+     "packed_tokens": null,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 2956,
+     "silent_truncations": 1,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 39,
+    "analysis_prompt_tokens": 5241,
+    "patch_A1": {
+     "shown_files": [
+      "docstring_parser/google.py",
+      "docstring_parser/common.py"
+     ],
+     "views": {
+      "docstring_parser/google.py": "complete",
+      "docstring_parser/common.py": "complete"
+     },
+     "chars": 20174,
+     "tokens": 4493,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "patch_A0": {
+     "shown_files": [
+      "docstring_parser/common.py",
+      "docstring_parser/google.py"
+     ],
+     "views": {
+      "docstring_parser/common.py": "complete",
+      "docstring_parser/google.py": "complete"
+     },
+     "chars": 20174,
+     "tokens": 4493,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "latency_ms": 37.81
+   },
+   "v3": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "docstring_parser/tests/test_google.py",
+     "docstring_parser/google.py",
+     "docstring_parser/common.py"
+    ],
+    "snippets": [
+     {
+      "path": "docstring_parser/tests/test_google.py",
+      "start": 527,
+      "end": 528,
+      "truncated": false,
+      "reason": "failing test test_returns [V3-TEST]; header",
+      "sha256": "a8c610365bf477a5"
+     },
+     {
+      "path": "docstring_parser/tests/test_google.py",
+      "start": 567,
+      "end": 607,
+      "truncated": false,
+      "reason": "failing test test_returns [V3-TEST]; failing line",
+      "sha256": "05ff6ba633a0bb13"
+     },
+     {
+      "path": "docstring_parser/tests/test_google.py",
+      "start": 3,
+      "end": 13,
+      "truncated": false,
+      "reason": "imports of failing test module docstring_parser/tests/test_google.py [V3-TEST]",
+      "sha256": "f459e58ef6d8b0c2"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 296,
+      "end": 301,
+      "truncated": false,
+      "reason": "used by failing test test_returns [V3-CALL]: parse",
+      "sha256": "7df1a7b36e315b0b"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 64,
+      "end": 79,
+      "truncated": false,
+      "reason": "used by parse (GoogleParser) [V3-DEP1]: GoogleParser [class header] (+3 more)",
+      "sha256": "22355f724a44dd69"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 150,
+      "end": 163,
+      "truncated": false,
+      "reason": "used by parse (Docstring) [V3-DEP1]: Docstring [class header] (+4 more)",
+      "sha256": "bc54461901fb4ca7"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 205,
+      "end": 293,
+      "truncated": false,
+      "reason": "used by parse (GoogleParser.parse) [V3-DEP1]: GoogleParser.parse",
+      "sha256": "7062f704acc78aab"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 40,
+      "end": 41,
+      "truncated": false,
+      "reason": "used by GoogleParser.__init__ (Section) [V3-DEP2]: Section",
+      "sha256": "b17d0fd50b606cea"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 48,
+      "end": 61,
+      "truncated": false,
+      "reason": "used by GoogleParser.__init__ (DEFAULT_SECTIONS) [V3-DEP2]: DEFAULT_SECTIONS",
+      "sha256": "364184282665ea4e"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 81,
+      "end": 93,
+      "truncated": false,
+      "reason": "used by GoogleParser.__init__ (self._setup) [V3-DEP2]: GoogleParser._setup",
+      "sha256": "0bae895dcd484cdd"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 22,
+      "end": 23,
+      "truncated": false,
+      "reason": "used by GoogleParser.parse (ParseError) [V3-DEP2]: ParseError",
+      "sha256": "e468636edd51f1ea"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 26,
+      "end": 33,
+      "truncated": false,
+      "reason": "used by GoogleParser.parse (DocstringStyle.GOOGLE) [V3-DEP2]: DocstringStyle",
+      "sha256": "e3262c3a97f9e56d"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 95,
+      "end": 129,
+      "truncated": false,
+      "reason": "used by GoogleParser.parse (self._build_meta) [V3-DEP2]: GoogleParser._build_meta",
+      "sha256": "105322edf9fe4de4"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 27,
+      "end": 37,
+      "truncated": false,
+      "reason": "used by DEFAULT_SECTIONS (SectionType.MULTIPLE) [V3-DEP3]: SectionType",
+      "sha256": "82363d572e431f48"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 44,
+      "end": 46,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_meta (MULTIPLE_PATTERN.match) [V3-DEP3]: MULTIPLE_PATTERN (+2 more)",
+      "sha256": "0663eabf623598a7"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 44,
+      "end": 64,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_meta (DocstringMeta) [V3-DEP3]: DocstringMeta",
+      "sha256": "01583a42cb757388"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 131,
+      "end": 150,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_meta (self._build_single_meta) [V3-DEP3]: GoogleParser._build_single_meta",
+      "sha256": "c959fc7f3edc1447"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 87,
+      "end": 102,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_single_meta (DocstringReturns) [V3-DEP4]: DocstringReturns",
+      "sha256": "40b6d51dc67a7c3f"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 105,
+      "end": 117,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_single_meta (DocstringRaises) [V3-DEP4]: DocstringRaises",
+      "sha256": "13c812a84a9a5f4d"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 135,
+      "end": 147,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_single_meta (DocstringExample) [V3-DEP4]: DocstringExample",
+      "sha256": "8c0c3d4e98afbb4f"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 17,
+      "end": 19,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_single_meta (RETURNS_KEYWORDS) [V3-DEP4]: RETURNS_KEYWORDS (+2 more)",
+      "sha256": "c05f026c921bba03"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 6,
+      "end": 15,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_single_meta (RAISES_KEYWORDS) [V3-DEP4]: RAISES_KEYWORDS (+1 more)",
+      "sha256": "df9ac02fde6b7764"
+     },
+     {
+      "path": "docstring_parser/google.py",
+      "start": 152,
+      "end": 194,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_meta (self._build_multi_meta) [V3-DEP3]: GoogleParser._build_multi_meta",
+      "sha256": "32b08bc4bfb8f801"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 67,
+      "end": 84,
+      "truncated": false,
+      "reason": "used by GoogleParser._build_multi_meta (DocstringParam) [V3-DEP4]: DocstringParam",
+      "sha256": "3fed4c88c16256d7"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "docstring_parser/google.py"
+     ],
+     "reference_files_present": [
+      "docstring_parser/google.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 1,
+     "touched_lines_covered": 1,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "relevant_symbols": [
+      "docstring_parser/google.py:MULTIPLE_PATTERN (46-46)"
+     ],
+     "symbols_complete": 1,
+     "symbols_touched": 1,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 61,
+      "test": 1483,
+      "other": 12944
+     },
+     "share": {
+      "relevant_source": 0.004,
+      "test": 0.102,
+      "other": 0.893
+     },
+     "unnecessary_share": 0.893,
+     "non_reference_production_files": [
+      "docstring_parser/common.py"
+     ],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 3616,
+     "packed_tokens": 5080,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 3211,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 31,
+    "analysis_prompt_tokens": 6887,
+    "patch_A1": {
+     "shown_files": [
+      "docstring_parser/google.py",
+      "docstring_parser/common.py"
+     ],
+     "views": {
+      "docstring_parser/google.py": "complete",
+      "docstring_parser/common.py": "complete"
+     },
+     "chars": 20174,
+     "tokens": 4493,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "patch_A0": {
+     "shown_files": [
+      "docstring_parser/common.py",
+      "docstring_parser/google.py"
+     ],
+     "views": {
+      "docstring_parser/common.py": "complete",
+      "docstring_parser/google.py": "complete"
+     },
+     "chars": 20174,
+     "tokens": 4493,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "latency_ms": 28.93
+   }
+  }
+ },
+ {
+  "case_id": "docstring-rest-trailing-block",
+  "versions": {
+   "v2": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "docstring_parser/tests/test_rest.py",
+     "docstring_parser/common.py",
+     "docstring_parser/rest.py"
+    ],
+    "snippets": [
+     {
+      "path": "docstring_parser/tests/test_rest.py",
+      "start": 3,
+      "end": 8,
+      "truncated": false,
+      "reason": "module imports",
+      "sha256": "23c4ce6d8d909d5b"
+     },
+     {
+      "path": "docstring_parser/tests/test_rest.py",
+      "start": 382,
+      "end": 412,
+      "truncated": false,
+      "reason": "primary error location (AssertionError); enclosing definition",
+      "sha256": "c6ca55918fdfad28"
+     },
+     {
+      "path": "docstring_parser/tests/test_rest.py",
+      "start": 415,
+      "end": 446,
+      "truncated": false,
+      "reason": "secondary error location (AssertionError); enclosing definition",
+      "sha256": "610661fcaac956cc"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 22,
+      "end": 23,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_rest.py: ParseError, RenderingStyle [ParseError]",
+      "sha256": "e468636edd51f1ea"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 36,
+      "end": 41,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_rest.py: ParseError, RenderingStyle [RenderingStyle]",
+      "sha256": "652cb525dbf3942c"
+     },
+     {
+      "path": "docstring_parser/rest.py",
+      "start": 102,
+      "end": 175,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_rest.py: compose, parse [parse]",
+      "sha256": "263f6e6ccfeecd87"
+     },
+     {
+      "path": "docstring_parser/rest.py",
+      "start": 178,
+      "end": 259,
+      "truncated": false,
+      "reason": "definitions imported by failing test docstring_parser/tests/test_rest.py: compose, parse [compose]",
+      "sha256": "a0922bac57b3c76d"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "docstring_parser/rest.py"
+     ],
+     "reference_files_present": [
+      "docstring_parser/rest.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 7,
+     "touched_lines_covered": 7,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "relevant_symbols": [
+      "docstring_parser/rest.py:parse (102-175)"
+     ],
+     "symbols_complete": 1,
+     "symbols_touched": 1,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 2506,
+      "test": 2221,
+      "other": 3362
+     },
+     "share": {
+      "relevant_source": 0.31,
+      "test": 0.275,
+      "other": 0.416
+     },
+     "unnecessary_share": 0.416,
+     "non_reference_production_files": [
+      "docstring_parser/common.py"
+     ],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 2021,
+     "packed_tokens": null,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 1813,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 27,
+    "analysis_prompt_tokens": 3988,
+    "patch_A1": {
+     "shown_files": [
+      "docstring_parser/rest.py",
+      "docstring_parser/common.py"
+     ],
+     "views": {
+      "docstring_parser/rest.py": "complete",
+      "docstring_parser/common.py": "complete"
+     },
+     "chars": 14923,
+     "tokens": 3355,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "patch_A0": {
+     "shown_files": [
+      "docstring_parser/common.py",
+      "docstring_parser/rest.py"
+     ],
+     "views": {
+      "docstring_parser/common.py": "complete",
+      "docstring_parser/rest.py": "complete"
+     },
+     "chars": 14923,
+     "tokens": 3355,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "latency_ms": 32.23
+   },
+   "v3": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "docstring_parser/tests/test_rest.py",
+     "docstring_parser/rest.py",
+     "docstring_parser/common.py"
+    ],
+    "snippets": [
+     {
+      "path": "docstring_parser/tests/test_rest.py",
+      "start": 382,
+      "end": 412,
+      "truncated": false,
+      "reason": "failing test test_returns_does_not_absorb_trailing_block [V3-TEST]",
+      "sha256": "c6ca55918fdfad28"
+     },
+     {
+      "path": "docstring_parser/tests/test_rest.py",
+      "start": 3,
+      "end": 8,
+      "truncated": false,
+      "reason": "imports of failing test module docstring_parser/tests/test_rest.py [V3-TEST]",
+      "sha256": "23c4ce6d8d909d5b"
+     },
+     {
+      "path": "docstring_parser/tests/test_rest.py",
+      "start": 415,
+      "end": 446,
+      "truncated": false,
+      "reason": "failing test test_text_outside_fields [V3-TEST]",
+      "sha256": "610661fcaac956cc"
+     },
+     {
+      "path": "docstring_parser/rest.py",
+      "start": 102,
+      "end": 175,
+      "truncated": false,
+      "reason": "used by failing test test_returns_does_not_absorb_trailing_block [V3-CALL]: parse",
+      "sha256": "263f6e6ccfeecd87"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 150,
+      "end": 163,
+      "truncated": false,
+      "reason": "used by parse (Docstring) [V3-DEP1]: Docstring [class header] (+2 more)",
+      "sha256": "bc54461901fb4ca7"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 22,
+      "end": 23,
+      "truncated": false,
+      "reason": "used by parse (ParseError) [V3-DEP1]: ParseError",
+      "sha256": "e468636edd51f1ea"
+     },
+     {
+      "path": "docstring_parser/rest.py",
+      "start": 25,
+      "end": 99,
+      "truncated": false,
+      "reason": "used by parse (_build_meta) [V3-DEP1]: _build_meta",
+      "sha256": "e9da24b7aa2bee50"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 26,
+      "end": 33,
+      "truncated": false,
+      "reason": "used by parse (DocstringStyle.REST) [V3-DEP1]: DocstringStyle",
+      "sha256": "e3262c3a97f9e56d"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 67,
+      "end": 84,
+      "truncated": false,
+      "reason": "used by _build_meta (DocstringParam) [V3-DEP2]: DocstringParam",
+      "sha256": "3fed4c88c16256d7"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 87,
+      "end": 102,
+      "truncated": false,
+      "reason": "used by _build_meta (DocstringReturns) [V3-DEP2]: DocstringReturns",
+      "sha256": "40b6d51dc67a7c3f"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 120,
+      "end": 132,
+      "truncated": false,
+      "reason": "used by _build_meta (DocstringDeprecated) [V3-DEP2]: DocstringDeprecated",
+      "sha256": "8f0faf24d8950041"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 105,
+      "end": 117,
+      "truncated": false,
+      "reason": "used by _build_meta (DocstringRaises) [V3-DEP2]: DocstringRaises",
+      "sha256": "13c812a84a9a5f4d"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 44,
+      "end": 64,
+      "truncated": false,
+      "reason": "used by _build_meta (DocstringMeta) [V3-DEP2]: DocstringMeta",
+      "sha256": "01583a42cb757388"
+     },
+     {
+      "path": "docstring_parser/common.py",
+      "start": 6,
+      "end": 18,
+      "truncated": false,
+      "reason": "used by _build_meta (PARAM_KEYWORDS) [V3-DEP2]: PARAM_KEYWORDS (+4 more)",
+      "sha256": "6a47edb039507b66"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "docstring_parser/rest.py"
+     ],
+     "reference_files_present": [
+      "docstring_parser/rest.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 7,
+     "touched_lines_covered": 7,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "relevant_symbols": [
+      "docstring_parser/rest.py:parse (102-175)"
+     ],
+     "symbols_complete": 1,
+     "symbols_touched": 1,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 2506,
+      "test": 2221,
+      "other": 5833
+     },
+     "share": {
+      "relevant_source": 0.237,
+      "test": 0.21,
+      "other": 0.552
+     },
+     "unnecessary_share": 0.552,
+     "non_reference_production_files": [
+      "docstring_parser/common.py"
+     ],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 2637,
+     "packed_tokens": 3451,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 2433,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 23,
+    "analysis_prompt_tokens": 5310,
+    "patch_A1": {
+     "shown_files": [
+      "docstring_parser/rest.py",
+      "docstring_parser/common.py"
+     ],
+     "views": {
+      "docstring_parser/rest.py": "complete",
+      "docstring_parser/common.py": "complete"
+     },
+     "chars": 14923,
+     "tokens": 3355,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "patch_A0": {
+     "shown_files": [
+      "docstring_parser/common.py",
+      "docstring_parser/rest.py"
+     ],
+     "views": {
+      "docstring_parser/common.py": "complete",
+      "docstring_parser/rest.py": "complete"
+     },
+     "chars": 14923,
+     "tokens": 3355,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "latency_ms": 22.53
+   }
+  }
+ },
+ {
+  "case_id": "parse-microsecond-precision",
+  "versions": {
+   "v2": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "tests/test_bugs.py",
+     "parse.py"
+    ],
+    "snippets": [
+     {
+      "path": "tests/test_bugs.py",
+      "start": 1,
+      "end": 4,
+      "truncated": false,
+      "reason": "module imports",
+      "sha256": "5ec79930c75f3ba4"
+     },
+     {
+      "path": "tests/test_bugs.py",
+      "start": 106,
+      "end": 121,
+      "truncated": false,
+      "reason": "primary error location (AssertionError); enclosing definition",
+      "sha256": "8acaab600902315c"
+     },
+     {
+      "path": "parse.py",
+      "start": 1,
+      "end": 200,
+      "truncated": false,
+      "reason": "module imported by failing test tests/test_bugs.py [R2]",
+      "sha256": "d557d0c607b57ee8"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "parse.py"
+     ],
+     "reference_files_present": [
+      "parse.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 1,
+     "touched_lines_covered": 0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "relevant_symbols": [
+      "parse.py:date_convert (177-273)"
+     ],
+     "symbols_complete": 0,
+     "symbols_touched": 1,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 499,
+      "test": 715,
+      "other": 4469
+     },
+     "share": {
+      "relevant_source": 0.088,
+      "test": 0.126,
+      "other": 0.786
+     },
+     "unnecessary_share": 0.786,
+     "non_reference_production_files": [],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 1420,
+     "packed_tokens": null,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 1651,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 14,
+    "analysis_prompt_tokens": 3410,
+    "patch_A1": {
+     "shown_files": [
+      "parse.py"
+     ],
+     "views": {
+      "parse.py": "excerpt 1-220"
+     },
+     "chars": 5621,
+     "tokens": 1616,
+     "file_recall": 1.0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "patch_A0": {
+     "shown_files": [
+      "parse.py"
+     ],
+     "views": {
+      "parse.py": "excerpt 1-220"
+     },
+     "chars": 5621,
+     "tokens": 1616,
+     "file_recall": 1.0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "latency_ms": 15.2
+   },
+   "v3": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "tests/test_bugs.py",
+     "parse.py"
+    ],
+    "snippets": [
+     {
+      "path": "tests/test_bugs.py",
+      "start": 106,
+      "end": 121,
+      "truncated": false,
+      "reason": "failing test test_microsecond_precision_issue162 [V3-TEST]",
+      "sha256": "8acaab600902315c"
+     },
+     {
+      "path": "tests/test_bugs.py",
+      "start": 1,
+      "end": 4,
+      "truncated": false,
+      "reason": "imports of failing test module tests/test_bugs.py [V3-TEST]",
+      "sha256": "5ec79930c75f3ba4"
+     },
+     {
+      "path": "parse.py",
+      "start": 942,
+      "end": 969,
+      "truncated": false,
+      "reason": "used by failing test test_microsecond_precision_issue162 [V3-CALL]: parse via parse.parse -> parse",
+      "sha256": "e04b74481096b184"
+     },
+     {
+      "path": "parse.py",
+      "start": 412,
+      "end": 444,
+      "truncated": false,
+      "reason": "used by parse (Parser) [V3-DEP1]: Parser [class header] (+3 more)",
+      "sha256": "eb010530e69ba5af"
+     },
+     {
+      "path": "parse.py",
+      "start": 497,
+      "end": 509,
+      "truncated": false,
+      "reason": "used by parse (Parser.parse) [V3-DEP1]: Parser.parse",
+      "sha256": "0bc1c87f7ed8fc09"
+     },
+     {
+      "path": "parse.py",
+      "start": 17,
+      "end": 17,
+      "truncated": false,
+      "reason": "used by Parser.__init__ (log.debug) [V3-DEP2]: log",
+      "sha256": "a01a0db83fbe6763"
+     },
+     {
+      "path": "parse.py",
+      "start": 609,
+      "end": 625,
+      "truncated": false,
+      "reason": "used by Parser.__init__ (self._generate_expression) [V3-DEP2]: Parser._generate_expression",
+      "sha256": "04f1301e7cabdf0c"
+     },
+     {
+      "path": "parse.py",
+      "start": 895,
+      "end": 908,
+      "truncated": false,
+      "reason": "used by Parser.parse (Match) [V3-DEP2]: Match",
+      "sha256": "c145f0544f085cd8"
+     },
+     {
+      "path": "parse.py",
+      "start": 465,
+      "end": 483,
+      "truncated": false,
+      "reason": "used by Parser.parse (self._match_re) [V3-DEP2]: Parser._match_re",
+      "sha256": "c692d0539879fdad"
+     },
+     {
+      "path": "parse.py",
+      "start": 576,
+      "end": 604,
+      "truncated": false,
+      "reason": "used by Parser.parse (self.evaluate_result) [V3-DEP2]: Parser.evaluate_result",
+      "sha256": "f511f2cb1a48dd47"
+     },
+     {
+      "path": "parse.py",
+      "start": 409,
+      "end": 409,
+      "truncated": false,
+      "reason": "used by Parser._generate_expression (PARSE_RE.split) [V3-DEP3]: PARSE_RE",
+      "sha256": "92145ffaf1a4645c"
+     },
+     {
+      "path": "parse.py",
+      "start": 345,
+      "end": 345,
+      "truncated": false,
+      "reason": "used by Parser._generate_expression (REGEX_SAFETY.sub) [V3-DEP3]: REGEX_SAFETY",
+      "sha256": "1f718df86a7f598b"
+     },
+     {
+      "path": "parse.py",
+      "start": 650,
+      "end": 864,
+      "truncated": false,
+      "reason": "used by Parser._generate_expression (self._handle_field) [V3-DEP3]: Parser._handle_field",
+      "sha256": "fc2a17c92517c614"
+     },
+     {
+      "path": "parse.py",
+      "start": 340,
+      "end": 341,
+      "truncated": false,
+      "reason": "used by Parser._handle_field (RepeatedNameError) [V3-DEP4]: RepeatedNameError",
+      "sha256": "f9e9efba79d85baf"
+     },
+     {
+      "path": "parse.py",
+      "start": 351,
+      "end": 406,
+      "truncated": false,
+      "reason": "used by Parser._handle_field (extract_format) [V3-DEP4]: extract_format",
+      "sha256": "556d11df05992b6e"
+     },
+     {
+      "path": "parse.py",
+      "start": 101,
+      "end": 110,
+      "truncated": false,
+      "reason": "used by Parser._handle_field (convert_first) [V3-DEP4]: convert_first",
+      "sha256": "08988bfad14333b2"
+     },
+     {
+      "path": "parse.py",
+      "start": 322,
+      "end": 333,
+      "truncated": false,
+      "reason": "used by Parser._handle_field (get_regex_for_datetime_format) [V3-DEP4]: get_regex_for_datetime_format",
+      "sha256": "072e8d28bef3307d"
+     },
+     {
+      "path": "parse.py",
+      "start": 113,
+      "end": 114,
+      "truncated": false,
+      "reason": "used by Parser._handle_field (percentage) [V3-DEP4]: percentage",
+      "sha256": "dad2dbc25d119698"
+     },
+     {
+      "path": "parse.py",
+      "start": 295,
+      "end": 316,
+      "truncated": false,
+      "reason": "used by Parser._handle_field (dt_format_to_regex) [V3-DEP4]: dt_format_to_regex",
+      "sha256": "072d042a6bfc4759"
+     },
+     {
+      "path": "parse.py",
+      "start": 169,
+      "end": 174,
+      "truncated": false,
+      "reason": "used by Parser._handle_field (TIME_PAT) [V3-DEP4]: TIME_PAT (+5 more)",
+      "sha256": "372a6d20631fa3d6"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "parse.py"
+     ],
+     "reference_files_present": [
+      "parse.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 1,
+     "touched_lines_covered": 0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "relevant_symbols": [
+      "parse.py:date_convert (177-273)"
+     ],
+     "symbols_complete": 0,
+     "symbols_touched": 0,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 0,
+      "test": 715,
+      "other": 18391
+     },
+     "share": {
+      "relevant_source": 0.0,
+      "test": 0.037,
+      "other": 0.963
+     },
+     "unnecessary_share": 0.963,
+     "non_reference_production_files": [],
+     "reference_file_without_relevant_symbol": [
+      "parse.py"
+     ]
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 4772,
+     "packed_tokens": 5879,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 5118,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 8,
+     "dropped": [
+      {
+       "path": "parse.py",
+       "start_line": 51,
+       "end_line": 98,
+       "reason": "token budget exhausted: used by Parser._handle_field (int_convert) [V3-DEP4]: int_convert"
+      },
+      {
+       "path": "parse.py",
+       "start_line": 276,
+       "end_line": 291,
+       "reason": "token budget exhausted: used by Parser._handle_field (strf_date_convert) [V3-DEP4]: strf_date_convert"
+      },
+      {
+       "path": "parse.py",
+       "start_line": 177,
+       "end_line": 273,
+       "reason": "token budget exhausted: used by Parser._handle_field (date_convert) [V3-DEP4]: date_convert"
+      },
+      {
+       "path": "parse.py",
+       "start_line": 627,
+       "end_line": 648,
+       "reason": "token budget exhausted: used by Parser._handle_field (self._to_group_name) [V3-DEP4]: Parser._to_group_name"
+      },
+      {
+       "path": "parse.py",
+       "start_line": 606,
+       "end_line": 607,
+       "reason": "token budget exhausted: used by Parser._generate_expression (self._regex_replace) [V3-DEP3]: Parser._regex_replace"
+      },
+      {
+       "path": "parse.py",
+       "start_line": 336,
+       "end_line": 337,
+       "reason": "token budget exhausted: used by Parser._match_re (TooManyFields) [V3-DEP3]: TooManyFields"
+      },
+      {
+       "path": "parse.py",
+       "start_line": 867,
+       "end_line": 892,
+       "reason": "token budget exhausted: used by Parser.evaluate_result (Result) [V3-DEP3]: Result"
+      },
+      {
+       "path": "parse.py",
+       "start_line": 552,
+       "end_line": 574,
+       "reason": "token budget exhausted: used by Parser.evaluate_result (self._expand_named_fields) [V3-DEP3]: Parser._expand_named_fields"
+      }
+     ]
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 30,
+    "analysis_prompt_tokens": 8304,
+    "patch_A1": {
+     "shown_files": [
+      "parse.py"
+     ],
+     "views": {
+      "parse.py": "excerpt 1-37,81-134,149-194,275-529,556-989"
+     },
+     "chars": 27465,
+     "tokens": 7118,
+     "file_recall": 1.0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "patch_A0": {
+     "shown_files": [
+      "parse.py"
+     ],
+     "views": {
+      "parse.py": "excerpt 1-37,81-134,149-194,275-529,556-989"
+     },
+     "chars": 27465,
+     "tokens": 7118,
+     "file_recall": 1.0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "latency_ms": 33.08
+   }
+  }
+ },
+ {
+  "case_id": "schema-json-null-type",
+  "versions": {
+   "v2": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "test_schema.py",
+     "schema/__init__.py"
+    ],
+    "snippets": [
+     {
+      "path": "test_schema.py",
+      "start": 1,
+      "end": 35,
+      "truncated": false,
+      "reason": "module imports",
+      "sha256": "5ff35b401dc0ff8d"
+     },
+     {
+      "path": "test_schema.py",
+      "start": 1144,
+      "end": 1153,
+      "truncated": false,
+      "reason": "located finding of primary error location (AssertionError) [R1]; enclosing definition",
+      "sha256": "bdb1a1d5c051592b"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 57,
+      "end": 86,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [S",
+      "sha256": "dc52d8b8382d33e8"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 89,
+      "end": 93,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [S",
+      "sha256": "d891bf3092587df4"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 96,
+      "end": 100,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [S",
+      "sha256": "31e1742c495f11e7"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 109,
+      "end": 113,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [S",
+      "sha256": "d6d949231c30ebd6"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 116,
+      "end": 120,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [S",
+      "sha256": "52dadf888580a0f8"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 127,
+      "end": 171,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [A",
+      "sha256": "73af56ea9f9fe794"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 174,
+      "end": 223,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [O",
+      "sha256": "573fbbd5e1c9f99a"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 226,
+      "end": 286,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [R",
+      "sha256": "aafa0c9eb52ddf8e"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 289,
+      "end": 319,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [U",
+      "sha256": "f1fff3e6facdd145"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 350,
+      "end": 538,
+      "truncated": true,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [S",
+      "sha256": "6c268a478e18bb5d"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 862,
+      "end": 893,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [O",
+      "sha256": "062cf67430621579"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 896,
+      "end": 900,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [H",
+      "sha256": "8818d8a82348a6e4"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 903,
+      "end": 912,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [F",
+      "sha256": "0d518c3e05154846"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 915,
+      "end": 942,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [L",
+      "sha256": "67aa7be470fbe593"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 945,
+      "end": 948,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [C",
+      "sha256": "18e0e53ef85a30ec"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "schema/__init__.py"
+     ],
+     "reference_files_present": [
+      "schema/__init__.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 2,
+     "touched_lines_covered": 0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "relevant_symbols": [
+      "schema/__init__.py:Schema.json_schema (575-859)"
+     ],
+     "symbols_complete": 0,
+     "symbols_touched": 0,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 0,
+      "test": 951,
+      "other": 19084
+     },
+     "share": {
+      "relevant_source": 0.0,
+      "test": 0.047,
+      "other": 0.953
+     },
+     "unnecessary_share": 0.953,
+     "non_reference_production_files": [],
+     "reference_file_without_relevant_symbol": [
+      "schema/__init__.py"
+     ]
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 5005,
+     "packed_tokens": null,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 4370,
+     "silent_truncations": 1,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 135,
+    "analysis_prompt_tokens": 8012,
+    "patch_A1": {
+     "shown_files": [
+      "schema/__init__.py"
+     ],
+     "views": {
+      "schema/__init__.py": "excerpt 37-558,842-958"
+     },
+     "chars": 22347,
+     "tokens": 4915,
+     "file_recall": 1.0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "patch_A0": {
+     "shown_files": [
+      "schema/__init__.py"
+     ],
+     "views": {
+      "schema/__init__.py": "excerpt 37-558,842-958"
+     },
+     "chars": 22347,
+     "tokens": 4915,
+     "file_recall": 1.0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "latency_ms": 92.56
+   },
+   "v3": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "test_schema.py",
+     "schema/__init__.py"
+    ],
+    "snippets": [
+     {
+      "path": "test_schema.py",
+      "start": 1144,
+      "end": 1153,
+      "truncated": false,
+      "reason": "failing test test_json_schema_const_is_none [V3-TEST]",
+      "sha256": "bdb1a1d5c051592b"
+     },
+     {
+      "path": "test_schema.py",
+      "start": 1,
+      "end": 20,
+      "truncated": false,
+      "reason": "imports of failing test module test_schema.py [V3-TEST]",
+      "sha256": "3fc958c165c1fe46"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 350,
+      "end": 373,
+      "truncated": false,
+      "reason": "used by failing test test_json_schema_const_is_none [V3-CALL]: Schema [class header] (+6 more)",
+      "sha256": "e9b6408cf7cb0435"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 575,
+      "end": 859,
+      "truncated": false,
+      "reason": "used by failing test test_json_schema_const_is_none [V3-CALL] (Schema.json_schema): Schema.json_schema via Schema -> json_schema",
+      "sha256": "639608b459fd79d3"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 325,
+      "end": 340,
+      "truncated": false,
+      "reason": "used by Schema.json_schema (_priority) [V3-DEP1]: _priority",
+      "sha256": "4e5fe656cf918a9a"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 174,
+      "end": 223,
+      "truncated": false,
+      "reason": "used by Schema.json_schema (Or) [V3-DEP1]: Or",
+      "sha256": "573fbbd5e1c9f99a"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 343,
+      "end": 347,
+      "truncated": false,
+      "reason": "used by Schema.json_schema (_invoke_with_optional_kwargs) [V3-DEP1]: _invoke_with_optional_kwargs",
+      "sha256": "905577395598745f"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 127,
+      "end": 171,
+      "truncated": false,
+      "reason": "used by Schema.json_schema (And) [V3-DEP1]: And",
+      "sha256": "73af56ea9f9fe794"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 226,
+      "end": 254,
+      "truncated": false,
+      "reason": "used by Schema.json_schema (Regex) [V3-DEP1]: Regex [class header] (+4 more)",
+      "sha256": "472499d36410cb89"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 896,
+      "end": 900,
+      "truncated": false,
+      "reason": "used by Schema.json_schema (Hook) [V3-DEP1]: Hook",
+      "sha256": "8818d8a82348a6e4"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 862,
+      "end": 893,
+      "truncated": false,
+      "reason": "used by Schema.json_schema (Optional) [V3-DEP1]: Optional",
+      "sha256": "062cf67430621579"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "schema/__init__.py"
+     ],
+     "reference_files_present": [
+      "schema/__init__.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 2,
+     "touched_lines_covered": 2,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "relevant_symbols": [
+      "schema/__init__.py:Schema.json_schema (575-859)"
+     ],
+     "symbols_complete": 1,
+     "symbols_touched": 1,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 13220,
+      "test": 717,
+      "other": 7377
+     },
+     "share": {
+      "relevant_source": 0.62,
+      "test": 0.034,
+      "other": 0.346
+     },
+     "unnecessary_share": 0.346,
+     "non_reference_production_files": [],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 5326,
+     "packed_tokens": 5953,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 4120,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 8,
+     "dropped": [
+      {
+       "path": "schema/__init__.py",
+       "start_line": 322,
+       "end_line": 322,
+       "reason": "token budget exhausted: used by _priority (ITERABLE) [V3-DEP2]: ITERABLE"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 322,
+       "end_line": 322,
+       "reason": "token budget exhausted: used by _priority (DICT) [V3-DEP2]: DICT"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 322,
+       "end_line": 322,
+       "reason": "token budget exhausted: used by _priority (TYPE) [V3-DEP2]: TYPE"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 915,
+       "end_line": 942,
+       "reason": "token budget exhausted: used by _priority (Literal) [V3-DEP2]: Literal"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 322,
+       "end_line": 322,
+       "reason": "token budget exhausted: used by _priority (COMPARABLE) [V3-DEP2]: COMPARABLE"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 322,
+       "end_line": 322,
+       "reason": "token budget exhausted: used by _priority (VALIDATOR) [V3-DEP2]: VALIDATOR"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 322,
+       "end_line": 322,
+       "reason": "token budget exhausted: used by _priority (CALLABLE) [V3-DEP2]: CALLABLE"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 124,
+       "end_line": 124,
+       "reason": "token budget exhausted: used by Or.__init__ (TSchema) [V3-DEP2]: TSchema"
+      }
+     ]
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 47,
+    "analysis_prompt_tokens": 6620,
+    "patch_A1": {
+     "shown_files": [
+      "schema/__init__.py"
+     ],
+     "views": {
+      "schema/__init__.py": "excerpt 107-274,305-393,555-920"
+     },
+     "chars": 24362,
+     "tokens": 4876,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "patch_A0": {
+     "shown_files": [
+      "schema/__init__.py"
+     ],
+     "views": {
+      "schema/__init__.py": "excerpt 107-274,305-393,555-920"
+     },
+     "chars": 24362,
+     "tokens": 4876,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "latency_ms": 50.54
+   }
+  }
+ },
+ {
+  "case_id": "schema-json-subschema-title",
+  "versions": {
+   "v2": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "test_schema.py",
+     "schema/__init__.py"
+    ],
+    "snippets": [
+     {
+      "path": "test_schema.py",
+      "start": 1,
+      "end": 35,
+      "truncated": false,
+      "reason": "module imports",
+      "sha256": "5ff35b401dc0ff8d"
+     },
+     {
+      "path": "test_schema.py",
+      "start": 1446,
+      "end": 1483,
+      "truncated": false,
+      "reason": "located finding of primary error location (AssertionError) [R1]; enclosing definition",
+      "sha256": "6006359e12e774a1"
+     },
+     {
+      "path": "test_schema.py",
+      "start": 1620,
+      "end": 1648,
+      "truncated": false,
+      "reason": "secondary error location (AssertionError); enclosing definition",
+      "sha256": "e00ddfafd1580daa"
+     },
+     {
+      "path": "test_schema.py",
+      "start": 1808,
+      "end": 1832,
+      "truncated": false,
+      "reason": "secondary error location (AssertionError); enclosing definition",
+      "sha256": "7825f0e1a61659ff"
+     },
+     {
+      "path": "test_schema.py",
+      "start": 1835,
+      "end": 1880,
+      "truncated": false,
+      "reason": "secondary error location (AssertionError); enclosing definition",
+      "sha256": "89939c5c158412d3"
+     },
+     {
+      "path": "test_schema.py",
+      "start": 1883,
+      "end": 1924,
+      "truncated": false,
+      "reason": "secondary error location (AssertionError); enclosing definition",
+      "sha256": "eac6b4a3b3834cd8"
+     },
+     {
+      "path": "test_schema.py",
+      "start": 1927,
+      "end": 1961,
+      "truncated": false,
+      "reason": "secondary error location (AssertionError); enclosing definition",
+      "sha256": "c5d1e9c2bb550114"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 57,
+      "end": 86,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [S",
+      "sha256": "dc52d8b8382d33e8"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 89,
+      "end": 93,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [S",
+      "sha256": "d891bf3092587df4"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 96,
+      "end": 100,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [S",
+      "sha256": "31e1742c495f11e7"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 109,
+      "end": 113,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [S",
+      "sha256": "d6d949231c30ebd6"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 116,
+      "end": 120,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [S",
+      "sha256": "52dadf888580a0f8"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 127,
+      "end": 171,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [A",
+      "sha256": "73af56ea9f9fe794"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 174,
+      "end": 223,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [O",
+      "sha256": "573fbbd5e1c9f99a"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 226,
+      "end": 286,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [R",
+      "sha256": "aafa0c9eb52ddf8e"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 289,
+      "end": 319,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [U",
+      "sha256": "f1fff3e6facdd145"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 350,
+      "end": 533,
+      "truncated": true,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [S",
+      "sha256": "edc01b85f42ca0f4"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "schema/__init__.py"
+     ],
+     "reference_files_present": [
+      "schema/__init__.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 2,
+     "touched_lines_covered": 0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "relevant_symbols": [
+      "schema/__init__.py:Schema.json_schema (575-859)"
+     ],
+     "symbols_complete": 0,
+     "symbols_touched": 0,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 0,
+      "test": 7846,
+      "other": 16164
+     },
+     "share": {
+      "relevant_source": 0.0,
+      "test": 0.327,
+      "other": 0.673
+     },
+     "unnecessary_share": 0.673,
+     "non_reference_production_files": [],
+     "reference_file_without_relevant_symbol": [
+      "schema/__init__.py"
+     ]
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 5999,
+     "packed_tokens": null,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 5161,
+     "silent_truncations": 1,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [
+     {
+      "path": "schema/__init__.py",
+      "reason": "token budget exhausted"
+     }
+    ],
+    "unresolved": [],
+    "requested_paths": 135,
+    "analysis_prompt_tokens": 9533,
+    "patch_A1": {
+     "shown_files": [
+      "schema/__init__.py"
+     ],
+     "views": {
+      "schema/__init__.py": "excerpt 37-553"
+     },
+     "chars": 18556,
+     "tokens": 4046,
+     "file_recall": 1.0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "patch_A0": {
+     "shown_files": [
+      "schema/__init__.py"
+     ],
+     "views": {
+      "schema/__init__.py": "excerpt 37-553"
+     },
+     "chars": 18556,
+     "tokens": 4046,
+     "file_recall": 1.0,
+     "line_coverage": 0.0,
+     "any_touched_line": false,
+     "all_touched_lines": false,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "latency_ms": 218.8
+   },
+   "v3": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "test_schema.py",
+     "schema/__init__.py"
+    ],
+    "snippets": [
+     {
+      "path": "test_schema.py",
+      "start": 1446,
+      "end": 1483,
+      "truncated": false,
+      "reason": "failing test test_json_schema_title_in_or [V3-TEST]",
+      "sha256": "6006359e12e774a1"
+     },
+     {
+      "path": "test_schema.py",
+      "start": 1,
+      "end": 20,
+      "truncated": false,
+      "reason": "imports of failing test module test_schema.py [V3-TEST]",
+      "sha256": "3fc958c165c1fe46"
+     },
+     {
+      "path": "test_schema.py",
+      "start": 1620,
+      "end": 1648,
+      "truncated": false,
+      "reason": "failing test test_json_schema_ref_in_list [V3-TEST]",
+      "sha256": "e00ddfafd1580daa"
+     },
+     {
+      "path": "test_schema.py",
+      "start": 1808,
+      "end": 1832,
+      "truncated": false,
+      "reason": "failing test test_json_schema_definitions [V3-TEST]",
+      "sha256": "7825f0e1a61659ff"
+     },
+     {
+      "path": "test_schema.py",
+      "start": 1835,
+      "end": 1880,
+      "truncated": false,
+      "reason": "failing test test_json_schema_definitions_and_literals [V3-TEST]",
+      "sha256": "89939c5c158412d3"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 350,
+      "end": 373,
+      "truncated": false,
+      "reason": "used by failing test test_json_schema_title_in_or [V3-CALL]: Schema [class header] (+6 more)",
+      "sha256": "e9b6408cf7cb0435"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 174,
+      "end": 223,
+      "truncated": false,
+      "reason": "used by failing test test_json_schema_title_in_or [V3-CALL]: Or",
+      "sha256": "573fbbd5e1c9f99a"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 575,
+      "end": 859,
+      "truncated": false,
+      "reason": "used by failing test test_json_schema_title_in_or [V3-CALL] (Schema.json_schema): Schema.json_schema via Schema -> json_schema (+1 more)",
+      "sha256": "0870b44055f397c5"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 915,
+      "end": 942,
+      "truncated": false,
+      "reason": "used by failing test test_json_schema_definitions_and_literals [V3-CALL]: Literal (+1 more)",
+      "sha256": "67aa7be470fbe593"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 124,
+      "end": 124,
+      "truncated": false,
+      "reason": "used by Or.__init__ (TSchema) [V3-DEP1]: TSchema",
+      "sha256": "472bcb74268993e6"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "schema/__init__.py"
+     ],
+     "reference_files_present": [
+      "schema/__init__.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 2,
+     "touched_lines_covered": 2,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "relevant_symbols": [
+      "schema/__init__.py:Schema.json_schema (575-859)"
+     ],
+     "symbols_complete": 1,
+     "symbols_touched": 1,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 13224,
+      "test": 4954,
+      "other": 3522
+     },
+     "share": {
+      "relevant_source": 0.609,
+      "test": 0.228,
+      "other": 0.162
+     },
+     "unnecessary_share": 0.162,
+     "non_reference_production_files": [],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 5423,
+     "packed_tokens": 5994,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 4110,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 20,
+     "dropped": [
+      {
+       "path": "schema/__init__.py",
+       "start_line": 325,
+       "end_line": 340,
+       "reason": "token budget exhausted: used by Schema.json_schema (_priority) [V3-DEP1]: _priority"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 343,
+       "end_line": 347,
+       "reason": "token budget exhausted: used by Schema.json_schema (_invoke_with_optional_kwargs) [V3-DEP1]: _invoke_with_optional_kwargs"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 127,
+       "end_line": 171,
+       "reason": "token budget exhausted: used by Schema.json_schema (And) [V3-DEP1]: And"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 226,
+       "end_line": 243,
+       "reason": "token budget exhausted: used by Schema.json_schema (Regex) [V3-DEP1]: Regex [class header]"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 244,
+       "end_line": 254,
+       "reason": "token budget exhausted: used by Schema.json_schema (Regex) [V3-DEP1]: Regex.__init__"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 896,
+       "end_line": 900,
+       "reason": "token budget exhausted: used by Schema.json_schema (Hook) [V3-DEP1]: Hook"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 862,
+       "end_line": 893,
+       "reason": "token budget exhausted: used by Schema.json_schema (Optional) [V3-DEP1]: Optional"
+      },
+      {
+       "path": "test_schema.py",
+       "start_line": 53,
+       "end_line": 65,
+       "reason": "token budget exhausted: test helper sorted_dict [V3-CALL]"
+      },
+      {
+       "path": "test_schema.py",
+       "start_line": 1883,
+       "end_line": 1924,
+       "reason": "token budget exhausted: failing test test_json_schema_definitions_nested [V3-TEST]"
+      },
+      {
+       "path": "test_schema.py",
+       "start_line": 1927,
+       "end_line": 1961,
+       "reason": "token budget exhausted: failing test test_json_schema_definitions_recursive [V3-TEST]"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 322,
+       "end_line": 322,
+       "reason": "token budget exhausted: used by _priority (ITERABLE) [V3-DEP2]: ITERABLE"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 322,
+       "end_line": 322,
+       "reason": "token budget exhausted: used by _priority (DICT) [V3-DEP2]: DICT"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 322,
+       "end_line": 322,
+       "reason": "token budget exhausted: used by _priority (TYPE) [V3-DEP2]: TYPE"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 322,
+       "end_line": 322,
+       "reason": "token budget exhausted: used by _priority (COMPARABLE) [V3-DEP2]: COMPARABLE"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 322,
+       "end_line": 322,
+       "reason": "token budget exhausted: used by _priority (VALIDATOR) [V3-DEP2]: VALIDATOR"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 322,
+       "end_line": 322,
+       "reason": "token budget exhausted: used by _priority (CALLABLE) [V3-DEP2]: CALLABLE"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 226,
+       "end_line": 243,
+       "reason": "token budget exhausted: class of used by Schema.json_schema (Regex) [V3-DEP1]: Regex.__init__ [class header]"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 244,
+       "end_line": 254,
+       "reason": "token budget exhausted: used by Regex.__init__ (Regex.NAMES) [V3-DEP2]: Regex.__init__"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 862,
+       "end_line": 893,
+       "reason": "token budget exhausted: used by failing test test_json_schema_definitions_recursive [V3-CALL]: Optional"
+      },
+      {
+       "path": "schema/__init__.py",
+       "start_line": 226,
+       "end_line": 243,
+       "reason": "token budget exhausted: class of used by Regex.__init__ (Regex.NAMES) [V3-DEP2]: Regex.__init__ [class header]"
+      }
+     ]
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 47,
+    "analysis_prompt_tokens": 7538,
+    "patch_A1": {
+     "shown_files": [
+      "schema/__init__.py"
+     ],
+     "views": {
+      "schema/__init__.py": "excerpt 104-144,154-243,330-393,555-879,895-958"
+     },
+     "chars": 22829,
+     "tokens": 4510,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "patch_A0": {
+     "shown_files": [
+      "schema/__init__.py"
+     ],
+     "views": {
+      "schema/__init__.py": "excerpt 104-144,154-243,330-393,555-879,895-958"
+     },
+     "chars": 22829,
+     "tokens": 4510,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "latency_ms": 65.82
+   }
+  }
+ },
+ {
+  "case_id": "schema-wrong-key-custom-error",
+  "versions": {
+   "v2": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "test_schema.py",
+     "schema/__init__.py"
+    ],
+    "snippets": [
+     {
+      "path": "test_schema.py",
+      "start": 1,
+      "end": 35,
+      "truncated": false,
+      "reason": "module imports",
+      "sha256": "5ff35b401dc0ff8d"
+     },
+     {
+      "path": "test_schema.py",
+      "start": 449,
+      "end": 477,
+      "truncated": false,
+      "reason": "primary error location (AssertionError); enclosing definition",
+      "sha256": "8a1e78ccc7f3a1dc"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 5,
+      "end": 24,
+      "truncated": false,
+      "reason": "module imports",
+      "sha256": "dd853600fd40a0da"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 57,
+      "end": 86,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Schema",
+      "sha256": "dc52d8b8382d33e8"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 89,
+      "end": 93,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Schema",
+      "sha256": "d891bf3092587df4"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 96,
+      "end": 100,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Schema",
+      "sha256": "31e1742c495f11e7"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 109,
+      "end": 113,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Schema",
+      "sha256": "d6d949231c30ebd6"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 116,
+      "end": 120,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Schema",
+      "sha256": "52dadf888580a0f8"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 127,
+      "end": 171,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [And]",
+      "sha256": "2b7088606e9a0303"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 174,
+      "end": 223,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Or]",
+      "sha256": "5dd6eb7d6b7d776f"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 226,
+      "end": 286,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Regex]",
+      "sha256": "aafa0c9eb52ddf8e"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 289,
+      "end": 328,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Use]",
+      "sha256": "643213b26cbfce8e"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 359,
+      "end": 547,
+      "truncated": true,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Schema",
+      "sha256": "828fd80ee6e6e9a0"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 874,
+      "end": 905,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Option",
+      "sha256": "062cf67430621579"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 908,
+      "end": 912,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Hook]",
+      "sha256": "8818d8a82348a6e4"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 915,
+      "end": 924,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Forbid",
+      "sha256": "0d518c3e05154846"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 927,
+      "end": 954,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Litera",
+      "sha256": "67aa7be470fbe593"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 957,
+      "end": 960,
+      "truncated": false,
+      "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [Const]",
+      "sha256": "18e0e53ef85a30ec"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "schema/__init__.py"
+     ],
+     "reference_files_present": [
+      "schema/__init__.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 5,
+     "touched_lines_covered": 5,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "relevant_symbols": [
+      "schema/__init__.py:Schema.validate (437-582)"
+     ],
+     "symbols_complete": 0,
+     "symbols_touched": 1,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 5491,
+      "test": 1826,
+      "other": 14136
+     },
+     "share": {
+      "relevant_source": 0.256,
+      "test": 0.085,
+      "other": 0.659
+     },
+     "unnecessary_share": 0.659,
+     "non_reference_production_files": [],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 5359,
+     "packed_tokens": null,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 4707,
+     "silent_truncations": 1,
+     "reduced_snippets": 0,
+     "dropped_ranges": 0,
+     "dropped": []
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 135,
+    "analysis_prompt_tokens": 8445,
+    "patch_A1": {
+     "shown_files": [
+      "schema/__init__.py"
+     ],
+     "views": {
+      "schema/__init__.py": "excerpt 1-567,854-970"
+     },
+     "chars": 23508,
+     "tokens": 5182,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "patch_A0": {
+     "shown_files": [
+      "schema/__init__.py"
+     ],
+     "views": {
+      "schema/__init__.py": "excerpt 1-567,854-970"
+     },
+     "chars": 23508,
+     "tokens": 5182,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 0.0,
+     "all_symbols_complete": false
+    },
+    "latency_ms": 125.31
+   },
+   "v3": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "pipeline_builds_context": true,
+    "files": [
+     "schema/__init__.py",
+     "test_schema.py"
+    ],
+    "snippets": [
+     {
+      "path": "schema/__init__.py",
+      "start": 437,
+      "end": 582,
+      "truncated": false,
+      "reason": "traceback location (AssertionError) [V3-TB] (+2 more)",
+      "sha256": "cb940ad0fc54df1e"
+     },
+     {
+      "path": "test_schema.py",
+      "start": 449,
+      "end": 477,
+      "truncated": false,
+      "reason": "failing test test_wrong_key_reports_key_schema_error [V3-TEST]",
+      "sha256": "8a1e78ccc7f3a1dc"
+     },
+     {
+      "path": "test_schema.py",
+      "start": 1,
+      "end": 20,
+      "truncated": false,
+      "reason": "imports of failing test module test_schema.py [V3-TEST]",
+      "sha256": "3fc958c165c1fe46"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 359,
+      "end": 382,
+      "truncated": false,
+      "reason": "class of traceback location (AssertionError) [V3-TB] [class header] (+5 more)",
+      "sha256": "e9b6408cf7cb0435"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 226,
+      "end": 254,
+      "truncated": false,
+      "reason": "used by failing test test_wrong_key_reports_key_schema_error [V3-CALL]: Regex [class header] (+4 more)",
+      "sha256": "472499d36410cb89"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 127,
+      "end": 171,
+      "truncated": false,
+      "reason": "used by failing test test_wrong_key_reports_key_schema_error [V3-CALL]: And",
+      "sha256": "2b7088606e9a0303"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 89,
+      "end": 93,
+      "truncated": false,
+      "reason": "used by failing test test_wrong_key_reports_key_schema_error [V3-CALL]: SchemaWrongKeyError",
+      "sha256": "d891bf3092587df4"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 124,
+      "end": 124,
+      "truncated": false,
+      "reason": "used by And.__init__ (TSchema) [V3-DEP1]: TSchema",
+      "sha256": "472bcb74268993e6"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 334,
+      "end": 349,
+      "truncated": false,
+      "reason": "used by Schema.validate (_priority) [V3-DEP1]: _priority",
+      "sha256": "4e5fe656cf918a9a"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 174,
+      "end": 223,
+      "truncated": false,
+      "reason": "used by Schema.validate (Or) [V3-DEP1]: Or",
+      "sha256": "5dd6eb7d6b7d776f"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 57,
+      "end": 86,
+      "truncated": false,
+      "reason": "used by Schema.validate (SchemaError) [V3-DEP1]: SchemaError (+2 more)",
+      "sha256": "dc52d8b8382d33e8"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 969,
+      "end": 970,
+      "truncated": false,
+      "reason": "used by Schema.validate (_plural_s) [V3-DEP1]: _plural_s",
+      "sha256": "f2a770ccdb94d752"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 96,
+      "end": 100,
+      "truncated": false,
+      "reason": "used by Schema.validate (SchemaMissingKeyError) [V3-DEP1]: SchemaMissingKeyError",
+      "sha256": "31e1742c495f11e7"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 352,
+      "end": 356,
+      "truncated": false,
+      "reason": "used by Schema.validate (_invoke_with_optional_kwargs) [V3-DEP1]: _invoke_with_optional_kwargs",
+      "sha256": "905577395598745f"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 116,
+      "end": 120,
+      "truncated": false,
+      "reason": "used by Schema.validate (SchemaUnexpectedTypeError) [V3-DEP1]: SchemaUnexpectedTypeError",
+      "sha256": "52dadf888580a0f8"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 963,
+      "end": 966,
+      "truncated": false,
+      "reason": "used by Schema.validate (_callable_str) [V3-DEP1]: _callable_str",
+      "sha256": "e1791e2220ae0fc2"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 908,
+      "end": 912,
+      "truncated": false,
+      "reason": "used by Schema.validate (Hook) [V3-DEP1]: Hook",
+      "sha256": "8818d8a82348a6e4"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 874,
+      "end": 905,
+      "truncated": false,
+      "reason": "used by Schema.validate (Optional) [V3-DEP1]: Optional",
+      "sha256": "062cf67430621579"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 403,
+      "end": 410,
+      "truncated": false,
+      "reason": "used by Schema.validate (self._dict_key_priority) [V3-DEP1]: Schema._dict_key_priority",
+      "sha256": "e37cc1bde5910465"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 428,
+      "end": 435,
+      "truncated": false,
+      "reason": "used by Schema.validate (self._prepend_schema_name) [V3-DEP1]: Schema._prepend_schema_name",
+      "sha256": "f4efe72247f2c283"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 412,
+      "end": 415,
+      "truncated": false,
+      "reason": "used by Schema.validate (self._is_optional_type) [V3-DEP1]: Schema._is_optional_type",
+      "sha256": "b139047daa279790"
+     },
+     {
+      "path": "schema/__init__.py",
+      "start": 331,
+      "end": 331,
+      "truncated": false,
+      "reason": "used by _priority (ITERABLE) [V3-DEP2]: ITERABLE (+5 more)",
+      "sha256": "d2f7201ccfc4abfc"
+     }
+    ],
+    "coverage": {
+     "reference_files": [
+      "schema/__init__.py"
+     ],
+     "reference_files_present": [
+      "schema/__init__.py"
+     ],
+     "file_recall": 1.0,
+     "touched_lines": 5,
+     "touched_lines_covered": 5,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "relevant_symbols": [
+      "schema/__init__.py:Schema.validate (437-582)"
+     ],
+     "symbols_complete": 1,
+     "symbols_touched": 1,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "composition": {
+     "chars": {
+      "relevant_source": 7137,
+      "test": 1592,
+      "other": 10072
+     },
+     "share": {
+      "relevant_source": 0.38,
+      "test": 0.085,
+      "other": 0.536
+     },
+     "unnecessary_share": 0.536,
+     "non_reference_production_files": [],
+     "reference_file_without_relevant_symbol": []
+    },
+    "budget": {
+     "budget_tokens": 6000,
+     "estimated_tokens_chars4": 4695,
+     "packed_tokens": 5952,
+     "packing_counter": "estimate-chars/4",
+     "exact_tokens": 4084,
+     "silent_truncations": 0,
+     "reduced_snippets": 0,
+     "dropped_ranges": 1,
+     "dropped": [
+      {
+       "path": "schema/__init__.py",
+       "start_line": 927,
+       "end_line": 954,
+       "reason": "token budget exhausted: used by _priority (Literal) [V3-DEP2]: Literal"
+      }
+     ]
+    },
+    "omitted": [],
+    "unresolved": [],
+    "requested_paths": 71,
+    "analysis_prompt_tokens": 7535,
+    "patch_A1": {
+     "shown_files": [
+      "schema/__init__.py"
+     ],
+     "views": {
+      "schema/__init__.py": "excerpt 37-274,311-602,854-932,943-970"
+     },
+     "chars": 22637,
+     "tokens": 4983,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "patch_A0": {
+     "shown_files": [
+      "schema/__init__.py"
+     ],
+     "views": {
+      "schema/__init__.py": "excerpt 37-274,311-602,854-932,943-970"
+     },
+     "chars": 22637,
+     "tokens": 4983,
+     "file_recall": 1.0,
+     "line_coverage": 1.0,
+     "any_touched_line": true,
+     "all_touched_lines": true,
+     "symbol_complete_share": 1.0,
+     "all_symbols_complete": true
+    },
+    "latency_ms": 67.29
+   }
+  }
+ }
+]

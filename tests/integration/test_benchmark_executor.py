@@ -235,6 +235,7 @@ def test_infra_guard_stops_before_the_trial_and_resume_runs_it_once(tmp_path: Pa
         env = ExperimentRunRepository(session).get("guard").environment  # type: ignore[union-attr]
         assert session.execute(sa.text("SELECT COUNT(*) FROM runs")).scalar() == 0
     db.dispose()
+    assert env is not None
     [stop] = env["infra_guard_stops"]
     assert stop["position"] == 0
     assert stop["check"]["code"] == "docker_unavailable"

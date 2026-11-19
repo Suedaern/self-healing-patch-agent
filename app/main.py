@@ -49,6 +49,7 @@ from app.services.repair_controller import RepairController, RepairSettings
 from app.services.repair_pipeline import CIGatewayFactory, RepairPipeline, make_job_handler
 from app.services.run_actions import RunActions
 from app.services.run_service import RunService
+from app.services.token_counter import load_context_tokenizer
 from app.services.webhook_service import WebhookService
 from app.workers.queue import InProcessJobQueue, JobQueue, RepairJob
 
@@ -280,6 +281,9 @@ def build_analysis_stage(
                 max_tokens=settings.context_max_tokens,
             ),
             version=settings.context_builder_version,
+            tokenizer=load_context_tokenizer(settings.context_tokenizer_gguf)
+            if settings.context_builder_version == "v3"
+            else None,
         ),
         settings=AnalysisSettings(
             prompt_version=settings.prompt_version,

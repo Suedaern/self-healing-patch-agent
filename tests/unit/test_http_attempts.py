@@ -198,7 +198,7 @@ def test_providers_without_http_report_unknown_request_counts() -> None:
 
 
 def test_token_rates_use_successful_calls_with_durations() -> None:
-    calls = [
+    calls: list[dict[str, Any]] = [
         {
             "input_tokens": 1000,
             "output_tokens": 100,

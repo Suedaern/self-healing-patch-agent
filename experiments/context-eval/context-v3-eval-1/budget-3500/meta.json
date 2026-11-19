@@ -1,0 +1,26 @@
+{
+ "format": 1,
+ "versions": [
+  "v2",
+  "v3"
+ ],
+ "repeats": 5,
+ "budget_tokens": 3500,
+ "python": "3.13.3",
+ "platform": "Windows-10",
+ "tokenizer": "qwen2-bpe:f6e16ab7b947",
+ "tokenizer_vocab_sha256": "f6e16ab7b94795f0c168f1174cf234e5a0de26a8c7175bb2c071392cfbd60eda",
+ "tokenizer_source_file": "sha256-5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+ "benchmarks": {
+  "validation-v1": {
+   "name": "shpa-validation",
+   "version": "1.0.0",
+   "sha256": "db8e18eb875989a2394550fd9a769640aaf29c0706bdb1df90b891a5d54c6610"
+  },
+  "v1": {
+   "name": "shpa-bench",
+   "version": "1.0.0",
+   "sha256": "7b50d1f3cb044193403291d85b38fc0a6cc4657476576d3f864144552bbd2241"
+  }
+ }
+}

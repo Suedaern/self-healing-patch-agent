@@ -31,7 +31,7 @@ from app.services.log_analyzer import LogAnalyzer
 from app.services.log_archive import parse_workflow_logs
 
 SNAPSHOT_FORMAT = 1
-_RULE = re.compile(r"\[(R\d)\]")
+_RULE = re.compile(r"\[(R\d|V3-[A-Z]+\d?)\]")  # v2 rules R1-R3, v3 rules V3-*
 
 
 class RecordingSource:

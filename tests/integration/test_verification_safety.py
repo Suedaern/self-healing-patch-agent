@@ -174,7 +174,7 @@ def test_1_docker_down_stops_before_any_llm_call(tmp_path: Path, db: Database) -
     assert (
         result.failure_reason == "infra_preflight_failed: docker_unavailable: daemon not reachable"
     )
-    assert provider.requests == []  # neither analysis nor patch reached a model
+    assert provider.requests == []  # type: ignore[attr-defined]  # no model reached
     assert runner.calls == []  # no test run either
     assert runner.health_checks == 1
     assert result.outcome is None  # the repair loop was never entered

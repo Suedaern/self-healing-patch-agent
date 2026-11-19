@@ -442,7 +442,7 @@ def test_order_effects_use_planned_positions() -> None:
 
 def test_nondeterminism_counts_identical_inputs_with_different_outputs() -> None:
     rows = [_row("c1", "single", 0, True), _row("c1", "retry_no_feedback", 0, True)]
-    calls = {
+    calls: dict[str, list[dict[str, Any]]] = {
         rows[0].trial_id: [
             {"input_sha256": "a", "output_sha256": "x"},
             {"input_sha256": "b", "output_sha256": "y"},

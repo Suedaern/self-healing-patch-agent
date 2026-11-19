@@ -103,7 +103,7 @@ def test_attempt_one_prompt_is_identical_across_strategies(tmp_path: Path, db: D
     scenario = SCENARIOS["second_attempt_success"]
     first: dict[str, str] = {}
     for mode in ("test_feedback", "neutral_notice", "none"):
-        prompts, _ = _run(scenario, tmp_path / mode, db, mode)  # type: ignore[arg-type]
+        prompts, _ = _run(scenario, tmp_path / mode, db, mode)
         first[mode] = prompts[0]
     assert len(set(first.values())) == 1
 
