@@ -1,0 +1,125 @@
+"""FAZ 8C-2C: offline replay of every recorded patch proposal under exact-v1 and safe-v2.
+
+No model call, no test run, no system change: the recorded parsed outputs (patch_diagnostics)
+are passed to the unchanged apply functions. For block mismatches the first differing
+character of the closest window is reported.
+Usage (project root, PYTHONPATH=.): python apply_counterfactual.py <rca_attempts.json> <out.json>
+"""
+from __future__ import annotations
+
+import difflib
+import json
+import sys
+from pathlib import Path
+
+from app.services.patching.models import BlockReplacementOutput, PatchRejected
+from app.services.patching.safe_apply import build_block_edits_safe
+
+CASES = Path("benchmark/validation-v1/cases")
+ARCH = Path("experiments/archive/shpa-v2-pilot-1")
+attempts = json.loads(Path(sys.argv[1]).read_text("utf-8"))
+
+diags = {}
+for arm in "abc":
+    for line in (ARCH / arm / "patch_diagnostics.jsonl").read_text("utf-8").splitlines():
+        d = json.loads(line)
+        diags[(arm.upper(), d["run_id"], int(d["attempt_number"]))] = d
+
+trials = {}
+for arm in "abc":
+    import csv
+    with (ARCH / arm / "trials.csv").open(encoding="utf-8", newline="") as fh:
+        for t in csv.DictReader(fh):
+            trials[(arm.upper(), int(t["planned_position"]))] = t["run_id"]
+
+
+def exact(output: BlockReplacementOutput, bases: dict[str, str]) -> str:
+    for n, ch in enumerate(output.changes, 1):
+        base = bases.get(ch.path.strip())
+        if base is None:
+            return "file_not_in_context"
+        c = base.count(ch.old_block)
+        if c == 0:
+            return f"block_not_found (change #{n})"
+        if c > 1:
+            return f"block_ambiguous (change #{n}, {c}x)"
+    return "applies"
+
+
+def first_difference(old_block: str, base: str, near: int | None) -> dict:
+    """Closest window around the location found by rca_pilot_extract (``near``, 1-based)."""
+    lines = base.splitlines()
+    k = len(old_block.splitlines())
+    best, at = 0.0, 0
+    if near is None:
+        return {"ratio": None, "note": "no near location"}
+    for i in range(max(0, near - 1 - 3), min(len(lines), near - 1 + 4)):
+        cand = "\n".join(lines[i:i + k])
+        sm = difflib.SequenceMatcher(None, old_block, cand, autojunk=False)
+        if sm.quick_ratio() > best:
+            r = sm.ratio()
+            if r > best:
+                best, at = r, i
+    cand = "\n".join(lines[at:at + k])
+    ops = [op for op in difflib.SequenceMatcher(None, old_block, cand,
+                                                 autojunk=False).get_opcodes() if op[0] != "equal"]
+    shown = []
+    for tag, i1, i2, j1, j2 in ops[:4]:
+        shown.append({"op": tag, "proposal": old_block[max(0, i1 - 25):i2 + 25],
+                      "file": cand[max(0, j1 - 25):j2 + 25]})
+    return {"ratio": round(best, 4), "file_line": at + 1, "differences": len(ops),
+            "first_differences": shown}
+
+
+rows = []
+for a in attempts:
+    if a["outcome"] == "APPLIED" or a["rejection_code"] in (None, "test_file_forbidden",
+                                                             "llm_output_truncated",
+                                                             "duplicate_patch"):
+        if a["outcome"] != "APPLIED":
+            continue
+    rid = trials[(a["arm"], a["position"])]
+    d = diags.get((a["arm"], rid, a["attempt"]))
+    parsed = d and d.get("parsed_output")
+    if isinstance(parsed, str):
+        parsed = json.loads(parsed) if parsed not in ("", "None") else None
+    if not parsed:
+        continue
+    try:
+        output = BlockReplacementOutput.model_validate(parsed)
+    except Exception as exc:  # noqa: BLE001
+        rows.append({"arm": a["arm"], "case": a["case"], "attempt": a["attempt"],
+                     "error": f"not parseable: {exc}"[:200]})
+        continue
+    bases = {}
+    for ch in output.changes:
+        f = CASES / a["case"] / "repo" / ch.path.strip()
+        if f.exists():
+            bases[ch.path.strip()] = f.read_text("utf-8")
+    shown = None
+    if a.get("patch_view") and a["patch_view"].get("views"):
+        shown = {p: [tuple(int(x) for x in r.split("-")) for r in v.split(",")]
+                 for p, v in a["patch_view"]["views"].items()}
+    results = {"exact_v1": exact(output, bases)}
+    for label, ranges in (("safe_v2_with_shown_ranges", shown), ("safe_v2_without_location", None)):
+        try:
+            edits = build_block_edits_safe(output, bases, shown_ranges=ranges)
+            results[label] = "applies: " + json.dumps([m for e in edits for m in e.matches])
+        except PatchRejected as exc:
+            results[label] = f"{exc.code.value}: {exc.detail}"[:220]
+    row = {"arm": a["arm"], "model": a["model"], "case": a["case"], "attempt": a["attempt"],
+           "recorded": a["rejection_code"] or a["outcome"], **results}
+    if a["rejection_code"] in ("block_not_found", "block_ambiguous"):
+        bl = a.get("block_location") or {}
+        ch = output.changes[(bl.get("change") or 1) - 1]
+        if ch.path.strip() in bases:
+            row["closest_window"] = first_difference(ch.old_block, bases[ch.path.strip()],
+                                                     bl.get("line"))
+    rows.append(row)
+Path(sys.argv[2]).write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n", "utf-8",
+                             newline="\n")
+for r in rows:
+    print(r["arm"], r.get("model", "")[-2:], r["case"][:14], r["attempt"], "|rec", r.get("recorded"),
+          "|exact", r.get("exact_v1"), "|safe", (r.get("safe_v2_with_shown_ranges") or "")[:70],
+          "|noloc", (r.get("safe_v2_without_location") or "")[:40],
+          "|ratio", (r.get("closest_window") or {}).get("ratio"))

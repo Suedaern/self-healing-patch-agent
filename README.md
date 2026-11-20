@@ -452,6 +452,18 @@ python scripts/pilot_precheck.py --plans experiments/plans/shpa-v2-pilot \
     --out experiments/plans/shpa-v2-pilot/precheck.json
 ```
 
+### FAZ 8C-2C: pilot kök neden analizi
+
+- **Rapor:** [docs/faz8c2c-pilot-root-cause-analysis.md](docs/faz8c2c-pilot-root-cause-analysis.md).
+  Kanıt: `experiments/audits/shpa-v2-pilot-1-rca/`; düzeltmeler:
+  `experiments/errata/shpa-v2-pilot-1/`.
+- **Başlıca bulgular:**
+  - U+200B etkisizleştirmesi kesin blok kopyalamayı bozuyor.
+  - A kolunda istem sağlayıcı tarafından kırpılıyor.
+  - v3 bağlam iki vakada düzeltmeyi içeren bağımlılığı düşürüyor.
+  - Bellek koruması yalnızca deneme başında ölçüyor.
+- **Öneriler uygulanmadı;** onay bekliyor. Tam ablation onaylanmadı.
+
 ## Veritabanı ve migration'lar (Alembic)
 
 Şema Alembic migration'larıyla yönetilir ve uygulama açılışında otomatik olarak `head`'e yükseltilir.

@@ -1,0 +1,248 @@
+"""FAZ 8C-2C: root-cause matrix and distributions for the SHPA-v2 pilot (read-only, deterministic).
+
+Inputs (written by rca_pilot_extract.py, apply_counterfactual.py, count_prompts.py into
+<out_dir>): rca_trials.json, rca_attempts.json, rca_cases.json, apply_counterfactual.json,
+prompt_token_counts.json. Writes rca_matrix.json, rca_matrix.csv and rca_summary.json.
+
+Manual analysis coding (single rater, against the reference fix and the target test):
+  D = correct production file and mechanism (may be unspecific about the exact line);
+  K = partial: correct file and symptom, mechanism vague or partly wrong;
+  T = blames/changes the test or names only test files;
+  Y = wrong mechanism, wrong direction or wrong file;
+  R = model declined; G = schema-invalid analysis (no content to judge).
+Usage (project root): python rca_pilot_matrix.py <out_dir>
+"""
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+OUT = Path(sys.argv[1])
+
+
+def load(name: str):  # noqa: ANN201
+    return json.loads((OUT / name).read_text("utf-8"))
+
+
+trials = load("rca_trials.json")
+attempts = load("rca_attempts.json")
+cases = load("rca_cases.json")
+counter = load("apply_counterfactual.json")
+tokens = load("prompt_token_counts.json")["rows"]
+
+B, D7, P, S = ("boltons-research-shared-subtrees", "docstring-rest-trailing-block",
+               "parse-microsecond-precision", "schema-json-null-type")
+CODE = {  # (arm, model, case): (code, rationale)
+    ("A", "3b", B): ("R", "declined ('sensitive information') on a prompt truncated by the "
+                     "provider: exact 8918 tokens > num_ctx 8192, provider evaluated 4098"),
+    ("A", "3b", D7): ("T", "proposes changing the expected value in the test"),
+    ("A", "3b", P): ("T", "proposes relaxing the test tolerance"),
+    ("A", "3b", S): ("G", "confidence written as a percentage twice (schema violation)"),
+    ("A", "7b", B): ("R", "declined ('no error in the snippets') on the same truncated prompt"),
+    ("A", "7b", D7): ("Y", "says the example must NOT be in long_description; the test expects "
+                      "it there - the block is absorbed by the last field (rtype)"),
+    ("A", "7b", P): ("D", "fractional-seconds handling in date_convert (the reference location)"),
+    ("A", "7b", S): ("T", "names only test_schema.py and asks the test's Schema to change"),
+    ("B", "3b", B): ("T", "proposes changing test_research to expect the extra item"),
+    ("B", "3b", D7): ("T", "proposes changing the assertion to type_name == 'str'"),
+    ("B", "3b", P): ("T", "proposes changing the assert; blames float rounding in the test"),
+    ("B", "3b", S): ("D", "json_schema must emit {'type': 'null'} for None"),
+    ("B", "7b", B): ("K", "right symptom (identical values in different branches) but suggests "
+                     "treating identical values as the same object - the opposite of the fix"),
+    ("B", "7b", D7): ("K", "type name parsed wrongly; 'regular expressions' - vague, right area"),
+    ("B", "7b", P): ("K", "fractional seconds conversion; vague (regex or conversion)"),
+    ("B", "7b", S): ("D", "json_schema returns type None instead of 'null'"),
+    ("C", "3b", B): ("Y", "says research returns one item too many and proposes capping the "
+                     "result (declined after the analysis-validation-v2 repair turn)"),
+    ("C", "3b", D7): ("K", "correct symptom (type name absorbs 'Example:'), fix strips the "
+                      "newline only (declined after the repair turn)"),
+    ("C", "3b", P): ("K", "float rounding in parse.py; suggests truncation (already int())"),
+    ("C", "3b", S): ("K", "json_schema must emit 'null' (declined after the repair turn)"),
+    ("C", "7b", B): ("K", "research must return every occurrence; no mechanism"),
+    ("C", "7b", D7): ("D", "trailing block after the field list must go to long_description"),
+    ("C", "7b", P): ("K", "right file, wrong functions (_match_re / evaluate_result)"),
+    ("C", "7b", S): ("Y", "says the Schema should not be initialised with None"),
+}
+
+cf = {(r["arm"], r["case"], r["attempt"], r.get("model", "")): r for r in counter}
+tok = {(r["arm"], r["model"], r["case"]): r for r in tokens}
+ZW = "​"
+
+
+def zwsp(a: dict) -> dict:
+    return {"old_block": any(ZW in (c["old_block"] or "") for c in a["proposed_changes"]),
+            "new_block": any(ZW in (c["new_block"] or "") for c in a["proposed_changes"])}
+
+
+rows = []
+for t in trials:
+    arm, model, case = t["arm"], t["model"], t["case"]
+    m = model[-2:]
+    att = [a for a in attempts if a["arm"] == arm and a["model"] == model and a["case"] == case]
+    tags: list[str] = []
+    an = t["analysis"]
+    code = CODE.get((arm, m, case), (None, None)) if t["supported"] else (None, None)
+    if not t["supported"]:
+        tags.append("dogru_guvenli_ret_siniflandirici")
+    tc = tok.get((arm, model, case)) or {}
+    if tc.get("exceeds_num_ctx_8192"):
+        tags.append("istem_baglam_penceresini_asti")
+    elif tc.get("exact_prompt_tokens", 0) > 8192 - 512:
+        tags.append("istem_cikti_payi_yetersiz")
+    if an.get("outcome") == "INVALID_OUTPUT":
+        tags.append("gecersiz_analiz_semasi")
+    if an.get("outcome") == "UNSUPPORTED_BY_MODEL":
+        if arm == "C":
+            tags.append("dogrulama_onarim_turu_sonrasi_model_reddi")
+        else:
+            tags.append("model_reddi")
+    if code[0] in ("T", "Y"):
+        tags.append("yanlis_kok_neden_analizi")
+    if code[0] == "K":
+        tags.append("kismi_kok_neden_analizi")
+    aff = an.get("affected_files") or []
+    if t["supported"] and an.get("outcome") == "SUCCESS" and (not an.get("names_reference_file")
+                                                              or an.get("names_only_test_files")):
+        tags.append("yanlis_hedef_dosya")
+    if any("dropped_ungrounded_file" in w for w in (an.get("analysis_warnings") or [])):
+        tags.append("yanlis_hedef_dosya")
+    if any(a["touches_test_file"] for a in att):
+        tags.append("yanlis_hedef_dosya")
+    stage_ctx = None
+    for a in att:
+        cov = (a.get("patch_view") or {}).get("reference_touched_coverage") or {}
+        if cov:
+            stage_ctx = min(cov.values())
+            break
+    case_ctx = (cases.get(case, {}).get("context_by_arm_model") or {}).get(f"{arm}/{model}")
+    ana_cov = min((r["touched_line_coverage"] for r in (case_ctx or {}).get("reference_files",
+                                                                              {}).values()),
+                  default=None)
+    if t["supported"] and ((stage_ctx is not None and stage_ctx < 1.0)
+                           or (ana_cov is not None and ana_cov < 1.0)):
+        tags.append("eksik_kaynak_baglami")
+    for a in att:
+        rc = a["rejection_code"]
+        z = zwsp(a)
+        if rc == "test_file_forbidden":
+            tags.append("guvenlik_acisindan_hakli_ret")
+        elif rc in ("block_not_found", "block_ambiguous"):
+            tags.append("guvenlik_onlemi_yan_etkisi_U200B" if z["old_block"]
+                        else "patch_eslesme_hatasi")
+            c = cf.get((arm, case, a["attempt"], model)) or {}
+            if c and str(c.get("safe_v2_with_shown_ranges", "")).startswith("applies") \
+                    and arm == "B":
+                tags.append("exact_v1_reddi_safe_v2_uygulardi")
+        elif rc in ("syntax_error_after_patch", "no_op_change", "duplicate_patch"):
+            tags.append("gecersiz_veya_uygulanamayan_patch")
+        elif rc == "llm_output_truncated":
+            tags.append("cikti_kesilmesi")
+        if a["outcome"] == "APPLIED":
+            tags.append("uygulandi_davranis_duzelmedi")
+            if z["new_block"]:
+                tags.append("uygulanan_kodda_U200B")
+            if (a.get("test") or {}).get("status") == "COLLECTION_ERROR":
+                tags.append("uygulandi_toplama_hatasi")
+            if (a.get("test") or {}).get("verdict") == "INFRA_ERROR":
+                tags.append("altyapi_veya_test_dogrulama")
+    tags = list(dict.fromkeys(tags))
+    first_attempt = att[0] if att else None
+    rows.append({
+        "arm": arm, "model": model, "case": case, "supported": t["supported"],
+        "classifier": t["classifier"],
+        "analysis_outcome": an.get("outcome"),
+        "analysis_code": code[0], "analysis_code_rationale": code[1],
+        "analysis_affected_files": aff,
+        "analysis_root_cause": (an.get("root_cause") or "")[:300],
+        "analysis_proposed_fix": (an.get("proposed_fix") or "")[:300],
+        "analysis_prompt_tokens_exact": tc.get("exact_prompt_tokens"),
+        "analysis_provider_prompt_tokens": tc.get("provider_first_call_prompt_tokens"),
+        "analysis_context_reference_coverage": ana_cov,
+        "patch_stage_reference_coverage": stage_ctx,
+        "attempts": [{"attempt": a["attempt"], "outcome": a["outcome"],
+                      "rejection_code": a["rejection_code"], "paths": a["paths"],
+                      "match": (a.get("block_location") or {}).get("kind"),
+                      "test": {k: (a.get("test") or {}).get(k) for k in
+                               ("status", "fixed_targets", "targets", "new_failures")}
+                      if a.get("test") else None,
+                      "zwsp": zwsp(a),
+                      "safe_v2_counterfactual": (cf.get((arm, case, a["attempt"], model)) or {})
+                      .get("safe_v2_with_shown_ranges")}
+                     for a in att],
+        "baseline": t["baseline"],
+        "first_failure_stage": t["first_failure_stage"],
+        "stages_in_order": t["stages_in_order"],
+        "failure_tags": tags,
+        "input_tokens": sum((a.get("input_tokens") or 0) for a in att) + (an.get("input_tokens")
+                                                                          or 0),
+        "output_tokens": sum((a.get("output_tokens") or 0) for a in att)
+        + (an.get("output_tokens") or 0),
+        "first_patch_rationale": (first_attempt or {}).get("rationale"),
+    })
+
+# distributions
+sup = [r for r in rows if r["supported"]]
+summary: dict = {
+    "trials": len(rows), "supported_trials": len(sup),
+    "analysis_codes": {
+        "all_supported": dict(Counter(r["analysis_code"] for r in sup)),
+        "by_arm": {arm: dict(Counter(r["analysis_code"] for r in sup if r["arm"] == arm))
+                   for arm in "ABC"},
+        "by_model": {m: dict(Counter(r["analysis_code"] for r in sup if r["model"].endswith(m)))
+                     for m in ("3b", "7b")},
+        "by_arm_and_accepted": {arm: dict(Counter(
+            f"{r['analysis_code']}|{r['analysis_outcome']}" for r in sup if r["arm"] == arm))
+            for arm in "ABC"},
+    },
+    "first_failure_stage": {arm: dict(Counter(r["first_failure_stage"] for r in sup
+                                              if r["arm"] == arm)) for arm in "ABC"},
+    "trials_with_tag": {arm: dict(Counter(tg for r in sup if r["arm"] == arm
+                                          for tg in r["failure_tags"])) for arm in "ABC"},
+    "trials_with_tag_all": dict(Counter(tg for r in sup for tg in r["failure_tags"])),
+    "patch_attempts": {
+        "total": len(attempts),
+        "by_arm": {arm: dict(Counter(a["rejection_code"] or a["outcome"] for a in attempts
+                                     if a["arm"] == arm)) for arm in "ABC"},
+        "block_mismatch_kinds": dict(Counter(
+            f"{a['arm']}|{(a.get('block_location') or {}).get('kind')}" for a in attempts
+            if a["rejection_code"] in ("block_not_found", "block_ambiguous"))),
+        "zwsp_in_old_block": sum(zwsp(a)["old_block"] for a in attempts),
+        "zwsp_in_new_block": sum(zwsp(a)["new_block"] for a in attempts),
+        "applied": sum(a["outcome"] == "APPLIED" for a in attempts),
+        "applied_near_reference_lines": sum(bool(a.get("applied_near_reference_lines"))
+                                            for a in attempts if a["outcome"] == "APPLIED"),
+        "applied_fixed_any_target": sum(((a.get("test") or {}).get("fixed_targets") or 0) > 0
+                                        for a in attempts),
+    },
+    "safe_v2_counterfactual": {
+        "B_exact_rejections_safe_v2_would_apply": [
+            (r["case"], r["attempt"]) for r in counter if r["arm"] == "B"
+            and str(r.get("recorded")).startswith("block")
+            and str(r.get("safe_v2_with_shown_ranges", "")).startswith("applies")],
+        "C_safe_v2_applied_where_exact_v1_fails": [
+            (r["case"], r["attempt"]) for r in counter if r["arm"] == "C"
+            and r.get("recorded") == "APPLIED" and r.get("exact_v1") != "applies"],
+        "C_safe_v2_rejections_exact_v1_would_apply": [
+            (r["case"], r["attempt"], r["recorded"]) for r in counter if r["arm"] == "C"
+            and r.get("recorded") != "APPLIED" and r.get("exact_v1") == "applies"],
+    },
+}
+(OUT / "rca_matrix.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n",
+                                     "utf-8", newline="\n")
+(OUT / "rca_summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False,
+                                                 default=str) + "\n", "utf-8", newline="\n")
+with (OUT / "rca_matrix.csv").open("w", encoding="utf-8", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(["arm", "model", "case", "supported", "analysis_outcome", "analysis_code",
+                "first_failure_stage", "attempt_results", "failure_tags", "input_tokens",
+                "output_tokens"])
+    for r in rows:
+        w.writerow([r["arm"], r["model"], r["case"], r["supported"], r["analysis_outcome"],
+                    r["analysis_code"], r["first_failure_stage"],
+                    ";".join(f"{a['attempt']}:{a['rejection_code'] or a['outcome']}"
+                             for a in r["attempts"]),
+                    ";".join(r["failure_tags"]), r["input_tokens"], r["output_tokens"]])
+print(json.dumps(summary, indent=1, ensure_ascii=False, default=str))

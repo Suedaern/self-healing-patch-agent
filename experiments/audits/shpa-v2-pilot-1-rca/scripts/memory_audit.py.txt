@@ -1,0 +1,151 @@
+"""FAZ 8C-2C: memory-guard audit of the pilot (read-only; no model call).
+
+For every host sample (1 s sampler) below the guard threshold: arm, trial, model and the stage
+running at that moment (LLM call / Docker test / other), with Ollama working set, page-file
+usage and paging rate. Per trial: the guard's pre-trial reading vs the minimum during the trial.
+Usage (project root): python memory_audit.py <out.json>
+"""
+from __future__ import annotations
+
+import csv
+import json
+import sqlite3
+import sys
+from datetime import datetime, timedelta
+from pathlib import Path
+
+ARCH = Path("experiments/archive/shpa-v2-pilot-1")
+THRESHOLD = 768
+MIB = 2**20
+
+
+def ts(value: str) -> datetime:
+    value = value.replace("Z", "+00:00")
+    head, _, tz = value.partition("+")
+    if "." in head:
+        main, frac = head.split(".")
+        head = f"{main}.{frac[:6]}"
+    return datetime.fromisoformat(f"{head}+{tz or '00:00'}")
+
+
+samples = [json.loads(x) for x in (ARCH / "host" / "host_samples.jsonl").read_text("utf-8")
+           .splitlines() if x.strip()]
+for s in samples:
+    s["_t"] = ts(s["ts"])
+gaps = [(b["_t"] - a["_t"]).total_seconds() for a, b in zip(samples, samples[1:], strict=False)]
+
+windows = []  # (start, end, arm, position, model, stage, detail)
+trials = []
+for arm in "abc":
+    db = sqlite3.connect(f"file:{(ARCH / arm / 'experiment.db').as_posix()}?mode=ro&immutable=1",
+                         uri=True)
+    db.row_factory = sqlite3.Row
+    for r in db.execute("select * from benchmark_trials order by planned_position"):
+        m = json.loads(r["llm_metrics"] or "{}")
+        start, end = ts(r["started_at"]), ts(r["finished_at"])
+        trials.append({"arm": arm.upper(), "position": r["planned_position"],
+                       "model": r["model_key"], "case": r["case_id"], "start": start, "end": end,
+                       "guard": (m.get("pre_trial") or {}).get("memory_guard"),
+                       "model_check": (m.get("pre_trial") or {}).get("model_check"),
+                       "run_id": r["run_id"]})
+        for i, call in enumerate(m.get("per_call") or []):
+            cs = ts(call["started_at"])
+            windows.append((cs, cs + timedelta(milliseconds=call["latency_ms"] or 0), arm.upper(),
+                            r["planned_position"], r["model_key"], "llm_call",
+                            f"call {i + 1}, load {(call.get('timings_ms') or {}).get('load')} ms"))
+    for t in db.execute("select run_id, kind, attempt_number, created_at, duration_ms, "
+                        "install_duration_ms from test_records"):
+        end = ts(t["created_at"])
+        dur = (t["duration_ms"] or 0) + (t["install_duration_ms"] or 0)
+        tr = next(x for x in trials if x["run_id"] == t["run_id"])
+        windows.append((end - timedelta(milliseconds=dur), end, arm.upper(), tr["position"],
+                        tr["model"], "docker_test", f"{t['kind']} attempt {t['attempt_number']}"))
+    db.close()
+
+
+def at(moment: datetime) -> list[tuple]:
+    return [w for w in windows if w[0] <= moment <= w[1]]
+
+
+def trial_at(moment: datetime) -> dict | None:
+    return next((t for t in trials if t["start"] <= moment <= t["end"]), None)
+
+
+low = []
+for s in samples:
+    avail = (s.get("mem_available_kb") or 0) // 1024
+    if s.get("mem_available_kb") is not None and avail < THRESHOLD:
+        tr = trial_at(s["_t"])
+        active = at(s["_t"])
+        ollama_ws = sum(p.get("working_set") or 0 for p in s.get("ollama") or []) // MIB
+        low.append({"ts": s["ts"], "available_mib": avail,
+                    "trial": f"{tr['arm']}{tr['position']} {tr['model']} {tr['case']}" if tr
+                    else "between trials",
+                    "stage": [f"{w[5]} ({w[6]})" for w in active] or ["other"],
+                    "ollama_working_set_mib": ollama_ws,
+                    "pagefile_mib": s.get("pagefile_usage_mib"),
+                    "pages_input_per_s": s.get("pages_input_per_s"),
+                    "commit_mib": (s.get("commit_bytes") or 0) // MIB,
+                    "gpu_mib": (s.get("gpu") or {}).get("memory_used_mib")})
+
+episodes = []
+for row in low:
+    t = ts(row["ts"])
+    if episodes and (t - episodes[-1]["_last"]).total_seconds() <= 5:
+        e = episodes[-1]
+        e["_last"] = t
+        e["samples"] += 1
+        e["min_available_mib"] = min(e["min_available_mib"], row["available_mib"])
+        e["stages"] |= set(row["stage"])
+        e["max_pages_input_per_s"] = max(e["max_pages_input_per_s"],
+                                         row["pages_input_per_s"] or 0)
+    else:
+        episodes.append({"_first": t, "_last": t, "trial": row["trial"], "samples": 1,
+                         "min_available_mib": row["available_mib"], "stages": set(row["stage"]),
+                         "max_pages_input_per_s": row["pages_input_per_s"] or 0})
+for e in episodes:
+    e["start"] = e.pop("_first").isoformat()
+    last = e.pop("_last")
+    e["end"] = last.isoformat()
+    e["duration_s"] = round((last - datetime.fromisoformat(e["start"])).total_seconds(), 1)
+    e["stages"] = sorted(e["stages"])
+
+per_trial = []
+for t in trials:
+    inside = [(s.get("mem_available_kb") or 0) // 1024 for s in samples
+              if t["start"] <= s["_t"] <= t["end"] and s.get("mem_available_kb") is not None]
+    mc = t["model_check"] or {}
+    per_trial.append({
+        "arm": t["arm"], "position": t["position"], "model": t["model"], "case": t["case"],
+        "duration_s": round((t["end"] - t["start"]).total_seconds(), 1),
+        "guard_pre_trial_mib": (t["guard"] or {}).get("readings_mib"),
+        "guard_ok": (t["guard"] or {}).get("ok"),
+        "min_available_during_trial_mib": min(inside) if inside else None,
+        "samples_below_threshold": sum(v < THRESHOLD for v in inside),
+        "loaded_model_bytes": mc.get("size_bytes"),
+        "loaded_model_vram_bytes": mc.get("size_vram_bytes"),
+        "gpu_share": round(mc["size_vram_bytes"] / mc["size_bytes"], 3)
+        if mc.get("size_bytes") else None,
+    })
+
+result = {
+    "threshold_mib": THRESHOLD,
+    "sampler": {"samples": len(samples), "interval_median_s": sorted(gaps)[len(gaps) // 2],
+                "interval_max_s": max(gaps),
+                "intervals_over_3s": sum(g > 3 for g in gaps)},
+    "guard_rule": "pre-trial only (executor.run before model switch and before the "
+                  "unload_before_trial reset); 1 reading, up to 4 re-reads 15 s apart when "
+                  "below; a running trial is never interrupted",
+    "samples_below_threshold": len(low),
+    "episodes": episodes,
+    "low_samples": low,
+    "per_trial": per_trial,
+}
+Path(sys.argv[1]).write_text(json.dumps(result, indent=1, default=str) + "\n", "utf-8",
+                             newline="\n")
+print(json.dumps({k: v for k, v in result.items() if k not in ("low_samples", "per_trial")},
+                 indent=1, default=str))
+for p in per_trial:
+    print(p["arm"], p["position"], p["model"][-2:], p["case"][:16], p["duration_s"],
+          "guard", p["guard_pre_trial_mib"], "min", p["min_available_during_trial_mib"],
+          "low", p["samples_below_threshold"], "gpu", p["gpu_share"])

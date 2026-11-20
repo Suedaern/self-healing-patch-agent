@@ -1,0 +1,51 @@
+"""Write the FAZ 8C-2C audit record into experiments/audits/shpa-v2-pilot-1-rca (project root).
+
+Copies the derived outputs (LF), the scripts (as .txt) and a deterministic tar.gz of the run
+artefacts (name order, mtime 0, uid/gid 0, gzip mtime 0). Refuses to overwrite.
+Usage: python make_audit.py <scratch_8c2c_dir>
+"""
+from __future__ import annotations
+
+import gzip
+import io
+import sys
+import tarfile
+from pathlib import Path
+
+SRC = Path(sys.argv[1])
+DST = Path("experiments/audits/shpa-v2-pilot-1-rca")
+assert not DST.exists(), "audit directory exists; never overwrite"
+(DST / "scripts").mkdir(parents=True)
+MARKERS = (b"App" + b"Data", b"scratch" + b"pad", b"Users/" + b"s", b"Users\\" + b"s")
+
+
+def copy_lf(src: Path, dst: Path) -> None:
+    data = src.read_bytes().replace(b"\r\n", b"\n")
+    for marker in MARKERS:
+        assert marker not in data, (src, marker)
+    dst.write_bytes(data)
+
+
+for name in ("rca_matrix.json", "rca_matrix.csv", "rca_summary.json", "rca_trials.json",
+             "rca_attempts.json", "rca_attempts.csv", "rca_cases.json",
+             "apply_counterfactual.json", "prompt_token_counts.json", "memory_audit.json",
+             "artifacts_sha256.txt"):
+    copy_lf(SRC / "out" / name, DST / name)
+for name in ("rca_pilot_extract.py", "count_prompts.py", "apply_counterfactual.py",
+             "memory_audit.py", "rca_pilot_matrix.py", "make_audit.py"):
+    copy_lf(SRC / name, DST / "scripts" / f"{name}.txt")
+
+buf = io.BytesIO()
+with tarfile.open(fileobj=buf, mode="w", format=tarfile.PAX_FORMAT) as tar:
+    for arm in "abc":
+        base = Path(f"data/benchmarks/shpa-v2-pilot-{arm}-1/runs/artifacts")
+        for path in sorted(p for p in base.rglob("*") if p.is_file()):
+            data = path.read_bytes()
+            info = tarfile.TarInfo(f"shpa-v2-pilot-{arm}-1/runs/artifacts/"
+                                   f"{path.relative_to(base).as_posix()}")
+            info.size, info.mtime, info.uid, info.gid, info.mode = len(data), 0, 0, 0, 0o644
+            info.uname = info.gname = ""
+            tar.addfile(info, io.BytesIO(data))
+with gzip.GzipFile(DST / "run_artifacts.tar.gz", "wb", mtime=0) as gz:
+    gz.write(buf.getvalue())
+print(sorted(p.relative_to(DST).as_posix() for p in DST.rglob("*") if p.is_file()))

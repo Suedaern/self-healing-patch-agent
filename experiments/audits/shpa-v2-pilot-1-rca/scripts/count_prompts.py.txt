@@ -1,0 +1,49 @@
+"""FAZ 8C-2C: exact Qwen2 token count (incl. chat template) of every recorded prompt of the pilot.
+
+No model call: the tokenizer is read read-only from the local Ollama GGUF blob. Compares the
+exact prompt size with num_ctx and with the provider's prompt_eval_count of the first call.
+Usage (project root, PYTHONPATH=.): python count_prompts.py <out.json>
+"""
+from __future__ import annotations
+
+import csv
+import json
+import sqlite3
+import sys
+from pathlib import Path
+
+from app.services.token_counter import BpeTokenizer, chat_messages_text, resolve_ollama_gguf
+
+DIGEST = "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+tok = BpeTokenizer.from_gguf(resolve_ollama_gguf("qwen2.5:3b-instruct-q4_K_M", expected_digest=DIGEST))
+ARCH = Path("experiments/archive/shpa-v2-pilot-1")
+rows = []
+for arm in "abc":
+    db = sqlite3.connect(f"file:{(ARCH / arm / 'experiment.db').as_posix()}?mode=ro&immutable=1",
+                         uri=True)
+    metrics = {rid: json.loads(m) for rid, m in db.execute(
+        "select run_id, llm_metrics from benchmark_trials")}
+    db.close()
+    with (ARCH / arm / "trials.csv").open(encoding="utf-8", newline="") as fh:
+        trials = list(csv.DictReader(fh))
+    for t in trials:
+        art = Path(f"data/benchmarks/shpa-v2-pilot-{arm}-1/runs/artifacts/{t['run_id']}")
+        prompt_file = art / "analysis_prompt.json"
+        if not prompt_file.exists():
+            continue
+        p = json.loads(prompt_file.read_text("utf-8"))
+        exact = tok.count(chat_messages_text([("system", p["system"]), ("user", p["user"])]))
+        per_call = (metrics.get(t["run_id"]) or {}).get("per_call") or []
+        first = per_call[0].get("input_tokens") if per_call else None
+        rows.append({"arm": arm.upper(), "model": t["model_key"], "case": t["case_id"],
+                     "stage": "analysis", "exact_prompt_tokens": exact,
+                     "provider_first_call_prompt_tokens": first,
+                     "exceeds_num_ctx_8192": exact > 8192,
+                     "exceeds_6144": exact > 6144,
+                     "provider_count_below_exact": first is not None and first < exact - 5,
+                     "outcome": t["outcome_code"]})
+out = {"tokenizer": tok.name, "rows": rows}
+Path(sys.argv[1]).write_text(json.dumps(out, indent=1) + "\n", "utf-8", newline="\n")
+for r in rows:
+    print(r["arm"], r["model"][-2:], r["case"][:24].ljust(24), r["exact_prompt_tokens"],
+          r["provider_first_call_prompt_tokens"], r["outcome"])

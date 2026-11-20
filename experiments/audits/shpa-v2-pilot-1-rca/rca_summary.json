@@ -1,0 +1,244 @@
+{
+ "trials": 30,
+ "supported_trials": 24,
+ "analysis_codes": {
+  "all_supported": {
+   "R": 2,
+   "T": 6,
+   "G": 1,
+   "Y": 3,
+   "D": 4,
+   "K": 8
+  },
+  "by_arm": {
+   "A": {
+    "R": 2,
+    "T": 3,
+    "G": 1,
+    "Y": 1,
+    "D": 1
+   },
+   "B": {
+    "T": 3,
+    "D": 2,
+    "K": 3
+   },
+   "C": {
+    "Y": 2,
+    "K": 5,
+    "D": 1
+   }
+  },
+  "by_model": {
+   "3b": {
+    "R": 1,
+    "T": 5,
+    "G": 1,
+    "D": 1,
+    "Y": 1,
+    "K": 3
+   },
+   "7b": {
+    "R": 1,
+    "Y": 2,
+    "D": 3,
+    "T": 1,
+    "K": 5
+   }
+  },
+  "by_arm_and_accepted": {
+   "A": {
+    "R|UNSUPPORTED_BY_MODEL": 2,
+    "T|SUCCESS": 3,
+    "G|INVALID_OUTPUT": 1,
+    "Y|SUCCESS": 1,
+    "D|SUCCESS": 1
+   },
+   "B": {
+    "T|SUCCESS": 3,
+    "D|SUCCESS": 2,
+    "K|SUCCESS": 3
+   },
+   "C": {
+    "Y|UNSUPPORTED_BY_MODEL": 1,
+    "K|UNSUPPORTED_BY_MODEL": 2,
+    "K|SUCCESS": 3,
+    "D|SUCCESS": 1,
+    "Y|SUCCESS": 1
+   }
+  }
+ },
+ "first_failure_stage": {
+  "A": {
+   "analiz_model_reddi": 2,
+   "patch_guvenlik": 2,
+   "analiz_semasi": 1,
+   "uygulandi_davranis_duzelmedi": 1,
+   "cikti_kesilmesi": 1,
+   "patch_uretimi": 1
+  },
+  "B": {
+   "patch_eslesme": 5,
+   "patch_guvenlik": 1,
+   "uygulandi_davranis_duzelmedi": 2
+  },
+  "C": {
+   "analiz_model_reddi": 3,
+   "uygulandi_davranis_duzelmedi": 3,
+   "patch_eslesme": 1,
+   "patch_gecersiz": 1
+  }
+ },
+ "trials_with_tag": {
+  "A": {
+   "istem_baglam_penceresini_asti": 2,
+   "model_reddi": 2,
+   "eksik_kaynak_baglami": 6,
+   "yanlis_kok_neden_analizi": 4,
+   "yanlis_hedef_dosya": 4,
+   "guvenlik_acisindan_hakli_ret": 2,
+   "istem_cikti_payi_yetersiz": 2,
+   "gecersiz_analiz_semasi": 1,
+   "uygulandi_davranis_duzelmedi": 1,
+   "uygulanan_kodda_U200B": 1,
+   "uygulandi_toplama_hatasi": 1,
+   "gecersiz_veya_uygulanamayan_patch": 2,
+   "cikti_kesilmesi": 1,
+   "patch_eslesme_hatasi": 1
+  },
+  "B": {
+   "yanlis_kok_neden_analizi": 3,
+   "yanlis_hedef_dosya": 4,
+   "eksik_kaynak_baglami": 4,
+   "patch_eslesme_hatasi": 6,
+   "guvenlik_acisindan_hakli_ret": 2,
+   "kismi_kok_neden_analizi": 3,
+   "exact_v1_reddi_safe_v2_uygulardi": 1,
+   "uygulandi_davranis_duzelmedi": 2,
+   "gecersiz_veya_uygulanamayan_patch": 1
+  },
+  "C": {
+   "dogrulama_onarim_turu_sonrasi_model_reddi": 3,
+   "yanlis_kok_neden_analizi": 2,
+   "eksik_kaynak_baglami": 4,
+   "kismi_kok_neden_analizi": 5,
+   "yanlis_hedef_dosya": 1,
+   "uygulandi_davranis_duzelmedi": 3,
+   "patch_eslesme_hatasi": 2,
+   "guvenlik_onlemi_yan_etkisi_U200B": 1,
+   "gecersiz_veya_uygulanamayan_patch": 1
+  }
+ },
+ "trials_with_tag_all": {
+  "istem_baglam_penceresini_asti": 2,
+  "model_reddi": 2,
+  "eksik_kaynak_baglami": 14,
+  "yanlis_kok_neden_analizi": 9,
+  "yanlis_hedef_dosya": 9,
+  "guvenlik_acisindan_hakli_ret": 4,
+  "istem_cikti_payi_yetersiz": 2,
+  "gecersiz_analiz_semasi": 1,
+  "uygulandi_davranis_duzelmedi": 6,
+  "uygulanan_kodda_U200B": 1,
+  "uygulandi_toplama_hatasi": 1,
+  "gecersiz_veya_uygulanamayan_patch": 4,
+  "cikti_kesilmesi": 1,
+  "patch_eslesme_hatasi": 9,
+  "kismi_kok_neden_analizi": 8,
+  "exact_v1_reddi_safe_v2_uygulardi": 1,
+  "dogrulama_onarim_turu_sonrasi_model_reddi": 3,
+  "guvenlik_onlemi_yan_etkisi_U200B": 1
+ },
+ "patch_attempts": {
+  "total": 52,
+  "by_arm": {
+   "A": {
+    "test_file_forbidden": 6,
+    "APPLIED": 2,
+    "duplicate_patch": 1,
+    "llm_output_truncated": 1,
+    "no_op_change": 2,
+    "block_not_found": 1
+   },
+   "B": {
+    "block_not_found": 12,
+    "test_file_forbidden": 5,
+    "APPLIED": 3,
+    "duplicate_patch": 2,
+    "block_ambiguous": 2
+   },
+   "C": {
+    "APPLIED": 6,
+    "block_not_found": 6,
+    "syntax_error_after_patch": 3
+   }
+  },
+  "block_mismatch_kinds": {
+   "A|not_in_file": 1,
+   "B|not_in_file": 6,
+   "B|partial": 1,
+   "B|near_miss": 2,
+   "B|whitespace_only": 3,
+   "B|exact": 2,
+   "C|not_in_file": 1,
+   "C|partial": 1,
+   "C|near_miss": 4
+  },
+  "zwsp_in_old_block": 5,
+  "zwsp_in_new_block": 9,
+  "applied": 11,
+  "applied_near_reference_lines": 2,
+  "applied_fixed_any_target": 0
+ },
+ "safe_v2_counterfactual": {
+  "B_exact_rejections_safe_v2_would_apply": [
+   [
+    "boltons-research-shared-subtrees",
+    2
+   ],
+   [
+    "boltons-research-shared-subtrees",
+    3
+   ]
+  ],
+  "C_safe_v2_applied_where_exact_v1_fails": [
+   [
+    "parse-microsecond-precision",
+    1
+   ],
+   [
+    "parse-microsecond-precision",
+    1
+   ],
+   [
+    "parse-microsecond-precision",
+    2
+   ],
+   [
+    "parse-microsecond-precision",
+    3
+   ],
+   [
+    "schema-json-null-type",
+    1
+   ]
+  ],
+  "C_safe_v2_rejections_exact_v1_would_apply": [
+   [
+    "docstring-rest-trailing-block",
+    1,
+    "syntax_error_after_patch"
+   ],
+   [
+    "docstring-rest-trailing-block",
+    2,
+    "syntax_error_after_patch"
+   ],
+   [
+    "docstring-rest-trailing-block",
+    3,
+    "syntax_error_after_patch"
+   ]
+  ]
+ }
+}

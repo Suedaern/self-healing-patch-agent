@@ -1,0 +1,462 @@
+"""FAZ 8C-2C: read-only root-cause extraction for the SHPA-v2 pilot (shpa-v2-pilot-1).
+
+No LLM call, no test run, no write outside <out_dir>. Inputs (all read-only):
+  experiments/archive/shpa-v2-pilot-1/<arm>/experiment.db   (opened immutable)
+  experiments/archive/shpa-v2-pilot-1/<arm>/patch_diagnostics.jsonl
+  data/benchmarks/shpa-v2-pilot-<arm>-1/runs/artifacts/<run_id>/*.json  (prompts, context,
+      analysis; not part of the frozen archive -> every file used is listed with its SHA-256)
+  benchmark/validation-v1/cases/<case>/{case.yaml,repo,reference}
+
+Usage (project root, PYTHONPATH=.): python rca_pilot_extract.py <out_dir>
+"""
+
+from __future__ import annotations
+
+import ast
+import csv
+import difflib
+import hashlib
+import json
+import re
+import sqlite3
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import yaml
+
+ARCH = Path("experiments/archive/shpa-v2-pilot-1")
+CASES = Path("benchmark/validation-v1/cases")
+OUT = Path(sys.argv[1])
+OUT.mkdir(parents=True, exist_ok=True)
+ARMS = {"A": "a", "B": "b", "C": "c"}
+
+
+def art_dir(arm: str) -> Path:
+    return Path(f"data/benchmarks/shpa-v2-pilot-{ARMS[arm]}-1/runs/artifacts")
+
+
+def is_test_path(p: str) -> bool:
+    name = p.rsplit("/", 1)[-1]
+    return (p.startswith(("tests/", "test/")) or "/tests/" in p or name.startswith("test_")
+            or name.endswith("_test.py"))
+
+
+# ------------------------------------------------------------------ artifact manifest
+manifest = []
+for arm in ARMS:
+    base = art_dir(arm)
+    for path in sorted(p for p in base.rglob("*") if p.is_file()):
+        rel = f"shpa-v2-pilot-{ARMS[arm]}-1/runs/artifacts/{path.relative_to(base).as_posix()}"
+        manifest.append((hashlib.sha256(path.read_bytes()).hexdigest(), rel))
+(OUT / "artifacts_sha256.txt").write_text("".join(f"{h}  {p}\n" for h, p in manifest),
+                                          encoding="utf-8", newline="\n")
+
+
+def artifact(arm: str, run_id: str, name: str) -> dict | None:
+    p = art_dir(arm) / run_id / name
+    return json.loads(p.read_text("utf-8")) if p.exists() else None
+
+
+# ------------------------------------------------------------------ reference fix
+def touched_lines(old: list[str], new: list[str]) -> list[int]:
+    out: set[int] = set()
+    for tag, i1, i2, _j1, _j2 in difflib.SequenceMatcher(None, old, new,
+                                                         autojunk=False).get_opcodes():
+        if tag == "equal":
+            continue
+        if i1 == i2:
+            out.update(x for x in (i1, i1 + 1) if 1 <= x <= len(old))
+        else:
+            out.update(range(i1 + 1, i2 + 1))
+    return sorted(out)
+
+
+CASE = {}
+for case_dir in sorted(CASES.iterdir()):
+    meta = yaml.safe_load((case_dir / "case.yaml").read_text("utf-8"))
+    refs = {}
+    for f in sorted(p for p in (case_dir / "reference").rglob("*") if p.is_file()):
+        rel = f.relative_to(case_dir / "reference").as_posix()
+        old = (case_dir / "repo" / rel).read_text("utf-8").splitlines()
+        new = f.read_text("utf-8").splitlines()
+        refs[rel] = {"lines": len(old), "touched": touched_lines(old, new),
+                     "diff": "\n".join(difflib.unified_diff(old, new, rel, rel, lineterm="",
+                                                            n=1))[:3000]}
+    CASE[case_dir.name] = {"meta": meta, "refs": refs, "dir": case_dir}
+
+
+def covered(ranges: list[tuple[int, int]], lines: list[int]) -> float | None:
+    if not lines:
+        return None
+    return round(sum(1 for n in lines if any(a <= n <= b for a, b in ranges)) / len(lines), 3)
+
+
+# ------------------------------------------------------------------ analysis-stage context
+def context_view(ctx: dict, case_id: str) -> dict:
+    refs = CASE[case_id]["refs"]
+    per_path = defaultdict(list)
+    rows_ = []
+    for s in ctx.get("snippets", []):
+        n = s["content"].count("\n") + 1
+        end = s["start_line"] + n - 1 if s.get("truncated") else s["end_line"]
+        per_path[s["path"]].append((s["start_line"], end))
+        hit = any(s["start_line"] <= x <= end for x in refs.get(s["path"], {}).get("touched", []))
+        rows_.append({"path": s["path"], "start": s["start_line"], "end": end,
+                      "chars": len(s["content"]), "truncated": bool(s.get("truncated")),
+                      "redacted": s.get("redacted"), "contains_touched_line": hit,
+                      "reason": (s.get("reason") or "")[-90:]})
+    ref_view = {}
+    for f, info in refs.items():
+        rng = per_path.get(f, [])
+        ref_view[f] = {"in_context": bool(rng), "snippet_ranges": rng,
+                       "touched_lines": info["touched"],
+                       "touched_line_coverage": covered(rng, info["touched"]) if rng else 0.0}
+    return {
+        "builder_version": ctx.get("builder_version"),
+        "estimated_tokens": ctx.get("estimated_tokens"),
+        "measured_tokens": ctx.get("measured_tokens"),
+        "budget_tokens": ctx.get("budget_tokens"),
+        "files": list(dict.fromkeys(s["path"] for s in ctx.get("snippets", []))),
+        "omitted": ctx.get("omitted"),
+        "dropped": ctx.get("dropped"),
+        "unresolved": ctx.get("unresolved"),
+        "redacted_snippets": sum(1 for r in rows_ if r["redacted"]),
+        "snippets": rows_,
+        "reference_files": ref_view,
+    }
+
+
+# ------------------------------------------------------------------ patch-stage view
+FILE_LABEL = re.compile(
+    r'<<<BEGIN_UNTRUSTED_FILE id=\w+ path="([^"]+)" '
+    r'(?:lines=1-(\d+) complete=true|excerpt=([\d,\-]+) complete=false)>>>'
+)
+
+
+def patch_view(prompt: dict, case_id: str) -> dict:
+    refs = CASE[case_id]["refs"]
+    shown = {}
+    for path, total, excerpt in FILE_LABEL.findall(prompt["user"]):
+        if total:
+            shown[path] = [(1, int(total))]
+        else:
+            shown[path] = [tuple(int(x) for x in part.split("-")) for part in excerpt.split(",")]
+    return {
+        "shown_files": prompt.get("shown_files"),
+        "views": {p: ",".join(f"{a}-{b}" for a, b in v) for p, v in shown.items()},
+        "reference_touched_coverage": {f: (covered(shown[f], i["touched"]) if f in shown else 0.0)
+                                       for f, i in refs.items()},
+        "prompt_fit": prompt.get("prompt_fit"),
+        "prompt_tokens": prompt.get("prompt_tokens"),
+    }
+
+
+# ------------------------------------------------------------------ patch proposals
+LOG_MARKERS = re.compile(r"(^|\n)\s*(>|E) {2,}|(^|\n)>\s", re.M)
+
+
+def norm(s: str) -> str:
+    return "\n".join(line.strip() for line in s.strip().splitlines() if line.strip())
+
+
+def locate(old_block: str, base: str) -> dict:
+    exact = base.count(old_block) if old_block else 0
+    if exact:
+        return {"kind": "exact", "count": exact}
+    nb = norm(old_block)
+    nlines = [line.strip() for line in base.splitlines()]
+    k = max(1, len([x for x in old_block.splitlines() if x.strip()]))
+    best, at = 0.0, None
+    nonempty = [(i, s) for i, s in enumerate(nlines) if s]
+    for w in range(0, max(1, len(nonempty) - k + 1)):
+        window = nonempty[w: w + k]
+        cand = "\n".join(s for _, s in window)
+        if nb and cand == nb:
+            return {"kind": "whitespace_only", "line": window[0][0] + 1}
+        sm = difflib.SequenceMatcher(None, nb, cand, autojunk=False)
+        if sm.quick_ratio() >= max(0.5, best):
+            r = sm.ratio()
+            if r > best:
+                best, at = r, window[0][0] + 1
+    kind = ("log_copy" if LOG_MARKERS.search(old_block) else
+            "near_miss" if best >= 0.8 else "partial" if best >= 0.5 else "not_in_file")
+    return {"kind": kind, "best_ratio": round(best, 3), "line": at}
+
+
+def apply_exact(base: str, changes: list[dict], path: str) -> str | None:
+    text = base
+    for ch in changes:
+        if ch.get("path") != path:
+            continue
+        old = ch.get("old_block") or ""
+        if text.count(old) != 1:
+            return None
+        text = text.replace(old, ch.get("new_block") or "", 1)
+    return text
+
+
+def syntax_check(case_id: str, changes: list[dict]) -> dict:
+    """Independent re-check of syntax_error_after_patch: apply exact blocks, compile."""
+    out = {}
+    for path in sorted({c.get("path", "") for c in changes}):
+        f = CASE[case_id]["dir"] / "repo" / path
+        if not f.exists() or not path.endswith(".py"):
+            out[path] = "file_missing_or_not_python"
+            continue
+        patched = apply_exact(f.read_text("utf-8"), changes, path)
+        if patched is None:
+            out[path] = "not_exactly_applicable"
+            continue
+        try:
+            ast.parse(patched)
+            out[path] = "compiles"
+        except SyntaxError as exc:
+            out[path] = f"SyntaxError line {exc.lineno}: {exc.msg}"
+    return out
+
+
+def tables(arm: str) -> dict:
+    db = sqlite3.connect(f"file:{(ARCH / ARMS[arm] / 'experiment.db').as_posix()}"
+                         "?mode=ro&immutable=1", uri=True)
+    db.row_factory = sqlite3.Row
+
+    def rows(sql: str) -> list[dict]:
+        return [dict(r) for r in db.execute(sql)]
+
+    t = {"trials": rows("select * from benchmark_trials order by planned_position"),
+         "analyses": defaultdict(list), "patches": defaultdict(list),
+         "tests": defaultdict(list), "diags": defaultdict(dict)}
+    for r in rows("select * from analysis_records"):
+        t["analyses"][r["run_id"]].append(r)
+    for r in rows("select * from patch_records order by attempt_number"):
+        t["patches"][r["run_id"]].append(r)
+    for r in rows("select * from test_records"):
+        t["tests"][r["run_id"]].append(r)
+    for line in (ARCH / ARMS[arm] / "patch_diagnostics.jsonl").read_text("utf-8").splitlines():
+        d = json.loads(line)
+        t["diags"][d["run_id"]][int(d["attempt_number"])] = d
+    db.close()
+    return t
+
+
+def attempt_rows(arm: str, t: dict, trial: dict) -> list[dict]:
+    rid, case_id = trial["run_id"], trial["case_id"]
+    out = []
+    tests = {x["attempt_number"]: x for x in t["tests"][rid] if x["kind"] == "PATCHED"}
+    prev_sha = None
+    for pr in t["patches"][rid]:
+        n = pr["attempt_number"]
+        diag = t["diags"][rid].get(n, {})
+        prompt = artifact(arm, rid, f"attempt-{n}-patch_prompt.json") or (
+            artifact(arm, rid, "patch_prompt.json") if n == 1 else None)
+        view = patch_view(prompt, case_id) if prompt else None
+        parsed = diag.get("parsed_output")
+        if isinstance(parsed, str) and parsed not in ("", "None"):
+            try:
+                parsed = json.loads(parsed)
+            except json.JSONDecodeError:
+                parsed = None
+        changes = (parsed or {}).get("changes") or [] if isinstance(parsed, dict) else []
+        row = {
+            "arm": arm, "position": trial["planned_position"], "model": trial["model_key"],
+            "case": case_id, "attempt": n, "outcome": pr["outcome"],
+            "rejection_code": pr["rejection_code"],
+            "rejection_detail": (pr["rejection_detail"] or "")[:300],
+            "paths": sorted({c.get("path", "") for c in changes}),
+            "touches_test_file": any(is_test_path(c.get("path", "")) for c in changes),
+            "touches_reference_file": any(c.get("path") in CASE[case_id]["refs"] for c in changes),
+            "changes": len(changes),
+            "rationale": ((parsed or {}).get("rationale") or "")[:300]
+            if isinstance(parsed, dict) else "",
+            "proposed_changes": [{"path": c.get("path"), "old_block": (c.get("old_block") or "")[:600],
+                                  "new_block": (c.get("new_block") or "")[:600]} for c in changes],
+            "raw_output_chars": int(diag.get("raw_output_chars") or 0),
+            "raw_output_truncated": diag.get("raw_output_truncated"),
+            "identical_to_previous_output": diag.get("raw_output_sha256") == prev_sha
+            and prev_sha is not None,
+            "output_tokens": pr["output_tokens"], "input_tokens": pr["input_tokens"],
+            "llm_latency_ms": pr["llm_latency_ms"],
+            "patch_view": view,
+        }
+        prev_sha = diag.get("raw_output_sha256") or prev_sha
+        if pr["rejection_code"] in ("block_not_found", "block_ambiguous"):
+            m = re.search(r"change #(\d+)", pr["rejection_detail"] or "")
+            idx = int(m.group(1)) - 1 if m else 0
+            ch = changes[idx] if idx < len(changes) else (changes[0] if changes else {})
+            path = ch.get("path", "")
+            base_file = CASE[case_id]["dir"] / "repo" / path
+            if base_file.exists():
+                loc = locate(ch.get("old_block", ""), base_file.read_text("utf-8"))
+                if view and loc.get("line") and path in view["views"]:
+                    rng = [tuple(int(x) for x in p.split("-")) for p in view["views"][path].split(",")]
+                    loc["near_location_inside_shown_view"] = any(a <= loc["line"] <= b for a, b in rng)
+                row["block_location"] = {"change": idx + 1, "path": path, **loc}
+            else:
+                row["block_location"] = {"change": idx + 1, "path": path, "kind": "file_missing"}
+        if pr["rejection_code"] == "syntax_error_after_patch":
+            row["independent_syntax_check"] = syntax_check(case_id, changes)
+        if pr["outcome"] == "APPLIED" and pr["proposal"]:
+            prop = json.loads(pr["proposal"])
+            diff = prop.get("canonical_diff") or ""
+            files = re.findall(r"^\+\+\+ b/(\S+)", diff, re.M)
+            hunks = [(int(a), int(a) + int(b or 1) - 1)
+                     for a, b in re.findall(r"^@@ -(\d+)(?:,(\d+))?", diff, re.M)]
+            touched = [x for f, r in CASE[case_id]["refs"].items() if f in files
+                       for x in r["touched"]]
+            row["applied_diff"] = diff[:2500]
+            row["applied_changes_record"] = prop.get("applied_changes")
+            row["applied_hunks"] = hunks
+            row["applied_near_reference_lines"] = any(a - 5 <= x <= b + 5 for a, b in hunks
+                                                      for x in touched)
+        tr = tests.get(n)
+        if tr:
+            comp = json.loads(tr["comparison"]) if tr["comparison"] else {}
+            tail = tr["output_tail"] or ""
+            err = re.findall(r"E\s+(\w+Error)\b|^(\w+Error):", tail, re.M)
+            row["test"] = {
+                "status": tr["status"], "verdict": tr["verdict"], "passed": tr["passed"],
+                "failed": tr["failed"], "errors": tr["errors"],
+                "fixed_targets": len(comp.get("fixed_targets", [])),
+                "targets": len(comp.get("target_tests", [])),
+                "still_failing_targets": len(comp.get("still_failing_targets", [])),
+                "new_failures": len(comp.get("new_failures", [])),
+                "error_types": sorted({a or b for a, b in err}),
+                "output_tail": tail[-800:],
+            }
+        out.append(row)
+    return out
+
+
+CONF = re.compile(r'"confidence"\s*:\s*([-\d.eE+]+)')
+
+
+def analysis_row(arm: str, t: dict, trial: dict) -> dict:
+    rid, case_id = trial["run_id"], trial["case_id"]
+    rec = t["analyses"][rid][-1] if t["analyses"][rid] else None
+    art = artifact(arm, rid, "analysis.json")
+    prompt = artifact(arm, rid, "analysis_prompt.json")
+    out: dict = {"recorded": rec is not None}
+    if rec is None:
+        return out
+    out.update({"outcome": rec["outcome"], "error_code": rec["error_code"],
+                "error_detail": (rec["error_detail"] or "")[:400],
+                "confidence": rec["confidence"], "input_tokens": rec["input_tokens"],
+                "output_tokens": rec["output_tokens"], "llm_latency_ms": rec["llm_latency_ms"],
+                "warnings": rec["warnings"], "invalid_reason": (art or {}).get("invalid_reason")})
+    if prompt:
+        raws = prompt.get("raw_outputs") or []
+        out["raw_outputs"] = [r[:1500] for r in raws]
+        out["raw_confidences"] = [m for raw in raws for m in CONF.findall(raw)]
+        out["prompt_fit"] = prompt.get("prompt_fit")
+        out["prompt_tokens"] = prompt.get("prompt_tokens")
+        out["analysis_prompt_version"] = prompt.get("prompt_version")
+    res = ((art or {}).get("analysis") or {}).get("result") or {}
+    if res:
+        aff = res.get("affected_files") or []
+        refs = set(CASE[case_id]["refs"])
+        out.update({
+            "affected_files": aff,
+            "names_reference_file": bool(refs & set(aff)),
+            "names_only_test_files": bool(aff) and all(is_test_path(p) for p in aff),
+            "root_cause": (res.get("root_cause") or "")[:600],
+            "explanation": (res.get("explanation") or "")[:600],
+            "proposed_fix": (res.get("proposed_fix") or "")[:600],
+            "evidence": res.get("evidence"),
+            "limitations": res.get("limitations"),
+            "requires_human_review": res.get("requires_human_review"),
+            "analysis_warnings": ((art or {}).get("analysis") or {}).get("warnings"),
+        })
+    return out
+
+
+STAGE_OF = {
+    "unsupported_error_category": "hata_siniflandirma",
+    "llm_invalid_output": "analiz_semasi", "model_declined": "analiz_model_reddi",
+    "llm_output_truncated": "cikti_kesilmesi", "llm_timeout": "saglayici",
+    "test_file_forbidden": "patch_guvenlik", "block_not_found": "patch_eslesme",
+    "block_ambiguous": "patch_eslesme", "block_outside_shown_context": "patch_eslesme",
+    "syntax_error_after_patch": "patch_gecersiz", "duplicate_patch": "patch_uretimi",
+    "no_op_change": "patch_uretimi",
+}
+
+
+def attempt_stage(a: dict) -> str:
+    if a["outcome"] == "APPLIED":
+        tv = a.get("test") or {}
+        if tv.get("verdict") == "INFRA_ERROR":
+            return "altyapi"
+        if tv.get("status") == "COLLECTION_ERROR":
+            return "uygulandi_toplama_hatasi"
+        return "uygulandi_davranis_duzelmedi"
+    return STAGE_OF.get(a["rejection_code"] or "", a["rejection_code"] or a["outcome"])
+
+
+trial_out, attempts_out, case_ctx = [], [], defaultdict(dict)
+for arm in ARMS:
+    t = tables(arm)
+    for tr in t["trials"]:
+        rid, case_id = tr["run_id"], tr["case_id"]
+        art = artifact(arm, rid, "analysis.json")
+        ctx = (art or {}).get("context")
+        cls = (art or {}).get("classification")
+        att = attempt_rows(arm, t, tr)
+        attempts_out.extend(att)
+        an = analysis_row(arm, t, tr)
+        reason = tr["failure_reason"] or ""
+        stages = []
+        if reason.startswith("unsupported_error_category"):
+            stages.append("hata_siniflandirma")
+        if an.get("error_code") or reason.startswith("model_declined"):
+            stages.append(STAGE_OF.get(an.get("error_code") or "model_declined", "analiz"))
+        stages += [attempt_stage(a) for a in att]
+        if ctx and ctx.get("snippets"):
+            case_ctx[case_id].setdefault(f"{arm}/{tr['model_key']}", context_view(ctx, case_id))
+        baseline = next((x for x in t["tests"][rid] if x["kind"] == "BASELINE"), None)
+        trial_out.append({
+            "arm": arm, "position": tr["planned_position"], "model": tr["model_key"],
+            "case": case_id, "supported": bool(CASE[case_id]["meta"].get("supported", True)),
+            "run_status": tr["run_status"], "outcome": tr["outcome"],
+            "failure_reason": reason[:300], "attempts_used": tr["attempts_used"],
+            "stages_in_order": stages, "first_failure_stage": stages[0] if stages else None,
+            "classifier": (cls or {}).get("category") if cls else None,
+            "analysis": an,
+            "context_redacted_snippets": sum(1 for s in (ctx or {}).get("snippets", [])
+                                             if s.get("redacted")),
+            "baseline": {"status": baseline["status"], "failed": baseline["failed"],
+                         "passed": baseline["passed"],
+                         "infra_error_code": baseline["infra_error_code"]} if baseline else None,
+        })
+
+case_out = {}
+for case_id, info in CASE.items():
+    if case_id not in {t["case"] for t in trial_out}:
+        continue
+    case_out[case_id] = {
+        "supported": bool(info["meta"].get("supported", True)),
+        "description": info["meta"].get("description"),
+        "target_tests": info["meta"].get("target_tests"),
+        "reference_files": {f: {"touched": r["touched"], "lines": r["lines"]}
+                            for f, r in info["refs"].items()},
+        "reference_diff": {f: r["diff"] for f, r in info["refs"].items()},
+        "context_by_arm_model": case_ctx.get(case_id, {}),
+    }
+
+
+def dump(name: str, obj: object) -> None:
+    (OUT / name).write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n", "utf-8",
+                            newline="\n")
+
+
+dump("rca_cases.json", case_out)
+dump("rca_trials.json", trial_out)
+dump("rca_attempts.json", attempts_out)
+with (OUT / "rca_attempts.csv").open("w", encoding="utf-8", newline="") as fh:
+    cols = ["arm", "position", "model", "case", "attempt", "outcome", "rejection_code", "paths",
+            "touches_test_file", "touches_reference_file", "identical_to_previous_output"]
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow([*cols, "stage"])
+    for a in attempts_out:
+        w.writerow([*(";".join(a[c]) if c == "paths" else a[c] for c in cols), attempt_stage(a)])
+print("trials", len(trial_out), "attempts", len(attempts_out), "cases", len(case_out),
+      "artifacts", len(manifest), Counter(a["rejection_code"] for a in attempts_out))
