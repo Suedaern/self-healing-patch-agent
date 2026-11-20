@@ -1,0 +1,20 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+.......................F................................................ [ 58%]
+...................................................                      [100%]
+=================================== FAILURES ===================================
+__________________ test_strict_map_key_with_object_pairs_hook __________________
+
+    def test_strict_map_key_with_object_pairs_hook():
+        # strict_map_key should be enforced even when object_pairs_hook is set
+        invalid = {42: "value"}
+        packed = packb(invalid, use_bin_type=True)
+>       with raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test/test_except.py:98: Failed
+=========================== short test summary info ============================
+FAILED test/test_except.py::test_strict_map_key_with_object_pairs_hook - Fail...
+1 failed, 122 passed in 0.48s
+##[error]Process completed with exit code 1.

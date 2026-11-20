@@ -1,0 +1,154 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+..........................................................sss........... [ 32%]
+.............................F..................ssss.................... [ 65%]
+...............ssssssssssssssssssssssssssss...ssssss.................... [ 98%]
+...                                                                      [100%]
+=================================== FAILURES ===================================
+________________________ TestFail.test_truncated_input _________________________
+
+self = <simplejson.tests.test_fail.TestFail testMethod=test_truncated_input>
+
+    def test_truncated_input(self):
+        test_cases = [
+            ('', 'Expecting value', 0),
+            ('[', "Expecting value or ']'", 1),
+            ('[42', "Expecting ',' delimiter", 3),
+            ('[42,', 'Expecting value', 4),
+            ('["', 'Unterminated string starting at', 1),
+            ('["spam', 'Unterminated string starting at', 1),
+            ('["spam"', "Expecting ',' delimiter", 7),
+            ('["spam",', 'Expecting value', 8),
+            ('{', "Expecting property name enclosed in double quotes or '}'", 1),
+            ('{"', 'Unterminated string starting at', 1),
+            ('{"spam', 'Unterminated string starting at', 1),
+            ('{"spam"', "Expecting ':' delimiter", 7),
+            ('{"spam":', 'Expecting value', 8),
+            ('{"spam":42', "Expecting ',' delimiter", 10),
+            ('{"spam":42,', 'Expecting property name enclosed in double quotes',
+             11),
+            ('"', 'Unterminated string starting at', 0),
+            ('"spam', 'Unterminated string starting at', 0),
+            ('[,', "Expecting value", 1),
+            ('--', 'Expecting value', 0),
+            ('"\x18d', "Invalid control character %r", 1),
+            # control char after content: pos must point to the control char, not start of content
+            ('"d\x18"', "Invalid control character %r", 2),
+        ]
+        for data, msg, idx in test_cases:
+            try:
+>               json.loads(data)
+
+simplejson/tests/test_fail.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+simplejson/__init__.py:517: in loads
+    return _default_decoder.decode(s)
+simplejson/decoder.py:396: in decode
+    obj, end = self.raw_decode(s)
+simplejson/decoder.py:426: in raw_decode
+    return self.scan_once(s, idx=_w(s, idx).end())
+simplejson/scanner.py:81: in scan_once
+    return _scan_once(string, idx)
+simplejson/scanner.py:44: in _scan_once
+    return parse_string(string, idx + 1, encoding, strict)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = '"d\x18"', end = 3, encoding = 'utf-8', strict = True
+_b = {'"': '"', '/': '/', '\\': '\\', 'b': '\x08', ...}
+_m = <built-in method match of re.Pattern object at 0x7f9a2e2c9120>
+_join = <built-in method join of str object at 0x7f9a2f1da240>, _PY3 = True
+_maxunicode = 1114111
+_scan_four_digit_hex = <function scan_four_digit_hex at 0x7f9a2db680e0>
+
+    def py_scanstring(s, end, encoding=None, strict=True,
+            _b=BACKSLASH, _m=STRINGCHUNK.match, _join=u''.join,
+            _PY3=PY3, _maxunicode=sys.maxunicode,
+            _scan_four_digit_hex=scan_four_digit_hex):
+        """Scan the string s for a JSON string. End is the index of the
+        character in s after the quote that started the JSON string.
+        Unescapes all valid JSON string escape sequences and raises ValueError
+        on attempt to decode an invalid string. If strict is False then literal
+        control characters are allowed in the string.
+    
+        Returns a tuple of the decoded string and the index of the character in s
+        after the end quote."""
+        if encoding is None:
+            encoding = DEFAULT_ENCODING
+        chunks = []
+        _append = chunks.append
+        begin = end - 1
+        while 1:
+            chunk = _m(s, end)
+            if chunk is None:
+                raise JSONDecodeError(
+                    "Unterminated string starting at", s, begin)
+            prev_end = end
+            end = chunk.end()
+            content, terminator = chunk.groups()
+            # Content is contains zero or more unescaped string characters
+            if content:
+                if not _PY3 and not isinstance(content, unicode):
+                    content = unicode(content, encoding)
+                _append(content)
+            # Terminator is the end of string, a literal control character,
+            # or a backslash denoting that an escape sequence follows
+            if terminator == '"':
+                break
+            elif terminator != '\\':
+                if strict:
+                    msg = "Invalid control character %r at"
+>                   raise JSONDecodeError(msg, s, prev_end)
+E                   simplejson.errors.JSONDecodeError: Invalid control character 'd' at: line 1 column 2 (char 1)
+
+simplejson/decoder.py:105: JSONDecodeError
+
+During handling of the above exception, another exception occurred:
+
+self = <simplejson.tests.test_fail.TestFail testMethod=test_truncated_input>
+
+    def test_truncated_input(self):
+        test_cases = [
+            ('', 'Expecting value', 0),
+            ('[', "Expecting value or ']'", 1),
+            ('[42', "Expecting ',' delimiter", 3),
+            ('[42,', 'Expecting value', 4),
+            ('["', 'Unterminated string starting at', 1),
+            ('["spam', 'Unterminated string starting at', 1),
+            ('["spam"', "Expecting ',' delimiter", 7),
+            ('["spam",', 'Expecting value', 8),
+            ('{', "Expecting property name enclosed in double quotes or '}'", 1),
+            ('{"', 'Unterminated string starting at', 1),
+            ('{"spam', 'Unterminated string starting at', 1),
+            ('{"spam"', "Expecting ':' delimiter", 7),
+            ('{"spam":', 'Expecting value', 8),
+            ('{"spam":42', "Expecting ',' delimiter", 10),
+            ('{"spam":42,', 'Expecting property name enclosed in double quotes',
+             11),
+            ('"', 'Unterminated string starting at', 0),
+            ('"spam', 'Unterminated string starting at', 0),
+            ('[,', "Expecting value", 1),
+            ('--', 'Expecting value', 0),
+            ('"\x18d', "Invalid control character %r", 1),
+            # control char after content: pos must point to the control char, not start of content
+            ('"d\x18"', "Invalid control character %r", 2),
+        ]
+        for data, msg, idx in test_cases:
+            try:
+                json.loads(data)
+            except json.JSONDecodeError:
+                e = sys.exc_info()[1]
+                self.assertEqual(
+                    e.msg[:len(msg)],
+                    msg,
+                    "%r doesn't start with %r for %r" % (e.msg, msg, data))
+>               self.assertEqual(
+                    e.pos, idx,
+                    "pos %r != %r for %r" % (e.pos, idx, data))
+E               AssertionError: 1 != 2 : pos 1 != 2 for '"d\x18"'
+
+simplejson/tests/test_fail.py:173: AssertionError
+=========================== short test summary info ============================
+FAILED simplejson/tests/test_fail.py::TestFail::test_truncated_input - Assert...
+1 failed, 177 passed, 41 skipped in 1.02s
+##[error]Process completed with exit code 1.

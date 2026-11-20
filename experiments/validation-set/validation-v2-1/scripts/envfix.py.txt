@@ -1,0 +1,117 @@
+"""FAZ 8C-2B environment fixes F1 and F3 (docs/validation-set-protocol-v2-1.md section 2).
+
+F1: ``pythonpath = src`` for projects whose library root is under ``src/``, written into the
+    active pytest configuration (pytest precedence: pytest.ini, pyproject.toml
+    [tool.pytest.ini_options], tox.ini [pytest], setup.cfg [tool:pytest]); a new pytest.ini
+    containing only this setting when no configuration exists. Not applied when a
+    ``pythonpath`` setting already exists. Nothing else changes.
+F3: removes ``--benchmark*`` addopts (pytest-benchmark, not in the image) ONLY when no test
+    or conftest file uses the plugin (import, fixture argument or marker).
+"""
+
+from __future__ import annotations
+
+import re
+import shlex
+import tomllib
+
+SECTION_INI = {"pytest.ini": ("[pytest]",), "tox.ini": ("[pytest]",),
+               "setup.cfg": ("[tool:pytest]",)}
+TEST_RE = re.compile(r"(^|/)(test_[^/]+|[^/]+_test|conftest)\.py$")
+BENCH_USE = re.compile(r"pytest_benchmark|mark\.benchmark|[(,]\s*benchmark\s*[,):=]")
+
+
+def _has_section(text: str, header: str) -> bool:
+    return re.search(rf"^{re.escape(header)}\s*$", text, re.M) is not None
+
+
+def _insert_after_header(text: str, header: str, line: str) -> str:
+    m = re.search(rf"^{re.escape(header)}\s*$", text, re.M)
+    assert m is not None
+    return text[: m.end()] + "\n" + line + text[m.end():]
+
+
+def active_config(files: dict[str, str]) -> tuple[str | None, str | None]:
+    if "pytest.ini" in files:
+        return "pytest.ini", "[pytest]"
+    pyproject = files.get("pyproject.toml")
+    if pyproject is not None:
+        try:
+            data = tomllib.loads(pyproject)
+        except tomllib.TOMLDecodeError:
+            data = {}
+        if "ini_options" in data.get("tool", {}).get("pytest", {}):
+            return "pyproject.toml", "[tool.pytest.ini_options]"
+    for name in ("tox.ini", "setup.cfg"):
+        header = SECTION_INI[name][0]
+        if name in files and _has_section(files[name], header):
+            return name, header
+    return None, None
+
+
+def apply_f1(files: dict[str, str], roots: list[str], notes: list[str]) -> dict[str, str]:
+    if not any(r.startswith("src/") for r in roots):
+        return files
+    name, header = active_config(files)
+    out = dict(files)
+    if name is None:
+        out["pytest.ini"] = "[pytest]\npythonpath = src\n"
+        notes.append("F1: created pytest.ini with 'pythonpath = src' (no pytest configuration)")
+        return out
+    text = files[name]
+    if name == "pyproject.toml":
+        options = tomllib.loads(text)["tool"]["pytest"]["ini_options"]
+        if "pythonpath" in options:
+            notes.append("F1: not applied (pythonpath already set)")
+            return files
+        if not _has_section(text, "[tool.pytest.ini_options]"):
+            notes.append("F1: not applied (section not found textually)")
+            return files
+        new = _insert_after_header(text, header, 'pythonpath = ["src"]')
+        if tomllib.loads(new)["tool"]["pytest"]["ini_options"].get("pythonpath") != ["src"]:
+            notes.append("F1: not applied (edit did not parse as intended)")
+            return files
+    else:
+        if re.search(r"^\s*pythonpath\s*[=:]", text, re.M):
+            notes.append("F1: not applied (pythonpath already set)")
+            return files
+        if header is not None and _has_section(text, header):
+            new = _insert_after_header(text, header, "pythonpath = src")
+        else:  # pytest.ini without a [pytest] header
+            new = text.rstrip("\n") + "\n[pytest]\npythonpath = src\n"
+    out[name] = new
+    notes.append(f"F1: {name}: added pythonpath = src")
+    return out
+
+
+def apply_f3(files: dict[str, str], notes: list[str]) -> dict[str, str]:
+    name, _ = active_config(files)
+    if name is None or "--benchmark" not in files[name]:
+        return files
+    users = sorted(p for p, t in files.items() if TEST_RE.search(p) and BENCH_USE.search(t))
+    if users:
+        notes.append(f"F3: not applied, pytest-benchmark used in {users[:3]}")
+        return files
+    text = files[name]
+    if name == "pyproject.toml":
+        notes.append("F3: not applied (pyproject addopts edit not implemented)")
+        return files
+    lines = text.split("\n")
+    out: list[str] = []
+    i = 0
+    while i < len(lines):
+        m = re.match(r"^(\s*addopts\s*[=:]\s*)(.*)$", lines[i])
+        if not m:
+            out.append(lines[i])
+            i += 1
+            continue
+        block, j = [m.group(2)], i + 1
+        while j < len(lines) and lines[j][:1] in (" ", "\t") and lines[j].strip():
+            block.append(lines[j].strip())
+            j += 1
+        tokens = shlex.split(" ".join(block), comments=True)
+        kept = [t for t in tokens if not t.startswith("--benchmark")]
+        out.append(m.group(1).rstrip() + (" " + shlex.join(kept) if kept else ""))
+        notes.append(f"F3: {name}: addopts {tokens!r} -> {kept!r}")
+        i = j
+    return {**files, name: "\n".join(out)}

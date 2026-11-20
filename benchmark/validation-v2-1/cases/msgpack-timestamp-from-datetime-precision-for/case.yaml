@@ -1,0 +1,30 @@
+case_id: msgpack-timestamp-from-datetime-precision-for
+title: Fix Timestamp.from_datetime() precision for far-future datetimes (#710)
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: msgpack.659ee98
+description: 'Fix Timestamp.from_datetime() precision for far-future datetimes (#710) `Timestamp.from_datetime()`
+  computes the whole-second part from the float `datetime.timestamp()`. A float64 cannot hold microsecond
+  precision for datetimes far from the epoch, so `timestamp()` rounds the seconds up while the exact `microsecond`
+  is still used for the nanoseconds. The result is a `Timestamp` one second in the future, and near `datetime.max`
+  it raises `OverflowError`: ```python >>> import datetime as dt >>> from msgpack.ext import Timestamp
+  >>> d = dt.datetime(3000, 1, 1, 0, 0, 0, 999999, tzinfo=dt.timezone.u'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- test/test_timestamp.py::test_from_datetime_far_future_precision
+expected_baseline: FAILED
+snapshot:
+  repository: msgpack/msgpack-python
+source:
+  type: open_source
+  author: msgpack contributors
+  license: Apache-2.0
+  url: https://github.com/msgpack/msgpack-python/commit/659ee98d5268621146a8b69b803d2e1f7c33d20e
+  derived_from: parent d5e380fbecb92aaf0e4a6338ae9c16488d038492 with the regression tests of the fix commit
+  commit: 659ee98d5268621146a8b69b803d2e1f7c33d20e
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

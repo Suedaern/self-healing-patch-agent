@@ -1,0 +1,25 @@
+case_id: pyjwt-reject-loader-accepted-pem-variants
+title: 'fix: reject loader-accepted PEM variants'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: pyjwt.8b4e233
+description: 'fix: reject loader-accepted PEM variants'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_algorithms.py::TestAlgorithms::test_hmac_should_reject_loader_accepted_pem_mutations
+expected_baseline: FAILED
+snapshot:
+  repository: jpadilla/pyjwt
+source:
+  type: open_source
+  author: pyjwt contributors
+  license: MIT
+  url: https://github.com/jpadilla/pyjwt/commit/8b4e233a22206b34ec1186e912e75c0b2396ac07
+  derived_from: parent 1f8180a211256dfe5cf32294b6753f554a5a4258 with the regression tests of the fix commit
+  commit: 8b4e233a22206b34ec1186e912e75c0b2396ac07
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

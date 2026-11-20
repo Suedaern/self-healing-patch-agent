@@ -1,0 +1,34 @@
+case_id: mido-parse-data-empty-sysex-str
+title: 'Fix _parse_data: empty sysex str round-trip and malformed-paren detection'
+category: UNKNOWN
+supported: false
+difficulty: medium
+family: mido.75e588e
+description: 'Merge pull request #650 from gaoflow/fix/empty-sysex-str-roundtrip Fix _parse_data: empty
+  sysex str round-trip and malformed-paren detection'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/messages/test_strings.py::test_decode_empty_sysex
+- tests/messages/test_strings.py::test_decode_sysex_missing_parens
+- tests/messages/test_strings.py::test_sysex_str_roundtrip
+expected_baseline: FAILED
+snapshot:
+  repository: mido/mido
+source:
+  type: open_source
+  author: mido contributors
+  license: MIT
+  url: https://github.com/mido/mido/commit/75e588e159169c93893cd6bde98c96a3f67ec60a
+  derived_from: parent 53c5eaab5764cf1a2053542b57c04fe854b47fdd with the regression tests of the fix commit
+  commit: 75e588e159169c93893cd6bde98c96a3f67ec60a
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (AssertionError, ValueError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

@@ -1,0 +1,268 @@
+candidate,project,round,sha,date,category,status,first_problem
+cachetools-4d74eb4,cachetools,1,4d74eb46f507d231faa20f96c4285d36d38e021b,2025-08-25T20:33:16+02:00,,rejected_x,X2 baseline status PASSED
+cachetools-57d2e48,cachetools,1,57d2e4813d9801f97034559e22428bac6f7c6c9b,2026-03-05T21:51:37+01:00,UNKNOWN,unsupported_not_drawn,
+cachetools-18e5930,cachetools,1,18e5930ced2cf107c273b81d949dbab8ce3f48e1,2026-03-08T22:29:04+01:00,UNKNOWN,rejected_x,X2 no target test fails in baseline
+charset_normalizer-386539d,charset_normalizer,1,386539dd9e40e9b3937e37cf28b5c9d4fe844723,2026-03-22T15:18:56+01:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_cli.py::TestCommandLineInterface::test_force_replace_without_replace', 'tests/test_cli.py::TestCommandLineInterface::test_multiple_file', 'tests/test"
+charset_normalizer-cc68407,charset_normalizer,1,cc6840753f17f00dea4e339ce37507747217e916,2026-07-07T13:59:52+01:00,UNKNOWN,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_cli.py::TestCommandLineInterface::test_force_replace_without_replace', 'tests/test_cli.py::TestCommandLineInterface::test_multiple_file', 'tests/test"
+charset_normalizer-667b93c,charset_normalizer,1,667b93c9243cc650354562b871fcfcc35282fe97,2026-07-19T07:06:55+01:00,UNKNOWN,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_cli.py::TestCommandLineInterface::test_force_replace_without_replace', 'tests/test_cli.py::TestCommandLineInterface::test_multiple_file', 'tests/test"
+click-1a4d8c1,click,1,1a4d8c1bb1e8f8e214ede7223bd2c05dc2ce006a,2024-11-02T22:45:03Z,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_imports.py::test_light_imports', 'tests/test_utils.py::test_expand_args']"
+click-1b524bb,click,1,1b524bb30d0bd39528369c7029b9296e7663cf19,2024-11-03T12:21:04Z,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_imports.py::test_light_imports', 'tests/test_utils.py::test_expand_args']"
+click-c326df9,click,1,c326df95e9e3da0425360e030413f6a3ee25fdee,2024-11-03T12:35:15Z,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_imports.py::test_light_imports', 'tests/test_utils.py::test_expand_args']"
+marshmallow-de5e842,marshmallow,1,de5e842aeaf7eacfa42e9231f8b18e0792851c45,2025-01-13T21:17:25Z,,rejected_x,X2 baseline status INFRA_ERROR
+marshmallow-2b84b56,marshmallow,1,2b84b56e9a80d07b65d74811673e8e5cf46cd0f1,2025-10-31T13:00:27-04:00,,rejected_x,X2 baseline status INFRA_ERROR
+marshmallow-39e7c83,marshmallow,1,39e7c833e9c8711a49d6d710f7e3ee5cf2effbbe,2026-01-23T13:57:26+01:00,,rejected_x,X2 baseline status INFRA_ERROR
+python-statemachine-68ba609,python-statemachine,1,68ba6097d933074f6b48f5bd213528c063d02def,2024-12-03T14:53:02-03:00,,rejected_x,X2 baseline status INFRA_ERROR
+python-statemachine-8054786,python-statemachine,1,80547864cecc2a1c73bae09443db5178c86da46c,2025-06-23T18:06:46-03:00,,rejected_x,X2 baseline status INFRA_ERROR
+python-statemachine-7b5fb68,python-statemachine,1,7b5fb689f2cea0ec2a6b0ab7b6861e7a0f30d85b,2026-02-10T22:07:45-03:00,,rejected_x,X2 baseline status INFRA_ERROR
+semver-15aa6a6,semver,1,15aa6a67738e05a83a6701decffa2ce601e076ce,2024-12-13T10:03:01+01:00,,rejected_x,X2 baseline status INFRA_ERROR
+semver-4e09ef0,semver,1,4e09ef0e4c94314731f960d4ce763a2da2e096f1,2026-07-15T12:24:39+02:00,,rejected_x,X2 baseline status INFRA_ERROR
+semver-ea2524a,semver,1,ea2524a51767cefab58a9b3bb6bcf38e5cdc7d54,2026-09-12T18:05:43+02:00,,rejected_x,X2 baseline status INFRA_ERROR
+validators-25fcef0,validators,1,25fcef05c293def421fd3f6714403a54fce993cf,2025-03-29T02:22:14+05:30,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/crypto_addresses/test_eth_address.py::test_returns_failed_validation_on_invalid_eth_address[0x742d35Cc6634C0532925a3b844Bc454e4438f44]', 'tests/crypto_add"
+validators-bafe62e,validators,1,bafe62e757bd99526129f8dffcfc9795817d08d8,2025-04-26T22:08:20+05:30,,rejected_x,X2 baseline status COLLECTION_ERROR
+validators-db19ffe,validators,1,db19ffe77ae4e83ead37b64bd9ccbac9b5b17a2e,2026-10-10T12:15:34+05:30,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/crypto_addresses/test_eth_address.py::test_returns_failed_validation_on_invalid_eth_address[0x742d35Cc6634C0532925a3b844Bc454e4438f44]', 'tests/crypto_add"
+websockets-197b3ec,websockets,1,197b3ec2c7acf3a3804a94c0c02ed8e27051b0f0,2025-01-03T22:50:31+01:00,,rejected_x,X6 baseline_1 test time 120.48 s >= 60.0
+websockets-668e56c,websockets,1,668e56cf5d405d5f418d97d183e76fc36d21f857,2025-01-11T08:59:42+01:00,,rejected_x,X6 baseline_1 test time 120.88 s >= 60.0
+websockets-031ec31,websockets,1,031ec31b70adc527836c5565a7809724fb888c9c,2025-01-11T10:11:59+01:00,,rejected_x,X6 baseline_1 test time 121.26 s >= 60.0
+cachetools-fcbb0de,cachetools,2,fcbb0de97fc09de646d2e210def765d07dee66e8,2026-07-23T01:30:30+02:00,PYTEST_ASSERTION_FAILURE,selected_supported,
+cachetools-bcf9e81,cachetools,2,bcf9e8176ebe16da58751fce971c98ffe045ede1,2026-09-27T22:12:12+02:00,UNKNOWN,unsupported_not_drawn,
+cachetools-aa73a19,cachetools,2,aa73a19299432530eb9b1c0f9acecde6ad96c9e0,2026-10-14T22:57:11+02:00,,rejected_x,M3 library change M src/cachetools/__init__.pyi (not an edit of an existing .py)
+charset_normalizer-017c75c,charset_normalizer,2,017c75c267b6d0bb04d9db0c1115ea7184b97059,2026-07-19T07:14:06+01:00,UNKNOWN,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_cli.py::TestCommandLineInterface::test_force_replace_without_replace', 'tests/test_cli.py::TestCommandLineInterface::test_multiple_file', 'tests/test"
+charset_normalizer-b130b7d,charset_normalizer,2,b130b7dae36658c7ba67381fe06a62c7c7c03894,2026-09-07T09:46:54+02:00,,rejected_x,M3 library change M src/charset_normalizer/md.pyx (not an edit of an existing .py)
+charset_normalizer-4b33559,charset_normalizer,2,4b335594aee803e04b62e8ffa1a5a2b7ebd4d33c,2026-10-13T08:29:35+02:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_cli.py::TestCommandLineInterface::test_force_replace_without_replace', 'tests/test_cli.py::TestCommandLineInterface::test_multiple_file', 'tests/test"
+click-884af5c,click,2,884af5c20fdc95c9c7352df35c37273391464fb9,2025-05-20T10:55:39-04:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_imports.py::test_light_imports', 'tests/test_utils.py::test_echo_via_pager[test5-cat ]', 'tests/test_utils.py::test_expand_args']"
+click-b7cf069,click,2,b7cf06970e40a3144eb963ff34ed7c38934afb40,2025-05-20T16:14:36-04:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_imports.py::test_light_imports', 'tests/test_utils.py::test_expand_args']"
+click-a1235aa,click,2,a1235aacb1be55dc66ddcfefbf64dec44b6ab54d,2025-07-21T20:35:04+01:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_imports.py::test_light_imports', 'tests/test_utils.py::test_expand_args']"
+marshmallow-19ca8dc,marshmallow,2,19ca8dce2d5bde94509a4a89e495f35c695442d5,2026-02-04T15:45:08Z,,rejected_x,X2 baseline status INFRA_ERROR
+marshmallow-fea5428,marshmallow,2,fea5428567960f15be0c9a3a4b99c0d9bb63848c,2026-03-25T17:58:45-04:00,,rejected_x,X2 baseline status INFRA_ERROR
+marshmallow-070dde0,marshmallow,2,070dde08bad456e743a0d2e1842c142a799a9568,2026-03-25T22:09:46Z,,rejected_x,X2 baseline status INFRA_ERROR
+python-statemachine-37e6c1a,python-statemachine,2,37e6c1ae6d835ad3c01d3294886edba65e612c1e,2026-02-13T08:48:40-03:00,,rejected_x,X2 baseline status INFRA_ERROR
+python-statemachine-9697dea,python-statemachine,2,9697deae77b80cf0990cdb0b2fd641e7dba3b02d,2026-02-13T16:32:32-03:00,,rejected_x,X2 baseline status INFRA_ERROR
+python-statemachine-7211235,python-statemachine,2,7211235016fa58476e1e86137aaaa28c1dcd070b,2026-02-13T16:58:52-03:00,,rejected_x,X2 baseline status INFRA_ERROR
+semver-0aa17a3,semver,2,0aa17a3447958cfe13634b0c3917e7aa4eee3334,2026-09-12T18:59:41+02:00,,rejected_x,X2 baseline status INFRA_ERROR
+semver-8c0a3f7,semver,2,8c0a3f7d80b98962b9db2861a02a035af831b2ac,2026-09-24T17:40:09+02:00,,rejected_x,X2 baseline status INFRA_ERROR
+semver-1d51591,semver,2,1d515915d50b31f23fd1fb0f572ef608453e80e3,2026-10-01T21:58:07+02:00,,rejected_x,X2 baseline status INFRA_ERROR
+validators-a3d77c8,validators,2,a3d77c8847114baa290be5286100b0986e3974c0,2026-10-10T12:16:54+05:30,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/crypto_addresses/test_eth_address.py::test_returns_failed_validation_on_invalid_eth_address[0x742d35Cc6634C0532925a3b844Bc454e4438f44]', 'tests/crypto_add"
+validators-f950d67,validators,2,f950d67b502ba51a99a7500c9febb9c0606fdeaa,2026-10-10T12:17:26+05:30,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/crypto_addresses/test_eth_address.py::test_returns_failed_validation_on_invalid_eth_address[0x742d35Cc6634C0532925a3b844Bc454e4438f44]', 'tests/crypto_add"
+validators-964d17e,validators,2,964d17e5467339766b23b4c88825309d010dc5f4,2026-10-10T12:17:42+05:30,UNKNOWN,rejected_x,"X2 non-target tests fail in baseline: ['tests/crypto_addresses/test_eth_address.py::test_returns_true_on_valid_eth_address[0x1234567890123456789012345678901234567890]', 'tests/crypto_addresses/test_et"
+websockets-e7a098e,websockets,2,e7a098e1a0d5dffcac5f0600703c4ec2de0be48a,2025-01-12T09:14:58+01:00,,rejected_x,X6 baseline_1 test time 121.21 s >= 60.0
+websockets-a00c184,websockets,2,a00c18436a8c1500928f032f7131fa226f745334,2025-01-29T21:45:38+01:00,,rejected_x,X6 baseline_1 test time 120.32 s >= 60.0
+websockets-6385bdd,websockets,2,6385bdd7e32ac052bf555185259d60a265aef766,2025-04-12T09:10:31+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+cachetools-ec0b97b,cachetools,3,ec0b97b8a43dbd61fa83d702dadd2ff21131bd26,2026-10-14T22:57:11+02:00,UNKNOWN,unsupported_not_drawn,
+cachetools-41e4b16,cachetools,3,41e4b1616a292e26ebac3c5f68a8c5d5e43edc68,2026-10-17T13:30:01+02:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_func.py::FIFODecoratorTest::test_stacked_decorators', 'tests/test_func.py::LFUDecoratorTest::test_stacked_decorators', 'tests/test_func.py::LRUDecora"
+cachetools-95e6add,cachetools,3,95e6addbd82afd75f81cb5650f32f6d74af2f1f9,2026-10-19T19:13:58+02:00,UNKNOWN,unsupported_not_drawn,
+charset_normalizer-e52699e,charset_normalizer,3,e52699e94551235841e45e03a76ceed95f9af15d,2026-10-20T05:59:09+02:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_cli.py::TestCommandLineInterface::test_force_replace_without_replace', 'tests/test_cli.py::TestCommandLineInterface::test_multiple_file', 'tests/test"
+charset_normalizer-78ceea7,charset_normalizer,3,78ceea7d6388f70b2ddf470a254f509f747a7d3d,2026-10-20T08:12:54+02:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_cli.py::TestCommandLineInterface::test_force_replace_without_replace', 'tests/test_cli.py::TestCommandLineInterface::test_multiple_file', 'tests/test"
+charset_normalizer-8e8f8c7,charset_normalizer,3,8e8f8c7e562ad96620665de1def27f769f563252,2026-10-20T08:13:20+02:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_cli.py::TestCommandLineInterface::test_force_replace_without_replace', 'tests/test_cli.py::TestCommandLineInterface::test_multiple_file', 'tests/test"
+click-eaf33a9,click,3,eaf33a957975e7d0943fad8d2b4b905b6bd98cb9,2025-07-22T00:30:28-07:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_imports.py::test_light_imports', 'tests/test_utils.py::test_expand_args']"
+click-737bfbd,click,3,737bfbd3122d96d41924323a3f45a8021c30d4c8,2025-07-22T01:28:36-07:00,UNKNOWN,rejected_x,X2 no target test fails in baseline
+click-0be2bd3,click,3,0be2bd385064053bb75f92db317de128db729d52,2025-07-22T21:28:59-07:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_imports.py::test_light_imports', 'tests/test_utils.py::test_expand_args']"
+marshmallow-65374df,marshmallow,3,65374df0c31cdc45acc4435741779298201306a2,2026-03-25T22:18:11Z,,rejected_x,X2 baseline status INFRA_ERROR
+marshmallow-252090c,marshmallow,3,252090c7c707166cf4fcfcdc73eb4376b7bbc4b7,2026-03-25T22:27:12Z,,rejected_x,X2 baseline status INFRA_ERROR
+marshmallow-024b5d0,marshmallow,3,024b5d09e9f026f0f96d220e243be69346687ce0,2026-03-25T22:30:15Z,,rejected_x,X2 baseline status INFRA_ERROR
+python-statemachine-4d49dab,python-statemachine,3,4d49dabc2288dd7794df09ca9e12c08fdf15ff42,2026-02-19T10:53:08-03:00,,rejected_x,X2 baseline status INFRA_ERROR
+python-statemachine-53b2c06,python-statemachine,3,53b2c06e928d0b468027773faeee846781357ca5,2026-02-21T08:43:38-03:00,,rejected_x,X2 baseline status INFRA_ERROR
+python-statemachine-cac607a,python-statemachine,3,cac607a29561a41126c2db963a94939235a1b5ed,2026-03-01T14:37:11-03:00,,rejected_x,X2 baseline status INFRA_ERROR
+semver-37ae009,semver,3,37ae009c7cacab8f1a87157ca2b484b8e18a0a78,2026-10-05T15:09:39+02:00,,rejected_x,X2 baseline status INFRA_ERROR
+semver-bcd151f,semver,3,bcd151fa63df3053b9f30e698e9ae1020187be1a,2026-10-19T08:33:04+02:00,,rejected_x,X2 baseline status INFRA_ERROR
+semver-9ef4131,semver,3,9ef41316dbe85f7d0fae6e396c45a1bbf69ebb29,2026-10-21T09:53:55+02:00,,rejected_x,X2 baseline status INFRA_ERROR
+validators-a55c62d,validators,3,a55c62ddd300f386d18993c3a9a356ed46199c4d,2026-10-10T12:17:59+05:30,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/crypto_addresses/test_eth_address.py::test_returns_failed_validation_on_invalid_eth_address[0x****************************************]', 'tests/crypto_ad"
+validators-aa5d83b,validators,3,aa5d83bf160caf84ca6c15ad8a1417cf350d3826,2026-10-10T12:18:15+05:30,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/crypto_addresses/test_eth_address.py::test_returns_failed_validation_on_invalid_eth_address[0x****************************************]', 'tests/crypto_ad"
+validators-9110f54,validators,3,9110f54ae133f7602a2e4e9b9e4b00892fb184da,2026-10-10T12:33:51+05:30,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/crypto_addresses/test_eth_address.py::test_returns_failed_validation_on_invalid_eth_address[0x****************************************]', 'tests/crypto_ad"
+websockets-6807e74,websockets,3,6807e74ba544f5744b29dd6fd0b3fc09b90f4daa,2026-06-13T09:31:44+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+websockets-399bb08,websockets,3,399bb08ec9ffc170868cd3eec100628b60d16fae,2026-06-28T21:43:31+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+websockets-f729dc4,websockets,3,f729dc4fafcbb83f4924df6bfaf5ccbc9673e5d4,2026-06-29T18:16:53+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+cachetools-b34643f,cachetools,4,b34643f37174751df37016899f4e7f5f6b189012,2026-10-24T23:01:54+02:00,UNKNOWN,unsupported_not_drawn,
+cachetools-e963102,cachetools,4,e96310286ed0f5a8bcb5a2f52adc1bab7ebe8634,2026-11-05T19:24:00+01:00,PYTEST_ASSERTION_FAILURE,rejected_m,
+cachetools-a14178f,cachetools,4,a14178f0cd3d03db5604e1518e0954cf4bd04645,2026-11-15T19:48:33+01:00,UNKNOWN,rejected_x,X3 reference status FAILED failing=['tests/test_lfu.py::LFUCacheTest::test_lfu_copy_use_counts']
+charset_normalizer-45dc0e3,charset_normalizer,4,45dc0e3c963ee1eee65e5b5c6e7a5e082755e76f,2026-10-20T08:13:33+02:00,UNKNOWN,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_cli.py::TestCommandLineInterface::test_force_replace_without_replace', 'tests/test_cli.py::TestCommandLineInterface::test_multiple_file', 'tests/test"
+charset_normalizer-0a92017,charset_normalizer,4,0a9201767e9d888b5a5ed7ca44400192474ad1b0,2026-10-20T17:45:11+02:00,UNKNOWN,rejected_x,X2 no target test fails in baseline
+click-701b313,click,4,701b313160be12752e49b3f7cea32402c0969a69,2025-08-09T14:43:46+01:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_imports.py::test_light_imports', 'tests/test_utils.py::test_expand_args']"
+click-27aaed3,click,4,27aaed3fe5bcd6adedd6e91de234914af9859cf1,2025-09-24T10:07:42-07:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_imports.py::test_light_imports', 'tests/test_utils.py::test_expand_args']"
+click-8533c96,click,4,8533c966b84783718e74286aa7b098f3ff1e9221,2025-10-01T22:56:42-07:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_imports.py::test_light_imports', 'tests/test_utils.py::test_expand_args']"
+marshmallow-72ac4a0,marshmallow,4,72ac4a04208ff24df0a9694d9b03b78b1c5a2e6a,2026-03-25T22:33:35Z,,rejected_x,X2 baseline status INFRA_ERROR
+marshmallow-3bc191a,marshmallow,4,3bc191ab3c8cac8356839bcde0918cb6aed4d3a1,2026-03-25T19:11:20-04:00,,rejected_x,X2 baseline status INFRA_ERROR
+marshmallow-f07eadc,marshmallow,4,f07eadc87dfac25ed505d5cd9d186920f2682733,2026-04-02T12:53:27Z,,rejected_x,X2 baseline status INFRA_ERROR
+python-statemachine-cd05c6e,python-statemachine,4,cd05c6efd0d5ba8c7a344bfaba5c0f83032eb5c4,2026-03-10T22:56:16-03:00,,rejected_x,X2 baseline status INFRA_ERROR
+python-statemachine-ec225e0,python-statemachine,4,ec225e0e6a99862f20aca0e27afc7c5f63bd4417,2026-04-01T09:07:14-03:00,,rejected_x,X2 baseline status INFRA_ERROR
+python-statemachine-f76a160,python-statemachine,4,f76a160f36a18dc840893926f2b2b341d1e2c09d,2026-04-02T08:06:24-03:00,,rejected_x,X2 baseline status INFRA_ERROR
+semver-0bd62d4,semver,4,0bd62d4547c808233f6e033059a98218c9b637c1,2026-10-27T09:41:09+01:00,,rejected_x,X2 baseline status INFRA_ERROR
+semver-9f6894d,semver,4,9f6894daaf62d55fc37cece10948e7e1cc3dc369,2026-11-09T11:33:23+01:00,,rejected_x,X2 baseline status INFRA_ERROR
+semver-a4b7d33,semver,4,a4b7d337b1eb699ad4bad532a4b3fc68f8ec2408,2026-11-18T13:48:23+01:00,,rejected_x,X2 baseline status INFRA_ERROR
+validators-bea386c,validators,4,bea386c6c81ccb8b3ca46b341fcd2b15958f8df7,2026-10-10T12:41:24+05:30,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/crypto_addresses/test_eth_address.py::test_returns_failed_validation_on_invalid_eth_address[0x****************************************]', 'tests/crypto_ad"
+validators-3aa3b67,validators,4,3aa3b67d9379018621e9b7f0ecad5b42043c0807,2026-10-10T12:41:24+05:30,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/crypto_addresses/test_eth_address.py::test_returns_failed_validation_on_invalid_eth_address[0x****************************************]', 'tests/crypto_ad"
+validators-31a670b,validators,4,31a670b6344b33d915bb08358ff16080282514e9,2026-10-11T16:44:48+05:30,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/crypto_addresses/test_eth_address.py::test_returns_failed_validation_on_invalid_eth_address[0x****************************************]', 'tests/crypto_ad"
+websockets-2816d38,websockets,4,2816d3870091ab16b2843266dfea0399632c0080,2026-07-12T23:55:27+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+websockets-7f71b99,websockets,4,7f71b99103f68a8f46be2d7f22bcc0445c494715,2026-07-13T09:51:55+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+websockets-bd85dce,websockets,4,bd85dcecce68d6b2bd5985daeefe4938ad87fa1d,2026-07-13T12:52:15+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+backrefs-e66f6c4,backrefs,1,e66f6c4ce60f847680e6c604ec17df6caad538cc,2025-11-14T13:36:41-07:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+backrefs-7d627ca,backrefs,1,7d627ca03bfc8319064b011bd6a3cae8b34bc038,2026-10-23T14:09:59-06:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+backrefs-dee3ff2,backrefs,1,dee3ff20fa16db775dd0994b6ad266c51e891770,2026-10-23T21:42:47-06:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+bracex-2e466c3,bracex,1,2e466c31385de3a0c7dd925dff05ce604733c48c,2026-06-28T12:32:51-06:00,PYTEST_ASSERTION_FAILURE,selected_supported,
+bracex-98575da,bracex,1,98575daaf1ef9234b1338435d2744bc07aa432e9,2026-11-09T08:30:34-07:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_brace.py::TestBraces::test_bash_cases[case310]', 'tests/test_brace.py::TestBraces::test_bash_cases[case311]', 'tests/test_brace.py::TestBraces::test_"
+cbor2-403c2ce,cbor2,1,403c2ce3d61ce5ddc2d2143127baf31b7ab4a75c,2025-12-18T18:21:00+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+cbor2-2b53b28,cbor2,1,2b53b2813d44a7919dae18747b5ac36cf9c5fb87,2026-03-22T17:24:52+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+configargparse-c46040b,configargparse,1,c46040b206b692bd08b359b97335e7129d5a6259,2025-05-23T10:18:53-04:00,UNKNOWN,rejected_x,X2 no target test fails in baseline
+configargparse-d798e3a,configargparse,1,d798e3ab400114a4090207b4fc76ad0c545feadf,2026-03-10T17:11:50-04:00,UNKNOWN,rejected_x,X2 non-target tests fail in baseline: ['tests/test_configargparse.py::TestConfigFileParsers::testYAMLConfigFileParser_w_ArgumentParser_parsed_values']
+configargparse-f5ab9ff,configargparse,1,f5ab9ff5f93ab16c4f2898b570f9b809e3d45d38,2026-09-06T10:34:01-04:00,UNKNOWN,rejected_x,X2 non-target tests fail in baseline: ['tests/test_configargparse.py::TestConfigFileParsers::testYAMLConfigFileParser_w_ArgumentParser_parsed_values']
+dnspython-91d329a,dnspython,1,91d329a748c4d57c94ab2fef977d75d64b6bb66f,2024-10-11T13:34:57-07:00,,rejected_x,X4 tests/mx-2-0.pickle: not UTF-8
+dnspython-51f1583,dnspython,1,51f1583cee65275c5af5735df6f8a737fc87cce5,2024-10-18T09:36:02-07:00,,rejected_x,X4 tests/mx-2-0.pickle: not UTF-8
+dnspython-fee25b8,dnspython,1,fee25b8ec2dcb323c33a6257099a23804a95a215,2025-03-17T07:58:16-07:00,,rejected_x,X4 tests/mx-2-0.pickle: not UTF-8
+exceptiongroup-a176574,exceptiongroup,1,a1765740db2d55d1eb91d67a8fbbb355caf7881b,2025-05-08T13:11:36+03:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+exceptiongroup-49c5e60,exceptiongroup,1,49c5e60d9efad1416f4f42455e119375904a1d6d,2025-11-14T16:37:10+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+exceptiongroup-0c6cfbf,exceptiongroup,1,0c6cfbf677f6b50df17311cfdad01e9ff17310aa,2026-02-18T23:55:23+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+ijson-3db32d4,ijson,1,3db32d4b5e83fcd18aae85dfb63ef988296cde1f,2026-10-29T11:31:05+05:30,UNKNOWN,rejected_x,X2 no target test fails in baseline
+installer-2d140de,installer,1,2d140de7fc5c11d47d3afa56d1291398fb871053,2026-01-23T09:52:01Z,,rejected_x,X4 src/installer/_scripts/t32.exe: CRLF
+installer-2eccd66,installer,1,2eccd66b344de24ee7acc6fc01741a8aa2713f05,2026-03-28T15:29:02Z,,rejected_x,X4 src/installer/_scripts/t32.exe: CRLF
+installer-b5f03f1,installer,1,b5f03f151f0edbf43dd5793e2d6f1c94f7d3d408,2026-03-29T18:23:06+02:00,,rejected_x,X4 src/installer/_scripts/t32.exe: CRLF
+itemadapter-a24ebb3,itemadapter,1,a24ebb30c5227909f84c32d97068699c446276e9,2026-08-01T12:37:26+05:00,,rejected_x,X2 baseline status PASSED
+itemadapter-3834988,itemadapter,1,38349880d34e6856c948de9b02734843ddb4017c,2026-10-07T16:12:22+05:00,PYTEST_ASSERTION_FAILURE,selected_supported,
+itemadapter-4983811,itemadapter,1,498381182d9ae85e3b9fc330ee2b5096e1375114,2026-11-13T20:10:30+05:00,ATTRIBUTE_ERROR,selected_supported,
+jsonpickle-f16914a,jsonpickle,1,f16914aa868022da3c94ffe4b38ead19011f6855,2025-01-12T15:46:26-05:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+jsonpickle-58ab85e,jsonpickle,1,58ab85ee5c2480380e4a024503497d8ce4881504,2025-06-01T15:32:16-04:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+jsonpickle-10b1b42,jsonpickle,1,10b1b4236823d4723e941f8e2cb89c44f58ecf6d,2025-06-09T10:57:06-04:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+marko-88e65f1,marko,1,88e65f1f51c1e88e9e06a8f0b855200122578b28,2026-01-05T19:01:56+08:00,,rejected_x,X4 tests/spec/commonmark.txt: 205025 bytes > 200000
+marko-a30b4c8,marko,1,a30b4c8647843f56f26f840cb8c66b288ea3c3dd,2026-04-17T15:59:53+08:00,,rejected_x,X4 tests/spec/commonmark.txt: 205025 bytes > 200000
+marko-b0f822b,marko,1,b0f822bbc5c6c1e9639adeaa3368fc358955c609,2026-04-17T19:30:33+08:00,,rejected_x,X4 tests/spec/commonmark.txt: 205025 bytes > 200000
+mido-75e588e,mido,1,75e588e159169c93893cd6bde98c96a3f67ec60a,2026-06-27T15:09:21+02:00,UNKNOWN,selected_unsupported,
+mido-d261ee4,mido,1,d261ee41db32717fb73dfaa14162159fb6529ef5,2026-11-09T18:10:01+01:00,PYTEST_ASSERTION_FAILURE,supported_not_drawn,
+msgpack-cd81370,msgpack,1,cd8137093ac0abcfa9acc9d9c2ad6abeeee8ad30,2026-05-12T13:59:40+09:00,PYTEST_ASSERTION_FAILURE,selected_supported,
+msgpack-98d2c79,msgpack,1,98d2c7907ddf5a6a810aaece9a7394e20bc490bf,2026-06-02T21:41:52+09:00,PYTEST_ASSERTION_FAILURE,selected_supported,
+msgpack-e861f75,msgpack,1,e861f75374b023c9a6b35451757d23e713ec4068,2026-06-03T00:21:59+09:00,,rejected_x,M3 library change M msgpack/_unpacker.pyx (not an edit of an existing .py)
+oauthlib-eb185bb,oauthlib,1,eb185bb2ea4da0f50eb122a7c0641341c280f1de,2025-06-20T07:52:41+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+oauthlib-a4689be,oauthlib,1,a4689bedd616597f7fc4d5b0a7070f64a0d5feff,2026-02-28T15:03:09+01:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+oauthlib-b3f9edf,oauthlib,1,b3f9edffed6b370e3eb92721cea0da22ec7e18b9,2026-04-22T08:13:47Z,,rejected_x,X2 baseline status COLLECTION_ERROR
+objprint-297932d,objprint,1,297932d68d336305111a084819ac5a48c2434da3,2025-04-02T13:54:07-04:00,UNKNOWN,unsupported_not_drawn,
+protego-93d4f11,protego,1,93d4f11e9310ba96ef7523d7cfdbbf06aacf2397,2026-07-20T15:06:42+02:00,,rejected_x,X4 tests/test_data/103.88.218.109: CRLF
+protego-bf035a6,protego,1,bf035a6b7d2e876edd817be752225fc923900755,2026-07-20T15:08:42+02:00,,rejected_x,X4 tests/test_data/103.88.218.109: CRLF
+protego-4ec7701,protego,1,4ec770148a9bae850612198cb94f2d13c6e15151,2026-08-24T13:08:58+05:00,,rejected_x,X4 tests/test_data/103.88.218.109: CRLF
+pyjwt-33022c2,pyjwt,1,33022c25525c1020869c71ce2a4109e44ae4ced1,2024-11-27T22:19:49-05:00,PYTEST_ASSERTION_FAILURE,selected_supported,
+pyjwt-ebc941d,pyjwt,1,ebc941de508f76acaa78defb15197092458f1874,2025-02-26T07:03:43Z,,rejected_x,X2 baseline status PASSED
+pyjwt-9085670,pyjwt,1,9085670a1f69de3e86c7d122317c3b2707e0123b,2025-03-05T05:39:29Z,UNKNOWN,unsupported_not_drawn,
+pyproject-metadata-5f49b28,pyproject-metadata,1,5f49b28e1d11b08b21457140525e9716feb9d914,2024-10-11T13:15:40-04:00,PYTEST_ASSERTION_FAILURE,rejected_m,
+pyproject-metadata-68a22f8,pyproject-metadata,1,68a22f88b5b0636c1c93ef80ae150f887e109fb7,2024-10-16T00:47:52-04:00,PYTEST_ASSERTION_FAILURE,rejected_m,
+pyproject-metadata-a8656f1,pyproject-metadata,1,a8656f1059352101cfe8e69e41244793d2659d22,2024-11-17T12:29:50-05:00,PYTEST_ASSERTION_FAILURE,rejected_m,
+pytest-mock-184eb19,pytest-mock,1,184eb190d6be417f5f33727bcbc9704909479498,2025-09-16T13:33:12-03:00,UNKNOWN,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_pytest_mock.py::TestMockerStub::test_async_stub_type', 'tests/test_pytest_mock.py::TestMockerStub::test_call', 'tests/test_pytest_mock.py::TestMocker"
+pytest-mock-0797e3d,pytest-mock,1,0797e3d303cc5bbe0a3514b0625f7aeb3fa350b0,2026-09-27T11:30:09-03:00,UNKNOWN,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_pytest_mock.py::TestMockerStub::test_async_stub_type', 'tests/test_pytest_mock.py::TestMockerStub::test_call', 'tests/test_pytest_mock.py::TestMocker"
+pytest-mock-71ed673,pytest-mock,1,71ed67309520be160f3e100368705b58758d237a,2026-09-27T11:52:26-03:00,UNKNOWN,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_pytest_mock.py::TestMockerStub::test_async_stub_type', 'tests/test_pytest_mock.py::TestMockerStub::test_call', 'tests/test_pytest_mock.py::TestMocker"
+python-jsonpath-2223a85,python-jsonpath,1,2223a85cc643cf07e99b3a1893dc85a0fefcdd25,2025-06-22T08:16:26+01:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+python-jsonpath-9dd1480,python-jsonpath,1,9dd148090b1cbea6032ecdc255dfc1b6adb075fe,2025-09-12T08:26:33+01:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+python-jsonpath-fa8d018,python-jsonpath,1,fa8d018d88f1b83d6b596b8acab00539785d1360,2026-01-06T08:18:03Z,,rejected_x,X2 baseline status COLLECTION_ERROR
+python-minifier-e9d60cf,python-minifier,1,e9d60cf3d8bcd2d332cb13719fe64e391df55c5a,2024-10-03T19:42:36+01:00,UNKNOWN,unsupported_not_drawn,
+python-minifier-bfe655b,python-minifier,1,bfe655bb0d9c53bba79e8fe63dd328b0b5dffa03,2024-11-12T15:45:39Z,,rejected_x,X2 baseline status COLLECTION_ERROR
+python-minifier-2d066ae,python-minifier,1,2d066ae6b7019d2331aa2df1e7a6bf7d57532d86,2025-12-11T21:01:21Z,,rejected_x,X2 baseline status COLLECTION_ERROR
+simplejson-0dbb9d8,simplejson,1,0dbb9d875127a9009f01a4036fa950b0a5f4f589,2026-04-12T17:25:44Z,,rejected_x,M3 library change M simplejson/_speedups.c (not an edit of an existing .py)
+simplejson-3bba179,simplejson,1,3bba17935f12695355b5280df2a93bf963b704dd,2026-04-18T14:52:09Z,,rejected_x,M3 library change M simplejson/_speedups.c (not an edit of an existing .py)
+simplejson-bded822,simplejson,1,bded822467d955fe86a93aa3acdfe03d834f1eb3,2026-06-24T22:42:38Z,PYTEST_ASSERTION_FAILURE,selected_supported,
+tatsu-1b632e8,tatsu,1,1b632e8f318a20ed8b01c4d11b8da983804bfd1a,2024-12-17T14:33:40-04:00,NAME_ERROR,rejected_x,X2 non-target tests fail in baseline: ['test/zzz_bootstrap/bootstrap_test.py::BootstrapTests::test_bootstrap']
+tatsu-8f9d741,tatsu,1,8f9d741a4652c4b7bb34033cfefa6ce562b856d8,2026-07-10T19:29:04-04:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+tblib-1da47d4,tblib,1,1da47d4e15302eab76a7948f47aceab450db780b,2025-10-18T02:55:18+03:00,,rejected_x,X2 baseline status INFRA_ERROR
+tblib-74ec645,tblib,1,74ec64570acb0d6ce708c695ab98d52d08f8b066,2025-10-31T12:50:15+02:00,,rejected_x,X2 baseline status INFRA_ERROR
+tomli-w-ce2a466,tomli-w,1,ce2a46649c0f4323f35f91bc3254056269360d42,2024-10-09T15:57:15+03:00,,rejected_x,X4 tests/data/extras/valid/burntsushi-repo/newline-crlf.toml: CRLF
+unidiff-b5d4cbc,unidiff,1,b5d4cbc1b5a120f65fd878ceec60a8542e4d70e1,2026-07-18T20:39:02-03:00,,rejected_x,X4 tests/samples/sample4.diff: CRLF
+unidiff-6b2cf78,unidiff,1,6b2cf787148177b828083697922a28243053bec6,2026-08-07T09:20:36-03:00,,rejected_x,X4 tests/samples/sample4.diff: CRLF
+unidiff-93c6808,unidiff,1,93c68088d7c50557cbf9cd89a1faed36157bf414,2026-08-07T09:20:50-03:00,,rejected_x,X4 tests/samples/sample4.diff: CRLF
+webvtt-py-f1213e8,webvtt-py,1,f1213e809ae6f17f6af0fb6f536bcde0dd6248f3,2026-10-11T17:34:24+02:00,PYTEST_ASSERTION_FAILURE,selected_supported,
+webvtt-py-7c78de1,webvtt-py,1,7c78de173c88f9801a2a5ad31ececeaefd0ce294,2026-10-11T18:31:33+02:00,UNKNOWN,unsupported_not_drawn,
+webvtt-py-676ea46,webvtt-py,1,676ea464af474fdcd69f19100c9a573d5561746e,2026-10-12T14:13:37+02:00,UNKNOWN,unsupported_not_drawn,
+websocket-client-4c223f7,websocket-client,1,4c223f7eb4f22d71c38ba16680933b38b2e7efc1,2026-08-29T00:00:00Z,,rejected_x,X4 websocket/tests/data/header01.txt: CRLF
+websocket-client-b2ee91c,websocket-client,1,b2ee91c404771f771471352263969e5bb77a4141,2026-10-20T00:09:24+02:00,,rejected_x,X4 websocket/tests/data/header01.txt: CRLF
+websocket-client-c43ecdc,websocket-client,1,c43ecdc6d1e0a49ad5ff580bf6bc0bcfd3a453c1,2026-10-20T00:29:30+02:00,,rejected_x,X4 websocket/tests/data/header01.txt: CRLF
+wrapt-555865b,wrapt,1,555865b835c4c51c82d3b808d28a9e47f9e9037f,2024-10-05T19:21:39+10:00,,rejected_x,M3 library change M src/wrapt/_wrappers.c (not an edit of an existing .py)
+wrapt-5ce0aa7,wrapt,1,5ce0aa728d290cad837c46bded3e777f788871b5,2025-07-12T16:27:22+10:00,,rejected_x,X2 baseline status PASSED
+wrapt-05b70d2,wrapt,1,05b70d26873ba859d24050c30dd33605e8ed1f5c,2026-04-11T16:48:28+10:00,,rejected_x,M3 library change M src/wrapt/_wrappers.c (not an edit of an existing .py)
+backrefs-8ffb956,backrefs,2,8ffb956ea3eb568d1787ab2414284c904b633f9a,2026-10-30T21:36:12-06:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+backrefs-5236ac1,backrefs,2,5236ac1195b33c4266a147a9e93e7ca78affa4d4,2026-10-30T22:49:20-06:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+backrefs-4bdaf57,backrefs,2,4bdaf570b23f927578d44cb337fd3abb9aef9bc1,2026-11-02T05:58:23-07:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+configargparse-d8ac796,configargparse,2,d8ac796b869dddef7beb099acc3434bb73e473ef,2026-09-14T19:37:16-04:00,UNKNOWN,rejected_x,X2 non-target tests fail in baseline: ['tests/test_configargparse.py::TestConfigFileParsers::testYAMLConfigFileParser_w_ArgumentParser_parsed_values']
+configargparse-491a5b1,configargparse,2,491a5b1717470d645ddff8d3bfd0c4ccbe40bb6c,2026-10-09T06:37:12-04:00,UNKNOWN,rejected_x,X2 non-target tests fail in baseline: ['tests/test_configargparse.py::TestConfigFileParsers::testYAMLConfigFileParser_w_ArgumentParser_parsed_values']
+configargparse-05a18a6,configargparse,2,05a18a6bc31a5df6059c15e14e29b63963618ace,2026-10-27T16:29:22-04:00,PYTEST_ASSERTION_FAILURE,rejected_x,X2 non-target tests fail in baseline: ['tests/test_configargparse.py::TestConfigFileParsers::testYAMLConfigFileParser_w_ArgumentParser_parsed_values']
+dnspython-9b1050d,dnspython,2,9b1050da738d429fd77a205f3d430169b7eaf8b5,2025-03-30T12:09:36-07:00,,rejected_x,X4 tests/mx-2-0.pickle: not UTF-8
+dnspython-c2d2a7b,dnspython,2,c2d2a7b726ddd8e283a8bd4f35ad30e6c5e69e7b,2025-07-04T12:32:08-07:00,,rejected_x,X4 tests/mx-2-0.pickle: not UTF-8
+dnspython-5171f9c,dnspython,2,5171f9cd482e4ff31ca31c5b908940c4529acc14,2025-07-10T13:55:55-07:00,,rejected_x,X4 tests/mx-2-0.pickle: not UTF-8
+exceptiongroup-34f6bee,exceptiongroup,2,34f6bee63fe613865d4aa52bf9d57d8baae36e88,2026-10-26T00:51:09+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+jsonpickle-d007406,jsonpickle,2,d00740675d0cc02442c6f3f3356c55a6ee4b9f6f,2025-11-25T21:52:01-05:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+jsonpickle-dbca773,jsonpickle,2,dbca773b7126ef5700c38623d9b339994beb7206,2025-11-25T22:01:23-05:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+jsonpickle-4bdc0d6,jsonpickle,2,4bdc0d60779b8dac952b46788b5b858223a24674,2026-07-07T02:31:02Z,,rejected_x,X2 baseline status COLLECTION_ERROR
+marko-c898b78,marko,2,c898b7820ddd651105b2b58828042a2f948bf30d,2026-08-11T19:49:10+08:00,,rejected_x,X4 tests/spec/commonmark.txt: 205025 bytes > 200000
+marko-7487f24,marko,2,7487f24b2d7970d33b44317666a89af07482c5f9,2026-10-18T17:06:49+08:00,,rejected_x,X4 tests/spec/commonmark.txt: 205025 bytes > 200000
+marko-5cd33cb,marko,2,5cd33cbf02ed3dd50972429dafbdf17737316258,2026-10-27T19:13:38+08:00,,rejected_x,X4 tests/spec/commonmark.txt: 205025 bytes > 200000
+msgpack-659ee98,msgpack,2,659ee98d5268621146a8b69b803d2e1f7c33d20e,2026-07-05T15:19:09+09:00,PYTEST_ASSERTION_FAILURE,selected_supported,
+msgpack-2e4be09,msgpack,2,2e4be090f6a42e1ad19526ca6f6ee67f3476389a,2026-08-17T14:59:09+09:00,UNKNOWN,unsupported_not_drawn,
+msgpack-c14af4b,msgpack,2,c14af4bfc4f60f1f7e7c85a9c133f8001db85ea3,2026-10-27T10:07:34+09:00,,rejected_x,M3 library change M msgpack/_unpacker.pyx (not an edit of an existing .py)
+oauthlib-bfe071c,oauthlib,2,bfe071c009dcca669f71ef20f84ce4bf08dde7ef,2026-10-23T23:05:43+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+oauthlib-edae6ad,oauthlib,2,edae6ade690256be09b18640d6b58aa12bdf42e0,2026-10-23T23:51:04+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+oauthlib-63c6104,oauthlib,2,63c6104325c1697b0f64793ec9df589d7aa24d58,2026-10-24T00:37:30+02:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+pyjwt-9f36c24,pyjwt,2,9f36c24c451c02d31be1c189fd3b1347566de520,2025-11-30T14:11:03-05:00,,rejected_x,X2 baseline status PASSED
+pyjwt-5b86227,pyjwt,2,5b8622773358e56d3d3c0a9acf404809ff34433a,2026-01-28T13:39:59-05:00,,rejected_x,X2 baseline status PASSED
+pyjwt-412cb67,pyjwt,2,412cb67a93363812ae4029d6a95f5d4d40ab2609,2026-02-16T14:48:57+06:00,,rejected_x,X2 baseline status PASSED
+pyproject-metadata-8bc6aa5,pyproject-metadata,2,8bc6aa547d41ed9efa00c48d29a9e94a6d8dbd33,2025-01-27T16:47:47-05:00,,rejected_x,X2 baseline status PASSED
+pyproject-metadata-573017f,pyproject-metadata,2,573017f0a2283b67bbe8cc62d975ec31d9763ac8,2025-03-04T12:05:37-05:00,,rejected_x,X2 baseline status PASSED
+pyproject-metadata-ffd8242,pyproject-metadata,2,ffd8242cce211d5a3d413ca91c5716d7ec817272,2026-06-10T17:18:20+08:00,PYTEST_ASSERTION_FAILURE,selected_supported,
+pytest-mock-ed5ed97,pytest-mock,2,ed5ed973f4f3e6bb14669266b5941150aa82a515,2026-10-03T10:37:45-03:00,UNKNOWN,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_pytest_mock.py::TestMockerStub::test_async_stub_type', 'tests/test_pytest_mock.py::TestMockerStub::test_call', 'tests/test_pytest_mock.py::TestMocker"
+pytest-mock-13e15f8,pytest-mock,2,13e15f8fdf6c5e014cc99985895af40fb532252f,2026-10-17T09:45:18-03:00,UNKNOWN,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_pytest_mock.py::TestAssertHasCalls::test_basic', 'tests/test_pytest_mock.py::TestAssertHasCalls::test_multiple_calls', 'tests/test_pytest_mock.py::Te"
+pytest-mock-9e5bfc3,pytest-mock,2,9e5bfc35d7eecd612d369876e722e0a8ab58a366,2026-10-17T10:49:43-03:00,UNKNOWN,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_pytest_mock.py::TestAssertHasCalls::test_any_order_by_position', 'tests/test_pytest_mock.py::TestAssertHasCalls::test_basic', 'tests/test_pytest_mock"
+python-jsonpath-b01c7d1,python-jsonpath,2,b01c7d16fd6f2c32cf80004dd3b2e13284d28256,2026-07-05T08:01:05+01:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+python-jsonpath-ef0813b,python-jsonpath,2,ef0813b83b3ea54830f90891050d88deeb3ad55c,2026-07-05T09:21:17+01:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+simplejson-b0fe1ef,simplejson,2,b0fe1ef4cb7db57f14dfb8416a468bfb77bbd3ec,2026-08-06T15:32:53Z,,rejected_x,M3 library change M simplejson/_speedups.c (not an edit of an existing .py)
+simplejson-1ae4376,simplejson,2,1ae4376804cbd09e683eebedf714984360effbca,2026-10-17T17:46:03Z,,rejected_x,M3 library change M simplejson/_speedups.c (not an edit of an existing .py)
+unidiff-dc86145,unidiff,2,dc86145812aa8c1298cf43c937f10fd8610adfd4,2026-09-13T23:03:27-03:00,,rejected_x,X4 tests/samples/sample4.diff: CRLF
+unidiff-04e3e73,unidiff,2,04e3e7357b91a969b21b510ccea98237be6288d9,2026-09-13T23:03:41-03:00,,rejected_x,X4 tests/samples/sample4.diff: CRLF
+unidiff-72d8f5e,unidiff,2,72d8f5ec40384a5a36c25d84894c4e5a756c9f99,2026-09-13T23:03:53-03:00,,rejected_x,X4 tests/samples/sample4.diff: CRLF
+webvtt-py-b3b8548,webvtt-py,2,b3b85483b44b9a788e0217066ee080918a0455f6,2026-10-24T19:01:38+02:00,UNKNOWN,unsupported_not_drawn,
+webvtt-py-bb825b2,webvtt-py,2,bb825b2514db110ee34fe41d600cfa2e9f638ae1,2026-10-24T20:13:46+02:00,PYTEST_ASSERTION_FAILURE,rejected_m,
+webvtt-py-9babcfc,webvtt-py,2,9babcfc840d5009c48b2cfbc70680771093995b2,2026-10-31T14:07:42+01:00,PYTEST_ASSERTION_FAILURE,selected_supported,
+websocket-client-0fe9759,websocket-client,2,0fe9759927b229c0ed3aba0673c870f3cd3be661,2026-10-20T00:43:28+02:00,,rejected_x,X4 websocket/tests/data/header01.txt: CRLF
+websocket-client-67f0784,websocket-client,2,67f0784647e36b5341fa190973d1cc36e8fd1cdc,2026-10-20T00:00:00Z,,rejected_x,X4 websocket/tests/data/header01.txt: CRLF
+websocket-client-ee86e62,websocket-client,2,ee86e62897bab77585e8cdfa0cc5b27049983aaa,2026-10-20T18:04:59+02:00,,rejected_x,X4 websocket/tests/data/header01.txt: CRLF
+wrapt-7e09f90,wrapt,2,7e09f904eb0cbe2ede2ee8f5ac8c434875d36668,2026-04-24T19:28:23+10:00,,rejected_x,M3 library change M src/wrapt/_wrappers.c (not an edit of an existing .py)
+wrapt-99bf4ef,wrapt,2,99bf4ef078d69c07716fad5bed5129c400a155d6,2026-06-16T11:35:05+10:00,UNKNOWN,unsupported_not_drawn,
+wrapt-3c1e45f,wrapt,2,3c1e45f953580163859a4fb45215923c8889196e,2026-07-10T11:30:03+10:00,,rejected_x,M3 library change M src/wrapt/_wrappers.c (not an edit of an existing .py)
+backrefs-391a963,backrefs,3,391a963584912e56c6604e7a4bcfef799b7257ff,2026-11-10T14:52:24-07:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+backrefs-d696d86,backrefs,3,d696d869bc04ff99c32cd5e2ed295f5affb38a72,2026-11-10T16:46:44-07:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+backrefs-9a02917,backrefs,3,9a029174a50cc43684b784a065219a26f70eae06,2026-11-16T07:00:23-07:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+configargparse-56889b2,configargparse,3,56889b217b92d7ff50a8f73c0a7a63295be26ae6,2026-11-12T16:06:33-05:00,PYTEST_ASSERTION_FAILURE,rejected_x,X2 non-target tests fail in baseline: ['tests/test_configargparse.py::TestConfigFileParsers::testYAMLConfigFileParser_w_ArgumentParser_parsed_values']
+configargparse-2a8e803,configargparse,3,2a8e803a98b8ac659568fcbad841ae75d56a580a,2026-11-17T09:30:07-05:00,,rejected_x,X4 tests/test_configargparse.py: 208692 bytes > 200000
+configargparse-8352e36,configargparse,3,8352e36a1f62a267413a3bf29e69c2557e3f6617,2026-11-19T18:13:42-05:00,,rejected_x,X4 tests/test_configargparse.py: 209039 bytes > 200000
+dnspython-d4c9fa1,dnspython,3,d4c9fa1b47d860ae8e65d56fafdd821d1b44f881,2025-07-26T08:13:41-07:00,,rejected_x,X4 tests/mx-2-0.pickle: not UTF-8
+dnspython-e72bddf,dnspython,3,e72bddf1bcfc3ff180d26d93b0fba988495095fa,2026-05-25T12:25:19-07:00,,rejected_x,X4 tests/mx-2-0.pickle: not UTF-8
+dnspython-b6d51b5,dnspython,3,b6d51b5b7e48c974505a42e3f982af7d0b0f0e99,2026-05-25T12:36:31-07:00,,rejected_x,X4 tests/mx-2-0.pickle: not UTF-8
+jsonpickle-f1649f6,jsonpickle,3,f1649f692e2b300fca46dd022f3579dc4b3c898b,2026-07-21T14:54:33-04:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+jsonpickle-89fc0bd,jsonpickle,3,89fc0bd44f5cd0494cad08220b26bbb0f9c30958,2026-08-04T16:28:01-04:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+jsonpickle-ce1184c,jsonpickle,3,ce1184cd90ed559d784289e5ac1b4eff8e4b3ca9,2026-08-04T19:19:48-04:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+marko-f0fab59,marko,3,f0fab59d280269bcd4c276e3ca0e8b1202f62850,2026-11-10T13:24:29+08:00,,rejected_x,X4 tests/spec/commonmark.txt: 205025 bytes > 200000
+marko-df7b6fd,marko,3,df7b6fd4158329994c1cfb468d55c98c403cfb00,2026-11-10T13:27:17+08:00,,rejected_x,X4 tests/spec/commonmark.txt: 205025 bytes > 200000
+marko-c3c08cb,marko,3,c3c08cb83e0bf93f171f2b08ae3bd11d5f56eb51,2026-11-11T09:42:00+08:00,,rejected_x,X4 tests/spec/commonmark.txt: 205025 bytes > 200000
+oauthlib-4295589,oauthlib,3,4295589cda671cd0b87afeeeb0cabfeb07adad81,2026-10-30T23:17:41+01:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+oauthlib-a5f523e,oauthlib,3,a5f523e4cb87f4d41205023db5b8623df81ed054,2026-10-30T23:50:24+01:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+pyjwt-bd9700c,pyjwt,3,bd9700cca7f9258fadcc429c1034e508025931f2,2026-03-12T13:08:41-04:00,UNKNOWN,unsupported_not_drawn,
+pyjwt-8b4e233,pyjwt,3,8b4e233a22206b34ec1186e912e75c0b2396ac07,2026-09-09T21:49:21-04:00,PYTEST_ASSERTION_FAILURE,selected_supported,
+pyjwt-2798504,pyjwt,3,2798504fa2663364573cf2d1043d8d7fef389499,2026-09-10T08:53:27-04:00,,rejected_x,X2 baseline status PASSED
+pyproject-metadata-dbbb823,pyproject-metadata,3,dbbb8234fe5c996ef7959f381e6de07b3a62b4d6,2026-06-11T02:39:23-04:00,PYTEST_ASSERTION_FAILURE,supported_not_drawn,
+pyproject-metadata-c50cedb,pyproject-metadata,3,c50cedb86bbf63ac6b61a58522c4ef054c90c6e8,2026-06-11T02:40:37-04:00,UNKNOWN,unsupported_not_drawn,
+pyproject-metadata-b849bee,pyproject-metadata,3,b849bee6c14f4e8ead9a381482a76a127941024d,2026-06-11T13:06:12-04:00,PYTEST_ASSERTION_FAILURE,selected_supported,
+pytest-mock-5ab41c1,pytest-mock,3,5ab41c143c57842456caad0029082e919fa6a95d,2026-10-17T12:50:03-03:00,PYTEST_ASSERTION_FAILURE,rejected_x,"X2 non-target tests fail in baseline: ['tests/test_pytest_mock.py::TestAssertHasCalls::test_any_order_by_position', 'tests/test_pytest_mock.py::TestAssertHasCalls::test_basic', 'tests/test_pytest_mock"
+unidiff-926d4ce,unidiff,3,926d4ce81da020b19e985796fce389cb278f16a1,2026-11-06T18:33:45-03:00,,rejected_x,X4 tests/samples/sample4.diff: CRLF
+websocket-client-148bfbe,websocket-client,3,148bfbefd5d4499ff3259ee8eb65bfbe0ce43efd,2026-10-20T00:00:00Z,,rejected_x,X4 websocket/tests/data/header01.txt: CRLF
+websocket-client-d1226f7,websocket-client,3,d1226f76f65b5d8f01ead48a190d9abc879aaa3d,2026-10-20T00:00:00Z,,rejected_x,X4 websocket/tests/data/header01.txt: CRLF
+wrapt-db45a2e,wrapt,3,db45a2ef5d275a9fd197852a5bb89bbf97e2a7be,2026-08-11T14:58:28+10:00,PYTEST_ASSERTION_FAILURE,supported_not_drawn,
+wrapt-35d8d1b,wrapt,3,35d8d1b1aa4b5b598bfb55d76df2f5a0747cc710,2026-08-11T21:01:46+10:00,PYTEST_ASSERTION_FAILURE,rejected_m,
+wrapt-08f3007,wrapt,3,08f300744b87922e6b56c9abb43e9623e3b7ff5f,2026-08-15T21:39:41+10:00,UNKNOWN,unsupported_not_drawn,
+configargparse-9dec175,configargparse,4,9dec1758507e8fc9e6431882bb664209882020cc,2026-11-19T18:14:02-05:00,,rejected_x,X4 tests/test_configargparse.py: 209039 bytes > 200000
+dnspython-715fb88,dnspython,4,715fb880973ec56528c9ff238ec230be02067596,2026-06-27T16:43:55-07:00,,rejected_x,X4 tests/mx-2-0.pickle: not UTF-8
+dnspython-9823b9b,dnspython,4,9823b9b25002e584a3e70c3b99515ac928cc43dd,2026-06-27T17:39:57-07:00,,rejected_x,X4 tests/mx-2-0.pickle: not UTF-8
+dnspython-7cc53f6,dnspython,4,7cc53f6b1043b671ee4873e65f17244f9df403c9,2026-07-03T07:48:24-07:00,,rejected_x,X4 tests/mx-2-0.pickle: not UTF-8
+jsonpickle-42b78e9,jsonpickle,4,42b78e90940a28795486717b703dd223cddc5ba6,2026-08-06T10:32:43-04:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+jsonpickle-d234e90,jsonpickle,4,d234e900a51c7c528e15c95e51cd986d0d5bce2e,2026-09-17T09:08:07-04:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+jsonpickle-9bf8129,jsonpickle,4,9bf812997efc5e2d0a2dd2a27073d068569604ae,2026-10-12T15:14:01-04:00,,rejected_x,X2 baseline status COLLECTION_ERROR
+pyjwt-af8181c,pyjwt,4,af8181ca0bec5e6b372fbba9afbe23702b787ceb,2026-09-10T20:48:41-04:00,PYTEST_ASSERTION_FAILURE,selected_supported,
+pyjwt-3cd9cee,pyjwt,4,3cd9ceec33ced359decbad75b413ad668ae6332c,2026-09-11T22:29:12-04:00,,rejected_x,X2 baseline status PASSED
+pyjwt-793a302,pyjwt,4,793a30279584fcf2db889363b0db1f6d38d74e97,2026-09-12T22:18:49-04:00,UNKNOWN,unsupported_not_drawn,
+wrapt-c27d859,wrapt,4,c27d859a58baefe2124ddff078d480a2e0a539d9,2026-08-21T12:25:18+10:00,UNKNOWN,unsupported_not_drawn,
+wrapt-9c3a9d4,wrapt,4,9c3a9d49fb91426b2c3c771973560d039ab89940,2026-09-20T19:44:14+10:00,UNKNOWN,unsupported_not_drawn,
+wrapt-0d6c935,wrapt,4,0d6c935bac4fe9c4b3ca2a0f696950024b8b07bc,2026-10-12T11:09:47+11:00,PYTEST_ASSERTION_FAILURE,selected_supported,
+pyproject-metadata-0475574,pyproject-metadata,4,047557416c28e649ea4d84239236e264dc06dca0,2026-06-11T13:12:50-04:00,UNKNOWN,unsupported_not_drawn,
+pyproject-metadata-e183a00,pyproject-metadata,4,e183a004703b47119e24829bb497a2497928eb6c,2026-06-11T13:14:11-04:00,UNKNOWN,unsupported_not_drawn,
+pyproject-metadata-b2cff85,pyproject-metadata,4,b2cff8508e2b2781b65f5bc415ba8d638c1d5989,2026-07-03T22:08:03-04:00,UNKNOWN,unsupported_not_drawn,
+tomli-e1fdb94,tomli,1,e1fdb94bc998377f1c2545c7cd4f70ff2a3fb4e4,2026-03-25T21:42:38+02:00,,rejected_x,X4 tests/data/invalid/_external/toml-test/invalid/control/bare-cr.toml: CRLF
+tomli-1e6e869,tomli,1,1e6e869aa9dbbddc492608944e82d9ad5397280f,2026-10-06T14:01:26+03:00,,rejected_x,X4 tests/data/invalid/_external/toml-test/invalid/control/bare-cr.toml: CRLF
+beartype-9fe5727,beartype,1,9fe57276d0988cbe29e8b5c3b9d5f15eaf0015a5,2026-10-10T22:56:04-04:00,,rejected_x,X4 beartype_test/a00_unit/data/claw/extraprocess/executable_package/__init__.py: CRLF

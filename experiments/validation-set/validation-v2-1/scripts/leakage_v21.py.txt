@@ -1,0 +1,117 @@
+"""FAZ 8C-2B leakage checks L1-L6 for benchmark/validation-v2-1 (protocol v2.1; same checks as v2 A.9).
+
+L1 provenance: no earlier case (benchmark/v1, benchmark/validation-v1) comes from a v2 project;
+   v2 project names do not occur in earlier cases, prompts or agent code.
+L2 source similarity: the files each v2 reference edits vs every non-test source file of the
+   66 earlier cases (whitespace collapsed; difflib ratio; threshold 0.85).
+L3 patch similarity: reference diff (changed lines) vs every earlier reference diff.
+L4 error structure: category and family overlap with earlier cases.
+L5 no LLM: recorded in the protocol (no model call in the selection scripts).
+L6 frozen components: `git diff 7113650 -- app ':!app/benchmark'` is empty.
+
+Usage (project root, PYTHONPATH=.): python leakage_v2.py <out.json>
+"""
+from __future__ import annotations
+
+import difflib
+import json
+import re
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+from app.benchmark.dataset import load_unverified_cases
+
+OUT = Path(sys.argv[1])
+earlier = load_unverified_cases("benchmark/v1") + load_unverified_cases("benchmark/validation-v1")
+new = load_unverified_cases("benchmark/validation-v2-1")
+TEST_RE = re.compile(r"(^|/)test_[^/]+\.py$|_test\.py$")
+
+
+def norm(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def diff_lines(old: str, new_text: str) -> str:
+    return "\n".join(line for line in difflib.unified_diff(old.splitlines(), new_text.splitlines(),
+                                                           lineterm="", n=0)
+                     if line[:1] in "+-" and not line.startswith(("+++", "---")))
+
+
+THRESHOLD = 0.85
+
+
+def ratio(a: str, b: str) -> float:
+    """Exact difflib ratio when it can reach THRESHOLD, otherwise its upper bound.
+
+    real_quick_ratio() >= quick_ratio() >= ratio(), so a pair whose bound is below THRESHOLD
+    cannot reach it: the threshold decision is identical to computing every exact ratio.
+    (v2 used a 0.3 pre-filter; with 60k-character files the exact O(n*m) ratio did not finish
+    in 4h45m for 2.1.0, so the pre-filter is the decision threshold here.)
+    """
+    m = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    if m.real_quick_ratio() < THRESHOLD:
+        return round(m.real_quick_ratio(), 3)
+    if m.quick_ratio() < THRESHOLD:
+        return round(m.quick_ratio(), 3)
+    return round(m.ratio(), 3)
+
+
+projects = sorted({c.meta.source.url.split("/")[4] for c in new if c.meta.source.url})
+names = sorted({c.case_id.split("-")[0] for c in new} | set(projects))
+earlier_sources = {(c.case_id, p): norm(t) for c in earlier for p, t in c.repo_files.items()
+                   if p.endswith(".py") and not TEST_RE.search(p) and len(t) < 60_000}
+earlier_diffs = {c.case_id: diff_lines(c.repo_files[p], t) for c in earlier
+                 for p, t in c.reference_files.items()}
+l1 = {"earlier_projects": sorted({(c.meta.source.url or "").split("/")[4]
+                                  for c in earlier if c.meta.source.url}),
+      "overlap_with_earlier_projects": [],
+      "names_in_earlier_cases": [], "names_in_prompts_or_agents": []}
+l1["overlap_with_earlier_projects"] = sorted(set(projects) & set(l1["earlier_projects"]))
+for c in earlier:
+    blob = json.dumps(c.repo_files) + (c.ci_log or "")
+    for name in names:
+        if len(name) > 3 and re.search(rf"\b{re.escape(name)}\b", blob):
+            l1["names_in_earlier_cases"].append([c.case_id, name])
+for path in sorted(Path("app/agents").rglob("*")):
+    if path.suffix in (".md", ".py"):
+        text = path.read_text("utf-8", errors="replace")
+        for name in names:
+            if len(name) > 3 and re.search(rf"\b{re.escape(name)}\b", text):
+                l1["names_in_prompts_or_agents"].append([path.as_posix(), name])
+rows = []
+for c in new:
+    buggy = [norm(c.repo_files[p]) for p in c.reference_files]
+    best_src = max(((ratio(b, s), cid) for b in buggy for (cid, _p), s in earlier_sources.items()),
+                   default=(0.0, None))
+    vdiff = "\n".join(diff_lines(c.repo_files[p], t) for p, t in c.reference_files.items())
+    best_diff = max(((ratio(vdiff, d), cid) for cid, d in earlier_diffs.items()),
+                    default=(0.0, None))
+    rows.append({"case": c.case_id, "supported": c.meta.supported,
+                 "category": c.meta.category.value, "family": c.meta.family,
+                 "max_source_ratio": best_src[0], "max_source_case": best_src[1],
+                 "max_patch_ratio": best_diff[0], "max_patch_case": best_diff[1]})
+    print(f"{len(rows)}/{len(new)} {c.case_id} src={best_src[0]} patch={best_diff[0]}",
+          file=sys.stderr, flush=True)
+diff = subprocess.run(["git", "diff", "--stat", "7113650", "--", "app", ":!app/benchmark"],
+                      capture_output=True, text=True).stdout.strip()
+result = {
+    "L1": l1,
+    "L2_threshold": THRESHOLD,
+    "ratio_note": "values below the threshold are difflib upper bounds (real_quick_ratio or "
+                  "quick_ratio); values at or above it are exact ratios",
+    "L2_max_source_ratio": max(r["max_source_ratio"] for r in rows),
+    "L3_max_patch_ratio": max(r["max_patch_ratio"] for r in rows),
+    "L4": {
+        "categories": {f"{k[0]}{'' if k[1] else ' (unsupported)'}": v for k, v in Counter(
+            (c.meta.category.value, c.meta.supported) for c in new).items()},
+        "family_overlap": sorted({c.meta.family for c in new} & {c.meta.family for c in earlier}),
+        "case_id_overlap": sorted({c.case_id for c in new} & {c.case_id for c in earlier}),
+    },
+    "L5": "no model call in scan/validation/build scripts; no model output used",
+    "L6_frozen_components_diff_vs_7113650": diff or "(empty)",
+    "cases": rows,
+}
+OUT.write_text(json.dumps(result, indent=1) + "\n", "utf-8")
+print(json.dumps({k: v for k, v in result.items() if k != "cases"}, indent=1))

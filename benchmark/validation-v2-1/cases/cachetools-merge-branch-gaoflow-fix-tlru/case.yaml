@@ -1,0 +1,25 @@
+case_id: cachetools-merge-branch-gaoflow-fix-tlru
+title: 'Fix #406: Merge branch ''gaoflow-fix-tlru-overwrite-expired-stale-value'' into develop'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: cachetools.fcbb0de
+description: 'Fix #406: Merge branch ''gaoflow-fix-tlru-overwrite-expired-stale-value'' into develop'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired
+expected_baseline: FAILED
+snapshot:
+  repository: tkem/cachetools
+source:
+  type: open_source
+  author: cachetools contributors
+  license: MIT
+  url: https://github.com/tkem/cachetools/commit/fcbb0de97fc09de646d2e210def765d07dee66e8
+  derived_from: parent 978d34d40cdbf3b4cbfce104f3166032cc4ea028 with the regression tests of the fix commit
+  commit: fcbb0de97fc09de646d2e210def765d07dee66e8
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

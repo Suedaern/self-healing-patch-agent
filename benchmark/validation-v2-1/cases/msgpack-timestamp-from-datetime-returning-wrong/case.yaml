@@ -1,0 +1,25 @@
+case_id: msgpack-timestamp-from-datetime-returning-wrong
+title: Fix Timestamp.from_datetime returning wrong value for pre-epoch datetimes (#662)
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: easy
+family: msgpack.98d2c79
+description: Fix Timestamp.from_datetime returning wrong value for pre-epoch datetimes (#662)
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- test/test_timestamp.py::test_timestamp_datetime
+expected_baseline: FAILED
+snapshot:
+  repository: msgpack/msgpack-python
+source:
+  type: open_source
+  author: msgpack contributors
+  license: Apache-2.0
+  url: https://github.com/msgpack/msgpack-python/commit/98d2c7907ddf5a6a810aaece9a7394e20bc490bf
+  derived_from: parent b83a0aa62b7288f50ae0181f03f573cb0ef83919 with the regression tests of the fix commit
+  commit: 98d2c7907ddf5a6a810aaece9a7394e20bc490bf
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

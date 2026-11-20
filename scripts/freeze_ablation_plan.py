@@ -7,6 +7,11 @@ schedule hashes, system/component versions, benchmark identity, source commit) a
 Usage:
     python scripts/freeze_ablation_plan.py --out experiments/plans/shpa-v2-ablation \
         --seed 20261120 [--source-commit <sha>]
+
+FAZ 8C-2B revision r2 (shpa-validation 2.1.0; same design, seed and analysis)::
+
+    python scripts/freeze_ablation_plan.py --out experiments/plans/shpa-v2-ablation-r2 \
+        --config-suffix=-r2
 """
 
 from __future__ import annotations
@@ -25,9 +30,13 @@ from app.benchmark.ablation import ANALYSIS_VERSION, Arm, build_plan  # noqa: E4
 from app.benchmark.config import expand, load_config, schedule  # noqa: E402
 from app.benchmark.dataset import load_benchmark  # noqa: E402
 
-CONFIGS = {
-    label: ROOT / "experiments" / "configs" / f"shpa-v2-{label.lower()}.yaml" for label in "ABC"
-}
+
+def config_paths(suffix: str = "") -> dict[str, Path]:
+    """Arm configurations; ``suffix`` selects a revision (``-r2`` -> ``shpa-v2-a-r2.yaml``)."""
+    return {
+        label: ROOT / "experiments" / "configs" / f"shpa-v2-{label.lower()}{suffix}.yaml"
+        for label in "ABC"
+    }
 
 
 def main() -> int:
@@ -35,10 +44,12 @@ def main() -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=20261120)
     parser.add_argument("--source-commit", default=None)
+    parser.add_argument("--config-suffix", default="", help="revision suffix, e.g. -r2")
     args = parser.parse_args()
+    configs = config_paths(args.config_suffix)
     arms = [
-        Arm(label, load_config(path), f"shpa-v2-{label.lower()}-1")
-        for label, path in CONFIGS.items()
+        Arm(label, load_config(path), f"shpa-v2-{label.lower()}{args.config_suffix}-1")
+        for label, path in configs.items()
     ]
     benchmark = load_benchmark(ROOT / arms[0].config.benchmark)
     cases = arms[0].config.cases.select(benchmark.cases)
@@ -63,7 +74,7 @@ def main() -> int:
             "supported": sum(c.meta.supported for c in cases),
             "unsupported": sum(not c.meta.supported for c in cases),
         },
-        "config_files": {k: v.relative_to(ROOT).as_posix() for k, v in CONFIGS.items()},
+        "config_files": {k: v.relative_to(ROOT).as_posix() for k, v in configs.items()},
         "models": [
             {"key": m.key, "model": m.model, "digest": m.digest} for m in arms[0].config.models
         ],

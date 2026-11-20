@@ -1,0 +1,41 @@
+case_id: pyasn1-asdatetime-incorrect-fractional-seconds-parsing
+title: Fix asDateTime incorrect fractional seconds parsing (#102)
+category: UNKNOWN
+supported: false
+difficulty: medium
+family: pyasn1.4c29231
+description: 'Fix asDateTime incorrect fractional seconds parsing (#102) Fixes: https://github.com/pyasn1/pyasn1/issues/81'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/type/test_useful.py::GeneralizedTimeTestCase::testFromDateTime
+- tests/type/test_useful.py::GeneralizedTimeTestCase::testFromDateTimeFullMicrosecond
+- tests/type/test_useful.py::GeneralizedTimeTestCase::testFromDateTimeNoMicrosecond
+- tests/type/test_useful.py::GeneralizedTimeTestCase::testToDateTime2
+- tests/type/test_useful.py::GeneralizedTimeTestCase::testToDateTime3
+- tests/type/test_useful.py::GeneralizedTimeTestCase::testToDateTime4
+- tests/type/test_useful.py::GeneralizedTimeTestCase::testToDateTime5
+- tests/type/test_useful.py::GeneralizedTimeTestCase::testToDateTime6
+- tests/type/test_useful.py::GeneralizedTimeTestCase::testToDateTimeSevenDigitFractionTruncated
+- tests/type/test_useful.py::GeneralizedTimeTestCase::testToDateTimeSixDigitFraction
+- tests/type/test_useful.py::GeneralizedTimeTestCase::testToDateTimeTwoDigitFraction
+expected_baseline: FAILED
+snapshot:
+  repository: pyasn1/pyasn1
+source:
+  type: open_source
+  author: pyasn1 contributors
+  license: BSD-2-Clause
+  url: https://github.com/pyasn1/pyasn1/commit/4c292311504b11f5e3124a8f03c4c02f25b782fe
+  derived_from: parent 0b6bbad771f695dd128698924bc30b849fedf984 with the regression tests of the fix commit
+  commit: 4c292311504b11f5e3124a8f03c4c02f25b782fe
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (AssertionError, ValueError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

@@ -1,0 +1,32 @@
+case_id: pathspec-ignore-invalid-gitignore-bracket-ranges
+title: 'fix: ignore invalid gitignore bracket ranges'
+category: UNKNOWN
+supported: false
+difficulty: medium
+family: pathspec.114589a
+description: 'Merge pull request #123 from Gares95/fix-gitignore-spec-invalid-ranges fix: ignore invalid
+  gitignore bracket ranges'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_04_gitignore_spec.py::GitIgnoreSpecPatternTest::test_15_issue_93_c_2_invalid
+expected_baseline: FAILED
+snapshot:
+  repository: cpburnz/python-pathspec
+source:
+  type: open_source
+  author: pathspec contributors
+  license: MIT
+  url: https://github.com/cpburnz/python-pathspec/commit/114589a8c8c30b6a3582a8a20701b694363f61e6
+  derived_from: parent 921e661f704db88960c8d913f7ccb92e878ec208 with the regression tests of the fix commit
+  commit: 114589a8c8c30b6a3582a8a20701b694363f61e6
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (PatternError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

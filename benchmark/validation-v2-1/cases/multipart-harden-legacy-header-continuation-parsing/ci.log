@@ -1,0 +1,63 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+............................................F..FFF...................... [ 53%]
+..............................................................           [100%]
+=================================== FAILURES ===================================
+________________ TestPushParser.test_header_continuation_empty _________________
+
+self = <test.test_push_parser.TestPushParser testMethod=test_header_continuation_empty>
+
+    def test_header_continuation_empty(self):
+        self.reset(max_header_size=64)
+        self.parse(b"--boundary\r\n")
+        self.parse(b"Content-Disposition: form-data; name=foo\r\n")
+>       with self.assertRaises(multipart.StrictParserError):
+E       AssertionError: StrictParserError not raised
+
+test/test_push_parser.py:248: AssertionError
+________ TestPushParser.test_header_continuation_long_whitespace_padded ________
+
+self = <test.test_push_parser.TestPushParser testMethod=test_header_continuation_long_whitespace_padded>
+
+    def test_header_continuation_long_whitespace_padded(self):
+        self.reset(max_header_size=64)
+        self.parse(b"--boundary\r\n")
+        self.parse(b"Content-Disposition: form-data; name=foo\r\n")
+>       with self.assertRaises(multipart.ParserLimitReached):
+E       AssertionError: ParserLimitReached not raised
+
+test/test_push_parser.py:262: AssertionError
+_______ TestPushParser.test_header_continuation_many_unicode_whitespace ________
+
+self = <test.test_push_parser.TestPushParser testMethod=test_header_continuation_many_unicode_whitespace>
+
+    def test_header_continuation_many_unicode_whitespace(self):
+        self.reset(max_header_size=64)
+        self.parse(b"--boundary\r\n")
+        self.parse(b"Content-Disposition: form-data; name=foo\r\n")
+        # This bypasses the strict whitespace-only checks inside continuation
+        # logic which operate on bytes, but should still hit the header size limit.
+>       with self.assertRaises(multipart.ParserLimitReached):
+E       AssertionError: ParserLimitReached not raised
+
+test/test_push_parser.py:271: AssertionError
+_______ TestPushParser.test_header_continuation_unicode_whitespace_only ________
+
+self = <test.test_push_parser.TestPushParser testMethod=test_header_continuation_unicode_whitespace_only>
+
+    def test_header_continuation_unicode_whitespace_only(self):
+        self.reset(max_header_size=64)
+        self.parse(b"--boundary\r\n")
+        self.parse(b"Content-Disposition: form-data; name=foo\r\n")
+>       with self.assertRaises(multipart.StrictParserError):
+E       AssertionError: StrictParserError not raised
+
+test/test_push_parser.py:255: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_push_parser.py::TestPushParser::test_header_continuation_empty
+FAILED test/test_push_parser.py::TestPushParser::test_header_continuation_long_whitespace_padded
+FAILED test/test_push_parser.py::TestPushParser::test_header_continuation_many_unicode_whitespace
+FAILED test/test_push_parser.py::TestPushParser::test_header_continuation_unicode_whitespace_only
+4 failed, 130 passed in 0.41s
+##[error]Process completed with exit code 1.

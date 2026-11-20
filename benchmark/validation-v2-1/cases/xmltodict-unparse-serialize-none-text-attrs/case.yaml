@@ -1,0 +1,27 @@
+case_id: xmltodict-unparse-serialize-none-text-attrs
+title: 'fix(unparse): serialize None text/attrs as empty values (fixes #401)'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: xmltodict.aa16511
+description: 'fix(unparse): serialize None text/attrs as empty values (fixes #401)'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_dicttoxml.py::test_non_string_text_with_attributes
+- tests/test_dicttoxml.py::test_none_attribute_serializes_as_empty_string
+- tests/test_dicttoxml.py::test_none_text_with_short_empty_elements_and_attributes
+expected_baseline: FAILED
+snapshot:
+  repository: martinblech/xmltodict
+source:
+  type: open_source
+  author: xmltodict contributors
+  license: MIT
+  url: https://github.com/martinblech/xmltodict/commit/aa165113bef2b3a1a822209863343b9dc9ffe43a
+  derived_from: parent f7d76c96fc0141238947abcc5fa925d3ffd9eb78 with the regression tests of the fix commit
+  commit: aa165113bef2b3a1a822209863343b9dc9ffe43a
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

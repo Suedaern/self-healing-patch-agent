@@ -1,0 +1,26 @@
+case_id: itemadapter-preserve-number-semantics-when-deduplicating
+title: Preserve number semantics when deduplicating int/float unions
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: itemadapter.3834988
+description: 'Merge pull request #133 from rastagan-git/fix/json-schema-numeric-union Preserve number
+  semantics when deduplicating int/float unions'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_json_schema.py::test_numeric_union
+expected_baseline: FAILED
+snapshot:
+  repository: scrapy/itemadapter
+source:
+  type: open_source
+  author: itemadapter contributors
+  license: BSD-3-Clause
+  url: https://github.com/scrapy/itemadapter/commit/38349880d34e6856c948de9b02734843ddb4017c
+  derived_from: parent 2bb59ab88fd228da07d89bc76067fb9403ce6057 with the regression tests of the fix commit
+  commit: 38349880d34e6856c948de9b02734843ddb4017c
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

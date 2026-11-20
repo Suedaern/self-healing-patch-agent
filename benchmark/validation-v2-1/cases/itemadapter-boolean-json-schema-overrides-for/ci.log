@@ -1,0 +1,374 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+.s..sssss...............sssssssssssssssssssssssssssssssssss............. [ 25%]
+....ssssssssssssssssssssssssssssssssss.sssss...sssssss.sss.............. [ 50%]
+.....s....................................................ss............ [ 75%]
+...s...ssss....ss.........................................FFFFF....s.ss  [100%]
+=================================== FAILURES ===================================
+__________________ test_boolean_additional_properties[False] ___________________
+
+allow_additional = False
+
+    @pytest.mark.parametrize("allow_additional", [False, True])
+    def test_boolean_additional_properties(allow_additional):
+        extra = {
+            "properties": {"small": {"type": "integer"}, "large": {"type": "integer"}},
+            "additionalProperties": allow_additional,
+        }
+    
+        @dataclass
+        class Product:
+            quantities: dict[str, int] = field(metadata={"json_schema_extra": extra})
+    
+>       schema = ItemAdapter.get_json_schema(Product)
+
+tests/test_json_schema_overrides.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+itemadapter/adapter.py:449: in get_json_schema
+    return adapter_class.get_json_schema(item_class, _state=_state)
+itemadapter/adapter.py:199: in get_json_schema
+    return _json_schema_from_dataclass(item_class, _state)
+itemadapter/_json_schema.py:649: in _json_schema_from_dataclass
+    update_prop_from_type(prop, resolved_field_types.get(field.name), state)
+itemadapter/_json_schema.py:367: in update_prop_from_type
+    update_prop_from_origin(prop, origin, prop_type, state)
+itemadapter/_json_schema.py:359: in update_prop_from_origin
+    update_prop_from_type(props, value_type, state)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+prop = False, prop_type = <class 'int'>
+state = _JsonSchemaState(adapter=<class 'itemadapter.adapter.ItemAdapter'>, containers={<class 'tests.test_json_schema_overrides.test_boolean_additional_properties.<locals>.Product'>})
+
+    def update_prop_from_type(prop: dict[str, Any], prop_type: Any, state: _JsonSchemaState) -> None:
+        if (origin := get_origin(prop_type)) is not None:
+            update_prop_from_origin(prop, origin, prop_type, state)
+            return
+        if isinstance(prop_type, type):
+            if state.adapter.is_item_class(prop_type):
+                if prop_type in state.containers:
+                    prop.setdefault("type", "object")
+                    return
+                state.containers.add(prop_type)
+                subschema = state.adapter.get_json_schema(
+                    prop_type,
+                    _state=state,
+                )
+                state.containers.remove(prop_type)
+                for k, v in subschema.items():
+                    prop.setdefault(k, v)
+                return
+            if issubclass(prop_type, Enum):
+                values = [item.value for item in prop_type]
+                value_types = tuple({type(v) for v in values})
+                prop_type = value_types[0] if len(value_types) == 1 else Union[value_types]  # noqa: UP007
+                update_prop_from_type(prop, prop_type, state)
+                prop.setdefault("enum", values)
+                return
+            if not issubclass(prop_type, str):
+                if isinstance(prop_type, ObjectProtocol):
+                    prop.setdefault("type", "object")
+                    return
+                if isinstance(prop_type, ArrayProtocol):
+                    prop.setdefault("type", "array")
+                    if issubclass(prop_type, AbstractSet):
+                        prop.setdefault("uniqueItems", True)
+                    return
+        json_schema_type = SIMPLE_TYPES.get(prop_type)
+        if json_schema_type is not None:
+>           prop.setdefault("type", json_schema_type)
+E           AttributeError: 'bool' object has no attribute 'setdefault'
+
+itemadapter/_json_schema.py:401: AttributeError
+___________________ test_boolean_additional_properties[True] ___________________
+
+allow_additional = True
+
+    @pytest.mark.parametrize("allow_additional", [False, True])
+    def test_boolean_additional_properties(allow_additional):
+        extra = {
+            "properties": {"small": {"type": "integer"}, "large": {"type": "integer"}},
+            "additionalProperties": allow_additional,
+        }
+    
+        @dataclass
+        class Product:
+            quantities: dict[str, int] = field(metadata={"json_schema_extra": extra})
+    
+>       schema = ItemAdapter.get_json_schema(Product)
+
+tests/test_json_schema_overrides.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+itemadapter/adapter.py:449: in get_json_schema
+    return adapter_class.get_json_schema(item_class, _state=_state)
+itemadapter/adapter.py:199: in get_json_schema
+    return _json_schema_from_dataclass(item_class, _state)
+itemadapter/_json_schema.py:649: in _json_schema_from_dataclass
+    update_prop_from_type(prop, resolved_field_types.get(field.name), state)
+itemadapter/_json_schema.py:367: in update_prop_from_type
+    update_prop_from_origin(prop, origin, prop_type, state)
+itemadapter/_json_schema.py:359: in update_prop_from_origin
+    update_prop_from_type(props, value_type, state)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+prop = True, prop_type = <class 'int'>
+state = _JsonSchemaState(adapter=<class 'itemadapter.adapter.ItemAdapter'>, containers={<class 'tests.test_json_schema_overrides.test_boolean_additional_properties.<locals>.Product'>})
+
+    def update_prop_from_type(prop: dict[str, Any], prop_type: Any, state: _JsonSchemaState) -> None:
+        if (origin := get_origin(prop_type)) is not None:
+            update_prop_from_origin(prop, origin, prop_type, state)
+            return
+        if isinstance(prop_type, type):
+            if state.adapter.is_item_class(prop_type):
+                if prop_type in state.containers:
+                    prop.setdefault("type", "object")
+                    return
+                state.containers.add(prop_type)
+                subschema = state.adapter.get_json_schema(
+                    prop_type,
+                    _state=state,
+                )
+                state.containers.remove(prop_type)
+                for k, v in subschema.items():
+                    prop.setdefault(k, v)
+                return
+            if issubclass(prop_type, Enum):
+                values = [item.value for item in prop_type]
+                value_types = tuple({type(v) for v in values})
+                prop_type = value_types[0] if len(value_types) == 1 else Union[value_types]  # noqa: UP007
+                update_prop_from_type(prop, prop_type, state)
+                prop.setdefault("enum", values)
+                return
+            if not issubclass(prop_type, str):
+                if isinstance(prop_type, ObjectProtocol):
+                    prop.setdefault("type", "object")
+                    return
+                if isinstance(prop_type, ArrayProtocol):
+                    prop.setdefault("type", "array")
+                    if issubclass(prop_type, AbstractSet):
+                        prop.setdefault("uniqueItems", True)
+                    return
+        json_schema_type = SIMPLE_TYPES.get(prop_type)
+        if json_schema_type is not None:
+>           prop.setdefault("type", json_schema_type)
+E           AttributeError: 'bool' object has no attribute 'setdefault'
+
+itemadapter/_json_schema.py:401: AttributeError
+__________________________ test_boolean_items[False] ___________________________
+
+allow_items = False
+
+    @pytest.mark.parametrize("allow_items", [False, True])
+    def test_boolean_items(allow_items):
+        @dataclass
+        class Product:
+            tags: list[str] = field(metadata={"json_schema_extra": {"items": allow_items}})
+    
+>       schema = ItemAdapter.get_json_schema(Product)
+
+tests/test_json_schema_overrides.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+itemadapter/adapter.py:449: in get_json_schema
+    return adapter_class.get_json_schema(item_class, _state=_state)
+itemadapter/adapter.py:199: in get_json_schema
+    return _json_schema_from_dataclass(item_class, _state)
+itemadapter/_json_schema.py:649: in _json_schema_from_dataclass
+    update_prop_from_type(prop, resolved_field_types.get(field.name), state)
+itemadapter/_json_schema.py:367: in update_prop_from_type
+    update_prop_from_origin(prop, origin, prop_type, state)
+itemadapter/_json_schema.py:348: in update_prop_from_origin
+    update_prop_from_type(items, item_type, state)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+prop = False, prop_type = <class 'str'>
+state = _JsonSchemaState(adapter=<class 'itemadapter.adapter.ItemAdapter'>, containers={<class 'tests.test_json_schema_overrides.test_boolean_items.<locals>.Product'>})
+
+    def update_prop_from_type(prop: dict[str, Any], prop_type: Any, state: _JsonSchemaState) -> None:
+        if (origin := get_origin(prop_type)) is not None:
+            update_prop_from_origin(prop, origin, prop_type, state)
+            return
+        if isinstance(prop_type, type):
+            if state.adapter.is_item_class(prop_type):
+                if prop_type in state.containers:
+                    prop.setdefault("type", "object")
+                    return
+                state.containers.add(prop_type)
+                subschema = state.adapter.get_json_schema(
+                    prop_type,
+                    _state=state,
+                )
+                state.containers.remove(prop_type)
+                for k, v in subschema.items():
+                    prop.setdefault(k, v)
+                return
+            if issubclass(prop_type, Enum):
+                values = [item.value for item in prop_type]
+                value_types = tuple({type(v) for v in values})
+                prop_type = value_types[0] if len(value_types) == 1 else Union[value_types]  # noqa: UP007
+                update_prop_from_type(prop, prop_type, state)
+                prop.setdefault("enum", values)
+                return
+            if not issubclass(prop_type, str):
+                if isinstance(prop_type, ObjectProtocol):
+                    prop.setdefault("type", "object")
+                    return
+                if isinstance(prop_type, ArrayProtocol):
+                    prop.setdefault("type", "array")
+                    if issubclass(prop_type, AbstractSet):
+                        prop.setdefault("uniqueItems", True)
+                    return
+        json_schema_type = SIMPLE_TYPES.get(prop_type)
+        if json_schema_type is not None:
+>           prop.setdefault("type", json_schema_type)
+E           AttributeError: 'bool' object has no attribute 'setdefault'
+
+itemadapter/_json_schema.py:401: AttributeError
+___________________________ test_boolean_items[True] ___________________________
+
+allow_items = True
+
+    @pytest.mark.parametrize("allow_items", [False, True])
+    def test_boolean_items(allow_items):
+        @dataclass
+        class Product:
+            tags: list[str] = field(metadata={"json_schema_extra": {"items": allow_items}})
+    
+>       schema = ItemAdapter.get_json_schema(Product)
+
+tests/test_json_schema_overrides.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+itemadapter/adapter.py:449: in get_json_schema
+    return adapter_class.get_json_schema(item_class, _state=_state)
+itemadapter/adapter.py:199: in get_json_schema
+    return _json_schema_from_dataclass(item_class, _state)
+itemadapter/_json_schema.py:649: in _json_schema_from_dataclass
+    update_prop_from_type(prop, resolved_field_types.get(field.name), state)
+itemadapter/_json_schema.py:367: in update_prop_from_type
+    update_prop_from_origin(prop, origin, prop_type, state)
+itemadapter/_json_schema.py:348: in update_prop_from_origin
+    update_prop_from_type(items, item_type, state)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+prop = True, prop_type = <class 'str'>
+state = _JsonSchemaState(adapter=<class 'itemadapter.adapter.ItemAdapter'>, containers={<class 'tests.test_json_schema_overrides.test_boolean_items.<locals>.Product'>})
+
+    def update_prop_from_type(prop: dict[str, Any], prop_type: Any, state: _JsonSchemaState) -> None:
+        if (origin := get_origin(prop_type)) is not None:
+            update_prop_from_origin(prop, origin, prop_type, state)
+            return
+        if isinstance(prop_type, type):
+            if state.adapter.is_item_class(prop_type):
+                if prop_type in state.containers:
+                    prop.setdefault("type", "object")
+                    return
+                state.containers.add(prop_type)
+                subschema = state.adapter.get_json_schema(
+                    prop_type,
+                    _state=state,
+                )
+                state.containers.remove(prop_type)
+                for k, v in subschema.items():
+                    prop.setdefault(k, v)
+                return
+            if issubclass(prop_type, Enum):
+                values = [item.value for item in prop_type]
+                value_types = tuple({type(v) for v in values})
+                prop_type = value_types[0] if len(value_types) == 1 else Union[value_types]  # noqa: UP007
+                update_prop_from_type(prop, prop_type, state)
+                prop.setdefault("enum", values)
+                return
+            if not issubclass(prop_type, str):
+                if isinstance(prop_type, ObjectProtocol):
+                    prop.setdefault("type", "object")
+                    return
+                if isinstance(prop_type, ArrayProtocol):
+                    prop.setdefault("type", "array")
+                    if issubclass(prop_type, AbstractSet):
+                        prop.setdefault("uniqueItems", True)
+                    return
+        json_schema_type = SIMPLE_TYPES.get(prop_type)
+        if json_schema_type is not None:
+>           prop.setdefault("type", json_schema_type)
+E           AttributeError: 'bool' object has no attribute 'setdefault'
+
+itemadapter/_json_schema.py:401: AttributeError
+__________________________ test_nested_boolean_schema __________________________
+
+    def test_nested_boolean_schema():
+        @dataclass
+        class Product:
+            quantities: list[dict[str, int]] = field(
+                metadata={"json_schema_extra": {"items": {"additionalProperties": False}}}
+            )
+    
+>       schema = ItemAdapter.get_json_schema(Product)
+
+tests/test_json_schema_overrides.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+itemadapter/adapter.py:449: in get_json_schema
+    return adapter_class.get_json_schema(item_class, _state=_state)
+itemadapter/adapter.py:199: in get_json_schema
+    return _json_schema_from_dataclass(item_class, _state)
+itemadapter/_json_schema.py:649: in _json_schema_from_dataclass
+    update_prop_from_type(prop, resolved_field_types.get(field.name), state)
+itemadapter/_json_schema.py:367: in update_prop_from_type
+    update_prop_from_origin(prop, origin, prop_type, state)
+itemadapter/_json_schema.py:348: in update_prop_from_origin
+    update_prop_from_type(items, item_type, state)
+itemadapter/_json_schema.py:367: in update_prop_from_type
+    update_prop_from_origin(prop, origin, prop_type, state)
+itemadapter/_json_schema.py:359: in update_prop_from_origin
+    update_prop_from_type(props, value_type, state)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+prop = False, prop_type = <class 'int'>
+state = _JsonSchemaState(adapter=<class 'itemadapter.adapter.ItemAdapter'>, containers={<class 'tests.test_json_schema_overrides.test_nested_boolean_schema.<locals>.Product'>})
+
+    def update_prop_from_type(prop: dict[str, Any], prop_type: Any, state: _JsonSchemaState) -> None:
+        if (origin := get_origin(prop_type)) is not None:
+            update_prop_from_origin(prop, origin, prop_type, state)
+            return
+        if isinstance(prop_type, type):
+            if state.adapter.is_item_class(prop_type):
+                if prop_type in state.containers:
+                    prop.setdefault("type", "object")
+                    return
+                state.containers.add(prop_type)
+                subschema = state.adapter.get_json_schema(
+                    prop_type,
+                    _state=state,
+                )
+                state.containers.remove(prop_type)
+                for k, v in subschema.items():
+                    prop.setdefault(k, v)
+                return
+            if issubclass(prop_type, Enum):
+                values = [item.value for item in prop_type]
+                value_types = tuple({type(v) for v in values})
+                prop_type = value_types[0] if len(value_types) == 1 else Union[value_types]  # noqa: UP007
+                update_prop_from_type(prop, prop_type, state)
+                prop.setdefault("enum", values)
+                return
+            if not issubclass(prop_type, str):
+                if isinstance(prop_type, ObjectProtocol):
+                    prop.setdefault("type", "object")
+                    return
+                if isinstance(prop_type, ArrayProtocol):
+                    prop.setdefault("type", "array")
+                    if issubclass(prop_type, AbstractSet):
+                        prop.setdefault("uniqueItems", True)
+                    return
+        json_schema_type = SIMPLE_TYPES.get(prop_type)
+        if json_schema_type is not None:
+>           prop.setdefault("type", json_schema_type)
+E           AttributeError: 'bool' object has no attribute 'setdefault'
+
+itemadapter/_json_schema.py:401: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_json_schema_overrides.py::test_boolean_additional_properties[False]
+FAILED tests/test_json_schema_overrides.py::test_boolean_additional_properties[True]
+FAILED tests/test_json_schema_overrides.py::test_boolean_items[False] - Attri...
+FAILED tests/test_json_schema_overrides.py::test_boolean_items[True] - Attrib...
+FAILED tests/test_json_schema_overrides.py::test_nested_boolean_schema - Attr...
+5 failed, 179 passed, 104 skipped in 0.82s
+##[error]Process completed with exit code 1.

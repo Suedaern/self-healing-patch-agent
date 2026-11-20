@@ -1,0 +1,26 @@
+case_id: xmltodict-validate-xml-comments
+title: 'fix: validate XML comments'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: xmltodict.3d4d2d3
+description: 'fix: validate XML comments'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_dicttoxml.py::test_unparse_rejects_comment_ending_with_hyphen
+- tests/test_dicttoxml.py::test_unparse_rejects_comment_with_double_hyphen
+expected_baseline: FAILED
+snapshot:
+  repository: martinblech/xmltodict
+source:
+  type: open_source
+  author: xmltodict contributors
+  license: MIT
+  url: https://github.com/martinblech/xmltodict/commit/3d4d2d3a4cd0f68d1211dba549010261fa87b969
+  derived_from: parent b4a5f2a3f04aff68384486e957632c8438396fd6 with the regression tests of the fix commit
+  commit: 3d4d2d3a4cd0f68d1211dba549010261fa87b969
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

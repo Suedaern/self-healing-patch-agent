@@ -1,0 +1,116 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................s...........F................................... [ 30%]
+........................................................................ [ 61%]
+...............ssssssssssssssss......sss.ssssssssssss..sssssssssssssssss [ 92%]
+sssssssssssFFF.FF                                                        [100%]
+=================================== FAILURES ===================================
+___ GitIgnoreBasePatternTest.test_02_strip_trailing_ws_3_literal_whitespace ____
+
+self = <tests.test_02_gitignore_base.GitIgnoreBasePatternTest testMethod=test_02_strip_trailing_ws_3_literal_whitespace>
+
+    def test_02_strip_trailing_ws_3_literal_whitespace(self):
+    	"""
+    	Only spaces and line endings are stripped, not filename characters.
+    	"""
+    	for wc, ending in product(
+    		['\t', '\v', '\f', '\x85', '\xa0', '\u2003'],
+    		['', ' ', '\n', '\r\n'],
+    	):
+    		with self.subTest(wc=wc, ending=ending):
+>   			self.assertEqual(_strip_trailing_ws(f'foo{wc}{ending}'), f'foo{wc}')
+E      AssertionError: 'foo' != 'foo\t'
+E      - foo
+E      + foo	
+E      ?    +
+
+tests/test_02_gitignore_base.py:89: AssertionError
+____________ GitIgnoreTrailingCharsTest.test_01_literal_whitespace _____________
+
+self = <tests.test_07_gitignore_trailing_chars.GitIgnoreTrailingCharsTest testMethod=test_01_literal_whitespace>
+
+    def test_01_literal_whitespace(self):
+    	for cls in (GitIgnoreBasicPattern, GitIgnoreSpecPattern):
+    		for suffix in ('\t', '\v', '\f', '\x85', '\xa0', '\u2003'):
+    			name = 'foo' + suffix
+    			for ending in ('', ' ', '\n', '\r\n'):
+    				with self.subTest(cls=cls, suffix=suffix, ending=ending):
+    					pattern = cls(name + ending)
+>   					self.assertTrue(pattern.match_file(name))
+E        AssertionError: None is not true
+
+tests/test_07_gitignore_trailing_chars.py:29: AssertionError
+___________________ GitIgnoreTrailingCharsTest.test_02_bytes ___________________
+
+self = <tests.test_07_gitignore_trailing_chars.GitIgnoreTrailingCharsTest testMethod=test_02_bytes>
+
+    def test_02_bytes(self):
+    	for cls in (GitIgnoreBasicPattern, GitIgnoreSpecPattern):
+    		for suffix in (b'\t', b'\v', b'\f', b'\x85', b'\xa0', b'\xc2\xa0', b'\xe2\x80\x83'):
+    			name = b'foo' + suffix
+    			for ending in (b'', b' ', b'\n', b'\r\n'):
+    				with self.subTest(cls=cls, suffix=suffix, ending=ending):
+    					pattern = cls(name + ending)
+>   					self.assertTrue(pattern.match_file(name))
+E        AssertionError: None is not true
+
+tests/test_07_gitignore_trailing_chars.py:41: AssertionError
+_______________ GitIgnoreTrailingCharsTest.test_03_stream_lines ________________
+
+self = <tests.test_07_gitignore_trailing_chars.GitIgnoreTrailingCharsTest testMethod=test_03_stream_lines>
+
+    def test_03_stream_lines(self):
+    	for suffix in ('\t', '\xa0', '\u2003'):
+    		name = 'foo' + suffix
+    		for ending in ('\n', '\r\n'):
+    			for make_spec in (
+    				lambda lines: PathSpec.from_lines('gitignore', lines, backend='simple'),
+    				lambda lines: GitIgnoreSpec.from_lines(lines, backend='simple'),
+    			):
+    				with self.subTest(suffix=suffix, ending=ending, make_spec=make_spec):
+    					spec = make_spec(io.StringIO(name + ending))
+>   					self.assertTrue(spec.match_file(name))
+E        AssertionError: False is not true
+
+tests/test_07_gitignore_trailing_chars.py:56: AssertionError
+_________ GitIgnoreTrailingCharsTest.test_05_negation_and_directories __________
+
+self = <tests.test_07_gitignore_trailing_chars.GitIgnoreTrailingCharsTest testMethod=test_05_negation_and_directories>
+
+    def test_05_negation_and_directories(self):
+    	for suffix in ('\t', '\xa0', '\u2003'):
+    		name = 'foo' + suffix
+    		with self.subTest(suffix=suffix):
+    			spec = GitIgnoreSpec.from_lines(['*', '!' + name], backend='simple')
+>   			self.assertFalse(spec.match_file(name))
+E      AssertionError: True is not false
+
+tests/test_07_gitignore_trailing_chars.py:77: AssertionError
+___________ GitIgnoreTrailingCharsTest.test_06_character_after_slash ___________
+
+self = <tests.test_07_gitignore_trailing_chars.GitIgnoreTrailingCharsTest testMethod=test_06_character_after_slash>
+
+    def test_06_character_after_slash(self):
+    	for suffix in ('\t', '\xa0', '\u2003'):
+    		name = 'foo/' + suffix
+    		for make_spec in (
+    			lambda lines: PathSpec.from_lines('gitignore', lines, backend='simple'),
+    			lambda lines: GitIgnoreSpec.from_lines(lines, backend='simple'),
+    		):
+    			with self.subTest(suffix=suffix, make_spec=make_spec):
+    				spec = make_spec([name])
+    				self.assertTrue(spec.match_file(name))
+>   				self.assertFalse(spec.match_file('foo/'))
+E       AssertionError: True is not false
+
+tests/test_07_gitignore_trailing_chars.py:95: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_02_gitignore_base.py::GitIgnoreBasePatternTest::test_02_strip_trailing_ws_3_literal_whitespace
+FAILED tests/test_07_gitignore_trailing_chars.py::GitIgnoreTrailingCharsTest::test_01_literal_whitespace
+FAILED tests/test_07_gitignore_trailing_chars.py::GitIgnoreTrailingCharsTest::test_02_bytes
+FAILED tests/test_07_gitignore_trailing_chars.py::GitIgnoreTrailingCharsTest::test_03_stream_lines
+FAILED tests/test_07_gitignore_trailing_chars.py::GitIgnoreTrailingCharsTest::test_05_negation_and_directories
+FAILED tests/test_07_gitignore_trailing_chars.py::GitIgnoreTrailingCharsTest::test_06_character_after_slash
+6 failed, 167 passed, 60 skipped in 0.72s
+##[error]Process completed with exit code 1.

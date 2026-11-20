@@ -1,0 +1,36 @@
+"""Print M-review material for candidates (git reads only; repository code is never run).
+
+Usage: python -I show_candidate.py <repos_dir> <validation.json> <candidate> [...]
+"""
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+REPOS, VAL = Path(sys.argv[1]), Path(sys.argv[2])
+RISK = re.compile(r"time\.(time|monotonic|perf_counter|sleep)|datetime\.now|socket|urlopen|"
+                  r"requests\.|http://|https://|tracemalloc|random\.|os\.environ|getpass", re.I)
+results = {r["candidate"]: r for r in json.loads(VAL.read_text("utf-8"))["results"]}
+for cid in sys.argv[3:]:
+    r = results[cid]
+    repo = REPOS / r["project"]
+    msg = subprocess.run(["git", "-C", str(repo), "log", "-1", "--format=%B", r["sha"]],
+                         capture_output=True, text=True, encoding="utf-8").stdout.strip()
+    print("=" * 100)
+    print(cid, r["date"], "| category", r.get("category"), r.get("exception_types"))
+    print("MESSAGE:", msg[:700])
+    print("TARGETS:", r["target_tests"][:6], "| failing:", r.get("failing_targets", [])[:4])
+    b = r.get("runs", {}).get("baseline_1", {})
+    for n in r.get("failing_targets", [])[:3]:
+        print("   msg:", (b.get("failing_messages", {}).get(n) or "")[:200])
+    diff = subprocess.run(["git", "-C", str(repo), "diff", "--no-renames", "-U2", r["parent"],
+                           r["sha"], "--", *r["reference_files"]],
+                          capture_output=True, text=True, encoding="utf-8").stdout
+    print("REFERENCE DIFF:\n" + diff[:2500])
+    tests = subprocess.run(["git", "-C", str(repo), "diff", "--no-renames", "-U0", r["parent"],
+                            r["sha"], "--", *[t.split(" ", 1)[1] for t in r["test_overlay"]]],
+                           capture_output=True, text=True, encoding="utf-8").stdout
+    risky = sorted({m.group(0) for m in RISK.finditer(tests)})
+    print("TEST DIFF RISK TOKENS:", risky or "none", "| test diff lines:", tests.count("\n"))

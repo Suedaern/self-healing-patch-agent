@@ -1,0 +1,39 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [ 71%]
+...................F.F.......                                            [100%]
+=================================== FAILURES ===================================
+__________________ test_disable_entities_true_rejects_xmlbomb __________________
+
+    def test_disable_entities_true_rejects_xmlbomb():
+        xml = """
+        <!DOCTYPE xmlbomb [
+            <!ENTITY a "1234567890" >
+            <!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;">
+            <!ENTITY c "&b;&b;&b;&b;&b;&b;&b;&b;">
+        ]>
+        <bomb>&c;</bomb>
+        """
+>       with pytest.raises(expat.ExpatError, match="entities are disabled"):
+E       Failed: DID NOT RAISE <class 'xml.parsers.expat.ExpatError'>
+
+tests/test_xmltodict.py:422: Failed
+_______________ test_disable_entities_true_rejects_external_dtd ________________
+
+    def test_disable_entities_true_rejects_external_dtd():
+        xml = """
+        <!DOCTYPE external [
+            <!ENTITY ee SYSTEM "http://www.python.org/">
+        ]>
+        <root>&ee;</root>
+        """
+>       with pytest.raises(expat.ExpatError, match="entities are disabled"):
+E       Failed: DID NOT RAISE <class 'xml.parsers.expat.ExpatError'>
+
+tests/test_xmltodict.py:447: Failed
+=========================== short test summary info ============================
+FAILED tests/test_xmltodict.py::test_disable_entities_true_rejects_xmlbomb - ...
+FAILED tests/test_xmltodict.py::test_disable_entities_true_rejects_external_dtd
+2 failed, 99 passed in 0.92s
+##[error]Process completed with exit code 1.

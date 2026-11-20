@@ -1,0 +1,139 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [ 70%]
+...................F.FFF......                                           [100%]
+=================================== FAILURES ===================================
+__________________ test_disable_entities_true_rejects_xmlbomb __________________
+
+    def test_disable_entities_true_rejects_xmlbomb():
+        xml = """
+        <!DOCTYPE xmlbomb [
+            <!ENTITY a "1234567890" >
+            <!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;">
+            <!ENTITY c "&b;&b;&b;&b;&b;&b;&b;&b;">
+        ]>
+        <bomb>&c;</bomb>
+        """
+        with pytest.raises(ValueError, match="entities are disabled"):
+>           parse(xml, disable_entities=True)
+
+tests/test_xmltodict.py:423: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+xmltodict.py:381: in parse
+    parser.Parse(xml_input, True)
+./Modules/pyexpat.c:750: in StartDoctypeDecl
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+_args = ('xmlbomb', None, None, 1), _kwargs = {}
+
+    def _forbid_entities(*_args, **_kwargs):
+>       raise expat.ExpatError("xmltodict.parse(): entities are disabled")
+E       xml.parsers.expat.ExpatError: xmltodict.parse(): entities are disabled
+
+xmltodict.py:358: ExpatError
+_____________________________ test_external_entity _____________________________
+
+    def test_external_entity():
+        xml = """
+        <!DOCTYPE external [
+            <!ENTITY ee SYSTEM "http://www.python.org/">
+        ]>
+        <root>&ee;</root>
+        """
+        with pytest.raises(ValueError, match="entities are disabled"):
+>           parse(xml)
+
+tests/test_xmltodict.py:448: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+xmltodict.py:381: in parse
+    parser.Parse(xml_input, True)
+./Modules/pyexpat.c:750: in StartDoctypeDecl
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+_args = ('external', None, None, 1), _kwargs = {}
+
+    def _forbid_entities(*_args, **_kwargs):
+>       raise expat.ExpatError("xmltodict.parse(): entities are disabled")
+E       xml.parsers.expat.ExpatError: xmltodict.parse(): entities are disabled
+
+xmltodict.py:358: ExpatError
+____________________ test_external_entity_with_custom_expat ____________________
+
+    def test_external_entity_with_custom_expat():
+        xml = """
+        <!DOCTYPE external [
+            <!ENTITY ee SYSTEM "http://www.python.org/">
+        ]>
+        <root>&ee;</root>
+        """
+    
+        class CustomExpat:
+            def __init__(self, external_entity_result):
+                self.external_entity_result = external_entity_result
+    
+            def ParserCreate(self, *args, **kwargs):
+                parser = ParserCreate(*args, **kwargs)
+    
+                def _handler(*args, **kwargs):
+                    return self.external_entity_result
+    
+                parser.ExternalEntityRefHandler = _handler
+                return parser
+    
+            ExpatError = expat.ExpatError
+    
+        with pytest.raises(expat.ExpatError):
+            parse(xml, disable_entities=False, expat=CustomExpat(0))
+        assert parse(xml, disable_entities=False, expat=CustomExpat(1)) == {"root": None}
+        with pytest.raises(ValueError):
+>           assert parse(xml, disable_entities=True, expat=CustomExpat(1))
+
+tests/test_xmltodict.py:479: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+xmltodict.py:381: in parse
+    parser.Parse(xml_input, True)
+./Modules/pyexpat.c:750: in StartDoctypeDecl
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+_args = ('external', None, None, 1), _kwargs = {}
+
+    def _forbid_entities(*_args, **_kwargs):
+>       raise expat.ExpatError("xmltodict.parse(): entities are disabled")
+E       xml.parsers.expat.ExpatError: xmltodict.parse(): entities are disabled
+
+xmltodict.py:358: ExpatError
+__________ test_disable_entities_true_allows_doctype_without_entities __________
+
+    def test_disable_entities_true_allows_doctype_without_entities():
+        xml = """<?xml version='1.0' encoding='UTF-8'?>
+        <!DOCTYPE data SYSTEM "diagram.dtd">
+        <foo>bar</foo>
+        """
+>       assert parse(xml, disable_entities=True) == {"foo": "bar"}
+
+tests/test_xmltodict.py:489: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+xmltodict.py:381: in parse
+    parser.Parse(xml_input, True)
+./Modules/pyexpat.c:750: in StartDoctypeDecl
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+_args = ('data', 'diagram.dtd', None, 0), _kwargs = {}
+
+    def _forbid_entities(*_args, **_kwargs):
+>       raise expat.ExpatError("xmltodict.parse(): entities are disabled")
+E       xml.parsers.expat.ExpatError: xmltodict.parse(): entities are disabled
+
+xmltodict.py:358: ExpatError
+=========================== short test summary info ============================
+FAILED tests/test_xmltodict.py::test_disable_entities_true_rejects_xmlbomb - ...
+FAILED tests/test_xmltodict.py::test_external_entity - xml.parsers.expat.Expa...
+FAILED tests/test_xmltodict.py::test_external_entity_with_custom_expat - xml....
+FAILED tests/test_xmltodict.py::test_disable_entities_true_allows_doctype_without_entities
+4 failed, 98 passed in 0.83s
+##[error]Process completed with exit code 1.

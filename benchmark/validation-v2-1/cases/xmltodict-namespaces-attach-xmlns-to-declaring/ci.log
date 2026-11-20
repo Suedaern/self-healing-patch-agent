@@ -1,0 +1,52 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+.............................................................F.......... [ 93%]
+.....                                                                    [100%]
+=================================== FAILURES ===================================
+_________ XMLToDictTestCase.test_namespace_on_root_without_other_attrs _________
+
+self = <tests.test_xmltodict.XMLToDictTestCase testMethod=test_namespace_on_root_without_other_attrs>
+
+    def test_namespace_on_root_without_other_attrs(self):
+        xml = """
+        <MyXML xmlns="http://www.xml.org/schemas/Test">
+            <Tag1>Text1</Tag1>
+            <Tag2 attr2="en">Text2</Tag2>
+            <Tag3>Text3</Tag3>
+            <Tag4 attr4="en">Text4</Tag4>
+        </MyXML>
+        """
+        namespaces = {
+            "http://www.xml.org/schemas/Test": None,
+        }
+        expected = {
+            "MyXML": {
+                "@xmlns": {"": "http://www.xml.org/schemas/Test"},
+                "Tag1": "Text1",
+                "Tag2": {"@attr2": "en", "#text": "Text2"},
+                "Tag3": "Text3",
+                "Tag4": {"@attr4": "en", "#text": "Text4"},
+            }
+        }
+>       self.assertEqual(
+            parse(xml, process_namespaces=True, namespaces=namespaces), expected
+        )
+E       AssertionError: {'MyXML': {'Tag1': 'Text1', 'Tag2': {'@attr2': 'en', [126 chars]4'}}} != {'MyXML': {'@xmlns': {'': 'http://www.xml.org/schemas[126 chars]4'}}}
+E       - {'MyXML': {'Tag1': 'Text1',
+E       + {'MyXML': {'@xmlns': {'': 'http://www.xml.org/schemas/Test'},
+E       +            'Tag1': 'Text1',
+E       -            'Tag2': {'#text': 'Text2',
+E       +            'Tag2': {'#text': 'Text2', '@attr2': 'en'},
+E       ?                                      +++++++++++++++++
+E       
+E       -                     '@attr2': 'en',
+E       -                     '@xmlns': {'': 'http://www.xml.org/schemas/Test'}},
+E                    'Tag3': 'Text3',
+E                    'Tag4': {'#text': 'Text4', '@attr4': 'en'}}}
+
+tests/test_xmltodict.py:500: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_xmltodict.py::XMLToDictTestCase::test_namespace_on_root_without_other_attrs
+1 failed, 76 passed in 0.17s
+##[error]Process completed with exit code 1.

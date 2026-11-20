@@ -1,0 +1,25 @@
+case_id: mistune-renderer-block-encoded-unsafe-url
+title: 'fix(renderer): block encoded unsafe URL schemes'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: mistune.c7101fc
+description: 'fix(renderer): block encoded unsafe URL schemes'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_security_urls.py::TestSafeUrlSecurity::test_percent_encoded_harmful_url_scheme_is_blocked
+expected_baseline: FAILED
+snapshot:
+  repository: lepture/mistune
+source:
+  type: open_source
+  author: mistune contributors
+  license: BSD-3-Clause
+  url: https://github.com/lepture/mistune/commit/c7101fcbb6e8790e8e39157c5ca2238fc6dd6cbc
+  derived_from: parent 2f2449dd0ab1976c98f4441f973c0a7f3d6f5ee4 with the regression tests of the fix commit
+  commit: c7101fcbb6e8790e8e39157c5ca2238fc6dd6cbc
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

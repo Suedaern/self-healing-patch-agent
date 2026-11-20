@@ -1,0 +1,40 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [ 57%]
+...........................................F..........                   [100%]
+=================================== FAILURES ===================================
+___________________________ test_timestamp_datetime ____________________________
+
+    def test_timestamp_datetime():
+        t = Timestamp(42, 14)
+        utc = datetime.timezone.utc
+        assert t.to_datetime() == datetime.datetime(1970, 1, 1, 0, 0, 42, 0, tzinfo=utc)
+    
+        ts = datetime.datetime(2024, 4, 16, 8, 43, 9, 420317, tzinfo=utc)
+        ts2 = datetime.datetime(2024, 4, 16, 8, 43, 9, 420318, tzinfo=utc)
+    
+        assert (
+            Timestamp.from_datetime(ts2).nanoseconds - Timestamp.from_datetime(ts).nanoseconds == 1000
+        )
+    
+        ts3 = datetime.datetime(2024, 4, 16, 8, 43, 9, 4256)
+        ts4 = datetime.datetime(2024, 4, 16, 8, 43, 9, 4257)
+        assert (
+            Timestamp.from_datetime(ts4).nanoseconds - Timestamp.from_datetime(ts3).nanoseconds == 1000
+        )
+    
+        assert Timestamp.from_datetime(ts).to_datetime() == ts
+    
+        # Regression test: pre-epoch fractional seconds must floor toward -inf.
+        pre_epoch = datetime.datetime(1969, 12, 31, 23, 59, 59, 500000, tzinfo=utc)
+        ts_pre_epoch = Timestamp.from_datetime(pre_epoch)
+>       assert ts_pre_epoch.seconds == -1
+E       assert 0 == -1
+E        +  where 0 = Timestamp(seconds=0, nanoseconds=500000000).seconds
+
+test/test_timestamp.py:109: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_timestamp.py::test_timestamp_datetime - assert 0 == -1
+1 failed, 125 passed in 2.27s
+##[error]Process completed with exit code 1.

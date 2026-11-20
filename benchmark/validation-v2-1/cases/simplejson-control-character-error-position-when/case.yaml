@@ -1,0 +1,31 @@
+case_id: simplejson-control-character-error-position-when
+title: Fix control character error position when content precedes the control char (#379)
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: easy
+family: simplejson.bded822
+description: 'Fix control character error position when content precedes the control char (#379) When
+  py_scanstring raises JSONDecodeError for a literal control character inside a string, it used prev_end
+  (start of the scanned content chunk) rather than the actual position of the offending character. For
+  inputs like "d\x18" this caused: - The error to name the wrong character (''d'' instead of ''\x18'')
+  - pos to point at the beginning of the content instead of the control character, disagreeing with the
+  stdlib json module Fix: use end - 1 (position of the terminator captured by the regex) as the error
+  location.'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- simplejson/tests/test_fail.py::TestFail::test_truncated_input
+expected_baseline: FAILED
+snapshot:
+  repository: simplejson/simplejson
+source:
+  type: open_source
+  author: simplejson contributors
+  license: MIT
+  url: https://github.com/simplejson/simplejson/commit/bded822467d955fe86a93aa3acdfe03d834f1eb3
+  derived_from: parent 639b2ee73b2de6b385fcd4d44e0e08054a4d8a0e with the regression tests of the fix commit
+  commit: bded822467d955fe86a93aa3acdfe03d834f1eb3
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

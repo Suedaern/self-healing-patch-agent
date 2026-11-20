@@ -1,0 +1,41 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+..................................F..................................... [ 21%]
+........................................................................ [ 42%]
+........................................ssssssssssssssssssssssssssssssss [ 64%]
+ssssssssssssssssssssssssssssssssssssssssss................ssssssss...... [ 85%]
+.................s.............................                          [100%]
+=================================== FAILURES ===================================
+_____________________ test_convert_author_email_non_ascii ______________________
+
+    def test_convert_author_email_non_ascii() -> None:
+        metadata = pyproject_metadata.StandardMetadata.from_pyproject(
+            {
+                "project": {
+                    "name": "example",
+                    "version": "0.1.0",
+                    "authors": [
+                        {"name": 'Antonín "Leopold" Dvořák', "email": "dvorak@example.com"},
+                    ],
+                    "maintainers": [
+                        {"name": "Björk", "email": "bjork@example.com"},
+                    ],
+                },
+            }
+        )
+        message = str(metadata.as_rfc822())
+>       assert r'Author-Email: "Antonín \"Leopold\" Dvořák" <dvorak@example.com>' in message
+E       assert 'Author-Email: "Antonín \\"Leopold\\" Dvořák" <dvorak@example.com>' in 'Metadata-Version: 2.1\nName: example\nVersion: 0.1.0\nAuthor-Email: =?utf-8?b?QW50b27DrW4gIkxlb3BvbGQiIER2b8WZw6Fr?= <dvorak@example.com>\nMaintainer-Email: =?utf-8?b?QmrDtnJr?= <bjork@example.com>\n\n'
+
+message    = 'Metadata-Version: 2.1\nName: example\nVersion: 0.1.0\nAuthor-Email: =?utf-8?b?QW50b27DrW4gIkxlb3BvbGQiIER2b8WZw6Fr?= <dvorak@example.com>\nMaintainer-Email: =?utf-8?b?QmrDtnJr?= <bjork@example.com>\n\n'
+metadata   = StandardMetadata(name='example', version=<Version('0.1.0')>, description=None, license=None, license_files=None, readm...}, import_names=None, import_namespaces=None, dynamic=[], dynamic_metadata=[], metadata_version=None, all_errors=False)
+
+tests/test_rfc822.py:267: AssertionError
+=========================== short test summary info ============================
+SKIPPED [74] tests/test_standard_metadata.py:51: exceptiongroup is not installed
+SKIPPED [8] tests/test_standard_metadata.py:898: exceptiongroup is not installed
+SKIPPED [1] tests/test_standard_metadata.py:1459: exceptiongroup is not installed
+FAILED tests/test_rfc822.py::test_convert_author_email_non_ascii - assert 'Au...
+1 failed, 251 passed, 83 skipped in 0.66s
+##[error]Process completed with exit code 1.

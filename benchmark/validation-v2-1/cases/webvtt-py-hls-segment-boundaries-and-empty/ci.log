@@ -1,0 +1,91 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+...................................................F......F.F........... [ 41%]
+........................................................................ [ 55%]
+........................................................................ [ 69%]
+........................................................................ [ 82%]
+........................................................................ [ 96%]
+.................                                                        [100%]
+=================================== FAILURES ===================================
+_________________ TestSegmenter.test_segment_with_no_captions __________________
+
+self = <tests.test_segmenter.TestSegmenter testMethod=test_segment_with_no_captions>
+
+    def test_segment_with_no_captions(self):
+        segmenter.segment(
+            webvtt_path=PATH_TO_SAMPLES / 'no_captions.vtt',
+            output=self.temp_dir.name
+            )
+    
+        _, dirs, files = next(os.walk(self.temp_dir.name))
+    
+        self.assertEqual(len(dirs), 0)
+>       self.assertEqual(len(files), 2)
+E       AssertionError: 1 != 2
+
+tests/test_segmenter.py:557: AssertionError
+_____ TestSegmenter.test_slice_segments_caption_ends_on_internal_boundary ______
+
+self = <tests.test_segmenter.TestSegmenter testMethod=test_slice_segments_caption_ends_on_internal_boundary>
+
+    def test_slice_segments_caption_ends_on_internal_boundary(self):
+        captions = [
+            Caption('00:01.000', '00:10.000', 'first'),
+            Caption('00:10.000', '00:10.001', 'second'),
+            ]
+    
+        segments = segmenter.slice_segments(captions, 10)
+    
+>       self.assertEqual(
+            [[c.text for c in segment] for segment in segments],
+            [['first'], ['second']]
+            )
+E       AssertionError: Lists differ: [['first'], ['first', 'second']] != [['first'], ['second']]
+E       
+E       First differing element 1:
+E       ['first', 'second']
+E       ['second']
+E       
+E       - [['first'], ['first', 'second']]
+E       ?              ---------
+E       
+E       + [['first'], ['second']]
+
+tests/test_segmenter.py:359: AssertionError
+___ TestSegmenter.test_slice_segments_last_caption_ends_on_segment_boundary ____
+
+self = <tests.test_segmenter.TestSegmenter testMethod=test_slice_segments_last_caption_ends_on_segment_boundary>
+
+    def test_slice_segments_last_caption_ends_on_segment_boundary(self):
+        captions = [
+            Caption('00:00.000', '00:09.000', 'first'),
+            Caption('00:09.000', '00:10.000', 'second'),
+            ]
+    
+        segments = segmenter.slice_segments(captions, 10)
+    
+>       self.assertEqual(
+            [[c.text for c in segment] for segment in segments],
+            [['first', 'second']]
+            )
+E       AssertionError: Lists differ: [['first', 'second'], ['second']] != [['first', 'second']]
+E       
+E       First list contains 1 additional elements.
+E       First extra element 1:
+E       ['second']
+E       
+E       - [['first', 'second'], ['second']]
+E       ?            ------------
+E       
+E       + [['first', 'second']]
+
+tests/test_segmenter.py:346: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_segmenter.py::TestSegmenter::test_segment_with_no_captions
+FAILED tests/test_segmenter.py::TestSegmenter::test_slice_segments_caption_ends_on_internal_boundary
+FAILED tests/test_segmenter.py::TestSegmenter::test_slice_segments_last_caption_ends_on_segment_boundary
+3 failed, 518 passed in 3.75s
+##[error]Process completed with exit code 1.

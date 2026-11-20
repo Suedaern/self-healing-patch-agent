@@ -1,0 +1,27 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+......................FF................................................ [ 72%]
+............................                                             [100%]
+=================================== FAILURES ===================================
+_______________ test_unparse_rejects_comment_with_double_hyphen ________________
+
+    def test_unparse_rejects_comment_with_double_hyphen():
+        obj = {"#comment": "bad--comment", "a": "1"}
+>       with pytest.raises(ValueError, match="cannot contain '--'"):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_dicttoxml.py:183: Failed
+_______________ test_unparse_rejects_comment_ending_with_hyphen ________________
+
+    def test_unparse_rejects_comment_ending_with_hyphen():
+        obj = {"#comment": "trailing-", "a": "1"}
+>       with pytest.raises(ValueError, match="cannot end with '-'"):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_dicttoxml.py:189: Failed
+=========================== short test summary info ============================
+FAILED tests/test_dicttoxml.py::test_unparse_rejects_comment_with_double_hyphen
+FAILED tests/test_dicttoxml.py::test_unparse_rejects_comment_ending_with_hyphen
+2 failed, 98 passed in 0.71s
+##[error]Process completed with exit code 1.

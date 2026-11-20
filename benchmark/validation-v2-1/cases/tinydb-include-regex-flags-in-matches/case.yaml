@@ -1,0 +1,27 @@
+case_id: tinydb-include-regex-flags-in-matches
+title: 'fix: include regex flags in matches/search query hash (#640)'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: tinydb.e83efcd
+description: 'fix: include regex flags in matches/search query hash (#640) Queries that differed only
+  by flags shared a Table query-cache entry, so a case-insensitive search could poison a later case-sensitive
+  one. Fixes #637'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_queries.py::test_regex_flags_affect_hash_and_query_cache
+expected_baseline: FAILED
+snapshot:
+  repository: msiemens/tinydb
+source:
+  type: open_source
+  author: tinydb contributors
+  license: MIT
+  url: https://github.com/msiemens/tinydb/commit/e83efcdf7df0a57db52c650f4bdf4fd9ae084f87
+  derived_from: parent 18d73a15066a04c77f19ae9a8c03d582bd344c0d with the regression tests of the fix commit
+  commit: e83efcdf7df0a57db52c650f4bdf4fd9ae084f87
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

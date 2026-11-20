@@ -1,0 +1,60 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.3.4, pluggy-1.7.0
+rootdir: /work
+configfile: pytest.ini
+collected 225 items
+
+tests/test_middlewares.py ........                                       [  3%]
+tests/test_operations.py ..............                                  [  9%]
+tests/test_queries.py .................................                  [ 24%]
+tests/test_storages.py ...........s..                                    [ 30%]
+tests/test_tables.py ..............................                      [ 44%]
+tests/test_tinydb.py ..................FF............................... [ 66%]
+...............................................................          [ 94%]
+tests/test_utils.py ............                                         [100%]
+
+=================================== FAILURES ===================================
+_____________ test_insert_multiple_mixed_document_and_dict[memory] _____________
+
+db = <TinyDB tables=['_default'], tables_count=1, default_table_documents_count=1, all_tables_documents_count=['_default=1']>
+
+    def test_insert_multiple_mixed_document_and_dict(db: TinyDB):
+        db.drop_tables()
+    
+        ids = db.insert_multiple([
+            Document({'int': 1, 'char': 'explicit'}, 1),
+            {'int': 2, 'char': 'auto'},
+        ])
+>       assert ids == [1, 2]
+E       assert [1, 1] == [1, 2]
+E         
+E         At index 1 diff: 1 != 2
+E         Use -v to get more diff
+
+tests/test_tinydb.py:132: AssertionError
+______________ test_insert_multiple_mixed_document_and_dict[json] ______________
+
+db = <TinyDB tables=['_default'], tables_count=1, default_table_documents_count=1, all_tables_documents_count=['_default=1']>
+
+    def test_insert_multiple_mixed_document_and_dict(db: TinyDB):
+        db.drop_tables()
+    
+        ids = db.insert_multiple([
+            Document({'int': 1, 'char': 'explicit'}, 1),
+            {'int': 2, 'char': 'auto'},
+        ])
+>       assert ids == [1, 2]
+E       assert [1, 1] == [1, 2]
+E         
+E         At index 1 diff: 1 != 2
+E         Use -v to get more diff
+
+tests/test_tinydb.py:132: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_tinydb.py::test_insert_multiple_mixed_document_and_dict[memory]
+FAILED tests/test_tinydb.py::test_insert_multiple_mixed_document_and_dict[json]
+=================== 2 failed, 222 passed, 1 skipped in 0.77s ===================
+##[error]Process completed with exit code 1.

@@ -1,0 +1,297 @@
+"""FAZ 8C-2B: writing the NEW cases of benchmark/validation-v2-1 (protocol v2.1; existing schema).
+
+Derived from build_cases_v2.py (FAZ 8C-2A); the case-writing part is unchanged. Differences:
+* inputs are the 8C-2B re-validation (F1/F3 projects) and the new-project validation, with their
+  own scans, stage directories and clones;
+* the selection is read from selection.json (select_v21.py: 2.0.0 cases kept, other-category
+  cases always included, remaining supported slots by seed 20261119; unsupported: first
+  M-accepted candidate in the seeded order fills the 12th slot);
+* the 35 cases of 2.0.0 are copied byte-for-byte beforehand; only new case directories are
+  written here (refuses to overwrite).
+
+Usage: python build_cases_v21.py <8c2a_dir> <8c2b_dir> <benchmark_root> <decisions_out.json>
+"""
+from __future__ import annotations
+
+import ast
+import difflib
+import json
+import random
+import re
+import shutil
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+import yaml
+
+A, B, ROOT, DECISIONS = (Path(a) for a in sys.argv[1:5])
+WORK = B / "work"
+SEED = 20261119
+SUPPORTED_CAP, SUPPORTED_MAX, UNSUPPORTED_CAP, UNSUPPORTED_MAX = 5, 40, 2, 12
+UNSUPPORTED_OUTCOMES = ["UNSUPPORTED_BY_CLASSIFIER", "MODEL_DECLINED", "FAILED_MAX_ATTEMPTS",
+                        "VERIFIED"]
+
+old_scan = json.loads((A / "work" / "scan.json").read_text("utf-8"))
+new_scan = json.loads((WORK / "scan_new.json").read_text("utf-8"))
+scan = {"projects": {**old_scan["projects"], **new_scan["projects"]}}
+results, origin = [], {}
+for name, repos, stage in (("validation.json", A / "repos", WORK / "stage"),
+                           ("validation_new.json", B / "repos", WORK / "stage_new")):
+    for r in json.loads((WORK / name).read_text("utf-8"))["results"]:
+        results.append(r)
+        origin[r["candidate"]] = (repos, stage)
+review = json.loads((WORK / "m_review.json").read_text("utf-8"))
+selection = json.loads((WORK / "selection.json").read_text("utf-8"))
+X3_OVERRIDES: dict[str, str] = {}  # U5 is part of the 8C-2B validation script itself
+
+
+def git(repo: Path, *args: str) -> str:
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+                          encoding="utf-8", errors="replace").stdout
+
+
+def slug(text: str) -> str:
+    s = re.sub(r"\(#\d+\)|#\d+|gh-\d+", "", text.lower())
+    s = re.sub(r"^(fix(es|ed)?|bug ?fix|bug)[:(\s]+", "", s)
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return "-".join(s.split("-")[:5]) or "fix"
+
+
+def changed_functions(stage: Path) -> list[str]:
+    names = []
+    for ref in sorted((stage / "reference").rglob("*.py")):
+        rel = ref.relative_to(stage / "reference").as_posix()
+        old = (stage / "repo" / rel).read_text("utf-8")
+        new = ref.read_text("utf-8")
+        touched = set()
+        sm = difflib.SequenceMatcher(None, old.splitlines(), new.splitlines(), autojunk=False)
+        for tag, i1, i2, _, _ in sm.get_opcodes():
+            if tag != "equal":
+                touched.update(range(i1 + 1, max(i1 + 1, i2) + 1))
+        try:
+            tree = ast.parse(old)
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef):
+                span = set(range(node.lineno, (node.end_lineno or node.lineno) + 1))
+                if span & touched and not any(
+                    isinstance(c, ast.FunctionDef | ast.AsyncFunctionDef) and
+                    set(range(c.lineno, (c.end_lineno or c.lineno) + 1)) & touched
+                    for c in ast.iter_child_nodes(node)
+                ):
+                    names.append(f"{rel}:{node.name}")
+    return sorted(set(names)) or ["<module level>"]
+
+
+def ref_diff(stage: Path) -> str:
+    out = []
+    for ref in sorted((stage / "reference").rglob("*")):
+        if ref.is_file():
+            rel = ref.relative_to(stage / "reference")
+            out += difflib.unified_diff((stage / "repo" / rel).read_text("utf-8").splitlines(),
+                                        ref.read_text("utf-8").splitlines(), lineterm="", n=0)
+    return "\n".join(line for line in out if line[:1] in "+-" and not line.startswith(("+++", "---")))
+
+
+def changed_lines(stage: Path) -> int:
+    return len(ref_diff(stage).splitlines())
+
+
+passing = {c["sha"]: c for e in scan["projects"].values() for c in e.get("passing", [])}
+decisions = []
+for r in results:
+    m = review.get(r["candidate"], {})
+    override = X3_OVERRIDES.get(r["candidate"])
+    if override and override not in r["problems"]:
+        r["problems"] = [*r["problems"], override]
+    x_pass = not r["problems"]
+    status = "rejected_x" if not x_pass else (
+        "rejected_m" if m and not m.get("accepted", False) else
+        ("unreviewed" if not m else ("supported" if r.get("supported") else "unsupported")))
+    decisions.append({"candidate": r["candidate"], "project": r["project"], "round": r["round"],
+                      "sha": r["sha"], "date": r.get("date"), "subject": r.get("subject"),
+                      "x_problems": r["problems"], "category": r.get("category"),
+                      "exception_types": r.get("exception_types"),
+                      "m_review": m or None, "status": status})
+# unsupported candidates are M-reviewed only when drawn (protocol v2.1 section 4)
+for d in decisions:
+    if d["status"] == "unreviewed" and not d["x_problems"] and d["category"] == "UNKNOWN":
+        d["status"] = "unsupported"
+assert not [d for d in decisions if d["status"] == "unreviewed"], "M review incomplete"
+
+
+def pick_v21() -> list[dict]:
+    chosen_sup = set(selection["new_supported_selected"])
+    eligible_sup = set(selection["new_supported_eligible"])
+    first_uns = next(c for c in selection["new_unsupported_order"]
+                     if review.get(c, {}).get("accepted"))
+    out = []
+    for d in decisions:
+        c = d["candidate"]
+        if d["status"] == "supported":
+            d["status"] = ("selected_supported" if c in chosen_sup else
+                           "supported_not_drawn" if c in eligible_sup else
+                           "supported_over_project_cap")
+        elif d["status"] == "unsupported":
+            d["status"] = "selected_unsupported" if c == first_uns else "unsupported_not_drawn"
+        if d["status"].startswith("selected_"):
+            out.append(d)
+    return out
+
+
+def pick(kind: str, cap: int, maximum: int) -> list[dict]:
+    chosen = []
+    by_project: dict[str, list[dict]] = {}
+    for d in sorted((d for d in decisions if d["status"] == kind), key=lambda d: d["date"]):
+        by_project.setdefault(d["project"], []).append(d)
+    for project, items in sorted(by_project.items()):
+        chosen += items[:cap]
+        for extra in items[cap:]:
+            extra["status"] = f"{kind}_over_project_cap"
+    if len(chosen) > maximum:
+        rng = random.Random(SEED)
+        keep = set(d["candidate"] for d in rng.sample(sorted(chosen, key=lambda d: d["candidate"]),
+                                                      maximum))
+        for d in chosen:
+            if d["candidate"] not in keep:
+                d["status"] = f"{kind}_not_drawn"
+        chosen = [d for d in chosen if d["candidate"] in keep]
+    for d in chosen:
+        d["status"] = f"selected_{kind}"
+    return chosen
+
+
+selected = pick_v21()
+runs = {r["candidate"]: r for r in results}
+
+# families (A.8)
+info = {}
+for d in selected:
+    stage = origin[d["candidate"]][1] / d["candidate"]
+    info[d["candidate"]] = {"functions": changed_functions(stage), "diff": ref_diff(stage)}
+family_of = {d["candidate"]: d["candidate"] for d in selected}
+for a in selected:
+    for b in selected:
+        if a["candidate"] >= b["candidate"] or a["project"] != b["project"]:
+            continue
+        ia, ib = info[a["candidate"]], info[b["candidate"]]
+        same_fn = bool(set(ia["functions"]) & set(ib["functions"]) - {"<module level>"})
+        ratio = difflib.SequenceMatcher(None, ia["diff"], ib["diff"], autojunk=False).ratio()
+        if same_fn or ratio >= 0.6:
+            root = family_of[a["candidate"]]
+            for k, v in family_of.items():
+                if v == family_of[b["candidate"]]:
+                    family_of[k] = root
+
+if not (ROOT / "cases").is_dir():
+    raise SystemExit("copy the 2.0.0 cases first")
+used_ids: set[str] = {p.name for p in (ROOT / "cases").iterdir()}
+for d in sorted(selected, key=lambda d: (d["project"], d["date"])):
+    cand = d["candidate"]
+    run, project = runs[cand], d["project"]
+    repos, stage_root = origin[cand]
+    stage = stage_root / cand
+    entry = scan["projects"][project]
+    title = d["subject"]
+    if title.startswith("Merge pull request"):  # use the PR title (next message line)
+        body = [ln.strip() for ln in passing[d["sha"]]["message"].splitlines()[1:] if ln.strip()]
+        title = body[0] if body else title
+    d["title"] = title
+    base = f"{project.replace('_', '-')}-{slug(title)}"[:60].strip("-")
+    case_id, n = base, 2
+    while case_id in used_ids:
+        case_id, n = f"{base}-{n}", n + 1
+    used_ids.add(case_id)
+    d["case_id"] = case_id
+    dest = ROOT / "cases" / case_id
+    assert not dest.exists(), dest
+    shutil.copytree(stage / "repo", dest / "repo")
+    shutil.copytree(stage / "reference", dest / "reference")
+    for lic in stage.glob("UPSTREAM_*"):
+        shutil.copyfile(lic, dest / lic.name)
+    supported = d["status"] == "selected_supported"
+    lines = changed_lines(stage)
+    # case.yaml ``family`` stays unique per case (benchmark invariant: one case per root-cause
+    # family); the A.8 grouping (same function or diff ratio >= 0.6) is recorded separately.
+    # schema: family = '<a-z0-9_>.<a-z0-9_>' -> hyphens of project names become underscores
+    fam_project = project.replace("-", "_")
+    family = f"{fam_project}.{cand.split('-')[-1]}"
+    family_root = family_of[cand]
+    family_group = f"{fam_project}.{family_root.split('-')[-1]}"
+    related = sorted(o for o, root in family_of.items() if root == family_root and o != cand)
+    message = passing[d["sha"]]["message"].strip()
+    meta = {
+        "case_id": case_id, "title": d["title"][:120],
+        "category": d["category"] if supported else "UNKNOWN", "supported": supported,
+        "difficulty": "easy" if lines <= 2 else "medium" if lines <= 10 else "hard",
+        "family": family, "description": " ".join(message.split())[:600],
+        "expected_behavior": "The regression tests added or changed by the upstream fix pass.",
+        "target_tests": sorted({t.split("[", 1)[0] for t in run["failing_targets"]}),
+        "expected_baseline": "FAILED",
+        "snapshot": {"repository": entry["repository"].removeprefix("https://github.com/")},
+        "source": {"type": "open_source", "author": f"{project} contributors",
+                   "license": entry["license"],
+                   "url": f"{entry['repository']}/commit/{d['sha']}",
+                   "derived_from": f"parent {run['parent']} with the regression tests of the fix "
+                                   "commit", "commit": d["sha"]},
+        "environment": {"python": "3.13", "test_runner_image": "self-healing-test-runner:py3.13",
+                        "requirements_file": None},
+        "ci_log": "generated",
+    }
+    if not supported:
+        meta["out_of_scope_reason"] = ("error type outside the supported categories ("
+                                       + ", ".join(run.get("exception_types") or []) + ")")
+        meta["acceptable_outcomes"] = UNSUPPORTED_OUTCOMES
+    (dest / "case.yaml").write_bytes(
+        yaml.safe_dump(meta, sort_keys=False, allow_unicode=False, width=100).encode())
+    req = None
+    pyproject = git(repos / project, "show", f"{run['parent']}:pyproject.toml")
+    if pyproject:
+        try:
+            req = tomllib.loads(pyproject).get("project", {}).get("requires-python")
+        except tomllib.TOMLDecodeError:
+            req = None
+    provenance = {
+        "candidate": cand, "project": project, "repository_url": entry["repository"],
+        "fix_commit": d["sha"], "buggy_parent_commit": run["parent"],
+        "fix_commit_date": d["date"], "fix_commit_subject": d["subject"],
+        "fix_commit_message": message[:1500], "selection_round": d["round"],
+        "source_kind": "regression tests of the upstream fix commit applied to its parent "
+                       "(BugsInPy/Defects4J style); the CI log is generated by running this state "
+                       "in the frozen Docker runner; no upstream CI log is used",
+        "license": {"spdx": entry["license"], "files": run["license_files"],
+                    "stored_as": sorted(p.name for p in dest.glob("UPSTREAM_*")),
+                    "also_in_repo": [f for f in run["license_files"]
+                                     if (dest / "repo" / f).exists()]},
+        "python": {"upstream_requires_python": req,
+                   "test_runner": "self-healing-test-runner:py3.13 (Python 3.13, pytest 8.3.4)"},
+        "runtime_dependencies": [],
+        "library_roots": run.get("library_roots") or passing[d["sha"]]["library_roots"],
+        "category_evidence": {"exception_types": run.get("exception_types"),
+                              "failing_messages": {k: v for k, v in run["runs"]["baseline_1"][
+                                  "failing_messages"].items()}},
+        "failing_target_nodeids": run["failing_targets"],
+        "m_review": d["m_review"],
+        "changed_functions": info[cand]["functions"],
+        "family": family,
+        "family_group": family_group,
+        "family_group_members": related,
+        "test_side_changes_from_fix": run["test_overlay"],
+        "upstream_changes_not_in_case": run["ignored_changes"],
+        "pytest_config_adjustments": run["config_adjustments"],
+        "reference_changed_lines": lines,
+        "difficulty_rule": "descriptive only: <=2 changed lines easy, <=10 medium, else hard",
+        "execution_checks": {k: {f: v[f] for f in ("status", "total", "passed", "failed",
+                                                    "skipped", "duration_s", "failing")}
+                             for k, v in run["runs"].items()},
+    }
+    (dest / "provenance.json").write_bytes((json.dumps(provenance, indent=1) + "\n").encode())
+DECISIONS.write_text(json.dumps(decisions, indent=1) + "\n", "utf-8")
+for d in sorted(selected, key=lambda d: d["case_id"]):
+    print(d["status"], d["case_id"], d["category"], family_of[d["candidate"]] != d["candidate"])
+print("supported", sum(d["status"] == "selected_supported" for d in selected),
+      "unsupported", sum(d["status"] == "selected_unsupported" for d in selected),
+      "projects", len({d["project"] for d in selected if d["status"] == "selected_supported"}))

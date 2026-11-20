@@ -1,0 +1,25 @@
+case_id: multipart-parse-form-data-should-pass
+title: 'fix: parse_form_data should pass down strict mode.'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: multipart.6acc6db
+description: 'fix: parse_form_data should pass down strict mode.'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- test/test_wsgi_parser.py::TestFormParser::test_multipart_strict_passed_to_parser
+expected_baseline: FAILED
+snapshot:
+  repository: defnull/multipart
+source:
+  type: open_source
+  author: multipart contributors
+  license: MIT
+  url: https://github.com/defnull/multipart/commit/6acc6db86221111bf78e05b77c118cd6fd7db6dd
+  derived_from: parent a14fdd637f1a69b6e8db06603489ac495efd1bb2 with the regression tests of the fix commit
+  commit: 6acc6db86221111bf78e05b77c118cd6fd7db6dd
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

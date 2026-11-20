@@ -1,0 +1,26 @@
+case_id: tinydb-reject-cachingmiddleware-reads-and-writes
+title: 'fix: reject CachingMiddleware reads and writes after close (#634)'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: tinydb.18d73a1
+description: 'fix: reject CachingMiddleware reads and writes after close (#634) * Stop CachingMiddleware
+  from accepting writes after close. * Keep the json write reopen check in its original test.'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_middlewares.py::test_caching_rejects_use_after_close
+expected_baseline: FAILED
+snapshot:
+  repository: msiemens/tinydb
+source:
+  type: open_source
+  author: tinydb contributors
+  license: MIT
+  url: https://github.com/msiemens/tinydb/commit/18d73a15066a04c77f19ae9a8c03d582bd344c0d
+  derived_from: parent bd034d0e95d64a1da0e86387daa950eed3534fff with the regression tests of the fix commit
+  commit: 18d73a15066a04c77f19ae9a8c03d582bd344c0d
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

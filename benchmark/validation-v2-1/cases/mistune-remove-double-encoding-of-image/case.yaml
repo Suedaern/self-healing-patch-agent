@@ -1,0 +1,26 @@
+case_id: mistune-remove-double-encoding-of-image
+title: 'fix: remove double-encoding of image alt text'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: easy
+family: mistune.71ec947
+description: 'Merge pull request #440 from lawrence3699/fix/image-alt-double-encoding fix: remove double-encoding
+  of image alt text'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_misc.py::TestMiscCases::test_image_alt_no_double_encoding
+expected_baseline: FAILED
+snapshot:
+  repository: lepture/mistune
+source:
+  type: open_source
+  author: mistune contributors
+  license: BSD-3-Clause
+  url: https://github.com/lepture/mistune/commit/71ec9477ebfcf8dab0068804baf2c77461d77fbb
+  derived_from: parent 2855622d7fe235c6c805716edff943b5945d1eea with the regression tests of the fix commit
+  commit: 71ec9477ebfcf8dab0068804baf2c77461d77fbb
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

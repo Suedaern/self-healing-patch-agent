@@ -432,6 +432,25 @@ python scripts/run_ablation.py --plan experiments/plans/shpa-v2-ablation/plan.js
     --output data/benchmarks/shpa-v2-ablation --i-have-approval    # yalnızca onaydan sonra
 ```
 
+### FAZ 8C-2B: genişletilmiş benchmark, r2 planı ve pilot
+
+- **Benchmark:** `benchmark/validation-v2-1` (`shpa-validation` 2.1.0). 40 desteklenen vaka
+  (16 proje) ve 12 desteklenmeyen vaka; 2.0.0'ın 35 vakası bayt düzeyinde aynen içindedir.
+  Kural ve sonuçlar: [docs/validation-set-protocol-v2-1.md](docs/validation-set-protocol-v2-1.md).
+  Kayıt: `experiments/validation-set/validation-v2-1/`. 2.0.0 değişmeden korunur.
+- **Ablation r2:** aynı tasarım ve analiz, yalnızca benchmark değişti
+  ([docs/ablation-protocol-v2-r2.md](docs/ablation-protocol-v2-r2.md),
+  `experiments/plans/shpa-v2-ablation-r2/`). Tam ablation ayrı onay gerektirir.
+- **Pilot:** yalnızca geliştirme vakalarında 30 deneme
+  (`experiments/plans/shpa-v2-pilot/`; ön kontrol `scripts/pilot_precheck.py`). Bağımsız
+  doğrulama değildir.
+
+```bash
+python scripts/validate_benchmark.py --root benchmark/validation-v2-1 --execute docker   # 52/52
+python scripts/pilot_precheck.py --plans experiments/plans/shpa-v2-pilot \
+    --out experiments/plans/shpa-v2-pilot/precheck.json
+```
+
 ## Veritabanı ve migration'lar (Alembic)
 
 Şema Alembic migration'larıyla yönetilir ve uygulama açılışında otomatik olarak `head`'e yükseltilir.

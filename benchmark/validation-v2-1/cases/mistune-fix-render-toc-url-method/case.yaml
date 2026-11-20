@@ -1,0 +1,25 @@
+case_id: mistune-fix-render-toc-url-method
+title: 'fix: fix render_toc_url method for rendering empty iterable, via #407'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: mistune.ac53009
+description: 'fix: fix render_toc_url method for rendering empty iterable, via #407'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_hooks.py::TestTocHook::test_render_empty_toc
+expected_baseline: FAILED
+snapshot:
+  repository: lepture/mistune
+source:
+  type: open_source
+  author: mistune contributors
+  license: BSD-3-Clause
+  url: https://github.com/lepture/mistune/commit/ac53009ecee7c8bd463c6bc18da885bf20a0167b
+  derived_from: parent 34f5a77789a03d7a196f19ee029a3a7aea724da1 with the regression tests of the fix commit
+  commit: ac53009ecee7c8bd463c6bc18da885bf20a0167b
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

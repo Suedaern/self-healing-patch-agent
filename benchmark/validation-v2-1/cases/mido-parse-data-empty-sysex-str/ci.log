@@ -1,0 +1,140 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+..................................FFF................................... [ 57%]
+......................................................                   [100%]
+=================================== FAILURES ===================================
+___________________________ test_decode_empty_sysex ____________________________
+
+value = '()'
+
+    def _parse_data(value):
+        if not value.startswith('(') and value.endswith(')'):
+            raise ValueError('missing parentheses in data message')
+    
+        try:
+>           return [int(byte) for byte in value[1:-1].split(',')]
+E           ValueError: invalid literal for int() with base 10: ''
+
+mido/messages/strings.py:47: ValueError
+
+The above exception was the direct cause of the following exception:
+
+    def test_decode_empty_sysex():
+>       assert Message.from_str('sysex data=() time=0').data == ()
+
+tests/messages/test_strings.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mido/messages/messages.py:193: in from_str
+    return cl(**str2msg(text))
+mido/messages/strings.py:69: in str2msg
+    value = _parse_data(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = '()'
+
+    def _parse_data(value):
+        if not value.startswith('(') and value.endswith(')'):
+            raise ValueError('missing parentheses in data message')
+    
+        try:
+            return [int(byte) for byte in value[1:-1].split(',')]
+        except ValueError as ve:
+>           raise ValueError('unable to parse data bytes') from ve
+E           ValueError: unable to parse data bytes
+
+mido/messages/strings.py:49: ValueError
+___________________________ test_sysex_str_roundtrip ___________________________
+
+value = '()'
+
+    def _parse_data(value):
+        if not value.startswith('(') and value.endswith(')'):
+            raise ValueError('missing parentheses in data message')
+    
+        try:
+>           return [int(byte) for byte in value[1:-1].split(',')]
+E           ValueError: invalid literal for int() with base 10: ''
+
+mido/messages/strings.py:47: ValueError
+
+The above exception was the direct cause of the following exception:
+
+    def test_sysex_str_roundtrip():
+        for data in [(), (1,), (1, 2, 3)]:
+            msg = Message('sysex', data=data)
+>           assert Message.from_str(str(msg)) == msg
+
+tests/messages/test_strings.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mido/messages/messages.py:193: in from_str
+    return cl(**str2msg(text))
+mido/messages/strings.py:69: in str2msg
+    value = _parse_data(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = '()'
+
+    def _parse_data(value):
+        if not value.startswith('(') and value.endswith(')'):
+            raise ValueError('missing parentheses in data message')
+    
+        try:
+            return [int(byte) for byte in value[1:-1].split(',')]
+        except ValueError as ve:
+>           raise ValueError('unable to parse data bytes') from ve
+E           ValueError: unable to parse data bytes
+
+mido/messages/strings.py:49: ValueError
+_______________________ test_decode_sysex_missing_parens _______________________
+
+value = '1,2,3'
+
+    def _parse_data(value):
+        if not value.startswith('(') and value.endswith(')'):
+            raise ValueError('missing parentheses in data message')
+    
+        try:
+>           return [int(byte) for byte in value[1:-1].split(',')]
+E           ValueError: invalid literal for int() with base 10: ''
+
+mido/messages/strings.py:47: ValueError
+
+The above exception was the direct cause of the following exception:
+
+    def test_decode_sysex_missing_parens():
+        with raises(ValueError, match='missing parentheses'):
+>           Message.from_str('sysex data=1,2,3 time=0')
+
+tests/messages/test_strings.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mido/messages/messages.py:193: in from_str
+    return cl(**str2msg(text))
+mido/messages/strings.py:69: in str2msg
+    value = _parse_data(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = '1,2,3'
+
+    def _parse_data(value):
+        if not value.startswith('(') and value.endswith(')'):
+            raise ValueError('missing parentheses in data message')
+    
+        try:
+            return [int(byte) for byte in value[1:-1].split(',')]
+        except ValueError as ve:
+>           raise ValueError('unable to parse data bytes') from ve
+E           ValueError: unable to parse data bytes
+
+mido/messages/strings.py:49: ValueError
+
+During handling of the above exception, another exception occurred:
+
+    def test_decode_sysex_missing_parens():
+>       with raises(ValueError, match='missing parentheses'):
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'missing parentheses'
+E        Input: 'unable to parse data bytes'
+
+tests/messages/test_strings.py:37: AssertionError
+##[error]Process completed with exit code 1.

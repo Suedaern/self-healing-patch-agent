@@ -201,3 +201,125 @@ Ek olarak:
     korunur.
 - **Yeni plan:** `experiments/plans/shpa-v2-ablation-r2/`. Tasarım (`abc-latin-blocks-v1`, seed
   `20261120`) ve analiz (`ablation-analysis-v1`) aynıdır.
+
+---
+
+# B. Sonuçlar (seçim tamamlandıktan sonra yazıldı)
+
+Tüm ara dosyalar `experiments/validation-set/validation-v2-1/` altındadır (`decisions.csv`,
+`decisions.json`, betikler `scripts/*.txt`). Seçimde hiçbir model çağrısı yapılmadı.
+
+## B.1 Yeni proje taraması
+
+- **Uygunluk:** 52 projeden 4'ü dışlandı.
+  - E1 (lisans tanınmadı veya yok): html2text, orderly-set, pytest-rerunfailures.
+  - E2 (çalışma zamanı bağımlılığı): w3lib.
+- **Adaylar:** 48 uygun projeden 31'inde C1–C4'ü karşılayan aday commit bulundu; turlar
+  uygulandıktan sonra bu projelerden 172 aday yürütüldü.
+- **Karar kaydının kapsamı:** 267 aday = 172 yeni proje adayı + 95 F1/F3 yeniden doğrulama
+  adayı (cachetools, charset_normalizer, click, marshmallow, python-statemachine, semver,
+  validators, websockets).
+- **Karar dağılımı (267 aday):**
+
+  | Durum | Sayı |
+  |---|---|
+  | X kurallarıyla elendi | 219 |
+  | M incelemesinde elendi | 6 |
+  | Desteklenen, seçildi | 16 |
+  | Desteklenen, seed ile seçilmedi | 3 |
+  | Desteklenmeyen, seçildi | 1 |
+  | Desteklenmeyen, seed ile seçilmedi | 22 |
+
+- **En sık X reddi nedenleri:**
+  - hatalı sürümde toplama hatası (51);
+  - hedef dışı testler hatalı sürümde de başarısız (47);
+  - altyapı hatası (38): eksik bağımlılık, zaman aşımı;
+  - X4: 200 000 baytı aşan test verisi (ör. pickle örnekleri, CommonMark spesifikasyonu);
+  - hatalı sürümde hedef test zaten geçiyor (11).
+- **M incelemesi retleri:**
+  - cachetools-e963102 (M1): yeni bağ sırası tanımı;
+  - pyproject-metadata-5f49b28 ve -68a22f8 (M1): yeni standart desteği;
+  - pyproject-metadata-a8656f1 (M1): mesaj yeniden yazımı;
+  - wrapt-35d8d1b (M1): API değişikliği;
+  - webvtt-py-bb825b2 (M2): hedef test duvar saati süresi ölçüyor (`perf_counter`).
+- **Seed ile seçilmeyen desteklenen adaylar:** mido-d261ee4, pyproject-metadata-dbbb823,
+  wrapt-db45a2e (seed `20261119`).
+
+## B.2 U7: kategori kuralının uygulanması
+
+- **Kural (A.6'nın uygulanışı):** assertion dışı kategorideki doğrulanmış desteklenen vakalar
+  seed çekilişinden önce her zaman alınır; kalan yerler seed ile doldurulur.
+- **Kayıt:** ilk seçim çalıştırması bu adımı atlamıştı
+  (`selection_run1_without_category_rule.json`). Hata fark edilince kural uygulanarak ikinci
+  çalıştırma yapıldı (`selection.json`). İki çalıştırma da kayıtlıdır.
+- **Etkisi:** `itemadapter-4983811` (`ATTRIBUTE_ERROR`) önceden alındı.
+
+## B.3 Uzun yol sorunu
+
+- **Sorun:** beartype ve tomli depoları Windows'ta "Filename too long" hatasıyla
+  klonlanamadı / anlık görüntüsü alınamadı.
+- **Düzeltme:** `core.longpaths true` ve kısa bir hazırlık dizini kullanıldı; adaylar baştan
+  yürütüldü (`validation_new_projects.json`; önceki sonuç
+  `validation_new_projects_before_longpaths.json`).
+- **Etkisi:** yeniden yürütülen üç adayın üçü de X4 ile elendi. Seçim değişmedi.
+
+## B.4 Son küme
+
+- **Kimlik:** `shpa-validation` 2.1.0, manifest SHA-256
+  `80ae73ac402c35254fae7fe1b80d8abe7aae704034081b84744cc2ece6d7ecc8`.
+- **Vakalar:** 52 vaka.
+  - 40 desteklenen vaka, 16 projeden. Alt sınırlar (30 vaka, 8 proje) karşılandı.
+  - 12 desteklenmeyen vaka: 2.0.0'ın 11 vakası ve mido-parse-data-empty-sysex-str.
+- **Proje başına desteklenen vakalar:**
+
+  | Proje | Vaka | Proje | Vaka |
+  |---|---|---|---|
+  | mistune | 5 | msgpack | 3 |
+  | tinydb | 5 | pyjwt | 3 |
+  | xmltodict | 5 | itemadapter | 2 |
+  | multipart | 4 | pyproject-metadata | 2 |
+  | pathspec | 3 | webvtt-py | 2 |
+  | pyasn1 | 1 | bracex | 1 |
+  | tabulate | 1 | cachetools | 1 |
+  | simplejson | 1 | wrapt | 1 |
+
+- **Ortam düzeltmeleri:** F1 (`pythonpath = src`) seçilen iki vakada uygulandı:
+  cachetools-merge-branch-gaoflow-fix-tlru (yeni `pytest.ini`) ve
+  wrapt-honor-the-declared-pathlike-interface (mevcut `pytest.ini`'ye ayar). F3 hiçbir seçilen
+  vakada gerekmedi. tinydb vakalarındaki `addopts` düzeltmesi 2.0.0'dan (A.4) gelir.
+- **2.0.0 vakaları:** 35 vaka 2.0.0'dakiyle bayt düzeyinde aynıdır (1383 dosya). 2.0.0 dizini
+  ve manifesti değişmedi.
+- **Resmî doğrulama:** `validate_benchmark.py --execute docker`: 52/52 vaka geçerli.
+  - 63 "yakın kopya kaynak" uyarısı vardır. Hepsi aynı projenin aynı dosyasının farklı
+    commit'lerdeki sürümleridir (2.0.0'daki gibi). Aileler farklıdır; hata değildir.
+
+## B.5 Hata kategorileri
+
+- **2.0.0'ın 24 özgün desteklenen vakasının tamamı `PYTEST_ASSERTION_FAILURE`'dır.**
+- **2.1.0:** 39 `PYTEST_ASSERTION_FAILURE`, 1 `ATTRIBUTE_ERROR`, 12 `UNKNOWN` (desteklenmeyen).
+- **Yapay çeşitlilik yok:** başka kategoride doğal ve doğrulanabilir aday bulunmadı.
+- **Yorum sınırı:** sonuçlar yalnızca kapsanan kategoriler, yani ağırlıklı olarak assertion
+  hataları için yorumlanır. Tek `ATTRIBUTE_ERROR` vakası ayrı bir kategori sonucu olarak
+  yorumlanmaz.
+
+## B.6 Sızıntı kontrolleri (A.9)
+
+Kayıt: `leakage.json`, `leakage_exact.json`.
+
+| Kontrol | Sonuç |
+|---|---|
+| L1 kaynak | 2.1.0 projeleri eski vakalarla ortak değil. İstemlerde ve ajan kodunda proje adı yok. "pyproject" 17 eski vakada yalnızca `pyproject.toml` dosya adı olarak geçiyor; `pyproject-metadata` adı hiçbir yerde yok. |
+| L2 kaynak benzerliği | En yüksek kesin oran 0,148 (eşik 0,85) |
+| L3 yama benzerliği | En yüksek kesin oran 0,167 (eşik 0,85) |
+| L4 hata yapısı | Ortak aile yok, ortak vaka kimliği yok |
+| L5 LLM yok | Tarama, doğrulama ve oluşturma betiklerinde model çağrısı yok |
+| L6 donmuş bileşenler | `git diff 7113650 -- app ':!app/benchmark'` boş |
+
+**Hesaplama notu (L2/L3):**
+- 2.0.0'da kesin difflib oranı yalnızca hızlı ön oran 0,3'ün üstündeyse hesaplanıyordu. 2.1.0'da
+  bu yöntem 4 saat 45 dakikada bitmedi ve durduruldu.
+- Yeni yöntem: `real_quick_ratio() >= quick_ratio() >= ratio()` olduğundan, üst sınırı 0,85'in
+  altındaki çift eşiğe ulaşamaz. Ön eleme karar eşiğine çekildi; eşik kararı tüm kesin oranların
+  hesaplanmasıyla aynıdır.
+- Ek olarak üst sınırı 0,84 veya üzeri olan 748 çiftin tamamı için kesin oran hesaplandı
+  (`leakage_exact.json`). Tablodaki değerler bu kesin oranlardır.

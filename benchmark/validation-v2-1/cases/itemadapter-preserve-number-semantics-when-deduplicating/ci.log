@@ -1,0 +1,266 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+ss...ss............sssssssssssssssssssssssssssssssssssssssssss.......... [ 35%]
+....ssssssssssssss.ssss...ssssssssssssssss.ssssss....................... [ 71%]
+...............F.FF..FFs.......s.........ssssssss...s..ss                [100%]
+=================================== FAILURES ===================================
+__________________ test_numeric_union[field_type0-expected0] ___________________
+
+field_type = int | float, expected = {'type': ['number']}
+
+    @pytest.mark.parametrize(
+        ("field_type", "expected"),
+        [
+            (int | float, {"type": ["number"]}),
+            (float | int, {"type": ["number"]}),
+            (int | float | None, {"type": ["null", "number"]}),
+            (bool | int | float, {"type": ["boolean", "number"]}),
+            (int | str, {"type": ["integer", "string"]}),
+            (int | None, {"type": ["null", "integer"]}),
+            (list[int | float], {"type": "array", "items": {"type": ["number"]}}),
+            (tuple[int, float], {"type": "array", "items": {"type": ["number"]}}),
+        ],
+    )
+    def test_numeric_union(field_type, expected):
+        item_class = make_dataclass("NumericItem", [("value", field_type)])
+        actual = ItemAdapter.get_json_schema(item_class)["properties"]["value"]
+>       check_schemas(actual, expected)
+
+tests/test_json_schema.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = {'type': ['integer']}, expected = {'type': ['number']}
+
+    def check_schemas(actual, expected):
+        """Helper function to check if the actual JSON schema matches the expected
+        one.
+    
+        It uses json.dumps() WITHOUT sorting the keys, to ensure key sorting
+        matches in both schemas as well. Maintaining the source order of fields can
+        be important
+    
+        The indentation is set for better readability or mismatch output.
+        """
+>       assert json.dumps(actual, indent=2) == json.dumps(expected, indent=2)
+E       assert '{\n  "type":...eger"\n  ]\n}' == '{\n  "type":...mber"\n  ]\n}'
+E         
+E           {
+E             "type": [
+E         -     "number"
+E         +     "integer"
+E             ]
+E           }
+
+tests/test_json_schema.py:133: AssertionError
+__________________ test_numeric_union[field_type2-expected2] ___________________
+
+field_type = int | float | None, expected = {'type': ['null', 'number']}
+
+    @pytest.mark.parametrize(
+        ("field_type", "expected"),
+        [
+            (int | float, {"type": ["number"]}),
+            (float | int, {"type": ["number"]}),
+            (int | float | None, {"type": ["null", "number"]}),
+            (bool | int | float, {"type": ["boolean", "number"]}),
+            (int | str, {"type": ["integer", "string"]}),
+            (int | None, {"type": ["null", "integer"]}),
+            (list[int | float], {"type": "array", "items": {"type": ["number"]}}),
+            (tuple[int, float], {"type": "array", "items": {"type": ["number"]}}),
+        ],
+    )
+    def test_numeric_union(field_type, expected):
+        item_class = make_dataclass("NumericItem", [("value", field_type)])
+        actual = ItemAdapter.get_json_schema(item_class)["properties"]["value"]
+>       check_schemas(actual, expected)
+
+tests/test_json_schema.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = {'type': ['null', 'integer']}, expected = {'type': ['null', 'number']}
+
+    def check_schemas(actual, expected):
+        """Helper function to check if the actual JSON schema matches the expected
+        one.
+    
+        It uses json.dumps() WITHOUT sorting the keys, to ensure key sorting
+        matches in both schemas as well. Maintaining the source order of fields can
+        be important
+    
+        The indentation is set for better readability or mismatch output.
+        """
+>       assert json.dumps(actual, indent=2) == json.dumps(expected, indent=2)
+E       assert '{\n  "type":...eger"\n  ]\n}' == '{\n  "type":...mber"\n  ]\n}'
+E         
+E           {
+E             "type": [
+E               "null",
+E         -     "number"
+E         +     "integer"
+E             ]
+E           }
+
+tests/test_json_schema.py:133: AssertionError
+__________________ test_numeric_union[field_type3-expected3] ___________________
+
+field_type = bool | int | float, expected = {'type': ['boolean', 'number']}
+
+    @pytest.mark.parametrize(
+        ("field_type", "expected"),
+        [
+            (int | float, {"type": ["number"]}),
+            (float | int, {"type": ["number"]}),
+            (int | float | None, {"type": ["null", "number"]}),
+            (bool | int | float, {"type": ["boolean", "number"]}),
+            (int | str, {"type": ["integer", "string"]}),
+            (int | None, {"type": ["null", "integer"]}),
+            (list[int | float], {"type": "array", "items": {"type": ["number"]}}),
+            (tuple[int, float], {"type": "array", "items": {"type": ["number"]}}),
+        ],
+    )
+    def test_numeric_union(field_type, expected):
+        item_class = make_dataclass("NumericItem", [("value", field_type)])
+        actual = ItemAdapter.get_json_schema(item_class)["properties"]["value"]
+>       check_schemas(actual, expected)
+
+tests/test_json_schema.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = {'type': ['boolean', 'integer']}
+expected = {'type': ['boolean', 'number']}
+
+    def check_schemas(actual, expected):
+        """Helper function to check if the actual JSON schema matches the expected
+        one.
+    
+        It uses json.dumps() WITHOUT sorting the keys, to ensure key sorting
+        matches in both schemas as well. Maintaining the source order of fields can
+        be important
+    
+        The indentation is set for better readability or mismatch output.
+        """
+>       assert json.dumps(actual, indent=2) == json.dumps(expected, indent=2)
+E       assert '{\n  "type":...eger"\n  ]\n}' == '{\n  "type":...mber"\n  ]\n}'
+E         
+E           {
+E             "type": [
+E               "boolean",
+E         -     "number"
+E         +     "integer"
+E             ]
+E           }
+
+tests/test_json_schema.py:133: AssertionError
+______________________ test_numeric_union[list-expected6] ______________________
+
+field_type = list[int | float]
+expected = {'items': {'type': ['number']}, 'type': 'array'}
+
+    @pytest.mark.parametrize(
+        ("field_type", "expected"),
+        [
+            (int | float, {"type": ["number"]}),
+            (float | int, {"type": ["number"]}),
+            (int | float | None, {"type": ["null", "number"]}),
+            (bool | int | float, {"type": ["boolean", "number"]}),
+            (int | str, {"type": ["integer", "string"]}),
+            (int | None, {"type": ["null", "integer"]}),
+            (list[int | float], {"type": "array", "items": {"type": ["number"]}}),
+            (tuple[int, float], {"type": "array", "items": {"type": ["number"]}}),
+        ],
+    )
+    def test_numeric_union(field_type, expected):
+        item_class = make_dataclass("NumericItem", [("value", field_type)])
+        actual = ItemAdapter.get_json_schema(item_class)["properties"]["value"]
+>       check_schemas(actual, expected)
+
+tests/test_json_schema.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = {'items': {'type': ['integer']}, 'type': 'array'}
+expected = {'items': {'type': ['number']}, 'type': 'array'}
+
+    def check_schemas(actual, expected):
+        """Helper function to check if the actual JSON schema matches the expected
+        one.
+    
+        It uses json.dumps() WITHOUT sorting the keys, to ensure key sorting
+        matches in both schemas as well. Maintaining the source order of fields can
+        be important
+    
+        The indentation is set for better readability or mismatch output.
+        """
+>       assert json.dumps(actual, indent=2) == json.dumps(expected, indent=2)
+E       assert '{\n  "type":...    ]\n  }\n}' == '{\n  "type":...    ]\n  }\n}'
+E         
+E         Skipping 45 identical leading characters in diff, use -v to show
+E            [
+E         -       "number"
+E         ?         ^^^
+E         +       "integer"
+E         ?        + ^^^...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests/test_json_schema.py:133: AssertionError
+_____________________ test_numeric_union[tuple-expected7] ______________________
+
+field_type = tuple[int, float]
+expected = {'items': {'type': ['number']}, 'type': 'array'}
+
+    @pytest.mark.parametrize(
+        ("field_type", "expected"),
+        [
+            (int | float, {"type": ["number"]}),
+            (float | int, {"type": ["number"]}),
+            (int | float | None, {"type": ["null", "number"]}),
+            (bool | int | float, {"type": ["boolean", "number"]}),
+            (int | str, {"type": ["integer", "string"]}),
+            (int | None, {"type": ["null", "integer"]}),
+            (list[int | float], {"type": "array", "items": {"type": ["number"]}}),
+            (tuple[int, float], {"type": "array", "items": {"type": ["number"]}}),
+        ],
+    )
+    def test_numeric_union(field_type, expected):
+        item_class = make_dataclass("NumericItem", [("value", field_type)])
+        actual = ItemAdapter.get_json_schema(item_class)["properties"]["value"]
+>       check_schemas(actual, expected)
+
+tests/test_json_schema.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = {'items': {'type': ['integer']}, 'type': 'array'}
+expected = {'items': {'type': ['number']}, 'type': 'array'}
+
+    def check_schemas(actual, expected):
+        """Helper function to check if the actual JSON schema matches the expected
+        one.
+    
+        It uses json.dumps() WITHOUT sorting the keys, to ensure key sorting
+        matches in both schemas as well. Maintaining the source order of fields can
+        be important
+    
+        The indentation is set for better readability or mismatch output.
+        """
+>       assert json.dumps(actual, indent=2) == json.dumps(expected, indent=2)
+E       assert '{\n  "type":...    ]\n  }\n}' == '{\n  "type":...    ]\n  }\n}'
+E         
+E         Skipping 45 identical leading characters in diff, use -v to show
+E            [
+E         -       "number"
+E         ?         ^^^
+E         +       "integer"
+E         ?        + ^^^...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests/test_json_schema.py:133: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_json_schema.py::test_numeric_union[field_type0-expected0]
+FAILED tests/test_json_schema.py::test_numeric_union[field_type2-expected2]
+FAILED tests/test_json_schema.py::test_numeric_union[field_type3-expected3]
+FAILED tests/test_json_schema.py::test_numeric_union[list-expected6] - assert...
+FAILED tests/test_json_schema.py::test_numeric_union[tuple-expected7] - asser...
+5 failed, 96 passed, 101 skipped in 3.11s
+##[error]Process completed with exit code 1.

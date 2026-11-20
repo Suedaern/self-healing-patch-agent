@@ -8,6 +8,7 @@ experiments/archive/** -text
 # the manifest hashes every case directory.
 benchmark/validation-v1/** -text
 benchmark/validation-v2/** -text
+benchmark/validation-v2-1/** -text
 
 # Recorded LLM-free context evaluations (FAZ 8C-1B): checksummed, kept byte-exact.
 experiments/context-eval/** -text

@@ -1,0 +1,36 @@
+case_id: tinydb-fix-lrucache-treating-stored-none
+title: 'fix: fix LRUCache treating stored None values as missing (#635)'
+category: UNKNOWN
+supported: false
+difficulty: hard
+family: tinydb.19066e0
+description: 'fix: fix LRUCache treating stored None values as missing (#635) get() and __getitem__ used
+  to check `value is not None` to decide whether a key was present, so an entry deliberately set to None
+  looked identical to a cache miss: __getitem__ raised KeyError for it, get() returned the default instead
+  of None, and it never got its LRU position refreshed on read. Now both methods look the key up against
+  the OrderedDict with a private sentinel default, so presence is checked directly rather than inferred
+  from the value.'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_utils.py::test_lru_cache_none_value
+expected_baseline: FAILED
+snapshot:
+  repository: msiemens/tinydb
+source:
+  type: open_source
+  author: tinydb contributors
+  license: MIT
+  url: https://github.com/msiemens/tinydb/commit/19066e03139e904c24410e23901e4b069d715a2e
+  derived_from: parent 4aa53111d72c9cbaafcdc039211caf49f4face6f with the regression tests of the fix commit
+  commit: 19066e03139e904c24410e23901e4b069d715a2e
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (KeyError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

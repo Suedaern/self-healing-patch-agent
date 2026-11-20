@@ -1,0 +1,29 @@
+case_id: pyproject-metadata-error-on-unset-dynamic-version
+title: 'fix: error on unset dynamic version instead of emitting 0.0.0 (#311)'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: pyproject_metadata.b849bee
+description: 'fix: error on unset dynamic version instead of emitting 0.0.0 (#311) When "version" is declared
+  in project.dynamic and a build backend never assigns metadata.version, the written metadata silently
+  contained Version: 0.0.0 instead of erroring. The 0.0.0 placeholder is now only kept for error-collection
+  paths (version present but invalid); an absent dynamic version is None and writing the metadata raises
+  a ConfigurationError, as it did in 0.8.x before the 0.9 rewrite. Assisted-by: ClaudeCode:claude-opus-4-8'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_standard_metadata.py::test_version_dynamic_unset
+expected_baseline: FAILED
+snapshot:
+  repository: pypa/pyproject-metadata
+source:
+  type: open_source
+  author: pyproject-metadata contributors
+  license: MIT
+  url: https://github.com/pypa/pyproject-metadata/commit/b849bee6c14f4e8ead9a381482a76a127941024d
+  derived_from: parent c50cedb86bbf63ac6b61a58522c4ef054c90c6e8 with the regression tests of the fix commit
+  commit: b849bee6c14f4e8ead9a381482a76a127941024d
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

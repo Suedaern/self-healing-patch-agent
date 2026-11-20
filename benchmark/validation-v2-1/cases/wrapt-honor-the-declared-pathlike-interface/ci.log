@@ -1,0 +1,197 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+sssssssssssssssssssssssssssssssssssss................................... [  5%]
+............ssssss...................................................... [ 10%]
+........................................................................ [ 15%]
+........................................................................ [ 20%]
+........................................................................ [ 25%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+.............F.......................................................... [ 41%]
+........................................................................ [ 46%]
+........................................................................ [ 51%]
+........................................................................ [ 56%]
+........................................................................ [ 61%]
+........................................................................ [ 66%]
+...................................................ss................... [ 71%]
+........................................................................ [ 77%]
+........................................................................ [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 97%]
+.................................                                        [100%]
+=================================== FAILURES ===================================
+_____________ TestLazyObjectProxy.test_pathlike_interface_is_lazy ______________
+
+self = <test_lazy_object_proxy.TestLazyObjectProxy testMethod=test_pathlike_interface_is_lazy>
+
+    def test_pathlike_interface_is_lazy(self):
+        for interface in (os.PathLike, Path):
+            with self.subTest(interface=interface):
+                status = {"created": 0}
+    
+                def factory():
+                    status["created"] += 1
+                    return Path("example.txt")
+    
+                proxy = wrapt.LazyObjectProxy(factory, interface=interface)
+                self.assertEqual(status["created"], 0)
+>               self.assertTrue(hasattr(type(proxy), "__fspath__"))
+E               AssertionError: False is not true
+
+tests/core/test_lazy_object_proxy.py:22: AssertionError
+=============================== warnings summary ===============================
+tests/conftest.py::mypy_auto_object_proxy_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_auto_object_proxy_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_decorator_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_decorator_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_function_wrapper_cls_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_function_wrapper_cls_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_function_wrapper_cls_t2
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_function_wrapper_cls_t2.py
+    item.runtest()
+
+tests/conftest.py::mypy_function_wrapper_cls_t3
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_function_wrapper_cls_t3.py
+    item.runtest()
+
+tests/conftest.py::mypy_function_wrapper_cls_t4
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_function_wrapper_cls_t4.py
+    item.runtest()
+
+tests/conftest.py::mypy_function_wrapper_cls_t5
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_function_wrapper_cls_t5.py
+    item.runtest()
+
+tests/conftest.py::mypy_function_wrapper_cls_t6
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_function_wrapper_cls_t6.py
+    item.runtest()
+
+tests/conftest.py::mypy_function_wrapper_cls_t7
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_function_wrapper_cls_t7.py
+    item.runtest()
+
+tests/conftest.py::mypy_function_wrapper_cls_t8
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_function_wrapper_cls_t8.py
+    item.runtest()
+
+tests/conftest.py::mypy_function_wrapper_fn_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_function_wrapper_fn_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_function_wrapper_fn_t2
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_function_wrapper_fn_t2.py
+    item.runtest()
+
+tests/conftest.py::mypy_function_wrapper_fn_t3
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_function_wrapper_fn_t3.py
+    item.runtest()
+
+tests/conftest.py::mypy_function_wrapper_fn_t4
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_function_wrapper_fn_t4.py
+    item.runtest()
+
+tests/conftest.py::mypy_function_wrapper_fn_t5
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_function_wrapper_fn_t5.py
+    item.runtest()
+
+tests/conftest.py::mypy_function_wrapper_fn_t6
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_function_wrapper_fn_t6.py
+    item.runtest()
+
+tests/conftest.py::mypy_function_wrapper_fn_t7
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_function_wrapper_fn_t7.py
+    item.runtest()
+
+tests/conftest.py::mypy_object_proxy_arithmetic_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_object_proxy_arithmetic_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_object_proxy_container_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_object_proxy_container_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_object_proxy_context_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_object_proxy_context_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_partial_callable_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_partial_callable_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_patch_function_wrapper_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_patch_function_wrapper_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_patching_primitives_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_patching_primitives_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_post_import_hooks_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_post_import_hooks_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_proxy_new_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_proxy_new_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_synchronized_lock_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_synchronized_lock_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_transient_function_wrapper_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_transient_function_wrapper_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_weak_function_proxy_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_weak_function_proxy_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_with_doc_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_with_doc_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_wrap_function_wrapper_t1
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_wrap_function_wrapper_t1.py
+    item.runtest()
+
+tests/conftest.py::mypy_wrap_function_wrapper_t2
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_wrap_function_wrapper_t2.py
+    item.runtest()
+
+tests/conftest.py::mypy_wrap_function_wrapper_t3
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_wrap_function_wrapper_t3.py
+    item.runtest()
+
+tests/conftest.py::mypy_wrap_function_wrapper_t4
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_wrap_function_wrapper_t4.py
+    item.runtest()
+
+tests/conftest.py::mypy_wrap_function_wrapper_t5
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_wrap_function_wrapper_t5.py
+    item.runtest()
+
+tests/conftest.py::mypy_wrap_function_wrapper_t6
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_wrap_function_wrapper_t6.py
+    item.runtest()
+
+tests/conftest.py::mypy_wrap_function_wrapper_t7
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_wrap_function_wrapper_t7.py
+    item.runtest()
+
+tests/conftest.py::mypy_wrap_function_wrapper_t8
+  /usr/local/lib/python3.13/site-packages/_pytest/runner.py:174: UserWarning: mypy not found; skipping test mypy_wrap_function_wrapper_t8.py
+    item.runtest()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/core/test_lazy_object_proxy.py::TestLazyObjectProxy::test_pathlike_interface_is_lazy
+1 failed, 1355 passed, 45 skipped, 37 warnings in 2.65s
+##[error]Process completed with exit code 1.

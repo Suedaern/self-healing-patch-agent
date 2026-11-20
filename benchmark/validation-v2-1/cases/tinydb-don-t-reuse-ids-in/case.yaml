@@ -1,0 +1,26 @@
+case_id: tinydb-don-t-reuse-ids-in
+title: 'fix: don''t reuse IDs in mixed insert_multiple batches (#633)'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: tinydb.bd034d0
+description: 'fix: don''t reuse IDs in mixed insert_multiple batches (#633) * Keep auto-ids from colliding
+  in mixed insert_multiple batches. * Type _next_id as Optional[int] so mixed insert_multiple passes mypy.'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_tinydb.py::test_insert_multiple_mixed_document_and_dict
+expected_baseline: FAILED
+snapshot:
+  repository: msiemens/tinydb
+source:
+  type: open_source
+  author: tinydb contributors
+  license: MIT
+  url: https://github.com/msiemens/tinydb/commit/bd034d0e95d64a1da0e86387daa950eed3534fff
+  derived_from: parent 19066e03139e904c24410e23901e4b069d715a2e with the regression tests of the fix commit
+  commit: bd034d0e95d64a1da0e86387daa950eed3534fff
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

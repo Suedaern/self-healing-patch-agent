@@ -1,0 +1,26 @@
+case_id: wrapt-honor-the-declared-pathlike-interface
+title: Honor the declared pathlike interface in lazy proxies
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: wrapt.0d6c935
+description: 'Merge pull request #360 from muneikh/fix-lazy-pathlike-interface Honor the declared pathlike
+  interface in lazy proxies'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/core/test_lazy_object_proxy.py::TestLazyObjectProxy::test_pathlike_interface_is_lazy
+expected_baseline: FAILED
+snapshot:
+  repository: GrahamDumpleton/wrapt
+source:
+  type: open_source
+  author: wrapt contributors
+  license: BSD-2-Clause
+  url: https://github.com/GrahamDumpleton/wrapt/commit/0d6c935bac4fe9c4b3ca2a0f696950024b8b07bc
+  derived_from: parent cf102c205da815bcdecc0d193b38569f24e7fe2b with the regression tests of the fix commit
+  commit: 0d6c935bac4fe9c4b3ca2a0f696950024b8b07bc
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

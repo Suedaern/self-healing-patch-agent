@@ -1,0 +1,26 @@
+case_id: msgpack-enforce-strict-map-key-with
+title: 'fix: enforce `strict_map_key` with `object_pairs_hook` (#673)'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: msgpack.cd81370
+description: 'fix: enforce `strict_map_key` with `object_pairs_hook` (#673) This PR makes it so that `self._strict_map_key`
+  is enforced even when using `_object_pairs_hook` which didn''t use to be the case.'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- test/test_except.py::test_strict_map_key_with_object_pairs_hook
+expected_baseline: FAILED
+snapshot:
+  repository: msgpack/msgpack-python
+source:
+  type: open_source
+  author: msgpack contributors
+  license: Apache-2.0
+  url: https://github.com/msgpack/msgpack-python/commit/cd8137093ac0abcfa9acc9d9c2ad6abeeee8ad30
+  derived_from: parent 0d600a33285c8ef968a4926840ccc6a096ae3e09 with the regression tests of the fix commit
+  commit: cd8137093ac0abcfa9acc9d9c2ad6abeeee8ad30
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

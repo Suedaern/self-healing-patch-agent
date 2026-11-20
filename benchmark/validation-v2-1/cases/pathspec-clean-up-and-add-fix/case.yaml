@@ -1,0 +1,25 @@
+case_id: pathspec-clean-up-and-add-fix
+title: 'Clean up #156 and add fix to iter_tree_entries()'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: pathspec.f77f12b
+description: 'Clean up #156 and add fix to iter_tree_entries()'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_01_util.py::IterTreeTest::test_02_link_9_no_follow_loop_links_2_entries
+expected_baseline: FAILED
+snapshot:
+  repository: cpburnz/python-pathspec
+source:
+  type: open_source
+  author: pathspec contributors
+  license: MIT
+  url: https://github.com/cpburnz/python-pathspec/commit/f77f12bc0a4c0a61e06daa7de8745f5ef8f68583
+  derived_from: parent 49ca2f41cdd5911ca692df0912db99fc7d4bcfd2 with the regression tests of the fix commit
+  commit: f77f12bc0a4c0a61e06daa7de8745f5ef8f68583
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

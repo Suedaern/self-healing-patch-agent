@@ -1,0 +1,29 @@
+case_id: webvtt-py-use-configured-segment-duration-in
+title: Use configured segment duration in HLS playlist EXTINF entries
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: easy
+family: webvtt_py.f1213e8
+description: 'Merge pull request #83 from shkyyy18/fix/manifest-segment-duration Use configured segment
+  duration in HLS playlist EXTINF entries'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_cli.py::CLITestCase::test_cli
+- tests/test_segmenter.py::TestSegmenter::test_manifest_uses_segment_duration
+- tests/test_segmenter.py::TestSegmenter::test_segmentation_with_custom_values
+- tests/test_segmenter.py::TestSegmenter::test_segmentation_with_defaults
+expected_baseline: FAILED
+snapshot:
+  repository: glut23/webvtt-py
+source:
+  type: open_source
+  author: webvtt-py contributors
+  license: MIT
+  url: https://github.com/glut23/webvtt-py/commit/f1213e809ae6f17f6af0fb6f536bcde0dd6248f3
+  derived_from: parent 9c62a55aaf134e02011e3d20760361d70bedf31d with the regression tests of the fix commit
+  commit: f1213e809ae6f17f6af0fb6f536bcde0dd6248f3
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

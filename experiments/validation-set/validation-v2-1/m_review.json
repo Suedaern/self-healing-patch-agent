@@ -1,0 +1,157 @@
+{
+ "cachetools-fcbb0de": {
+  "accepted": true,
+  "M1": "'Fix #406' (branch fix-tlru-overwrite-expired-stale-value): assigning an already expired value left the previous stale value in TLRUCache",
+  "M2": "timer is the cache's own injectable timer; no wall clock, network or randomness in the target test"
+ },
+ "cachetools-e963102": {
+  "accepted": false,
+  "M1": "REJECT: 'Use OrderedDict for defined and faster LFUCache eviction'; the replaced code documented tie eviction as arbitrary ('remove an arbitrary element'); the change defines a new tie order (oldest first) and speeds it up - a new guarantee, not a bug fix (same reasoning as pathspec-7728546 in 2.0.0)",
+  "M2": "ok"
+ },
+ "cachetools-57d2e48": {
+  "accepted": true,
+  "M1": "'Fix #387: Handle obj=None case for inspection in _DescriptorBase' (class-level access crashed with TypeError)",
+  "M2": "unittest.mock autospec only; no wall clock or network"
+ },
+ "cachetools-bcf9e81": {
+  "accepted": true,
+  "M1": "'Fix #423: Detect an empty RRCache before calling choice' (documented contract: popitem raises KeyError when empty)",
+  "M2": "custom deterministic choice function in the test; no randomness"
+ },
+ "cachetools-ec0b97b": {
+  "accepted": true,
+  "M1": "'Fix #437: Preserve cachedmethod super dispatch' (RecursionError / wrong result with super() on decorated overrides)",
+  "M2": "ok"
+ },
+ "cachetools-95e6add": {
+  "accepted": true,
+  "M1": "'Fix #443: Restore autospec calls to @cachedmethod decorated methods' (regression since v7.2.2)",
+  "M2": "ok"
+ },
+ "cachetools-b34643f": {
+  "accepted": true,
+  "M1": "'Fix @cachedmethod class access with receiver as keyword argument' (TypeError for a valid call form)",
+  "M2": "ok"
+ },
+ "bracex-2e466c3": {
+  "accepted": true,
+  "M1": "'Fix calculation of string expansion when braces have empty slots' (expansion limit undercounted empty slots)",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "itemadapter-3834988": {
+  "accepted": true,
+  "M1": "PR #133 'Preserve number semantics when deduplicating int/float unions' (int|float produced JSON Schema 'integer', rejecting floats)",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "itemadapter-4983811": {
+  "accepted": true,
+  "M1": "PR #153 'Fix boolean JSON Schema overrides for typed fields' (AttributeError on valid boolean schemas)",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "mido-d261ee4": {
+  "accepted": true,
+  "M1": "PR #674 'fix: interpolate the type value in the MidiFile format error' (message showed the builtin format function; issue #673)",
+  "M2": "URL appears only in a test comment"
+ },
+ "msgpack-cd81370": {
+  "accepted": true,
+  "M1": "'fix: enforce strict_map_key with object_pairs_hook' (#673): documented option ignored on this path",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "msgpack-98d2c79": {
+  "accepted": true,
+  "M1": "'Fix Timestamp.from_datetime returning wrong value for pre-epoch datetimes' (#662)",
+  "M2": "fixed timezone-aware datetimes; no clock"
+ },
+ "msgpack-659ee98": {
+  "accepted": true,
+  "M1": "'Fix Timestamp.from_datetime() precision for far-future datetimes' (#710)",
+  "M2": "fixed timezone-aware datetimes; risk token was 'datetime.timezone' (false positive)"
+ },
+ "simplejson-bded822": {
+  "accepted": true,
+  "M1": "'Fix control character error position when content precedes the control char' (#379)",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "pyjwt-33022c2": {
+  "accepted": true,
+  "M1": "security fix: partial issuer match accepted since 2.10.0 (str treated as Sequence)",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "pyjwt-8b4e233": {
+  "accepted": true,
+  "M1": "'fix: reject loader-accepted PEM variants': the existing PEM check (is_pem_format) missed variants accepted by the key loader, so asymmetric keys could be used as HMAC secrets",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "pyjwt-af8181c": {
+  "accepted": true,
+  "M1": "'fix: reject empty HMAC keys from JWKs': prepare_key already rejected empty keys in the parent; from_jwk bypassed that check (inconsistency)",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "pyproject-metadata-5f49b28": {
+  "accepted": false,
+  "M1": "REJECT: 'support PEP 735 in top level validation' - support for a newly accepted standard (dependency-groups), a feature",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "pyproject-metadata-68a22f8": {
+  "accepted": false,
+  "M1": "REJECT: 'support METADATA 2.4 being set explicitly & PEP 639' - support for a new metadata standard, a feature",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "pyproject-metadata-a8656f1": {
+  "accepted": false,
+  "M1": "REJECT: 'some touchup based on packaging PR' - error message rewording and error collection; tests check the new wording",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "pyproject-metadata-ffd8242": {
+  "accepted": true,
+  "M1": "'Fix UTF-8 author and maintainer names' (#306): non-ASCII names were RFC 2047-encoded in Author-Email",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "pyproject-metadata-dbbb823": {
+  "accepted": true,
+  "M1": "'fix: correct Import-Namespace field name in PROJECT_TO_METADATA' (#309): wrong core-metadata field name",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "pyproject-metadata-b849bee": {
+  "accepted": true,
+  "M1": "'fix: error on unset dynamic version instead of emitting 0.0.0' (#311): regression of the 0.9 rewrite vs 0.8.x",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "webvtt-py-f1213e8": {
+  "accepted": true,
+  "M1": "PR #83 'Use configured segment duration in HLS playlist EXTINF entries' (hard-coded 30 s)",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "webvtt-py-bb825b2": {
+  "accepted": false,
+  "M1": "'Fix quadratic backtracking in Caption.voice' (bug fix)",
+  "M2": "REJECT: target test measures wall-clock time (time.perf_counter, must be < 1 s)"
+ },
+ "webvtt-py-9babcfc": {
+  "accepted": true,
+  "M1": "'Fix HLS segment boundaries and empty captions' (#149)",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "wrapt-db45a2e": {
+  "accepted": true,
+  "M1": "'Fix transient_function_wrapper restore of attributes not directly defined' (left a permanent shadowing copy)",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "wrapt-35d8d1b": {
+  "accepted": false,
+  "M1": "REJECT: 'Make enabled argument of patch_function_wrapper() keyword only' - API change with deprecation, not a bug fix",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "wrapt-0d6c935": {
+  "accepted": true,
+  "M1": "PR #360 'Honor the declared pathlike interface in lazy proxies' (__fspath__ declared but missing)",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ },
+ "mido-75e588e": {
+  "accepted": true,
+  "M1": "PR #650 'Fix _parse_data: empty sysex str round-trip and malformed-paren detection' (operator precedence bug; crash on '()')",
+  "M2": "no wall clock, network, randomness or secrets in the target test"
+ }
+}

@@ -1,0 +1,25 @@
+case_id: multipart-closing-a-multipartpart-should-set
+title: 'fix: Closing a MultipartPart should set its file to None, not False.'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: easy
+family: multipart.f6ad3a7
+description: 'fix: Closing a MultipartPart should set its file to None, not False.'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- test/test_legacy_parser.py::TestMultipartParser::test_segment_close
+expected_baseline: FAILED
+snapshot:
+  repository: defnull/multipart
+source:
+  type: open_source
+  author: multipart contributors
+  license: MIT
+  url: https://github.com/defnull/multipart/commit/f6ad3a7cad315fe8bde6fae3d5aaf5fca93729b1
+  derived_from: parent 093a60b0a83f8a3339d38faa30c2cdccb94558ff with the regression tests of the fix commit
+  commit: f6ad3a7cad315fe8bde6fae3d5aaf5fca93729b1
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

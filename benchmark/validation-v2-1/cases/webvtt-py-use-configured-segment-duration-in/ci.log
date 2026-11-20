@@ -1,0 +1,224 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+F....................................................F.FF............... [ 43%]
+........................................................................ [ 86%]
+......................                                                   [100%]
+=================================== FAILURES ===================================
+_____________________________ CLITestCase.test_cli _____________________________
+
+self = <tests.test_cli.CLITestCase testMethod=test_cli>
+
+    def test_cli(self):
+        vtt_file = (
+            pathlib.Path(__file__).resolve().parent
+            / 'samples' / 'sample.vtt'
+            )
+    
+        with tempfile.TemporaryDirectory() as temp_dir:
+    
+            main(['segment', str(vtt_file.resolve()), '-o', temp_dir])
+            _, dirs, files = next(os.walk(temp_dir))
+    
+            self.assertEqual(len(dirs), 0)
+            self.assertEqual(len(files), 8)
+            for expected_file in ('prog_index.m3u8',
+                                  'fileSequence0.webvtt',
+                                  'fileSequence1.webvtt',
+                                  'fileSequence2.webvtt',
+                                  'fileSequence3.webvtt',
+                                  'fileSequence4.webvtt',
+                                  'fileSequence5.webvtt',
+                                  'fileSequence6.webvtt',
+                                  ):
+                self.assertIn(expected_file, files)
+    
+>           self.assertEqual(
+                (pathlib.Path(temp_dir) / 'prog_index.m3u8').read_text(),
+                textwrap.dedent(
+                '''
+                #EXTM3U
+                #EXT-X-TARGETDURATION:10
+                #EXT-X-VERSION:3
+                #EXT-X-PLAYLIST-TYPE:VOD
+                #EXTINF:10.00000,
+                fileSequence0.webvtt
+                #EXTINF:10.00000,
+                fileSequence1.webvtt
+                #EXTINF:10.00000,
+                fileSequence2.webvtt
+                #EXTINF:10.00000,
+                fileSequence3.webvtt
+                #EXTINF:10.00000,
+                fileSequence4.webvtt
+                #EXTINF:10.00000,
+                fileSequence5.webvtt
+                #EXTINF:10.00000,
+                fileSequence6.webvtt
+                #EXT-X-ENDLIST
+                '''
+                ).lstrip())
+E           AssertionError: '#EXT[78 chars]TINF:30.00000\nfileSequence0.webvtt\n#EXTINF:3[243 chars]ST\n' != '#EXT[78 chars]TINF:10.00000,\nfileSequence0.webvtt\n#EXTINF:[250 chars]ST\n'
+E           Diff is 759 characters long. Set self.maxDiff to None to see it.
+
+tests/test_cli.py:36: AssertionError
+______________ TestSegmenter.test_manifest_uses_segment_duration _______________
+
+self = <tests.test_segmenter.TestSegmenter testMethod=test_manifest_uses_segment_duration>
+
+    def test_manifest_uses_segment_duration(self):
+        for seconds in (5, 10, 30, 45):
+            with self.subTest(seconds=seconds):
+                segmenter.write_manifest(
+                    pathlib.Path(self.temp_dir.name), [[], []], seconds
+                    )
+                manifest = (
+                    pathlib.Path(self.temp_dir.name) / 'prog_index.m3u8'
+                    ).read_text()
+                self.assertIn(
+                    f'#EXT-X-TARGETDURATION:{seconds}\n', manifest
+                    )
+>               self.assertEqual(
+                    [line for line in manifest.splitlines()
+                     if line.startswith('#EXTINF:')],
+                    [f'#EXTINF:{seconds:.5f},'] * 2
+                    )
+E               AssertionError: Lists differ: ['#EXTINF:30.00000', '#EXTINF:30.00000'] != ['#EXTINF:5.00000,', '#EXTINF:5.00000,']
+E               
+E               First differing element 0:
+E               '#EXTINF:30.00000'
+E               '#EXTINF:5.00000,'
+E               
+E               - ['#EXTINF:30.00000', '#EXTINF:30.00000']
+E               ?           ^^                  ^^
+E               
+E               + ['#EXTINF:5.00000,', '#EXTINF:5.00000,']
+E               ?           ^      +            ^      +
+
+tests/test_segmenter.py:331: AssertionError
+______________ TestSegmenter.test_segmentation_with_custom_values ______________
+
+self = <tests.test_segmenter.TestSegmenter testMethod=test_segmentation_with_custom_values>
+
+    def test_segmentation_with_custom_values(self):
+        segmenter.segment(
+            webvtt_path=PATH_TO_SAMPLES / 'sample.vtt',
+            output=self.temp_dir.name,
+            seconds=30,
+            mpegts=800000
+            )
+    
+        _, dirs, files = next(os.walk(self.temp_dir.name))
+    
+        self.assertEqual(len(dirs), 0)
+        self.assertEqual(len(files), 4)
+    
+        for expected_file in ('prog_index.m3u8',
+                              'fileSequence0.webvtt',
+                              'fileSequence1.webvtt',
+                              'fileSequence2.webvtt',
+                              ):
+            self.assertIn(expected_file, files)
+    
+        output_path = pathlib.Path(self.temp_dir.name)
+    
+>       self.assertEqual(
+            (output_path / 'prog_index.m3u8').read_text(),
+            textwrap.dedent(
+                '''
+                #EXTM3U
+                #EXT-X-TARGETDURATION:30
+                #EXT-X-VERSION:3
+                #EXT-X-PLAYLIST-TYPE:VOD
+                #EXTINF:30.00000,
+                fileSequence0.webvtt
+                #EXTINF:30.00000,
+                fileSequence1.webvtt
+                #EXTINF:30.00000,
+                fileSequence2.webvtt
+                #EXT-X-ENDLIST
+                '''
+                ).lstrip()
+            )
+E       AssertionError: '#EXT[86 chars]00000\nfileSequence0.webvtt\n#EXTINF:30.00000\[75 chars]ST\n' != '#EXT[86 chars]00000,\nfileSequence0.webvtt\n#EXTINF:30.00000[78 chars]ST\n'
+E         #EXTM3U
+E         #EXT-X-TARGETDURATION:30
+E         #EXT-X-VERSION:3
+E         #EXT-X-PLAYLIST-TYPE:VOD
+E       - #EXTINF:30.00000
+E       + #EXTINF:30.00000,
+E       ?                 +
+E         fileSequence0.webvtt
+E       - #EXTINF:30.00000
+E       + #EXTINF:30.00000,
+E       ?                 +
+E         fileSequence1.webvtt
+E       - #EXTINF:30.00000
+E       + #EXTINF:30.00000,
+E       ?                 +
+E         fileSequence2.webvtt
+E         #EXT-X-ENDLIST
+
+tests/test_segmenter.py:219: AssertionError
+________________ TestSegmenter.test_segmentation_with_defaults _________________
+
+self = <tests.test_segmenter.TestSegmenter testMethod=test_segmentation_with_defaults>
+
+    def test_segmentation_with_defaults(self):
+        segmenter.segment(PATH_TO_SAMPLES / 'sample.vtt', self.temp_dir.name)
+    
+        _, dirs, files = next(os.walk(self.temp_dir.name))
+    
+        self.assertEqual(len(dirs), 0)
+        self.assertEqual(len(files), 8)
+    
+        for expected_file in ('prog_index.m3u8',
+                              'fileSequence0.webvtt',
+                              'fileSequence1.webvtt',
+                              'fileSequence2.webvtt',
+                              'fileSequence3.webvtt',
+                              'fileSequence4.webvtt',
+                              'fileSequence5.webvtt',
+                              'fileSequence6.webvtt',
+                              ):
+            self.assertIn(expected_file, files)
+    
+        output_path = pathlib.Path(self.temp_dir.name)
+    
+>       self.assertEqual(
+            (output_path / 'prog_index.m3u8').read_text(),
+            textwrap.dedent(
+                '''
+                #EXTM3U
+                #EXT-X-TARGETDURATION:10
+                #EXT-X-VERSION:3
+                #EXT-X-PLAYLIST-TYPE:VOD
+                #EXTINF:10.00000,
+                fileSequence0.webvtt
+                #EXTINF:10.00000,
+                fileSequence1.webvtt
+                #EXTINF:10.00000,
+                fileSequence2.webvtt
+                #EXTINF:10.00000,
+                fileSequence3.webvtt
+                #EXTINF:10.00000,
+                fileSequence4.webvtt
+                #EXTINF:10.00000,
+                fileSequence5.webvtt
+                #EXTINF:10.00000,
+                fileSequence6.webvtt
+                #EXT-X-ENDLIST
+                '''
+                ).lstrip()
+            )
+E       AssertionError: '#EXT[78 chars]TINF:30.00000\nfileSequence0.webvtt\n#EXTINF:3[243 chars]ST\n' != '#EXT[78 chars]TINF:10.00000,\nfileSequence0.webvtt\n#EXTINF:[250 chars]ST\n'
+E       Diff is 759 characters long. Set self.maxDiff to None to see it.
+
+tests/test_segmenter.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::CLITestCase::test_cli - AssertionError: '#EXT[78 ch...
+FAILED tests/test_segmenter.py::TestSegmenter::test_manifest_uses_segment_duration
+FAILED tests/test_segmenter.py::TestSegmenter::test_segmentation_with_custom_values
+FAILED tests/test_segmenter.py::TestSegmenter::test_segmentation_with_defaults
+4 failed, 162 passed in 0.31s
+##[error]Process completed with exit code 1.

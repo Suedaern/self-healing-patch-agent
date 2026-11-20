@@ -1,0 +1,174 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+s......................F.........................sssssssssssssssssssssss [ 17%]
+ssssssssssssssssssss.ssssssssssssssssssssssssssssssssssssssssss........s [ 34%]
+ssss.........ssssssssssss..ssssssss...................ss..........ss.... [ 51%]
+.....................sss.ssss...........................F............... [ 69%]
+.........ss............................................................s [ 86%]
+sssssssssssssssssssssssssssssssssssss...................                 [100%]
+=================================== FAILURES ===================================
+__________ TestAlgorithms.test_hmac_from_jwk_should_reject_empty_key ___________
+
+self = <tests.test_algorithms.TestAlgorithms object at 0x72cc76071350>
+
+    def test_hmac_from_jwk_should_reject_empty_key(self) -> None:
+        algo = HMACAlgorithm(HMACAlgorithm.SHA256)
+    
+>       with pytest.raises(InvalidKeyError, match="must not be empty"):
+E       Failed: DID NOT RAISE <class 'jwt.exceptions.InvalidKeyError'>
+
+tests/test_algorithms.py:175: Failed
+__________________ TestJWS.test_pyjwk_rejects_empty_hmac_key ___________________
+
+self = <tests.test_api_jws.TestJWS object at 0x72cc7655d770>
+
+    def test_pyjwk_rejects_empty_hmac_key(self) -> None:
+        import jwt
+    
+>       with pytest.raises(jwt.InvalidKeyError, match="must not be empty"):
+E       Failed: DID NOT RAISE <class 'jwt.exceptions.InvalidKeyError'>
+
+tests/test_api_jws.py:1271: Failed
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_advisory.py:27: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:273: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:290: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:300: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:307: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:314: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:321: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:328: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:335: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:358: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:378: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:439: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:453: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:463: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:487: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:512: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:521: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:551: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:561: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:574: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:588: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:598: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:609: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:620: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:644: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:655: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:667: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:697: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:760: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:769: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:777: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:784: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:791: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:798: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:819: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:833: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:845: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:861: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:914: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:945: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:976: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1018: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:1030: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:1056: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:1079: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:1100: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1114: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1120: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1129: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1140: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1152: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:1204: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1230: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1238: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1247: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1258: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1270: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:1322: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1348: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1357: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1365: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1381: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1396: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1411: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1426: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1441: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1452: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1463: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1474: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1485: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1497: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1521: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1554: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1569: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1664: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1678: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1690: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1697: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1709: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:21: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:42: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:63: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:75: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:87: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:99: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:111: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:123: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:135: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:147: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:160: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:171: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:227: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:244: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:266: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:288: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:311: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:325: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:343: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:349: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jws.py:218: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jws.py:231: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jws.py:432: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jws.py:451: Requires cryptography library installed
+SKIPPED [3] tests/test_api_jws.py:740: Requires cryptography library installed
+SKIPPED [4] tests/test_api_jws.py:796: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwt.py:391: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwt.py:409: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:126: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:160: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:170: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:183: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:192: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:202: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:216: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:230: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:243: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:259: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:275: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:301: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:317: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:333: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:353: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:378: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:387: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:402: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:414: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:434: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:460: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:517: Requires cryptography library installed
+SKIPPED [3] tests/test_jwks_client.py:542: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:553: Requires cryptography library installed
+SKIPPED [5] tests/test_jwks_client.py:560: Requires cryptography library installed
+SKIPPED [3] tests/test_jwks_client.py:578: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:590: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:600: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:621: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:634: Requires cryptography library installed
+FAILED tests/test_algorithms.py::TestAlgorithms::test_hmac_from_jwk_should_reject_empty_key
+FAILED tests/test_api_jws.py::TestJWS::test_pyjwk_rejects_empty_hmac_key - Fa...
+2 failed, 252 passed, 162 skipped in 1.16s
+##[error]Process completed with exit code 1.

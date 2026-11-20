@@ -1,0 +1,337 @@
+"""FAZ 8C-2B re-validation (protocol v2.1): the FAZ 8C-2A procedure (X1-X6, A.6, A.3, U0-U5)
+unchanged, plus the environment fixes F1 (src layout) and F3 (unused pytest-benchmark options)
+from envfix.py, restricted to the projects named in $PROJECTS.
+
+Original description: execution validation (X1-X6), category (A.6) and the round procedure (A.3).
+
+For each candidate: build the snapshot from git objects (X1), check file rules (X4), run the buggy
+and the reference-fixed snapshot in the frozen Docker test runner (no network, non-root, limits;
+same configuration as the experiments) - twice each (X5). A candidate that already failed a rule
+is not run further (its rejection cannot change). Repository code runs ONLY in those containers.
+
+Rounds: per project, candidates in chronological order, 3 per round, at most 4 rounds; a project
+gets no new round once it has 5 provisionally accepted supported candidates (X pass, M3 pass,
+category in the closed set). M1/M2 (manual) are reviewed afterwards.
+
+Usage (PYTHONPATH = project root, so app.* resolves):
+    python validate_v2.py <repos_dir> <scan.json> <stage_dir> <out.json> [workers]
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from app.benchmark.local_runner import make_archive
+sys.path.insert(0, str(Path(__file__).parent))
+from addopts import strip_plugins  # noqa: E402 - corrected A.4 implementation (A.11 U1)
+from envfix import apply_f1, apply_f3  # noqa: E402 - protocol v2.1 F1/F3
+from app.infrastructure.docker.test_runner import DockerRunnerConfig, DockerTestRunner
+
+REPOS, SCAN, STAGE, OUT = (Path(a) for a in sys.argv[1:5])
+WORKERS = int(sys.argv[5]) if len(sys.argv) > 5 else 3
+IMAGE = "self-healing-test-runner:py3.13"
+TEST_RE = re.compile(r"(^|/)test_[^/]+\.py$|_test\.py$")
+CONFIGS = {"pyproject.toml", "setup.cfg", "pytest.ini", "tox.ini", "conftest.py"}
+TEST_DIRS = {"tests", "test", "testing"}
+MAX_BYTES = 200_000
+MAX_SECONDS = 60.0  # X6
+ROUND_SIZE, MAX_ROUNDS, PROJECT_CAP = 3, 4, 5
+CATEGORY = {
+    "AssertionError": "PYTEST_ASSERTION_FAILURE", "Failed": "PYTEST_ASSERTION_FAILURE",
+    "AttributeError": "ATTRIBUTE_ERROR", "NameError": "NAME_ERROR",
+    "UnboundLocalError": "NAME_ERROR", "ImportError": "IMPORT_ERROR",
+    "ModuleNotFoundError": "MODULE_NOT_FOUND", "SyntaxError": "SYNTAX_ERROR",
+    "IndentationError": "SYNTAX_ERROR", "TabError": "SYNTAX_ERROR",
+}
+ADDOPTS_STRIP = re.compile(
+    r"\s*(--cov(?:-[\w-]+)?(?:[= ]\S+)?|-n[= ]?\s*\S+|--numprocesses(?:[= ]\S+)?|"
+    r"--dist(?:[= ]\S+)?|--timeout(?:[= ]\S+)?)"
+)
+
+
+def git_bytes(repo: Path, *args: str) -> bytes:
+    r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True)
+    if r.returncode:
+        raise RuntimeError(r.stderr.decode(errors="replace")[:300])
+    return r.stdout
+
+
+def ensure_commit(repo: Path, sha: str) -> None:
+    if subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"{sha}^{{commit}}"],
+                      capture_output=True).returncode:
+        subprocess.run(["git", "-C", str(repo), "fetch", "-q", "--deepen=50", "origin"],
+                       capture_output=True)
+
+
+def tree(repo: Path, rev: str) -> list[str]:
+    out = []
+    for line in git_bytes(repo, "ls-tree", "-r", rev).decode().splitlines():
+        meta, path = line.split("\t", 1)
+        mode, kind, _ = meta.split()
+        if kind == "blob" and mode in ("100644", "100755"):
+            out.append(path)
+    return out
+
+
+def in_roots(path: str, roots: list[str]) -> bool:
+    return any(path == r or (r.endswith("/") and path.startswith(r)) for r in roots)
+
+
+def is_test_side(path: str) -> bool:
+    return bool(TEST_RE.search(path)) or path.split("/")[0] in TEST_DIRS or "/tests/" in path
+
+
+def wanted(path: str, roots: list[str]) -> bool:
+    if in_roots(path, roots) or path.split("/")[0] in TEST_DIRS:
+        return True
+    return "/" not in path and (path in CONFIGS or bool(TEST_RE.search(path)))
+
+
+def is_license(path: str) -> bool:
+    return bool("/" not in path and re.match(r"(LICEN[CS]E|COPYING)", path, re.I))
+
+
+def decode(rel: str, data: bytes, problems: list[str]) -> str | None:
+    if len(data) > MAX_BYTES:
+        problems.append(f"X4 {rel}: {len(data)} bytes > {MAX_BYTES}")
+        return None
+    if b"\r\n" in data:
+        problems.append(f"X4 {rel}: CRLF")
+        return None
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        problems.append(f"X4 {rel}: not UTF-8")
+        return None
+
+
+RUNNER = DockerTestRunner(DockerRunnerConfig(image=IMAGE, test_timeout_seconds=120))
+
+
+def run(files: dict[str, str], label: str) -> dict:
+    result = RUNNER.run(make_archive(files), ref=label, label=label)
+    tests = {t.nodeid: t for t in result.tests}
+    failing = sorted(n for n, t in tests.items() if t.outcome in ("failed", "error"))
+    return {
+        "status": result.status.value, "total": result.total, "passed": result.passed,
+        "failed": result.failed, "errors": result.errors, "skipped": result.skipped,
+        "duration_s": round((result.test_phase.duration_ms if result.test_phase else 0) / 1000, 2),
+        "timed_out": result.timed_out, "infra_error": result.infra_error_code,
+        "failing": failing,
+        "failing_exceptions": {n: tests[n].exception_type for n in failing},
+        "failing_messages": {n: (tests[n].message or "")[:200] for n in failing},
+        "output_tail": (result.test_phase.output_tail if result.test_phase else "")[-3000:],
+    }
+
+
+def target_hit(nodeid: str, targets: list[str]) -> bool:
+    base = nodeid.split("[", 1)[0]
+    return any(base == t or base.endswith("/" + t) for t in targets)
+
+
+def check_run(r: dict, problems: list[str], kind: str) -> None:
+    if r["duration_s"] >= MAX_SECONDS or r["timed_out"]:
+        problems.append(f"X6 {kind} test time {r['duration_s']} s >= {MAX_SECONDS}")
+
+
+def validate(project: str, cand: dict) -> dict:
+    repo, roots = REPOS / project, cand["library_roots"]
+    sha, parent = cand["sha"], cand["parent"]
+    cid = f"{project}-{sha[:7]}"
+    rec = {"candidate": cid, "project": project, "round": cand["round"],
+           **{k: cand[k] for k in ("sha", "parent", "date", "subject", "target_tests")},
+           "problems": []}
+    problems = rec["problems"]
+    ensure_commit(repo, parent)
+    files: dict[str, str] = {}
+    licenses: dict[str, bytes] = {}
+    for rel in tree(repo, parent):
+        if is_license(rel):
+            data = git_bytes(repo, "show", f"{parent}:{rel}")
+            licenses[rel] = data
+            text = decode(rel, data, [])
+            if text is not None:
+                files[rel] = text
+        elif wanted(rel, roots):
+            text = decode(rel, git_bytes(repo, "show", f"{parent}:{rel}"), problems)
+            if text is not None:
+                files[rel] = text
+    changed = git_bytes(repo, "diff", "--name-status", "--no-renames", parent, sha).decode()
+    test_overlay, reference, ignored = [], {}, []
+    fix_tree = set(tree(repo, sha))
+    for line in changed.splitlines():
+        status, rel = line.split("\t", 1)
+        if in_roots(rel, roots) and not is_test_side(rel):
+            if rel.endswith(".py") and status == "M":
+                text = decode(rel, git_bytes(repo, "show", f"{sha}:{rel}"), problems)
+                if text is not None:
+                    reference[rel] = text
+            else:
+                problems.append(f"M3 library change {status} {rel} (not an edit of an existing .py)")
+        elif is_test_side(rel) and wanted(rel, roots):
+            test_overlay.append(f"{status} {rel}")
+            if rel in fix_tree:
+                text = decode(rel, git_bytes(repo, "show", f"{sha}:{rel}"), problems)
+                if text is not None:
+                    files[rel] = text
+            else:
+                files.pop(rel, None)
+        else:
+            ignored.append(f"{status} {rel}")
+    notes: list[str] = []
+    files = {rel: strip_plugins(rel, text, notes) for rel, text in files.items()}
+    files = apply_f3(apply_f1(files, roots, notes), notes)
+    if not licenses:
+        problems.append("M4 no license file at the repository root")
+    rec.update(test_overlay=test_overlay, reference_files=sorted(reference),
+               ignored_changes=ignored, snapshot_files=len(files),
+               snapshot_bytes=sum(len(v.encode()) for v in files.values()),
+               config_adjustments=notes, license_files=sorted(licenses))
+    stage = STAGE / cid
+    for rel, data in licenses.items():
+        stage.mkdir(parents=True, exist_ok=True)
+        (stage / f"UPSTREAM_{rel}").write_bytes(data)
+    for sub, content in (("repo", files), ("reference", reference)):
+        for rel, text in content.items():
+            p = stage / sub / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(text.encode("utf-8"))
+    if problems:
+        return rec
+    targets = cand["target_tests"]
+    runs: dict[str, dict] = {}
+    rec["runs"] = runs
+    b = runs["baseline_1"] = run(files, f"{cid}-b1")
+    check_run(b, problems, "baseline_1")
+    if b["status"] != "FAILED":
+        problems.append(f"X2 baseline status {b['status']}")
+    else:
+        hits = [n for n in b["failing"] if target_hit(n, targets)]
+        if not hits:
+            problems.append("X2 no target test fails in baseline")
+        if others := [n for n in b["failing"] if not target_hit(n, targets)]:
+            problems.append(f"X2 non-target tests fail in baseline: {others[:5]}")
+        rec["failing_targets"] = hits
+        excs = sorted({(b["failing_exceptions"].get(n) or "?").rsplit(".", 1)[-1] for n in hits})
+        cats = sorted({CATEGORY.get(e, "UNKNOWN") for e in excs})
+        rec["exception_types"] = excs
+        rec["category"] = cats[0] if len(cats) == 1 else "UNKNOWN"
+        rec["supported"] = rec["category"] != "UNKNOWN"
+    if problems:
+        return rec
+    fixed = {**files, **reference}
+    f = runs["fixed_1"] = run(fixed, f"{cid}-f1")
+    check_run(f, problems, "fixed_1")
+    if f["status"] != "PASSED":
+        problems.append(f"X3 reference status {f['status']} failing={f['failing'][:5]}")
+    if f["total"] < b["total"]:
+        problems.append("X3 tests disappear with the reference fix")
+    if problems:
+        return rec
+    runs["baseline_2"] = run(files, f"{cid}-b2")
+    runs["fixed_2"] = run(fixed, f"{cid}-f2")
+    for k in ("baseline", "fixed"):
+        one, two = runs[f"{k}_1"], runs[f"{k}_2"]
+        check_run(two, problems, f"{k}_2")
+        if (one["status"], one["failing"], one["total"]) != (two["status"], two["failing"],
+                                                               two["total"]):
+            problems.append(f"X5 {k} not reproducible")
+    return rec
+
+
+def safe_validate(job: tuple[str, dict]) -> dict:
+    project, cand = job
+    try:
+        return validate(project, cand)
+    except Exception as exc:  # noqa: BLE001 - record and continue
+        return {"candidate": f"{project}-{cand['sha'][:7]}", "project": project,
+                "round": cand["round"], "sha": cand["sha"],
+                "problems": [f"ERROR {type(exc).__name__}: {str(exc)[:300]}"]}
+
+
+REVIEW_PATH = OUT.parent / "m_review.json"
+REVIEW = json.loads(REVIEW_PATH.read_text("utf-8")) if REVIEW_PATH.exists() else {}
+EXC_RE = re.compile(r"^([A-Za-z_][\w.]*?(Error|Exception|Warning|Failed|Exit))\b")
+
+
+def categorize(r: dict) -> None:
+    """A.6 / A.11 U3: exception type of each failing target; when the runner reports no type,
+    the leading exception name of the crash message is used."""
+    b = r.get("runs", {}).get("baseline_1")
+    hits = r.get("failing_targets")
+    if not b or not hits:
+        return
+    excs = set()
+    for n in hits:
+        exc = b["failing_exceptions"].get(n)
+        if not exc:
+            m = EXC_RE.match(b["failing_messages"].get(n, "").strip())
+            exc = m.group(1) if m else ("AssertionError" if b["failing_messages"].get(n, "")
+                                        .lstrip().startswith("assert ") else "?")
+        excs.add(exc.rsplit(".", 1)[-1])
+    cats = sorted({CATEGORY.get(e, "UNKNOWN") for e in excs})
+    r["exception_types"] = sorted(excs)
+    r["category"] = cats[0] if len(cats) == 1 else "UNKNOWN"
+    r["supported"] = r["category"] != "UNKNOWN"
+
+
+def provisional(r: dict) -> bool:
+    """Counts toward the project cap: X pass, supported category, not rejected in M review."""
+    review = REVIEW.get(r["candidate"])
+    return not r["problems"] and bool(r.get("supported")) and (
+        review is None or review.get("accepted", False))
+
+
+scan = json.loads(SCAN.read_text("utf-8"))
+PROJECTS = set(os.environ["PROJECTS"].split(","))
+queues = {p: list(e.get("passing", [])) for p, e in scan["projects"].items()
+          if e.get("passing") and p in PROJECTS}
+results: list[dict] = []
+if OUT.exists():
+    results = json.loads(OUT.read_text("utf-8"))["results"]  # resume after an interruption
+# A.11 U1: candidates rejected only because the pytest configuration adjustment was applied
+# incompletely (pytest usage error) are validated again with the corrected implementation.
+RERUN = {r["sha"] for r in results
+         if os.environ.get("RERUN_USAGE_ERRORS") == "1"
+         and r.get("runs", {}).get("baseline_1", {}).get("infra_error") == "pytest_usage_error"}
+results = [r for r in results if r["sha"] not in RERUN]
+for r in results:
+    categorize(r)
+done = {r["sha"] for r in results}
+print(f"re-validating {len(RERUN)} candidates (pytest usage error)", flush=True)
+for rnd in range(1, MAX_ROUNDS + 1):
+    jobs = []
+    for project, queue in queues.items():
+        accepted = sum(provisional(r) for r in results if r["project"] == project)
+        if accepted >= PROJECT_CAP:
+            continue
+        for cand in queue[(rnd - 1) * ROUND_SIZE: rnd * ROUND_SIZE]:
+            if cand["sha"] not in done:
+                jobs.append((project, {**cand, "round": rnd}))
+    print(f"round {rnd}: {len(jobs)} candidates", flush=True)
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        for rec in pool.map(safe_validate, jobs):
+            categorize(rec)
+            results.append(rec)
+            done.add(rec["sha"])
+            ok = "SUPPORTED" if provisional(rec) else ("UNSUPPORTED" if not rec["problems"] else "x")
+            b = rec.get("runs", {}).get("baseline_1", {})
+            print(f"  {rec['candidate']:34} {ok:11} {b.get('duration_s')}s "
+                  f"{rec.get('category', '')} {'; '.join(rec['problems'])[:150]}", flush=True)
+            OUT.write_text(json.dumps({"results": results}, indent=1) + "\n", "utf-8")
+OUT.write_text(json.dumps({"results": results}, indent=1) + "\n", "utf-8")
+summary: dict[str, list[int]] = {}
+for r in results:
+    s = summary.setdefault(r["project"], [0, 0, 0])
+    s[0] += 1
+    s[1] += provisional(r)
+    s[2] += (not r["problems"] and not r.get("supported", False) and "runs" in r)
+for p, (n, sup, uns) in sorted(summary.items()):
+    print(f"{p:20} candidates={n:2} supported={sup} unsupported={uns}")
+print("total supported", sum(v[1] for v in summary.values()),
+      "unsupported", sum(v[2] for v in summary.values()))

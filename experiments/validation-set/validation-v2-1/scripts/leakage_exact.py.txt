@@ -1,0 +1,67 @@
+"""Exact difflib ratios for every L2/L3 pair whose upper bound is >= 0.84 (FAZ 8C-2B).
+
+Same inputs and normalisation as leakage_v21.py (L2: whitespace-collapsed buggy files the
+reference edits vs non-test earlier sources < 60k chars; L3: changed reference-diff lines).
+Usage (project root, PYTHONPATH=.): python leakage_exact.py <out.json>
+"""
+from __future__ import annotations
+
+import difflib
+import json
+import re
+import sys
+import time
+from pathlib import Path
+
+from app.benchmark.dataset import load_unverified_cases
+
+OUT = Path(sys.argv[1])
+BOUND = 0.84
+earlier = load_unverified_cases("benchmark/v1") + load_unverified_cases("benchmark/validation-v1")
+new = load_unverified_cases("benchmark/validation-v2-1")
+TEST_RE = re.compile(r"(^|/)test_[^/]+\.py$|_test\.py$")
+
+
+def norm(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def diff_lines(old: str, new_text: str) -> str:
+    return "\n".join(line for line in difflib.unified_diff(old.splitlines(), new_text.splitlines(),
+                                                           lineterm="", n=0)
+                     if line[:1] in "+-" and not line.startswith(("+++", "---")))
+
+
+earlier_sources = {(c.case_id, p): norm(t) for c in earlier for p, t in c.repo_files.items()
+                   if p.endswith(".py") and not TEST_RE.search(p) and len(t) < 60_000}
+earlier_diffs = {c.case_id: diff_lines(c.repo_files[p], t) for c in earlier
+                 for p, t in c.reference_files.items()}
+pairs = []
+for c in new:
+    for p in c.reference_files:
+        a = norm(c.repo_files[p])
+        for (cid, q), b in earlier_sources.items():
+            m = difflib.SequenceMatcher(None, a, b, autojunk=False)
+            if m.real_quick_ratio() >= BOUND and m.quick_ratio() >= BOUND:
+                pairs.append(("L2", c.case_id, p, cid, q, m))
+    vdiff = "\n".join(diff_lines(c.repo_files[p], t) for p, t in c.reference_files.items())
+    for cid, d in earlier_diffs.items():
+        m = difflib.SequenceMatcher(None, vdiff, d, autojunk=False)
+        if m.real_quick_ratio() >= BOUND and m.quick_ratio() >= BOUND:
+            pairs.append(("L3", c.case_id, "(reference diff)", cid, "(reference diff)", m))
+print(f"{len(pairs)} pairs with upper bound >= {BOUND}", file=sys.stderr, flush=True)
+rows = []
+for i, (check, case, path, other, other_path, m) in enumerate(pairs, 1):
+    t0 = time.perf_counter()
+    exact = m.ratio()
+    rows.append({"check": check, "case": case, "file": path, "earlier_case": other,
+                 "earlier_file": other_path, "quick_ratio": round(m.quick_ratio(), 4),
+                 "exact_ratio": round(exact, 4), "seconds": round(time.perf_counter() - t0, 1)})
+    print(f"{i}/{len(pairs)} {check} {case} vs {other}: exact={exact:.4f}", file=sys.stderr,
+          flush=True)
+result = {"bound": BOUND, "threshold": 0.85, "pairs": len(rows),
+          "max_exact_L2": max((r["exact_ratio"] for r in rows if r["check"] == "L2"), default=None),
+          "max_exact_L3": max((r["exact_ratio"] for r in rows if r["check"] == "L3"), default=None),
+          "rows": rows}
+OUT.write_text(json.dumps(result, indent=1) + "\n", "utf-8")
+print(json.dumps({k: v for k, v in result.items() if k != "rows"}, indent=1))

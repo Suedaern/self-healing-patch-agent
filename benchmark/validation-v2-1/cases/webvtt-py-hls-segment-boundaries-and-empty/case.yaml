@@ -1,0 +1,28 @@
+case_id: webvtt-py-hls-segment-boundaries-and-empty
+title: Fix HLS segment boundaries and empty captions (#149)
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: webvtt_py.9babcfc
+description: Fix HLS segment boundaries and empty captions (#149) * Fix HLS segment end boundaries and
+  empty captions * Update the changelog entry
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_segmenter.py::TestSegmenter::test_segment_with_no_captions
+- tests/test_segmenter.py::TestSegmenter::test_slice_segments_caption_ends_on_internal_boundary
+- tests/test_segmenter.py::TestSegmenter::test_slice_segments_last_caption_ends_on_segment_boundary
+expected_baseline: FAILED
+snapshot:
+  repository: glut23/webvtt-py
+source:
+  type: open_source
+  author: webvtt-py contributors
+  license: MIT
+  url: https://github.com/glut23/webvtt-py/commit/9babcfc840d5009c48b2cfbc70680771093995b2
+  derived_from: parent eddea7b58cd3a35ce14ef2d6bb5ca543363b0df0 with the regression tests of the fix commit
+  commit: 9babcfc840d5009c48b2cfbc70680771093995b2
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

@@ -1,0 +1,113 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [ 31%]
+........................................................................ [ 63%]
+....................................FFFF............................FF.. [ 95%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+____________________ TestExpansionLimit.test_empty_end_slot ____________________
+
+self = <tests.test_brace.TestExpansionLimit testMethod=test_empty_end_slot>
+
+    def test_empty_end_slot(self):
+        """Test when ending slot is empty."""
+    
+        self.assertEqual(len(bracex.expand('a{1,2,}', limit=3)), 3)
+>       with self.assertRaises(bracex.ExpansionLimitException):
+E       AssertionError: ExpansionLimitException not raised
+
+tests/test_brace.py:435: AssertionError
+_____ TestExpansionLimit.test_empty_group_does_not_zero_a_counted_sibling ______
+
+self = <tests.test_brace.TestExpansionLimit testMethod=test_empty_group_does_not_zero_a_counted_sibling>
+
+    def test_empty_group_does_not_zero_a_counted_sibling(self):
+        """An empty group must not multiply a counted range down to zero."""
+    
+>       with self.assertRaises(bracex.ExpansionLimitException):
+E       AssertionError: ExpansionLimitException not raised
+
+tests/test_brace.py:463: AssertionError
+__________________ TestExpansionLimit.test_empty_middle_slot ___________________
+
+self = <tests.test_brace.TestExpansionLimit testMethod=test_empty_middle_slot>
+
+    def test_empty_middle_slot(self):
+        """Test when middle slot is empty."""
+    
+        self.assertEqual(len(bracex.expand('a{1,,2}', limit=3)), 3)
+>       with self.assertRaises(bracex.ExpansionLimitException):
+E       AssertionError: ExpansionLimitException not raised
+
+tests/test_brace.py:442: AssertionError
+___________________ TestExpansionLimit.test_empty_start_slot ___________________
+
+self = <tests.test_brace.TestExpansionLimit testMethod=test_empty_start_slot>
+
+    def test_empty_start_slot(self):
+        """Test when starting slot is empty."""
+    
+        self.assertEqual(len(bracex.expand('a{1,2,}', limit=3)), 3)
+>       with self.assertRaises(bracex.ExpansionLimitException):
+E       AssertionError: ExpansionLimitException not raised
+
+tests/test_brace.py:428: AssertionError
+__________ TestExpansionLimit.test_limit_is_enforced_for_empty_slots ___________
+
+self = <tests.test_brace.TestExpansionLimit testMethod=test_limit_is_enforced_for_empty_slots>
+
+    def test_limit_is_enforced_for_empty_slots(self):
+        """
+        Empty comma slots must be counted.
+    
+        An input that yields 5001 results under limit=1000 must raise, not return silently.
+        """
+    
+>       with self.assertRaises(bracex.ExpansionLimitException):
+E       AssertionError: ExpansionLimitException not raised
+
+tests/test_brace.py:457: AssertionError
+_______ TestExpansionLimit.test_many_commas_do_not_crash_the_interpreter _______
+
+self = <tests.test_brace.TestExpansionLimit testMethod=test_many_commas_do_not_crash_the_interpreter>
+
+    def test_many_commas_do_not_crash_the_interpreter(self):
+        """
+        A deeply nested `itertools.chain` must not overflow the C stack.
+    
+        Run in a child interpreter with a 256 KiB thread stack; an uncatchable
+        crash shows up as a negative return code. limit=1 demonstrates that the
+        empty-slot count bypass defeats the limit entirely.
+        """
+    
+        code = textwrap.dedent(
+            """
+            import threading, bracex
+            threading.stack_size(256 * 1024)
+            def run():
+                try:
+                    bracex.expand('{' + ',' * 40000 + '}', limit=1)
+                except bracex.ExpansionLimitException:
+                    pass
+            t = threading.Thread(target=run)
+            t.start(); t.join()
+            """
+        )
+    
+        cp = subprocess.run([sys.executable, "-c", code], capture_output=True, timeout=60)
+>       assert cp.returncode == 0, f"interpreter crashed: returncode={cp.returncode}"
+E       AssertionError: interpreter crashed: returncode=-11
+E       assert -11 == 0
+E        +  where -11 = CompletedProcess(args=['/usr/local/bin/python', '-c', "\nimport threading, bracex\nthreading.stack_size(256 * 1024)\nd...tion:\n        pass\nt = threading.Thread(target=run)\nt.start(); t.join()\n"], returncode=-11, stdout=b'', stderr=b'').returncode
+
+tests/test_brace.py:490: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_brace.py::TestExpansionLimit::test_empty_end_slot - Asserti...
+FAILED tests/test_brace.py::TestExpansionLimit::test_empty_group_does_not_zero_a_counted_sibling
+FAILED tests/test_brace.py::TestExpansionLimit::test_empty_middle_slot - Asse...
+FAILED tests/test_brace.py::TestExpansionLimit::test_empty_start_slot - Asser...
+FAILED tests/test_brace.py::TestExpansionLimit::test_limit_is_enforced_for_empty_slots
+FAILED tests/test_brace.py::TestExpansionLimit::test_many_commas_do_not_crash_the_interpreter
+6 failed, 221 passed in 0.90s
+##[error]Process completed with exit code 1.

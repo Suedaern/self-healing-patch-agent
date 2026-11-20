@@ -1,0 +1,53 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+......................F...s............................................. [ 29%]
+........................................................................ [ 59%]
+.......................ssssssssssssssss......sss.ssss.ssssssssssss.sssss [ 88%]
+sssssssssssssssssssssssssss                                              [100%]
+=================================== FAILURES ===================================
+__________ IterTreeTest.test_02_link_9_no_follow_loop_links_2_entries __________
+
+self = <tests.test_01_util.IterTreeTest testMethod=test_02_link_9_no_follow_loop_links_2_entries>
+
+    def test_02_link_9_no_follow_loop_links_2_entries(self):
+    	"""
+    	Unfollowed links with cyclic targets are yielded without inspecting targets.
+    	"""
+    	self.require_symlink()
+    	for case, links in [
+    		('Self', [('Loop', 'Loop')]),
+    		('Pair', [('First', 'Second'), ('Second', 'First')]),
+    	]:
+    		with self.subTest(case=case):
+    			self.make_dirs([
+    				case,
+    				f'{case}/Dir',
+    			])
+    			self.make_files([
+    				f'{case}/kept.txt',
+    				f'{case}/Dir/child.txt',
+    			])
+    			self.make_links([
+    				(f'{case}/{link}', f'{case}/{target}')
+    				for link, target in links
+    			])
+    			errors = []
+    			results = get_paths_from_entries(iter_tree_entries(
+    				self.temp_dir / case, follow_links=False, on_error=errors.append,
+    			))
+>   			self.assertEqual(errors, [])
+E      AssertionError: Lists differ: [OSError(40, 'Too many levels of symbolic links')] != []
+E      
+E      First list contains 1 additional elements.
+E      First extra element 0:
+E      OSError(40, 'Too many levels of symbolic links')
+E      
+E      - [OSError(40, 'Too many levels of symbolic links')]
+E      + []
+
+tests/test_01_util.py:686: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_01_util.py::IterTreeTest::test_02_link_9_no_follow_loop_links_2_entries
+1 failed, 174 passed, 68 skipped in 0.68s
+##[error]Process completed with exit code 1.

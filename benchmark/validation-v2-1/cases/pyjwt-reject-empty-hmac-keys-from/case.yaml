@@ -1,0 +1,26 @@
+case_id: pyjwt-reject-empty-hmac-keys-from
+title: 'fix: reject empty HMAC keys from JWKs'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: pyjwt.af8181c
+description: 'fix: reject empty HMAC keys from JWKs'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_algorithms.py::TestAlgorithms::test_hmac_from_jwk_should_reject_empty_key
+- tests/test_api_jws.py::TestJWS::test_pyjwk_rejects_empty_hmac_key
+expected_baseline: FAILED
+snapshot:
+  repository: jpadilla/pyjwt
+source:
+  type: open_source
+  author: pyjwt contributors
+  license: MIT
+  url: https://github.com/jpadilla/pyjwt/commit/af8181ca0bec5e6b372fbba9afbe23702b787ceb
+  derived_from: parent ba4853a75fb9676362da17f67d0f64bd18afd4e1 with the regression tests of the fix commit
+  commit: af8181ca0bec5e6b372fbba9afbe23702b787ceb
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

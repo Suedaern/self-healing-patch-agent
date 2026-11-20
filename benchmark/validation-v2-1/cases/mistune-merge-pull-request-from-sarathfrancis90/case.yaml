@@ -1,0 +1,28 @@
+case_id: mistune-merge-pull-request-from-sarathfrancis90
+title: 'Merge pull request #449 from sarathfrancis90/fix/markdown-renderer-escape-block-prefix'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: mistune.803d9e1
+description: 'Merge pull request #449 from sarathfrancis90/fix/markdown-renderer-escape-block-prefix'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_renderers.py::TestMarkdownRendererRoundTrip::test_escaped_backtick
+- tests/test_renderers.py::TestMarkdownRendererRoundTrip::test_escaped_block_markers
+- tests/test_renderers.py::TestMarkdownRendererRoundTrip::test_escaped_marker_inside_list_item
+- tests/test_renderers.py::TestMarkdownRendererRoundTrip::test_escaped_marker_on_continuation_line
+expected_baseline: FAILED
+snapshot:
+  repository: lepture/mistune
+source:
+  type: open_source
+  author: mistune contributors
+  license: BSD-3-Clause
+  url: https://github.com/lepture/mistune/commit/803d9e1dd8a86750fdbde4dbf20c7d5298bbf931
+  derived_from: parent f21a29b451e85a9452ebc97ff1882d90c5953804 with the regression tests of the fix commit
+  commit: 803d9e1dd8a86750fdbde4dbf20c7d5298bbf931
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

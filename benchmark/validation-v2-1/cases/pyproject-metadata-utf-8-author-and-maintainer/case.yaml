@@ -1,0 +1,26 @@
+case_id: pyproject-metadata-utf-8-author-and-maintainer
+title: Fix UTF-8 author and maintainer names (#306)
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: pyproject_metadata.ffd8242
+description: Fix UTF-8 author and maintainer names (#306) * Fix UTF-8 author and maintainer names * Include
+  a quote case
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_rfc822.py::test_convert_author_email_non_ascii
+expected_baseline: FAILED
+snapshot:
+  repository: pypa/pyproject-metadata
+source:
+  type: open_source
+  author: pyproject-metadata contributors
+  license: MIT
+  url: https://github.com/pypa/pyproject-metadata/commit/ffd8242cce211d5a3d413ca91c5716d7ec817272
+  derived_from: parent 7aa687ca4fd847eeede7e12e8be4744edd6d05e7 with the regression tests of the fix commit
+  commit: ffd8242cce211d5a3d413ca91c5716d7ec817272
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

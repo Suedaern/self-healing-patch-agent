@@ -1,0 +1,217 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+s...........FFF.................................ssssssssssssssssssssssss [ 17%]
+sssssssssssssss.ssssssssssssssssssssssssssssssssssssssssss........sssss. [ 35%]
+........ssssssssssss..ssssssss...................ss..........ss......... [ 53%]
+................sss.ssss................................................ [ 71%]
+....ss............................................................ssssss [ 89%]
+sssssssssssssssssssssssss...................                             [100%]
+=================================== FAILURES ===================================
+_ TestAlgorithms.test_hmac_should_reject_loader_accepted_pem_mutations[<lambda>0] _
+
+self = <tests.test_algorithms.TestAlgorithms object at 0x7ad1caa449f0>
+mutation = <function TestAlgorithms.<lambda> at 0x7ad1caa4ef20>
+
+    @pytest.mark.parametrize(
+        "mutation",
+        [
+            lambda key: key.replace(b"-----END", b"\t-----END"),
+            lambda key: key.replace(b"\n", b"\r"),
+            lambda key: key.replace(b"\n", b""),
+        ],
+    )
+    def test_hmac_should_reject_loader_accepted_pem_mutations(
+        self, mutation: Callable[[bytes], bytes]
+    ) -> None:
+        algo = HMACAlgorithm(HMACAlgorithm.SHA256)
+        with open(key_path("testkey2_rsa.pub.pem"), "rb") as keyfile:
+            mutated_key = mutation(keyfile.read())
+    
+>       with pytest.raises(InvalidKeyError):
+E       Failed: DID NOT RAISE <class 'jwt.exceptions.InvalidKeyError'>
+
+tests/test_algorithms.py:107: Failed
+_ TestAlgorithms.test_hmac_should_reject_loader_accepted_pem_mutations[<lambda>1] _
+
+self = <tests.test_algorithms.TestAlgorithms object at 0x7ad1caa44ad0>
+mutation = <function TestAlgorithms.<lambda> at 0x7ad1caa4efc0>
+
+    @pytest.mark.parametrize(
+        "mutation",
+        [
+            lambda key: key.replace(b"-----END", b"\t-----END"),
+            lambda key: key.replace(b"\n", b"\r"),
+            lambda key: key.replace(b"\n", b""),
+        ],
+    )
+    def test_hmac_should_reject_loader_accepted_pem_mutations(
+        self, mutation: Callable[[bytes], bytes]
+    ) -> None:
+        algo = HMACAlgorithm(HMACAlgorithm.SHA256)
+        with open(key_path("testkey2_rsa.pub.pem"), "rb") as keyfile:
+            mutated_key = mutation(keyfile.read())
+    
+>       with pytest.raises(InvalidKeyError):
+E       Failed: DID NOT RAISE <class 'jwt.exceptions.InvalidKeyError'>
+
+tests/test_algorithms.py:107: Failed
+_ TestAlgorithms.test_hmac_should_reject_loader_accepted_pem_mutations[<lambda>2] _
+
+self = <tests.test_algorithms.TestAlgorithms object at 0x7ad1caab81f0>
+mutation = <function TestAlgorithms.<lambda> at 0x7ad1caa4f060>
+
+    @pytest.mark.parametrize(
+        "mutation",
+        [
+            lambda key: key.replace(b"-----END", b"\t-----END"),
+            lambda key: key.replace(b"\n", b"\r"),
+            lambda key: key.replace(b"\n", b""),
+        ],
+    )
+    def test_hmac_should_reject_loader_accepted_pem_mutations(
+        self, mutation: Callable[[bytes], bytes]
+    ) -> None:
+        algo = HMACAlgorithm(HMACAlgorithm.SHA256)
+        with open(key_path("testkey2_rsa.pub.pem"), "rb") as keyfile:
+            mutated_key = mutation(keyfile.read())
+    
+>       with pytest.raises(InvalidKeyError):
+E       Failed: DID NOT RAISE <class 'jwt.exceptions.InvalidKeyError'>
+
+tests/test_algorithms.py:107: Failed
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_advisory.py:27: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:262: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:269: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:276: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:283: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:290: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:313: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:333: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:394: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:408: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:418: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:442: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:467: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:476: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:506: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:516: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:529: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:543: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:553: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:564: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:575: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:599: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:610: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:622: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:652: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:715: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:724: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:732: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:739: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:746: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:753: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:774: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:788: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:800: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:816: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:869: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:900: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:931: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:973: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:985: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:1011: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:1034: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:1055: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1069: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1075: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1084: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1095: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1107: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:1159: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1185: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1193: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1202: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1213: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1225: Requires cryptography library installed
+SKIPPED [2] tests/test_algorithms.py:1277: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1303: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1312: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1320: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1336: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1351: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1366: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1381: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1396: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1407: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1418: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1429: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1440: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1452: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1476: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1509: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1524: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1619: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1633: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1645: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1652: Requires cryptography library installed
+SKIPPED [1] tests/test_algorithms.py:1664: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:21: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:42: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:63: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:75: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:87: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:99: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:111: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:123: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:135: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:147: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:160: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:171: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:227: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:244: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:266: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:288: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:311: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:325: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:343: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwk.py:349: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jws.py:218: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jws.py:231: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jws.py:432: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jws.py:451: Requires cryptography library installed
+SKIPPED [3] tests/test_api_jws.py:740: Requires cryptography library installed
+SKIPPED [4] tests/test_api_jws.py:796: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwt.py:391: Requires cryptography library installed
+SKIPPED [1] tests/test_api_jwt.py:409: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:126: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:160: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:170: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:183: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:192: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:202: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:216: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:230: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:243: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:259: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:275: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:301: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:317: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:333: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:353: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:378: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:387: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:402: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:414: Requires cryptography library installed
+SKIPPED [5] tests/test_jwks_client.py:421: Requires cryptography library installed
+SKIPPED [3] tests/test_jwks_client.py:439: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:451: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:461: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:482: Requires cryptography library installed
+SKIPPED [1] tests/test_jwks_client.py:495: Requires cryptography library installed
+FAILED tests/test_algorithms.py::TestAlgorithms::test_hmac_should_reject_loader_accepted_pem_mutations[<lambda>0]
+FAILED tests/test_algorithms.py::TestAlgorithms::test_hmac_should_reject_loader_accepted_pem_mutations[<lambda>1]
+FAILED tests/test_algorithms.py::TestAlgorithms::test_hmac_should_reject_loader_accepted_pem_mutations[<lambda>2]
+3 failed, 250 passed, 151 skipped in 0.89s
+##[error]Process completed with exit code 1.

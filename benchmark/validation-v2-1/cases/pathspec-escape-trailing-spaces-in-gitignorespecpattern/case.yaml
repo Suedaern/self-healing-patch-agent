@@ -1,0 +1,28 @@
+case_id: pathspec-escape-trailing-spaces-in-gitignorespecpattern
+title: Escape trailing spaces in GitIgnoreSpecPattern.escape()
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: pathspec.e7e0830
+description: 'Merge pull request #135 from ckarnell/fix/escape-trailing-space Escape trailing spaces in
+  GitIgnoreSpecPattern.escape()'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_02_gitignore_base.py::GitIgnoreBasePatternTest::test_01_escape_bytes
+- tests/test_02_gitignore_base.py::GitIgnoreBasePatternTest::test_01_escape_str
+- tests/test_04_gitignore_spec.py::GitIgnoreSpecPatternTest::test_08_escape_trailing_space
+expected_baseline: FAILED
+snapshot:
+  repository: cpburnz/python-pathspec
+source:
+  type: open_source
+  author: pathspec contributors
+  license: MIT
+  url: https://github.com/cpburnz/python-pathspec/commit/e7e0830ca68cff053439bef881ec9a48b8ea7c27
+  derived_from: parent 4c7fdd18c7818d32858a81f9e915568e829c8f9b with the regression tests of the fix commit
+  commit: e7e0830ca68cff053439bef881ec9a48b8ea7c27
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

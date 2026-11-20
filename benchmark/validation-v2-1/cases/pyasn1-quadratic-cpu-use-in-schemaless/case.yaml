@@ -1,0 +1,27 @@
+case_id: pyasn1-quadratic-cpu-use-in-schemaless
+title: Fix quadratic CPU use in schemaless container decoding
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: pyasn1.3dee1c2
+description: Fix quadratic CPU use in schemaless container decoding Stop adding tag sets once two distinct
+  types establish the container kind. This bounds hash-collision comparisons while preserving decoded
+  values and order. Add BER, CER, and DER regression coverage for colliding tags and streaming.
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/codec/test_decoder_schemaless.py::SchemalessContainerDecoderTestCase::testCollidingTags
+expected_baseline: FAILED
+snapshot:
+  repository: pyasn1/pyasn1
+source:
+  type: open_source
+  author: pyasn1 contributors
+  license: BSD-2-Clause
+  url: https://github.com/pyasn1/pyasn1/commit/3dee1c2719c1f56c5c6676abb65888e95f82c8a5
+  derived_from: parent 4579c469eed10f8516190e88b1c488c5769b882a with the regression tests of the fix commit
+  commit: 3dee1c2719c1f56c5c6676abb65888e95f82c8a5
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

@@ -1,0 +1,37 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [ 53%]
+..............................................F...........ss..           [100%]
+=================================== FAILURES ===================================
+___________________ test_from_datetime_far_future_precision ____________________
+
+    def test_from_datetime_far_future_precision():
+        # Regression: Timestamp.from_datetime used the float datetime.timestamp(),
+        # which cannot hold microsecond precision far from the epoch.  It rounded the
+        # whole-second part up by one while still taking the exact microsecond for the
+        # nanoseconds, yielding a Timestamp one second in the future -- and raised
+        # OverflowError near datetime.max.  It must instead match the integer
+        # arithmetic used by the Cython packer.
+        utc = datetime.timezone.utc
+        epoch = datetime.datetime(1970, 1, 1, tzinfo=utc)
+    
+        for dt in [
+            datetime.datetime(2515, 1, 1, 0, 0, 0, 999999, tzinfo=utc),
+            datetime.datetime(3000, 1, 1, 0, 0, 0, 999999, tzinfo=utc),
+            datetime.datetime(5000, 6, 15, 12, 30, 45, 123456, tzinfo=utc),
+            # Near datetime.max: previously raised OverflowError.
+            datetime.datetime(9999, 12, 31, 23, 59, 59, 999999, tzinfo=utc),
+        ]:
+            ts = Timestamp.from_datetime(dt)
+            # Round-trips exactly (was one second in the future).
+>           assert ts.to_datetime() == dt
+E           assert datetime.datetime(2515, 1, 1, 0, 0, 1, 999999, tzinfo=datetime.timezone.utc) == datetime.datetime(2515, 1, 1, 0, 0, 0, 999999, tzinfo=datetime.timezone.utc)
+E            +  where datetime.datetime(2515, 1, 1, 0, 0, 1, 999999, tzinfo=datetime.timezone.utc) = to_datetime()
+E            +    where to_datetime = Timestamp(seconds=17198524801, nanoseconds=999999000).to_datetime
+
+test/test_timestamp.py:133: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_timestamp.py::test_from_datetime_far_future_precision - asse...
+1 failed, 131 passed, 2 skipped in 2.75s
+##[error]Process completed with exit code 1.

@@ -1,0 +1,27 @@
+case_id: xmltodict-namespaces-attach-xmlns-to-declaring
+title: 'fix(namespaces): attach `@xmlns` to declaring element when process_namespaces=True'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: xmltodict.f0322e5
+description: 'fix(namespaces): attach `@xmlns` to declaring element when process_namespaces=True - Always
+  attach @xmlns to the declaring element in startElement - Prevent moving @xmlns to the first child with
+  attributes - Add regression test for root with default namespace; all tests pass Fixes #163'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_xmltodict.py::XMLToDictTestCase::test_namespace_on_root_without_other_attrs
+expected_baseline: FAILED
+snapshot:
+  repository: martinblech/xmltodict
+source:
+  type: open_source
+  author: xmltodict contributors
+  license: MIT
+  url: https://github.com/martinblech/xmltodict/commit/f0322e578184421693434902547f330f4f0a44c3
+  derived_from: parent 75a17701db20d5d3ec2ea1f6c901cf2211011eb5 with the regression tests of the fix commit
+  commit: f0322e578184421693434902547f330f4f0a44c3
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

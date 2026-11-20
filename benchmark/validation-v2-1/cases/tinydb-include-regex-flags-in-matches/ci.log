@@ -1,0 +1,42 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.3.4, pluggy-1.7.0
+rootdir: /work
+configfile: pytest.ini
+collected 227 items
+
+tests/test_middlewares.py .........                                      [  3%]
+tests/test_operations.py ..............                                  [ 10%]
+tests/test_queries.py ................F.................                 [ 25%]
+tests/test_storages.py ...........s..                                    [ 31%]
+tests/test_tables.py ..............................                      [ 44%]
+tests/test_tinydb.py ................................................... [ 66%]
+...............................................................          [ 94%]
+tests/test_utils.py ............                                         [100%]
+
+=================================== FAILURES ===================================
+_________________ test_regex_flags_affect_hash_and_query_cache _________________
+
+    def test_regex_flags_affect_hash_and_query_cache():
+        """Flags must be part of the query hash so the table cache cannot mix results.
+    
+        See https://github.com/msiemens/tinydb/issues/637
+        """
+        from tinydb import TinyDB
+        from tinydb.storages import MemoryStorage
+    
+        case_sensitive = Query().name.matches('john')
+        case_insensitive = Query().name.matches('john', flags=re.IGNORECASE)
+    
+>       assert case_sensitive._hash != case_insensitive._hash
+E       AssertionError: assert ('matches', ('name',), 'john') != ('matches', ('name',), 'john')
+E        +  where ('matches', ('name',), 'john') = QueryImpl('matches', ('name',), 'john')._hash
+E        +  and   ('matches', ('name',), 'john') = QueryImpl('matches', ('name',), 'john')._hash
+
+tests/test_queries.py:199: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_queries.py::test_regex_flags_affect_hash_and_query_cache - ...
+=================== 1 failed, 225 passed, 1 skipped in 0.61s ===================
+##[error]Process completed with exit code 1.

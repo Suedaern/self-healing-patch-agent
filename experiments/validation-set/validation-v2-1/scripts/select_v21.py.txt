@@ -1,0 +1,38 @@
+"""Final selection for shpa-validation 2.1.0 (protocol v2.1 section 4; no model output used).
+
+Supported: the 24 cases of 2.0.0 are kept; new M-accepted supported candidates (project cap 5,
+earliest first, U2). Cases of a category other than PYTEST_ASSERTION_FAILURE are always included
+(section 4 "Kategoriler"; A.11 U7); the remaining slots up to 40 are filled by
+random.Random(20261119).sample over the sorted ids of the other candidates.
+Unsupported: the 11 of 2.0.0 are kept; one more (total 12) from the sorted X-accepted new
+unsupported candidates, in random.Random(20261119) shuffled order, first one that passes M.
+"""
+import json
+import random
+import sys
+from pathlib import Path
+
+W = Path(sys.argv[1])
+review = json.loads((W / "m_review.json").read_text("utf-8"))
+results = []
+for name in ("validation.json", "validation_new.json"):
+    results += json.loads((W / name).read_text("utf-8"))["results"]
+ok = [r for r in results if not r["problems"] and "runs" in r]
+sup = [r for r in ok if r.get("supported") and review.get(r["candidate"], {}).get("accepted")]
+by_project: dict[str, list] = {}
+for r in sorted(sup, key=lambda r: r["date"]):
+    by_project.setdefault(r["project"], []).append(r)
+kept = [r for rs in by_project.values() for r in rs[:5]]
+capped = sorted(r["candidate"] for r in kept)
+other = sorted(r["candidate"] for r in kept if r["category"] != "PYTEST_ASSERTION_FAILURE")
+pool = [c for c in capped if c not in other]
+need = 40 - 24 - len(other)
+chosen = sorted(other + (random.Random(20261119).sample(pool, need) if len(pool) > need else pool))
+uns = sorted(r["candidate"] for r in ok if not r.get("supported"))
+order = uns[:]
+random.Random(20261119).shuffle(order)
+out = {"new_supported_eligible": capped, "other_category_always_included": other, "new_supported_selected": chosen,
+       "new_supported_not_selected": sorted(set(capped) - set(chosen)),
+       "new_unsupported_eligible": uns, "new_unsupported_order": order}
+(W / "selection.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+print(json.dumps(out, indent=1))

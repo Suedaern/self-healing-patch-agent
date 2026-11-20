@@ -1,0 +1,36 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [ 21%]
+........................................................................ [ 42%]
+........................................ssssssssssssssssssssssssssssssss [ 63%]
+ssssssssssssssssssssssssssssssssssssssssss................ssssssss...... [ 84%]
+.................s..........................F......                      [100%]
+=================================== FAILURES ===================================
+__________________________ test_version_dynamic_unset __________________________
+
+    def test_version_dynamic_unset() -> None:
+        metadata = pyproject_metadata.StandardMetadata.from_pyproject(
+            {
+                "project": {
+                    "name": "example",
+                    "dynamic": [
+                        "version",
+                    ],
+                },
+            }
+        )
+>       assert metadata.version is None
+E       AssertionError: assert <Version('0.0.0')> is None
+E        +  where <Version('0.0.0')> = StandardMetadata(name='example', version=<Version('0.0.0')>, description=None, license=None, license_files=None, readm..._names=None, import_namespaces=None, dynamic=['version'], dynamic_metadata=[], metadata_version=None, all_errors=False).version
+
+metadata   = StandardMetadata(name='example', version=<Version('0.0.0')>, description=None, license=None, license_files=None, readm..._names=None, import_namespaces=None, dynamic=['version'], dynamic_metadata=[], metadata_version=None, all_errors=False)
+
+tests/test_standard_metadata.py:1792: AssertionError
+=========================== short test summary info ============================
+SKIPPED [74] tests/test_standard_metadata.py:51: exceptiongroup is not installed
+SKIPPED [8] tests/test_standard_metadata.py:898: exceptiongroup is not installed
+SKIPPED [1] tests/test_standard_metadata.py:1459: exceptiongroup is not installed
+FAILED tests/test_standard_metadata.py::test_version_dynamic_unset - Assertio...
+1 failed, 255 passed, 83 skipped in 0.68s
+##[error]Process completed with exit code 1.

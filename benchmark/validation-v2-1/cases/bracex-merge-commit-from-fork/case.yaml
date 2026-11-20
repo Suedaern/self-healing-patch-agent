@@ -1,0 +1,31 @@
+case_id: bracex-merge-commit-from-fork
+title: Merge commit from fork
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: bracex.2e466c3
+description: Merge commit from fork * Fix calculation of string expansion when braces have empty slots
+  * Fix test and add another * Fix no comma case
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_brace.py::TestExpansionLimit::test_empty_end_slot
+- tests/test_brace.py::TestExpansionLimit::test_empty_group_does_not_zero_a_counted_sibling
+- tests/test_brace.py::TestExpansionLimit::test_empty_middle_slot
+- tests/test_brace.py::TestExpansionLimit::test_empty_start_slot
+- tests/test_brace.py::TestExpansionLimit::test_limit_is_enforced_for_empty_slots
+- tests/test_brace.py::TestExpansionLimit::test_many_commas_do_not_crash_the_interpreter
+expected_baseline: FAILED
+snapshot:
+  repository: facelessuser/bracex
+source:
+  type: open_source
+  author: bracex contributors
+  license: MIT
+  url: https://github.com/facelessuser/bracex/commit/2e466c31385de3a0c7dd925dff05ce604733c48c
+  derived_from: parent 71f8f6f7e97f4bd032c7a0a3fced8fa3edf54c89 with the regression tests of the fix commit
+  commit: 2e466c31385de3a0c7dd925dff05ce604733c48c
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

@@ -1,0 +1,28 @@
+case_id: itemadapter-boolean-json-schema-overrides-for
+title: Fix boolean JSON Schema overrides for typed fields
+category: ATTRIBUTE_ERROR
+supported: true
+difficulty: medium
+family: itemadapter.4983811
+description: 'Merge pull request #153 from febug/fix/boolean-schema-overrides Fix boolean JSON Schema
+  overrides for typed fields'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_json_schema_overrides.py::test_boolean_additional_properties
+- tests/test_json_schema_overrides.py::test_boolean_items
+- tests/test_json_schema_overrides.py::test_nested_boolean_schema
+expected_baseline: FAILED
+snapshot:
+  repository: scrapy/itemadapter
+source:
+  type: open_source
+  author: itemadapter contributors
+  license: BSD-3-Clause
+  url: https://github.com/scrapy/itemadapter/commit/498381182d9ae85e3b9fc330ee2b5096e1375114
+  derived_from: parent 8c854ff7f91d4101f48d4b40154e8158b5fd1058 with the regression tests of the fix commit
+  commit: 498381182d9ae85e3b9fc330ee2b5096e1375114
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

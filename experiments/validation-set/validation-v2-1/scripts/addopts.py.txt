@@ -1,0 +1,158 @@
+"""A.4 pytest configuration adjustment (corrected implementation, protocol v2 A.11 / U1).
+
+Removes ONLY pytest-cov, pytest-xdist and pytest-timeout options from ``addopts`` in
+``pytest.ini`` / ``tox.ini`` / ``setup.cfg`` (``[pytest]`` / ``[tool:pytest]``, including
+indented continuation lines) and ``pyproject.toml`` (``[tool.pytest.ini_options]``, string or
+array, possibly multi-line). Nothing else is changed. A TOML file is re-parsed after the edit;
+if the result does not parse or the value differs from the intended one, the file is left
+unchanged and the problem is reported (the candidate then fails X2 on its own merits).
+"""
+from __future__ import annotations
+
+import json
+import re
+import shlex
+import tomllib
+
+# option -> takes a separate value when written without "="
+_VALUED = {"--cov-report", "--cov-config", "--cov-fail-under", "--cov-context", "-n",
+           "--numprocesses", "--dist", "--maxprocesses", "--timeout", "--timeout-method",
+           "--timeout_method", "--timeout-func-only"}
+_OPTIONAL_VALUE = {"--cov"}  # argparse nargs="?"
+
+
+def _removable(token: str) -> bool:
+    name = token.split("=", 1)[0]
+    if name.startswith("--cov") or name.startswith("--timeout") or name in (
+        "--numprocesses", "--dist", "--maxprocesses", "-n", "--no-cov", "--no-cov-on-fail"
+    ):
+        return True
+    return bool(re.fullmatch(r"-n\d+", token))
+
+
+def filter_tokens(tokens: list[str]) -> list[str]:
+    kept: list[str] = []
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i]
+        if _removable(tok):
+            name = tok.split("=", 1)[0]
+            has_value = "=" in tok or re.fullmatch(r"-n\d+", tok)
+            if not has_value and i + 1 < len(tokens):
+                nxt = tokens[i + 1]
+                if name in _VALUED or (name in _OPTIONAL_VALUE and not nxt.startswith("-")):
+                    i += 1
+            i += 1
+            continue
+        kept.append(tok)
+        i += 1
+    return kept
+
+
+def _ini(text: str, notes: list[str], rel: str) -> str:
+    lines = text.split("\n")
+    out: list[str] = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        m = re.match(r"^(\s*addopts\s*[=:]\s*)(.*)$", line)
+        if not m:
+            out.append(line)
+            i += 1
+            continue
+        block = [m.group(2)]
+        j = i + 1
+        while j < len(lines) and lines[j][:1] in (" ", "\t") and lines[j].strip():
+            block.append(lines[j].strip())
+            j += 1
+        value = " ".join(b for b in block if b)
+        tokens = shlex.split(value, comments=True)
+        kept = filter_tokens(tokens)
+        if kept != tokens:
+            new = m.group(1).rstrip() + (" " + shlex.join(kept) if kept else "")
+            notes.append(f"{rel}: addopts {value!r} -> {shlex.join(kept)!r}")
+            out.append(new)
+        else:
+            out.extend(lines[i:j])
+        i = j
+    return "\n".join(out)
+
+
+def _toml(text: str, notes: list[str], rel: str) -> str:
+    try:
+        data = tomllib.loads(text)
+    except tomllib.TOMLDecodeError:
+        return text
+    options = data.get("tool", {}).get("pytest", {}).get("ini_options", {})
+    if "addopts" not in options:
+        return text
+    raw = options["addopts"]
+    tokens = shlex.split(raw) if isinstance(raw, str) else [str(t) for t in raw]
+    kept = filter_tokens(tokens)
+    if kept == tokens:
+        return text
+    section = re.search(r"^\[tool\.pytest\.ini_options\]\s*$", text, re.M)
+    if not section:
+        notes.append(f"{rel}: addopts not edited (section not found textually)")
+        return text
+    start = section.end()
+    nxt = re.search(r"^\[", text[start:], re.M)
+    end = start + nxt.start() if nxt else len(text)
+    body = text[start:end]
+    m = re.search(r"^addopts\s*=\s*", body, re.M)
+    if not m:
+        notes.append(f"{rel}: addopts not edited (key not found textually)")
+        return text
+    v_start = m.end()
+    rest = body[v_start:]
+    if rest.startswith("["):
+        depth, k, in_str, quote = 0, 0, False, ""
+        while k < len(rest):
+            ch = rest[k]
+            if in_str:
+                if ch == "\\":
+                    k += 1
+                elif ch == quote:
+                    in_str = False
+            elif ch in "\"'":
+                in_str, quote = True, ch
+            elif ch == "[":
+                depth += 1
+            elif ch == "]":
+                depth -= 1
+                if depth == 0:
+                    k += 1
+                    break
+            k += 1
+        v_end = k
+    elif rest.startswith('"""') or rest.startswith("'''"):
+        close = rest.find(rest[:3], 3)
+        v_end = close + 3 if close != -1 else len(rest)
+    else:
+        nl = rest.find("\n")
+        v_end = nl if nl != -1 else len(rest)
+    literal = "[" + ", ".join(json.dumps(t) for t in kept) + "]" if not isinstance(raw, str) \
+        else json.dumps(shlex.join(kept))
+    new_body = body[:v_start] + literal + body[v_start + v_end:]
+    candidate = text[:start] + new_body + text[end:]
+    try:
+        check = tomllib.loads(candidate)["tool"]["pytest"]["ini_options"]["addopts"]
+    except (tomllib.TOMLDecodeError, KeyError):
+        notes.append(f"{rel}: addopts edit did not parse; file left unchanged")
+        return text
+    got = shlex.split(check) if isinstance(check, str) else list(check)
+    if got != kept:
+        notes.append(f"{rel}: addopts edit mismatch; file left unchanged")
+        return text
+    notes.append(f"{rel}: addopts {tokens!r} -> {kept!r}")
+    return candidate
+
+
+def strip_plugins(rel: str, text: str, notes: list[str]) -> str:
+    if "addopts" not in text:
+        return text
+    if rel == "pyproject.toml":
+        return _toml(text, notes, rel)
+    if rel in ("pytest.ini", "tox.ini", "setup.cfg"):
+        return _ini(text, notes, rel)
+    return text

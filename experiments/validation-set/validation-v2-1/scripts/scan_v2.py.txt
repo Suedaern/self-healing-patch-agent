@@ -1,0 +1,246 @@
+"""FAZ 8C-2A eligibility (E1, E2, E5) and mechanical commit scan (C1-C4) for shpa-validation-v2.
+
+Reads git objects and file text only (AST parsing). Repository code is never imported or
+executed. Rules: docs/validation-set-protocol-v2.md (A.2, A.3).
+
+Usage: python -I scan_v2.py <repos_dir> <projects.txt> <out.json>
+"""
+from __future__ import annotations
+
+import ast
+import json
+import re
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT, PROJECTS, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+SINCE = "2024-10-01"
+FIX_RE = re.compile(r"\b(fix(e[sd]|ing)?|bug|regression|crash|incorrect|wrong|error)\b", re.I)
+TEST_RE = re.compile(r"(^|/)test_[^/]+\.py$|_test\.py$")
+MAX_FILES, MAX_LINES = 2, 40
+EXCLUDED_DIRS = {"tests", "test", "testing", "docs", "doc", "examples", "example", "benchmarks",
+                 "benchmark", "scripts", "tools", "bin", "build", "dist", "site"}
+EXCLUDED_MODULES = {"setup.py", "conftest.py", "noxfile.py", "tasks.py", "fabfile.py"}
+IMAGE_PACKAGES = {"pytest", "pluggy", "iniconfig", "packaging"}
+LICENSES = [
+    ("Apache-2.0", re.compile(r"Apache License,?\s+Version 2\.0", re.I)),
+    ("MIT", re.compile(r"Permission is hereby granted, free of charge", re.I)),
+    ("BSD-3-Clause", re.compile(r"Neither the name of .{0,200}? nor the names", re.I | re.S)),
+    ("BSD-2-Clause", re.compile(r"Redistributions in binary form must reproduce", re.I)),
+    ("ISC", re.compile(r"Permission to use, copy, modify, and(/or)? distribute this software", re.I)),
+    ("PSF", re.compile(r"PYTHON SOFTWARE FOUNDATION LICENSE", re.I)),
+]
+
+
+def git(repo: Path, *args: str) -> str:
+    r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    return r.stdout
+
+
+def show(repo: Path, rev: str, path: str) -> str | None:
+    r = subprocess.run(["git", "-C", str(repo), "show", f"{rev}:{path}"], capture_output=True,
+                       text=True, encoding="utf-8", errors="replace")
+    return r.stdout if r.returncode == 0 else None
+
+
+def ls(repo: Path, rev: str) -> list[str]:
+    return [p for p in git(repo, "ls-tree", "-r", "--name-only", rev).splitlines() if p]
+
+
+def library_roots(paths: list[str]) -> list[str]:
+    """A.3: package dirs (root or src/) with __init__.py and root-level single modules."""
+    roots: set[str] = set()
+    for p in paths:
+        parts = p.split("/")
+        if len(parts) == 1 and p.endswith(".py") and p not in EXCLUDED_MODULES \
+                and not TEST_RE.search(p):
+            roots.add(p)
+        elif len(parts) == 2 and parts[1] == "__init__.py" and parts[0] not in EXCLUDED_DIRS \
+                and not parts[0].startswith("."):
+            roots.add(parts[0] + "/")
+        elif len(parts) == 3 and parts[0] == "src" and parts[2] == "__init__.py" \
+                and parts[1] not in EXCLUDED_DIRS:
+            roots.add(f"src/{parts[1]}/")
+    return sorted(roots)
+
+
+def is_test_side(path: str) -> bool:
+    return bool(TEST_RE.search(path)) or path.split("/")[0] in {"tests", "test", "testing"} \
+        or "/tests/" in path
+
+
+def is_library(path: str, roots: list[str]) -> bool:
+    if not path.endswith(".py") or is_test_side(path):
+        return False
+    return any(path == r or (r.endswith("/") and path.startswith(r)) for r in roots)
+
+
+def license_of(repo: Path) -> tuple[str | None, str | None]:
+    for p in ls(repo, "HEAD"):
+        if "/" not in p and re.match(r"(LICEN[CS]E|COPYING)", p, re.I):
+            text = show(repo, "HEAD", p) or ""
+            for name, pattern in LICENSES:
+                if pattern.search(text):
+                    return p, name
+            return p, "unrecognised"
+    return None, None
+
+
+def _requirement_name(spec: str) -> tuple[str, str]:
+    name = re.split(r"[\s;<>=!~\[(]", spec.strip(), maxsplit=1)[0].lower().replace("_", "-")
+    marker = spec.split(";", 1)[1].strip() if ";" in spec else ""
+    return name, marker
+
+
+def _needed_on_313(marker: str) -> bool:
+    if not marker:
+        return True
+    try:
+        from packaging.markers import Marker
+        return Marker(marker).evaluate({"python_version": "3.13", "python_full_version": "3.13.3",
+                                        "sys_platform": "linux", "platform_system": "Linux",
+                                        "implementation_name": "cpython",
+                                        "platform_python_implementation": "CPython"})
+    except Exception:  # noqa: BLE001 - unknown marker: assume needed (conservative)
+        return True
+
+
+def runtime_dependencies(repo: Path) -> list[str]:
+    deps: list[str] = []
+    text = show(repo, "HEAD", "pyproject.toml")
+    if text:
+        try:
+            data = tomllib.loads(text)
+            deps += list(data.get("project", {}).get("dependencies", []) or [])
+            poetry = data.get("tool", {}).get("poetry", {}).get("dependencies", {}) or {}
+            deps += [k for k in poetry if k.lower() != "python"]
+        except tomllib.TOMLDecodeError:
+            deps.append("<unparseable pyproject.toml>")
+    cfg = show(repo, "HEAD", "setup.cfg") or ""
+    m = re.search(r"install_requires\s*=\s*\n((?:[ \t]+\S.*\n?)+)", cfg)
+    if m:
+        deps += [line.strip() for line in m.group(1).splitlines() if line.strip()]
+    setup = show(repo, "HEAD", "setup.py") or ""
+    try:
+        tree = ast.parse(setup)
+    except SyntaxError:
+        tree = None
+    for node in ast.walk(tree) if tree else ():
+        if isinstance(node, ast.keyword) and node.arg == "install_requires":
+            try:
+                value = ast.literal_eval(node.value)
+            except ValueError:
+                deps.append("<non-literal install_requires>")
+                continue
+            deps += [value] if isinstance(value, str) else list(value)
+    needed = []
+    for spec in deps:
+        name, marker = _requirement_name(spec)
+        if name and name not in IMAGE_PACKAGES and _needed_on_313(marker):
+            needed.append(spec)
+    return needed
+
+
+def tests_in(source: str | None) -> dict[str, str]:
+    """Top-level test functions and test methods of test classes -> source text."""
+    if source is None:
+        return {}
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return {}
+    lines = source.splitlines()
+
+    def text(node: ast.AST) -> str:
+        start = min([d.lineno for d in getattr(node, "decorator_list", [])] + [node.lineno])
+        return "\n".join(lines[start - 1:node.end_lineno])
+
+    out: dict[str, str] = {}
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test"):
+            out[node.name] = text(node)
+        elif isinstance(node, ast.ClassDef):
+            bases = [ast.unparse(b) for b in node.bases]
+            if node.name.startswith("Test") or any(b.endswith("TestCase") for b in bases):
+                for item in node.body:
+                    if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)) \
+                            and item.name.startswith("test"):
+                        out[f"{node.name}::{item.name}"] = text(item)
+    return out
+
+
+rows = [line.split() for line in PROJECTS.read_text("utf-8").splitlines() if line.strip()]
+result: dict = {"since": SINCE, "rules": "E1,E2,E5,C1-C4 (protocol v2)", "projects": {}}
+for name, slug in rows:
+    repo = ROOT / name
+    entry: dict = {"repository": f"https://github.com/{slug}"}
+    result["projects"][name] = entry
+    if not (repo / ".git").exists():
+        entry["excluded"] = "E1: repository could not be cloned"
+        continue
+    last = git(repo, "log", "-1", "--format=%cI").strip()
+    entry["last_commit"] = last
+    if last[:10] < SINCE:
+        entry["excluded"] = f"E5: no commit on or after {SINCE} (last {last[:10]})"
+        continue
+    lic_file, lic = license_of(repo)
+    entry["license_file"], entry["license"] = lic_file, lic
+    if lic_file is None or lic == "unrecognised":
+        entry["excluded"] = f"E1: license {lic_file or 'missing'} ({lic})"
+        continue
+    deps = runtime_dependencies(repo)
+    entry["runtime_dependencies_not_in_image"] = deps
+    if deps:
+        entry["excluded"] = f"E2: runtime dependencies {deps[:5]}"
+        continue
+    log = git(repo, "log", "--first-parent", f"--since={SINCE}", "--reverse",
+              "--format=%H%x1f%P%x1f%cI%x1f%B%x1e")
+    passing, scanned = [], 0
+    for item in filter(None, (e.strip("\n") for e in log.split("\x1e"))):
+        sha, parents, date, message = item.split("\x1f", 3)
+        if date[:10] < SINCE:
+            continue
+        scanned += 1
+        parent = parents.split()[0] if parents else None
+        if not parent or not FIX_RE.search(message):
+            continue  # C2
+        roots = library_roots(ls(repo, parent))
+        if not roots:
+            continue
+        numstat = git(repo, "diff", "--numstat", "--no-renames", parent, sha)
+        lib, tests, other = {}, [], []
+        for line in numstat.splitlines():
+            added, deleted, path = line.split("\t", 2)
+            if is_library(path, roots):
+                lib[path] = (int(added) if added != "-" else 999) + \
+                    (int(deleted) if deleted != "-" else 999)
+            elif TEST_RE.search(path):
+                tests.append(path)
+            else:
+                other.append(path)
+        if not lib or not tests:
+            continue  # C3 (library part)
+        if len(lib) > MAX_FILES or sum(lib.values()) > MAX_LINES:
+            continue  # C4
+        targets = []
+        for t in tests:
+            before, after = tests_in(show(repo, parent, t)), tests_in(show(repo, sha, t))
+            targets += [f"{t}::{n}" for n, body in after.items() if before.get(n) != body]
+        if not targets:
+            continue  # C3 (test part)
+        passing.append({"sha": sha, "parent": parent, "date": date,
+                        "subject": message.splitlines()[0][:160], "message": message[:1500],
+                        "library_roots": roots, "library_files": lib, "test_files": tests,
+                        "other_files": other, "target_tests": targets})
+    entry.update(commits_scanned=scanned, passing_c1_c4=len(passing), passing=passing)
+    print(f"{name:20} scanned={scanned:4} pass={len(passing):3}")
+OUT.write_text(json.dumps(result, indent=1) + "\n", "utf-8")
+eligible = [n for n, e in result["projects"].items() if "excluded" not in e]
+print("eligible projects:", len(eligible), "passing commits:",
+      sum(e.get("passing_c1_c4", 0) for e in result["projects"].values()))
+for n, e in result["projects"].items():
+    if "excluded" in e:
+        print("EXCLUDED", n, e["excluded"])
