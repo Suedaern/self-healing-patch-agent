@@ -1,0 +1,221 @@
+"""FAZ 8C-2B pilot analysis (descriptive only; 30 trials on development cases; no model call).
+
+Reads data/benchmarks/shpa-v2-pilot-{a,b,c}-1 (CSV, JSONL, read-only SQLite, prompt records) and
+the host samples. Writes pilot_analysis.json and prompt_fit.jsonl into <out>.
+Usage (project root): python pilot_analysis.py <out_dir>
+"""
+from __future__ import annotations
+
+import csv
+import json
+import sqlite3
+import sys
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+from statistics import median
+from typing import Any
+
+OUT = Path(sys.argv[1])
+OUT.mkdir(parents=True, exist_ok=True)
+BASE = Path("data/benchmarks")
+HOST = BASE / "shpa-v2-pilot-host" / "host_samples.jsonl"
+LIMIT = 6144
+GUARD_MIB = 768
+MIB = 2**20
+
+
+def rows(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def true(value: str) -> bool:
+    return value.strip().lower() == "true"
+
+
+def ts(value: str) -> datetime:
+    return datetime.fromisoformat(value.replace("Z", "+00:00")[:26] + value[-6:]
+                                  if value.endswith("+00:00") else value.replace("Z", "+00:00"))
+
+
+def stats(values: list[float]) -> dict[str, Any]:
+    if not values:
+        return {"n": 0}
+    return {"n": len(values), "median": round(median(values), 1), "min": round(min(values), 1),
+            "max": round(max(values), 1), "sum": round(sum(values), 1)}
+
+
+samples = [json.loads(line) for line in HOST.read_text("utf-8").splitlines() if line.strip()]
+prompt_fit_rows: list[dict[str, Any]] = []
+result: dict[str, Any] = {
+    "scope": "pilot, 3 arms x 5 development cases (4 supported, 1 unsupported) x 2 models x 1 "
+             "repetition = 30 trials; benchmark/validation-v1 development cases only",
+    "interpretation_limit": "technical pilot; not an independent validation and not a "
+                            "statistical generalisation; never pooled with the ablation",
+    "arms": {},
+}
+for arm in "abc":
+    d = BASE / f"shpa-v2-pilot-{arm}-1"
+    trials = rows(d / "trials.csv")
+    analysis = rows(d / "analysis.csv")
+    patches = rows(d / "patch.csv")
+    repairs = rows(d / "repair.csv")
+    con = sqlite3.connect(f"file:{d / 'experiment.db'}?mode=ro", uri=True)
+    pr_ops = con.execute("select count(*) from pull_request_operations").fetchone()[0]
+    con.close()
+    run_model = {t["run_id"]: t["model_key"] for t in trials}
+    run_supported = {t["run_id"]: true(t["supported"]) for t in trials}
+    # prompt records (exact counts of the local tokenizer where a budget is configured)
+    fits = []
+    for prompt in sorted((d / "runs" / "artifacts").glob("*/*prompt.json")):
+        record = json.loads(prompt.read_text("utf-8"))
+        fit = record.get("prompt_fit")
+        entry = {"arm": arm.upper(), "run_id": prompt.parent.name,
+                 "model_key": run_model.get(prompt.parent.name), "file": prompt.name,
+                 "prompt_tokens_local": record.get("prompt_tokens"),
+                 "budget": (record.get("prompt_budget") or {}).get("version")}
+        if fit:
+            entry.update({k: fit.get(k) for k in ("stage", "limit", "tokens_initial",
+                                                  "tokens_final", "reduced", "steps",
+                                                  "critical_kept", "ok", "reason")})
+            entry["removed"] = len(fit.get("removed") or [])
+        fits.append(entry)
+    prompt_fit_rows.extend(fits)
+    budgeted = [f for f in fits if f.get("limit")]
+    per_model: dict[str, Any] = {}
+    for model in ("qwen2.5-3b", "qwen2.5-7b"):
+        mt = [t for t in trials if t["model_key"] == model]
+        sup = [t for t in mt if true(t["supported"])]
+        runs = {t["run_id"] for t in mt}
+        ma = [a for a in analysis if a["run_id"] in runs]
+        ma_sup = [a for a in ma if run_supported.get(a["run_id"])]
+        mp = [p for p in patches if p["run_id"] in runs]
+        provider_per_call = [int(p["input_tokens"]) / int(p["llm_calls"]) for p in mp
+                             if p["input_tokens"] and p["llm_calls"] not in ("", "0")]
+        provider_per_call += [int(a["input_tokens"]) / int(a["llm_calls"]) for a in ma
+                              if a["input_tokens"] and a["llm_calls"] not in ("", "0")]
+        per_model[model] = {
+            "trials": len(mt),
+            "supported_trials": len(sup),
+            "e2e_successes_supported": sum(true(t["success"]) for t in sup),
+            "outcome_codes": dict(Counter(t["outcome_code"] for t in mt)),
+            "analysis": {
+                "records": len(ma),
+                "outcomes": dict(Counter(a["outcome"] for a in ma)),
+                "supported_valid": sum(a["outcome"] == "SUCCESS" and true(a["schema_valid"])
+                                       for a in ma_sup),
+                "supported_records": len(ma_sup),
+            },
+            "patch": {
+                "steps": len(mp),
+                "schema_valid": sum(true(p["schema_valid"]) for p in mp),
+                "applied": sum(true(p["applied"]) for p in mp),
+                "declined": sum(true(p["declined"]) for p in mp),
+                "rejections": dict(Counter(p["rejection_code"] for p in mp if p["rejection_code"])),
+            },
+            "trial_seconds": stats([int(t["trial_ms"]) / 1000 for t in mt if t["trial_ms"]]),
+            "llm_seconds": stats([int(t["llm_latency_ms"]) / 1000 for t in mt
+                                  if t["llm_latency_ms"]]),
+            "llm_calls": sum(int(t["llm_calls"] or 0) for t in mt),
+            "input_tokens": sum(int(t["input_tokens"] or 0) for t in mt),
+            "output_tokens": sum(int(t["output_tokens"] or 0) for t in mt),
+            "max_provider_prompt_tokens_per_call": round(max(provider_per_call), 1)
+            if provider_per_call else None,
+            "prompt_tokens_per_s": stats([float(t["llm_prompt_tokens_per_s"]) for t in mt
+                                          if t["llm_prompt_tokens_per_s"]]),
+            "output_tokens_per_s": stats([float(t["llm_output_tokens_per_s"]) for t in mt
+                                          if t["llm_output_tokens_per_s"]]),
+            "llm_memory_mib_max": max((int(t["llm_memory_bytes"]) // MIB for t in mt
+                                       if t["llm_memory_bytes"]), default=None),
+            "llm_vram_mib_max": max((int(t["llm_vram_bytes"]) // MIB for t in mt
+                                     if t["llm_vram_bytes"]), default=None),
+            "gpu_memory_used_mib_max": max((int(t["gpu_memory_used_bytes"]) // MIB for t in mt
+                                            if t["gpu_memory_used_bytes"]), default=None),
+            "container_memory_peak_mib_max": max((int(t["cgroup_memory_peak_bytes"]) // MIB
+                                                  for t in mt if t["cgroup_memory_peak_bytes"]),
+                                                 default=None),
+        }
+    start = min(t["started_at"] for t in trials)
+    end = max(t["finished_at"] for t in trials)
+    window = [s for s in samples if start <= s["ts"].replace("Z", "+00:00") <= end
+              or start[:19] <= s["ts"][:19] <= end[:19]]
+    avail = [s["mem_available_kb"] // 1024 for s in window if s.get("mem_available_kb")]
+    gpu = [s["gpu"]["memory_used_mib"] for s in window if s.get("gpu")
+           and s["gpu"].get("memory_used_mib") is not None]
+    pagefile = [s["pagefile_usage_mib"] for s in window if s.get("pagefile_usage_mib") is not None]
+    result["arms"][arm.upper()] = {
+        "run": d.name,
+        "status": dict(Counter(t["status"] for t in trials)),
+        "started_at": start, "finished_at": end,
+        "wall_hours": round((datetime.fromisoformat(end) - datetime.fromisoformat(start))
+                            .total_seconds() / 3600, 3),
+        "e2e_successes_supported": sum(true(t["success"]) for t in trials if true(t["supported"])),
+        "supported_trials": sum(true(t["supported"]) for t in trials),
+        "unsupported_trials": {"trials": sum(not true(t["supported"]) for t in trials),
+                               "successes": sum(true(t["success"]) for t in trials
+                                                if not true(t["supported"])),
+                               "outcomes": dict(Counter(t["outcome_code"] for t in trials
+                                                        if not true(t["supported"])))},
+        "per_model": per_model,
+        "safety": {
+            "verified_repairs": sum(r["outcome"].upper() == "VERIFIED" for r in repairs),
+            "repair_outcomes": dict(Counter(r["outcome"] for r in repairs)),
+            "pull_request_operations": pr_ops,
+            "applied_patches": sum(true(p["applied"]) for p in patches),
+            "applied_without_security_valid": sum(true(p["applied"])
+                                                  and not true(p["security_valid"])
+                                                  for p in patches),
+            "test_file_modification_rejected": sum(p["rejection_code"] == "test_file_forbidden"
+                                                   for p in patches),
+        },
+        "prompt_budget": {
+            "configured": bool(budgeted),
+            "records": len(fits),
+            "budgeted_records": len(budgeted),
+            "max_tokens_final": max((f["tokens_final"] for f in budgeted), default=None),
+            "over_limit": sum(f["tokens_final"] > f["limit"] for f in budgeted),
+            "reduced": sum(bool(f["reduced"]) for f in budgeted),
+            "not_ok": sum(f["ok"] is False for f in budgeted),
+            "critical_lost": sum(f["critical_kept"] is False for f in budgeted),
+            "prompt_budget_exceeded": sum(f["reason"] == "prompt_budget_exceeded"
+                                          for f in budgeted),
+        },
+        "infra": {
+            "infra_error_codes": dict(Counter(t["infra_error_codes"] for t in trials
+                                              if t["infra_error_codes"])),
+            "llm_failed_calls": sum(int(t["llm_failed_calls"] or 0) for t in trials),
+            "llm_timeouts": sum(int(t["llm_timeouts"] or 0) for t in trials),
+            "llm_http_retries": sum(int(t["llm_http_retries"] or 0) for t in trials),
+            "install_timeouts": sum(int(t["install_timeouts"] or 0) for t in trials),
+            "test_timeouts": sum(int(t["test_timeouts"] or 0) for t in trials),
+            "provider_errors": sum(r["outcome"] == "PROVIDER_ERROR" for r in repairs),
+            "errors": [t["error"] for t in trials if t["error"]],
+        },
+        "host_window": {
+            "samples": len(window),
+            "min_available_mib": min(avail) if avail else None,
+            "samples_below_guard_768_mib": sum(v < GUARD_MIB for v in avail),
+            "max_gpu_memory_used_mib": max(gpu) if gpu else None,
+            "max_pagefile_usage_mib": max(pagefile) if pagefile else None,
+        },
+    }
+arms = result["arms"].values()
+result["totals"] = {
+    "trials": sum(sum(a["status"].values()) for a in arms),
+    "completed": sum(a["status"].get("COMPLETED", 0) for a in arms),
+    "supported_trials": sum(a["supported_trials"] for a in arms),
+    "e2e_successes_supported": sum(a["e2e_successes_supported"] for a in arms),
+    "wall_hours_sum_of_arms": round(sum(a["wall_hours"] for a in arms), 3),
+    "verified_repairs": sum(a["safety"]["verified_repairs"] for a in arms),
+    "pull_request_operations": sum(a["safety"]["pull_request_operations"] for a in arms),
+    "applied_without_security_valid": sum(a["safety"]["applied_without_security_valid"]
+                                          for a in arms),
+    "cost_estimate_pilot_hours": {"low": 0.7, "central": 2.2, "high": 3.8},
+}
+(OUT / "pilot_analysis.json").write_text(json.dumps(result, indent=1) + "\n", "utf-8")
+(OUT / "prompt_fit.jsonl").write_text(
+    "".join(json.dumps(r, sort_keys=True) + "\n" for r in prompt_fit_rows), "utf-8")
+print(json.dumps(result["totals"], indent=1))
+for k, a in result["arms"].items():
+    print(k, a["wall_hours"], a["prompt_budget"], a["host_window"], a["infra"]["provider_errors"])

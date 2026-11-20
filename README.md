@@ -443,7 +443,8 @@ python scripts/run_ablation.py --plan experiments/plans/shpa-v2-ablation/plan.js
   `experiments/plans/shpa-v2-ablation-r2/`). Tam ablation ayrı onay gerektirir.
 - **Pilot:** yalnızca geliştirme vakalarında 30 deneme
   (`experiments/plans/shpa-v2-pilot/`; ön kontrol `scripts/pilot_precheck.py`). Bağımsız
-  doğrulama değildir.
+  doğrulama değildir. Sonuç arşivi: `experiments/archive/shpa-v2-pilot-1/` (30/30 tamamlandı,
+  0/24 doğrulanmış onarım, güvenlik ihlali yok, 2,13 saat).
 
 ```bash
 python scripts/validate_benchmark.py --root benchmark/validation-v2-1 --execute docker   # 52/52

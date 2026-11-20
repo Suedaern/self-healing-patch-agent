@@ -1,0 +1,93 @@
+[
+ {
+  "run": "shpa-v2-pilot-a-1",
+  "status": {
+   "COMPLETED": 10
+  },
+  "outcome": {
+   "model_declined_analysis": 2,
+   "invalid_patch": 4,
+   "schema_invalid_analysis": 1,
+   "unsupported_by_classifier": 2,
+   "output_truncated": 1
+  },
+  "success": 0,
+  "by_model_success": {},
+  "repair_outcomes": {
+   "FAILED_MAX_ATTEMPTS": 4,
+   "PROVIDER_ERROR": 1
+  },
+  "patch_rejections": {
+   "test_file_forbidden": 6,
+   "-": 2,
+   "duplicate_patch": 1,
+   "llm_output_truncated": 1,
+   "no_op_change": 2,
+   "block_not_found": 1
+  },
+  "security_invalid_patches": 10,
+  "applied_patches": 2,
+  "infra_errors": {},
+  "llm_failed_calls": 1,
+  "max_llm_memory_mib": 5158,
+  "problems": []
+ },
+ {
+  "run": "shpa-v2-pilot-b-1",
+  "status": {
+   "COMPLETED": 10
+  },
+  "outcome": {
+   "invalid_patch": 3,
+   "patch_apply_failed": 5,
+   "unsupported_by_classifier": 2
+  },
+  "success": 0,
+  "by_model_success": {},
+  "repair_outcomes": {
+   "FAILED_MAX_ATTEMPTS": 8
+  },
+  "patch_rejections": {
+   "block_not_found": 12,
+   "test_file_forbidden": 5,
+   "-": 3,
+   "duplicate_patch": 2,
+   "block_ambiguous": 2
+  },
+  "security_invalid_patches": 21,
+  "applied_patches": 3,
+  "infra_errors": {},
+  "llm_failed_calls": 0,
+  "max_llm_memory_mib": 5158,
+  "problems": []
+ },
+ {
+  "run": "shpa-v2-pilot-c-1",
+  "status": {
+   "COMPLETED": 10
+  },
+  "outcome": {
+   "model_declined_analysis": 3,
+   "patch_apply_failed": 2,
+   "unsupported_by_classifier": 2,
+   "invalid_patch": 1,
+   "test_failure": 2
+  },
+  "success": 0,
+  "by_model_success": {},
+  "repair_outcomes": {
+   "FAILED_MAX_ATTEMPTS": 5
+  },
+  "patch_rejections": {
+   "-": 6,
+   "block_not_found": 6,
+   "syntax_error_after_patch": 3
+  },
+  "security_invalid_patches": 9,
+  "applied_patches": 6,
+  "infra_errors": {},
+  "llm_failed_calls": 0,
+  "max_llm_memory_mib": 5158,
+  "problems": []
+ }
+]

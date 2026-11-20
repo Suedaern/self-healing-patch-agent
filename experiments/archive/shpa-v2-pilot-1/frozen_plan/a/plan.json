@@ -1,0 +1,40 @@
+{
+  "experiment": "shpa-v2-pilot-a",
+  "experiment_run_id": "shpa-v2-pilot-a-1",
+  "config_sha256": "5b1df892d0b090b7d965c0a3ae4ac0bdeaf4498a86f057b8dfaa93735b1d6e29",
+  "benchmark": "shpa-validation 1.0.0 (db8e18eb8759)",
+  "system_version": {
+    "context_builder": "v2",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1",
+    "verification": "fail-closed-v1",
+    "analysis_prompt": "analysis-v1",
+    "analysis_validation": "analysis-validation-v1",
+    "patch_apply": "exact-v1",
+    "prompt_budget": "off"
+  },
+  "trials": 10,
+  "schedule_sha256": "c7c44d29371e7336eb4f52f4b93fc4ac33df048a09eb9b20f4df261446320f6b",
+  "plan_check": {
+    "planned": 10,
+    "expected": 10,
+    "unique_combinations": 10,
+    "unique_trial_ids": 10,
+    "positions_contiguous": true,
+    "min_case_gap": 4,
+    "adjacent_same_case": 0
+  },
+  "position_balance": {
+    "retry_no_feedback/block_replacement": {
+      "early": 4,
+      "middle": 3,
+      "late": 3
+    }
+  },
+  "order_algorithm": "blocked",
+  "analysis_version": "strategy-analysis-v2",
+  "taxonomy_version": "outcome-taxonomy-v1"
+}

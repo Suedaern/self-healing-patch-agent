@@ -1,0 +1,63 @@
+llm output rejected
+<unknown>:1087: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:1087: SyntaxWarning: invalid escape sequence '\/'
+llm output rejected
+llm output rejected
+llm output rejected
+<unknown>:1087: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:1087: SyntaxWarning: invalid escape sequence '\/'
+llm output rejected
+{
+  "experiment": "shpa-v2-pilot-a",
+  "config_sha256": "5b1df892d0b090b7d965c0a3ae4ac0bdeaf4498a86f057b8dfaa93735b1d6e29",
+  "benchmark": "shpa-validation 1.0.0 (db8e18eb8759)",
+  "system_version": {
+    "context_builder": "v2",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1",
+    "verification": "fail-closed-v1",
+    "analysis_prompt": "analysis-v1",
+    "analysis_validation": "analysis-validation-v1",
+    "patch_apply": "exact-v1",
+    "prompt_budget": "off"
+  },
+  "cases": 5,
+  "models": [
+    "qwen2.5-3b",
+    "qwen2.5-7b"
+  ],
+  "feedback": [
+    "retry_no_feedback"
+  ],
+  "patch_formats": [
+    "block_replacement"
+  ],
+  "repetitions": 1,
+  "trials": 10,
+  "warmup": true,
+  "runner": "docker",
+  "order": "blocked",
+  "ollama_url": "http://127.0.0.1:11434",
+  "llm_connection": "per_request"
+}
+{
+  "experiment_run_id": "shpa-v2-pilot-a-1",
+  "directory": "data\\benchmarks\\shpa-v2-pilot-a-1",
+  "trial_status": {
+    "COMPLETED": 10
+  },
+  "overall_supported": {
+    "trials": 8,
+    "cases": 4,
+    "e2e_rsr": 0.0,
+    "cluster_bootstrap_ci95": [
+      0.0,
+      0.0
+    ],
+    "median_case_success": 0.0
+  },
+  "stop_reason": null
+}

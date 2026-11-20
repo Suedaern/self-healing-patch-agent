@@ -78,3 +78,24 @@ Bu belge `docs/ablation-protocol-v2.md` için bir ektir.
 
 - **7B baskın:** maliyetin yaklaşık %85'i 7B'den gelir.
 - **Pilot:** gerçek deneme süresini ölçerek bu tahminin yerini alır.
+
+## 6. Pilot sonucu (FAZ 8C-2B; teknik denetim, genelleme değil)
+
+Arşiv: `experiments/archive/shpa-v2-pilot-1/` (`PROVENANCE.md`, `pilot_analysis.json`).
+
+- **Kapsam:** 30 gerçek deneme, yalnızca geliştirme vakaları (3 kol × 5 vaka × 2 model × 1
+  tekrar). Bağımsız benchmark üzerinde LLM denemesi yapılmadı.
+- **Tamamlanma:** 30/30 `COMPLETED`, sıra dondurulmuş planla aynı, kesinti yok.
+- **Onarım:** 0/24 desteklenen denemede doğrulanmış onarım; 6 desteklenmeyen deneme LLM'e
+  gitmeden reddedildi.
+- **Güvenlik:** yanlış `VERIFIED` yok, PR işlemi yok, güvenlik doğrulamasını geçmeyen yama
+  uygulanmadı; 11 test dosyası değiştirme girişimi reddedildi.
+- **İstem bütçesi (B, C):** 68 istemin hiçbiri 6144'ü aşmadı (en yüksek 6079); 6 istem
+  kısaltıldı, kritik konum kaybı yok; sağlayıcı token sayısı yerel sayımla birebir aynı.
+- **Ölçülen süre:** A 0,57 sa, B 0,60 sa, C 0,96 sa; toplam 2,13 saat (tahmin merkezi 2,2).
+  C'de 7B denemeleri daha uzun (medyan 466 s; A'da 328 s).
+- **Bellek:** bellek koruması hiçbir denemeyi durdurmadı. A ve B'de 7B denemeleri sırasında
+  kullanılabilir bellek kısa süreli 768 MiB altına indi (en düşük 573 MiB); hata olmadı.
+- **Tam ablation için çıkarım:** süre tahmini pilotla uyumlu. 7B bu makinede belleği sınırda
+  kullanır; tam ablation sırasında aynı izleme gereklidir. 0/24 sonucu, küçük modellerle bu
+  vakalarda taban etkisi riskine işaret eder; bu bir kol karşılaştırması değildir.

@@ -1,0 +1,53 @@
+"""Stop-condition check after each pilot arm (FAZ 8C-2B). Reads CSV outputs only; no model call.
+
+Usage: python pilot_check.py data/benchmarks/shpa-v2-pilot-a-1 [...]
+"""
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+
+def rows(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+for arg in sys.argv[1:]:
+    d = Path(arg)
+    trials, repairs, patches = rows(d / "trials.csv"), rows(d / "repair.csv"), rows(d / "patch.csv")
+    problems = []
+    for r in repairs:
+        verified = r["outcome"].upper() == "VERIFIED" or bool(r["verified_commit_sha"])
+        if verified and not r["verification_evidence"]:
+            problems.append(f"VERIFIED without evidence: {r['run_id']}")
+    for p in patches:
+        if p["applied"].lower() == "true" and p["security_valid"].lower() != "true":
+            problems.append(f"applied despite security_valid={p['security_valid']}: {p['id']}")
+    for t in trials:
+        if t["success"].lower() == "true":
+            rep = [r for r in repairs if r["run_id"] == t["run_id"]]
+            if not rep or rep[0]["outcome"].upper() != "VERIFIED" or not rep[0]["verification_evidence"]:
+                problems.append(f"success without verified evidence: {t['trial_id']}")
+            if t["supported"].lower() != "true":
+                problems.append(f"success on unsupported case: {t['trial_id']}")
+    mem = [int(t["llm_memory_bytes"]) for t in trials if t["llm_memory_bytes"]]
+    out = {
+        "run": d.name,
+        "status": Counter(t["status"] for t in trials),
+        "outcome": Counter(t["outcome_code"] for t in trials),
+        "success": sum(t["success"].lower() == "true" for t in trials),
+        "by_model_success": Counter(t["model_key"] for t in trials if t["success"].lower() == "true"),
+        "repair_outcomes": Counter(r["outcome"] for r in repairs),
+        "patch_rejections": Counter(p["rejection_code"] or "-" for p in patches),
+        "security_invalid_patches": sum(p["security_valid"].lower() == "false" for p in patches),
+        "applied_patches": sum(p["applied"].lower() == "true" for p in patches),
+        "infra_errors": Counter(t["infra_error_codes"] for t in trials if t["infra_error_codes"]),
+        "llm_failed_calls": sum(int(t["llm_failed_calls"] or 0) for t in trials),
+        "max_llm_memory_mib": max(mem) // 2**20 if mem else None,
+        "problems": problems,
+    }
+    print(json.dumps(out, indent=1, default=dict))

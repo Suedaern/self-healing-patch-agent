@@ -1,0 +1,60 @@
+"""Archive the FAZ 8C-2B pilot into experiments/archive/shpa-v2-pilot-1 (run from project root).
+
+Raw run files are copied byte-for-byte (runs/ and the empty -wal/-shm files excluded).
+Derived files written by read-only scripts are copied with LF line endings.
+Usage: python archive_pilot.py <scratch_dir>
+"""
+from __future__ import annotations
+
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+SCRATCH = Path(sys.argv[1])
+OUT = SCRATCH / "pilot_out"
+DST = Path("experiments/archive/shpa-v2-pilot-1")
+assert not DST.exists(), "archive exists; never overwrite"
+HOSTDIR = Path("data/benchmarks/shpa-v2-pilot-host")
+RAW = ["analysis.csv", "comparisons.json", "config.json", "executions.csv", "experiment.db",
+       "metrics.csv", "metrics.json", "model_analysis.json", "patch.csv",
+       "patch_diagnostics.jsonl", "repair.csv", "schedule.json", "summary.json", "test.csv",
+       "trials.csv", "trials.jsonl"]
+
+
+def copy(src: Path, dst: Path) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dst)
+
+
+def copy_lf(src: Path, dst: Path) -> None:
+    data = src.read_bytes().replace(b"\r\n", b"\n")
+    for marker in (b"App" + b"Data", b"scratch" + b"pad", b"Users/" + b"s"):  # no local paths
+        assert marker not in data, (src, marker)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(data)
+
+
+for arm in "abc":
+    src = Path(f"data/benchmarks/shpa-v2-pilot-{arm}-1")
+    assert (src / "experiment.db-wal").stat().st_size == 0, "WAL not empty"
+    for name in RAW:
+        copy(src / name, DST / arm / name)
+    copy(Path(f"experiments/configs/shpa-v2-pilot-{arm}.yaml"), DST / arm / "config.yaml")
+    copy(HOSTDIR / f"run_{arm}.log", DST / arm / "run.log")
+    copy_lf(OUT / f"host_summary_{arm}.json", DST / arm / "host_summary.json")
+for path in sorted(Path("experiments/plans/shpa-v2-pilot").rglob("*")):
+    if path.is_file():
+        copy(path, DST / "frozen_plan" / path.relative_to("experiments/plans/shpa-v2-pilot"))
+copy(HOSTDIR / "host_samples.jsonl", DST / "host" / "host_samples.jsonl")
+copy(HOSTDIR / "precheck_before_run.json", DST / "precheck_before_run.json")
+copy_lf(OUT / "pilot_analysis.json", DST / "pilot_analysis.json")
+copy_lf(OUT / "prompt_fit.jsonl", DST / "prompt_fit.jsonl")
+copy_lf(OUT / "stop_checks.json", DST / "stop_checks.json")
+for script in ("pilot_check.py", "pilot_analysis.py", "archive_pilot.py"):
+    copy_lf(SCRATCH / "scripts" / script, DST / "analysis_scripts" / f"{script}.txt")
+files = sorted(p.relative_to(DST).as_posix() for p in DST.rglob("*") if p.is_file())
+sums = subprocess.run(["sha256sum", "-b", *files], cwd=DST, capture_output=True, text=True,
+                      check=True).stdout
+print(len(files), "files")
+(DST / "SHA256SUMS.pending").write_text(sums, "utf-8", newline="\n")

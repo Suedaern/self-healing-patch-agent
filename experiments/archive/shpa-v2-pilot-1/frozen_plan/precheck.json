@@ -1,0 +1,190 @@
+{
+ "started_at": "2026-11-20T06:46:58.445187+00:00",
+ "llm_calls_made": 0,
+ "arm_isolation": {
+  "a": {
+   "config_sha256": "5b1df892d0b090b7d965c0a3ae4ac0bdeaf4498a86f057b8dfaa93735b1d6e29",
+   "differs_outside_components": [],
+   "components_equal_frozen_ablation_arm": true,
+   "system_version": {
+    "context_builder": "v2",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1",
+    "verification": "fail-closed-v1",
+    "analysis_prompt": "analysis-v1",
+    "analysis_validation": "analysis-validation-v1",
+    "patch_apply": "exact-v1",
+    "prompt_budget": "off"
+   }
+  },
+  "b": {
+   "config_sha256": "5fde744dd5fc8dfd2a856acff7adf63112f002b605eac1452f7cb3654283f96d",
+   "differs_outside_components": [],
+   "components_equal_frozen_ablation_arm": true,
+   "system_version": {
+    "context_builder": "v3",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1",
+    "verification": "fail-closed-v1",
+    "analysis_prompt": "analysis-v1",
+    "analysis_validation": "analysis-validation-v1",
+    "patch_apply": "exact-v1",
+    "prompt_budget": "prompt-budget-v1",
+    "context_max_tokens": "3500",
+    "context_builder_settings": "5a10d96005a1e69c"
+   }
+  },
+  "c": {
+   "config_sha256": "d95081e56ac4552c283f136b55d9f1bd140d79e9e9f821024901c8545ad4913b",
+   "differs_outside_components": [],
+   "components_equal_frozen_ablation_arm": true,
+   "system_version": {
+    "context_builder": "v3",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1",
+    "verification": "fail-closed-v1",
+    "analysis_prompt": "analysis-v2",
+    "analysis_validation": "analysis-validation-v2",
+    "patch_apply": "safe-v2",
+    "prompt_budget": "prompt-budget-v1",
+    "context_max_tokens": "3500",
+    "context_builder_settings": "5a10d96005a1e69c"
+   }
+  }
+ },
+ "plans": {
+  "arms": {
+   "a": {
+    "schedule_sha256": "c7c44d29371e7336eb4f52f4b93fc4ac33df048a09eb9b20f4df261446320f6b",
+    "trials": 10,
+    "matches_frozen_plan": true,
+    "benchmark": "shpa-validation 1.0.0 (db8e18eb8759)",
+    "cases_from_independent_benchmark": []
+   },
+   "b": {
+    "schedule_sha256": "3d6fcdd1c0659fec68f9a4c46a488803006cd01cc043ea1ed6dc2ca8542ab5b2",
+    "trials": 10,
+    "matches_frozen_plan": true,
+    "benchmark": "shpa-validation 1.0.0 (db8e18eb8759)",
+    "cases_from_independent_benchmark": []
+   },
+   "c": {
+    "schedule_sha256": "338aac80b478dd40968472b9aa15816b072d208cbe5bd45dba960a439f9c8e85",
+    "trials": 10,
+    "matches_frozen_plan": true,
+    "benchmark": "shpa-validation 1.0.0 (db8e18eb8759)",
+    "cases_from_independent_benchmark": []
+   }
+  },
+  "total_trials": 30,
+  "max_trials": 30,
+  "same_trials_in_every_arm": true
+ },
+ "models": [
+  {
+   "model_key": "qwen2.5-3b",
+   "model": "qwen2.5:3b-instruct-q4_K_M",
+   "configured": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+   "installed": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+   "match": true
+  },
+  {
+   "model_key": "qwen2.5-7b",
+   "model": "qwen2.5:7b-instruct-q4_K_M",
+   "configured": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+   "installed": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+   "match": true
+  }
+ ],
+ "ollama_version": "0.40.15",
+ "loaded_models_now": [],
+ "prompt_budget": {
+  "a": {
+   "prompt_budget": null
+  },
+  "b": {
+   "prompt_budget": {
+    "num_ctx": 8192,
+    "reserve_output": 2048,
+    "tokenizer": "ollama-model-gguf"
+   },
+   "max_prompt_tokens": 6144,
+   "tokenizers": {
+    "qwen2.5-3b": "qwen2-bpe:f6e16ab7b947",
+    "qwen2.5-7b": "qwen2-bpe:3ab1be885e8d"
+   }
+  },
+  "c": {
+   "prompt_budget": {
+    "num_ctx": 8192,
+    "reserve_output": 2048,
+    "tokenizer": "ollama-model-gguf"
+   },
+   "max_prompt_tokens": 6144,
+   "tokenizers": {
+    "qwen2.5-3b": "qwen2-bpe:f6e16ab7b947",
+    "qwen2.5-7b": "qwen2-bpe:3ab1be885e8d"
+   }
+  }
+ },
+ "settings": {
+  "a": {
+   "verification": "fail-closed-v1",
+   "model_isolation": true,
+   "llm_reset": "unload_before_trial",
+   "warmup": true,
+   "runner": "docker",
+   "docker_image": "self-healing-test-runner:py3.13"
+  },
+  "b": {
+   "verification": "fail-closed-v1",
+   "model_isolation": true,
+   "llm_reset": "unload_before_trial",
+   "warmup": true,
+   "runner": "docker",
+   "docker_image": "self-healing-test-runner:py3.13"
+  },
+  "c": {
+   "verification": "fail-closed-v1",
+   "model_isolation": true,
+   "llm_reset": "unload_before_trial",
+   "warmup": true,
+   "runner": "docker",
+   "docker_image": "self-healing-test-runner:py3.13"
+  }
+ },
+ "memory_guard": {
+  "configured": {
+   "min_available_mib": 768,
+   "recheck_seconds": 15.0,
+   "rechecks": 4
+  },
+  "real_reading": {
+   "ok": true,
+   "threshold_mib": 768,
+   "readings_mib": [
+    6701
+   ]
+  },
+  "self_test_impossible_threshold": {
+   "ok": false,
+   "threshold_mib": 1048576,
+   "readings_mib": [
+    6701
+   ],
+   "reason": "below_threshold"
+  }
+ },
+ "problems": [],
+ "passed": true,
+ "finished_at": "2026-11-20T06:47:15.055824+00:00"
+}

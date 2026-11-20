@@ -1,0 +1,479 @@
+{
+  "experiment_run_id": "shpa-v2-pilot-a-1",
+  "name": "shpa-v2-pilot-a",
+  "status": "completed",
+  "config_sha256": "5b1df892d0b090b7d965c0a3ae4ac0bdeaf4498a86f057b8dfaa93735b1d6e29",
+  "benchmark": {
+    "name": "shpa-validation",
+    "version": "1.0.0",
+    "sha256": "db8e18eb875989a2394550fd9a769640aaf29c0706bdb1df90b891a5d54c6610"
+  },
+  "git_commit": "21b7dcead339a461a61c37ecd7d0b43ab52a0d25",
+  "git_dirty": false,
+  "created_at": "2026-11-20 15:40:29.568322+00:00",
+  "finished_at": "2026-11-20 16:15:06.250534+00:00",
+  "wall_clock_seconds": 2076.7,
+  "system_version": {
+    "context_builder": "v2",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1",
+    "verification": "fail-closed-v1",
+    "analysis_prompt": "analysis-v1",
+    "analysis_validation": "analysis-validation-v1",
+    "patch_apply": "exact-v1",
+    "prompt_budget": "off"
+  },
+  "warmup": {
+    "qwen2.5-3b": [
+      {
+        "at": "2026-11-20T15:40:31.556644+00:00",
+        "status": "ok",
+        "latency_ms": 6557,
+        "load_ms": 6098,
+        "provider_total_ms": 6556,
+        "client_overhead_ms": 1,
+        "error_code": null,
+        "http_requests": 1,
+        "http_attempts": [
+          {
+            "call_id": "6658fd889fbf443abcd10b7e23933dbd",
+            "request_id": "8a587af9c7d7404b921c17411f75c44e",
+            "attempt": 1,
+            "path": "/api/chat",
+            "started_at": "2026-11-20T15:40:31.556819+00:00",
+            "status_code": 200,
+            "input_tokens": 44,
+            "output_tokens": 7,
+            "finished_at": "2026-11-20T15:40:38.114769+00:00",
+            "duration_ms": 6558,
+            "outcome": "ok",
+            "retried": false,
+            "retry_reason": null,
+            "retry_delay_s": null
+          }
+        ]
+      }
+    ],
+    "qwen2.5-7b": [
+      {
+        "at": "2026-11-20T15:45:55.920576+00:00",
+        "status": "ok",
+        "latency_ms": 10741,
+        "load_ms": 8879,
+        "provider_total_ms": 10718,
+        "client_overhead_ms": 23,
+        "error_code": null,
+        "http_requests": 1,
+        "http_attempts": [
+          {
+            "call_id": "0b634b4ddef541b0b19a93edeed0a0e4",
+            "request_id": "f5ba7307a2884db986c83892a3b8c179",
+            "attempt": 1,
+            "path": "/api/chat",
+            "started_at": "2026-11-20T15:45:55.920748+00:00",
+            "status_code": 200,
+            "input_tokens": 44,
+            "output_tokens": 7,
+            "finished_at": "2026-11-20T15:46:06.662186+00:00",
+            "duration_ms": 10741,
+            "outcome": "ok",
+            "retried": false,
+            "retry_reason": null,
+            "retry_delay_s": null
+          }
+        ]
+      }
+    ]
+  },
+  "trials_planned": 10,
+  "trial_status": {
+    "COMPLETED": 10
+  },
+  "overall_supported": {
+    "trials": 8,
+    "cases": 4,
+    "e2e_rsr": 0.0,
+    "cluster_bootstrap_ci95": [
+      0.0,
+      0.0
+    ],
+    "median_case_success": 0.0
+  },
+  "groups": [
+    {
+      "model_key": "qwen2.5-3b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "trials_executed": 4,
+      "trials_skipped": 0,
+      "strict_rsr": 0.0,
+      "strict_rsr_ci_low": 0.0,
+      "strict_rsr_ci_high": 0.6576,
+      "e2e_rsr": 0.0,
+      "e2e_rsr_ci_low": 0.0,
+      "e2e_rsr_ci_high": 0.4899,
+      "first_attempt_sr": 0.0,
+      "patch_generation_rate": 1.0,
+      "patch_application_rate": 0.0,
+      "schema_validation_rate": 1.0,
+      "regression_rate": null,
+      "mean_attempts_to_success": null,
+      "median_repair_ms": 83862.0,
+      "p90_repair_ms": 90777.2,
+      "llm_latency_per_call_ms": 23568.9,
+      "mean_input_tokens": 12073.0,
+      "mean_output_tokens": 950.5,
+      "median_container_memory_bytes": 32495370.0,
+      "median_llm_memory_bytes": 2318758051.0,
+      "median_llm_vram_bytes": 2318758051.0,
+      "unsupported_acceptable_rate": 1.0,
+      "e2e_rsr_case_level": 0.0,
+      "e2e_rsr_case_ci_low": 0.0,
+      "e2e_rsr_case_ci_high": 0.0,
+      "median_llm_load_ms": 3697.5,
+      "llm_timeout_calls": 0,
+      "install_timeout_runs": 0,
+      "test_timeout_runs": 0
+    },
+    {
+      "model_key": "qwen2.5-7b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "trials_executed": 4,
+      "trials_skipped": 0,
+      "strict_rsr": 0.0,
+      "strict_rsr_ci_low": 0.0,
+      "strict_rsr_ci_high": 0.6576,
+      "e2e_rsr": 0.0,
+      "e2e_rsr_ci_low": 0.0,
+      "e2e_rsr_ci_high": 0.4899,
+      "first_attempt_sr": 0.0,
+      "patch_generation_rate": 1.0,
+      "patch_application_rate": 0.3333,
+      "schema_validation_rate": 1.0,
+      "regression_rate": 0.5,
+      "mean_attempts_to_success": null,
+      "median_repair_ms": 579970.0,
+      "p90_repair_ms": 611060.4,
+      "llm_latency_per_call_ms": 99390.8,
+      "mean_input_tokens": 14335.75,
+      "mean_output_tokens": 729.75,
+      "median_container_memory_bytes": 32925286.0,
+      "median_llm_memory_bytes": 5409058322.0,
+      "median_llm_vram_bytes": 2257867242.0,
+      "unsupported_acceptable_rate": 1.0,
+      "e2e_rsr_case_level": 0.0,
+      "e2e_rsr_case_ci_low": 0.0,
+      "e2e_rsr_case_ci_high": 0.0,
+      "median_llm_load_ms": 8567.0,
+      "llm_timeout_calls": 0,
+      "install_timeout_runs": 0,
+      "test_timeout_runs": 0
+    }
+  ],
+  "environment": {
+    "python": "3.13.3",
+    "implementation": "CPython",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "fastapi": "0.162.7",
+      "pydantic": "2.14.3",
+      "sqlalchemy": "2.0.57",
+      "httpx": "0.28.1",
+      "alembic": "1.20.1",
+      "pytest": "9.2.0",
+      "PyYAML": "6.0.3"
+    },
+    "hardware": {
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+      "cpu_count": 8,
+      "memory_bytes": 17041248256,
+      "gpu": {
+        "status": "available",
+        "used_bytes": 0,
+        "total_bytes": 4294967296,
+        "name": "NVIDIA GeForce GTX 1650"
+      }
+    },
+    "test_runner": "docker",
+    "docker": {
+      "image": "self-healing-test-runner:py3.13",
+      "available": true,
+      "image_id": "sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45",
+      "repo_digests": "[\"self-healing-test-runner@sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45\"]",
+      "server_version": "29.9.2"
+    },
+    "ollama_version": "0.40.15",
+    "prompts": {
+      "analysis-v1": "0c99ba148c3ef5e2e3cb31f2d7aec7963176b7dc16ec112f6a18a736b2ac9bad",
+      "patch-v2": "785cf041e7a9a4002de45fe94903aa19e5fbdbbb66087536e36658f11ea19f6a"
+    },
+    "context_budget": {
+      "window_lines": 20,
+      "max_file_bytes": 200000,
+      "max_snippet_chars": 8000,
+      "max_files": 8,
+      "max_tokens": 6000,
+      "patch_max_context_chars": 30000
+    },
+    "system_version": {
+      "context_builder": "v2",
+      "classifier": "v1",
+      "patch_prompt": "patch-v2",
+      "retry_notice": "retry-neutral-v1",
+      "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+      "patch_diagnostics": "patch-diag-v1",
+      "verification": "fail-closed-v1",
+      "analysis_prompt": "analysis-v1",
+      "analysis_validation": "analysis-validation-v1",
+      "patch_apply": "exact-v1",
+      "prompt_budget": "off"
+    },
+    "measurement_notes": {
+      "container_cpu_memory": "docker stats of the test container (peak); null if not sampled",
+      "llm_memory_vram": "Ollama /api/ps after the trial (size, size_vram); null if unavailable",
+      "gpu_memory": "nvidia-smi used memory after the trial; 'unavailable' without nvidia-smi",
+      "llm_process_cpu": "not measured (no portable probe); reported as unavailable",
+      "llm_timings": "Ollama load/prompt_eval/eval/total durations per call; null if not reported"
+    },
+    "determinism_note": "A fixed seed and temperature 0 make Ollama outputs repeatable on the same machine, model file and Ollama version in most cases, but not guaranteed across hardware, drivers, thread counts, batching or library versions (floating-point non-associativity). Results are therefore reported over repetitions, not assumed deterministic.",
+    "connection_probe": [
+      {
+        "at": "2026-11-20T15:40:30.723747+00:00",
+        "session": 1,
+        "llm_connection": "per_request",
+        "url": "http://127.0.0.1:11434",
+        "endpoint": "/api/version",
+        "resolved_addresses": [
+          "127.0.0.1"
+        ],
+        "fresh_connection_ms": {
+          "n": 5,
+          "min": 1.3,
+          "median": 12.9,
+          "max": 25.7
+        },
+        "reused_first_request_ms": 24.7,
+        "reused_connection_ms": {
+          "n": 5,
+          "min": 0.7,
+          "median": 0.7,
+          "max": 0.9
+        },
+        "errors": []
+      }
+    ],
+    "warmup": {
+      "qwen2.5-3b": [
+        {
+          "at": "2026-11-20T15:40:31.556644+00:00",
+          "status": "ok",
+          "latency_ms": 6557,
+          "load_ms": 6098,
+          "provider_total_ms": 6556,
+          "client_overhead_ms": 1,
+          "error_code": null,
+          "http_requests": 1,
+          "http_attempts": [
+            {
+              "call_id": "6658fd889fbf443abcd10b7e23933dbd",
+              "request_id": "8a587af9c7d7404b921c17411f75c44e",
+              "attempt": 1,
+              "path": "/api/chat",
+              "started_at": "2026-11-20T15:40:31.556819+00:00",
+              "status_code": 200,
+              "input_tokens": 44,
+              "output_tokens": 7,
+              "finished_at": "2026-11-20T15:40:38.114769+00:00",
+              "duration_ms": 6558,
+              "outcome": "ok",
+              "retried": false,
+              "retry_reason": null,
+              "retry_delay_s": null
+            }
+          ]
+        }
+      ],
+      "qwen2.5-7b": [
+        {
+          "at": "2026-11-20T15:45:55.920576+00:00",
+          "status": "ok",
+          "latency_ms": 10741,
+          "load_ms": 8879,
+          "provider_total_ms": 10718,
+          "client_overhead_ms": 23,
+          "error_code": null,
+          "http_requests": 1,
+          "http_attempts": [
+            {
+              "call_id": "0b634b4ddef541b0b19a93edeed0a0e4",
+              "request_id": "f5ba7307a2884db986c83892a3b8c179",
+              "attempt": 1,
+              "path": "/api/chat",
+              "started_at": "2026-11-20T15:45:55.920748+00:00",
+              "status_code": 200,
+              "input_tokens": 44,
+              "output_tokens": 7,
+              "finished_at": "2026-11-20T15:46:06.662186+00:00",
+              "duration_ms": 10741,
+              "outcome": "ok",
+              "retried": false,
+              "retry_reason": null,
+              "retry_delay_s": null
+            }
+          ]
+        }
+      ]
+    },
+    "model_switches": [
+      {
+        "at": "2026-11-20T15:40:38.187264+00:00",
+        "session": 1,
+        "position": 0,
+        "block": null,
+        "model_key": "qwen2.5-3b",
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "provider": "ollama",
+        "isolation": "verified",
+        "unloaded_before": [],
+        "unload_ms": 3,
+        "memory_after_unload": {
+          "available_bytes": 5870338048,
+          "total_bytes": 17041248256,
+          "commit_limit_bytes": 28213493760,
+          "commit_available_bytes": 10908999680,
+          "source": "GlobalMemoryStatusEx",
+          "available_mib": 5598
+        },
+        "gpu_used_after_unload_bytes": 0,
+        "installed_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "expected_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "warmup": {
+          "at": "2026-11-20T15:40:31.556644+00:00",
+          "status": "ok",
+          "latency_ms": 6557,
+          "load_ms": 6098,
+          "provider_total_ms": 6556,
+          "client_overhead_ms": 1,
+          "error_code": null,
+          "http_requests": 1,
+          "http_attempts": [
+            {
+              "call_id": "6658fd889fbf443abcd10b7e23933dbd",
+              "request_id": "8a587af9c7d7404b921c17411f75c44e",
+              "attempt": 1,
+              "path": "/api/chat",
+              "started_at": "2026-11-20T15:40:31.556819+00:00",
+              "status_code": 200,
+              "input_tokens": 44,
+              "output_tokens": 7,
+              "finished_at": "2026-11-20T15:40:38.114769+00:00",
+              "duration_ms": 6558,
+              "outcome": "ok",
+              "retried": false,
+              "retry_reason": null,
+              "retry_delay_s": null
+            }
+          ]
+        },
+        "load_ms": 6098,
+        "warmup_latency_ms": 6557,
+        "loaded": {
+          "name": "qwen2.5:3b-instruct-q4_K_M",
+          "model": "qwen2.5:3b-instruct-q4_K_M",
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "size": 2318758051,
+          "size_vram": 2318758051
+        },
+        "memory_after_load": {
+          "available_bytes": 5426683904,
+          "total_bytes": 17041248256,
+          "commit_limit_bytes": 28213493760,
+          "commit_available_bytes": 7666987008,
+          "source": "GlobalMemoryStatusEx",
+          "available_mib": 5175
+        },
+        "gpu_used_after_load_bytes": 2391801856,
+        "gpu_status": "available",
+        "total_ms": 6927
+      },
+      {
+        "at": "2026-11-20T15:46:06.735889+00:00",
+        "session": 1,
+        "position": 5,
+        "block": null,
+        "model_key": "qwen2.5-7b",
+        "model": "qwen2.5:7b-instruct-q4_K_M",
+        "provider": "ollama",
+        "isolation": "verified",
+        "unloaded_before": [],
+        "unload_ms": 4,
+        "memory_after_unload": {
+          "available_bytes": 4052901888,
+          "total_bytes": 17041248256,
+          "commit_limit_bytes": 28213493760,
+          "commit_available_bytes": 8941690880,
+          "source": "GlobalMemoryStatusEx",
+          "available_mib": 3865
+        },
+        "gpu_used_after_unload_bytes": 12582912,
+        "installed_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "expected_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "warmup": {
+          "at": "2026-11-20T15:45:55.920576+00:00",
+          "status": "ok",
+          "latency_ms": 10741,
+          "load_ms": 8879,
+          "provider_total_ms": 10718,
+          "client_overhead_ms": 23,
+          "error_code": null,
+          "http_requests": 1,
+          "http_attempts": [
+            {
+              "call_id": "0b634b4ddef541b0b19a93edeed0a0e4",
+              "request_id": "f5ba7307a2884db986c83892a3b8c179",
+              "attempt": 1,
+              "path": "/api/chat",
+              "started_at": "2026-11-20T15:45:55.920748+00:00",
+              "status_code": 200,
+              "input_tokens": 44,
+              "output_tokens": 7,
+              "finished_at": "2026-11-20T15:46:06.662186+00:00",
+              "duration_ms": 10741,
+              "outcome": "ok",
+              "retried": false,
+              "retry_reason": null,
+              "retry_delay_s": null
+            }
+          ]
+        },
+        "load_ms": 8879,
+        "warmup_latency_ms": 10741,
+        "loaded": {
+          "name": "qwen2.5:7b-instruct-q4_K_M",
+          "model": "qwen2.5:7b-instruct-q4_K_M",
+          "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+          "size": 5409058322,
+          "size_vram": 2257867242
+        },
+        "memory_after_load": {
+          "available_bytes": 803631104,
+          "total_bytes": 17041248256,
+          "commit_limit_bytes": 28213493760,
+          "commit_available_bytes": 2927161344,
+          "source": "GlobalMemoryStatusEx",
+          "available_mib": 766
+        },
+        "gpu_used_after_load_bytes": 2330984448,
+        "gpu_status": "available",
+        "total_ms": 10927
+      }
+    ]
+  },
+  "determinism_note": "A fixed seed and temperature 0 make Ollama outputs repeatable on the same machine, model file and Ollama version in most cases, but not guaranteed across hardware, drivers, thread counts, batching or library versions (floating-point non-associativity). Results are therefore reported over repetitions, not assumed deterministic.",
+  "oracle_note": "Oracle trials replay the reference fix to validate the harness; they are an upper bound, not a model result."
+}

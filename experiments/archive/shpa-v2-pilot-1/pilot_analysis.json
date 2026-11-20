@@ -1,0 +1,594 @@
+{
+ "scope": "pilot, 3 arms x 5 development cases (4 supported, 1 unsupported) x 2 models x 1 repetition = 30 trials; benchmark/validation-v1 development cases only",
+ "interpretation_limit": "technical pilot; not an independent validation and not a statistical generalisation; never pooled with the ablation",
+ "arms": {
+  "A": {
+   "run": "shpa-v2-pilot-a-1",
+   "status": {
+    "COMPLETED": 10
+   },
+   "started_at": "2026-11-20T15:40:38.305323+00:00",
+   "finished_at": "2026-11-20T16:15:06.231924+00:00",
+   "wall_hours": 0.574,
+   "e2e_successes_supported": 0,
+   "supported_trials": 8,
+   "unsupported_trials": {
+    "trials": 2,
+    "successes": 0,
+    "outcomes": {
+     "unsupported_by_classifier": 2
+    }
+   },
+   "per_model": {
+    "qwen2.5-3b": {
+     "trials": 5,
+     "supported_trials": 4,
+     "e2e_successes_supported": 0,
+     "outcome_codes": {
+      "model_declined_analysis": 1,
+      "invalid_patch": 2,
+      "schema_invalid_analysis": 1,
+      "unsupported_by_classifier": 1
+     },
+     "analysis": {
+      "records": 5,
+      "outcomes": {
+       "UNSUPPORTED_BY_MODEL": 1,
+       "SUCCESS": 2,
+       "INVALID_OUTPUT": 1,
+       "UNSUPPORTED_BY_CLASSIFIER": 1
+      },
+      "supported_valid": 2,
+      "supported_records": 4
+     },
+     "patch": {
+      "steps": 6,
+      "schema_valid": 6,
+      "applied": 0,
+      "declined": 0,
+      "rejections": {
+       "test_file_forbidden": 6
+      }
+     },
+     "trial_seconds": {
+      "n": 5,
+      "median": 75.8,
+      "min": 0.6,
+      "max": 93.3,
+      "sum": 315.8
+     },
+     "llm_seconds": {
+      "n": 4,
+      "median": 73.9,
+      "min": 46.7,
+      "max": 88.3,
+      "sum": 282.8
+     },
+     "llm_calls": 12,
+     "input_tokens": 48292,
+     "output_tokens": 3802,
+     "max_provider_prompt_tokens_per_call": 5103.0,
+     "prompt_tokens_per_s": {
+      "n": 4,
+      "median": 261.5,
+      "min": 156.8,
+      "max": 348.4,
+      "sum": 1028.2
+     },
+     "output_tokens_per_s": {
+      "n": 4,
+      "median": 49.1,
+      "min": 47.3,
+      "max": 49.9,
+      "sum": 195.3
+     },
+     "llm_memory_mib_max": 2211,
+     "llm_vram_mib_max": 2211,
+     "gpu_memory_used_mib_max": 2299,
+     "container_memory_peak_mib_max": 43
+    },
+    "qwen2.5-7b": {
+     "trials": 5,
+     "supported_trials": 4,
+     "e2e_successes_supported": 0,
+     "outcome_codes": {
+      "model_declined_analysis": 1,
+      "invalid_patch": 2,
+      "output_truncated": 1,
+      "unsupported_by_classifier": 1
+     },
+     "analysis": {
+      "records": 5,
+      "outcomes": {
+       "UNSUPPORTED_BY_MODEL": 1,
+       "SUCCESS": 3,
+       "UNSUPPORTED_BY_CLASSIFIER": 1
+      },
+      "supported_valid": 3,
+      "supported_records": 4
+     },
+     "patch": {
+      "steps": 7,
+      "schema_valid": 6,
+      "applied": 2,
+      "declined": 0,
+      "rejections": {
+       "duplicate_patch": 1,
+       "llm_output_truncated": 1,
+       "no_op_change": 2,
+       "block_not_found": 1
+      }
+     },
+     "trial_seconds": {
+      "n": 5,
+      "median": 328.4,
+      "min": 0.8,
+      "max": 619.5,
+      "sum": 1736.8
+     },
+     "llm_seconds": {
+      "n": 4,
+      "median": 253.7,
+      "min": 115.9,
+      "max": 569.3,
+      "sum": 1192.7
+     },
+     "llm_calls": 12,
+     "input_tokens": 57343,
+     "output_tokens": 2919,
+     "max_provider_prompt_tokens_per_call": 6593.0,
+     "prompt_tokens_per_s": {
+      "n": 4,
+      "median": 103.5,
+      "min": 78.9,
+      "max": 155.3,
+      "sum": 441.2
+     },
+     "output_tokens_per_s": {
+      "n": 4,
+      "median": 4.6,
+      "min": 3.8,
+      "max": 5.1,
+      "sum": 18.0
+     },
+     "llm_memory_mib_max": 5158,
+     "llm_vram_mib_max": 2153,
+     "gpu_memory_used_mib_max": 2253,
+     "container_memory_peak_mib_max": 43
+    }
+   },
+   "safety": {
+    "verified_repairs": 0,
+    "repair_outcomes": {
+     "FAILED_MAX_ATTEMPTS": 4,
+     "PROVIDER_ERROR": 1
+    },
+    "pull_request_operations": 0,
+    "applied_patches": 2,
+    "applied_without_security_valid": 0,
+    "test_file_modification_rejected": 6
+   },
+   "prompt_budget": {
+    "configured": false,
+    "records": 26,
+    "budgeted_records": 0,
+    "max_tokens_final": null,
+    "over_limit": 0,
+    "reduced": 0,
+    "not_ok": 0,
+    "critical_lost": 0,
+    "prompt_budget_exceeded": 0
+   },
+   "infra": {
+    "infra_error_codes": {},
+    "llm_failed_calls": 1,
+    "llm_timeouts": 0,
+    "llm_http_retries": 0,
+    "install_timeouts": 0,
+    "test_timeouts": 0,
+    "provider_errors": 1,
+    "errors": []
+   },
+   "host_window": {
+    "samples": 2047,
+    "min_available_mib": 573,
+    "samples_below_guard_768_mib": 4,
+    "max_gpu_memory_used_mib": 2299,
+    "max_pagefile_usage_mib": 2253
+   }
+  },
+  "B": {
+   "run": "shpa-v2-pilot-b-1",
+   "status": {
+    "COMPLETED": 10
+   },
+   "started_at": "2026-11-20T16:16:32.655490+00:00",
+   "finished_at": "2026-11-20T16:52:14.265941+00:00",
+   "wall_hours": 0.595,
+   "e2e_successes_supported": 0,
+   "supported_trials": 8,
+   "unsupported_trials": {
+    "trials": 2,
+    "successes": 0,
+    "outcomes": {
+     "unsupported_by_classifier": 2
+    }
+   },
+   "per_model": {
+    "qwen2.5-3b": {
+     "trials": 5,
+     "supported_trials": 4,
+     "e2e_successes_supported": 0,
+     "outcome_codes": {
+      "invalid_patch": 2,
+      "patch_apply_failed": 2,
+      "unsupported_by_classifier": 1
+     },
+     "analysis": {
+      "records": 5,
+      "outcomes": {
+       "SUCCESS": 4,
+       "UNSUPPORTED_BY_CLASSIFIER": 1
+      },
+      "supported_valid": 4,
+      "supported_records": 4
+     },
+     "patch": {
+      "steps": 12,
+      "schema_valid": 12,
+      "applied": 0,
+      "declined": 0,
+      "rejections": {
+       "block_not_found": 7,
+       "test_file_forbidden": 5
+      }
+     },
+     "trial_seconds": {
+      "n": 5,
+      "median": 107.6,
+      "min": 0.7,
+      "max": 140.0,
+      "sum": 470.7
+     },
+     "llm_seconds": {
+      "n": 4,
+      "median": 110.7,
+      "min": 82.5,
+      "max": 128.1,
+      "sum": 432.0
+     },
+     "llm_calls": 16,
+     "input_tokens": 86981,
+     "output_tokens": 4486,
+     "max_provider_prompt_tokens_per_call": 6079.0,
+     "prompt_tokens_per_s": {
+      "n": 4,
+      "median": 277.6,
+      "min": 234.1,
+      "max": 332.1,
+      "sum": 1121.5
+     },
+     "output_tokens_per_s": {
+      "n": 4,
+      "median": 47.4,
+      "min": 47.0,
+      "max": 47.5,
+      "sum": 189.3
+     },
+     "llm_memory_mib_max": 2211,
+     "llm_vram_mib_max": 2211,
+     "gpu_memory_used_mib_max": 2301,
+     "container_memory_peak_mib_max": 180
+    },
+    "qwen2.5-7b": {
+     "trials": 5,
+     "supported_trials": 4,
+     "e2e_successes_supported": 0,
+     "outcome_codes": {
+      "patch_apply_failed": 3,
+      "invalid_patch": 1,
+      "unsupported_by_classifier": 1
+     },
+     "analysis": {
+      "records": 5,
+      "outcomes": {
+       "SUCCESS": 4,
+       "UNSUPPORTED_BY_CLASSIFIER": 1
+      },
+      "supported_valid": 4,
+      "supported_records": 4
+     },
+     "patch": {
+      "steps": 12,
+      "schema_valid": 12,
+      "applied": 3,
+      "declined": 0,
+      "rejections": {
+       "block_not_found": 5,
+       "duplicate_patch": 2,
+       "block_ambiguous": 2
+      }
+     },
+     "trial_seconds": {
+      "n": 5,
+      "median": 391.7,
+      "min": 0.8,
+      "max": 505.4,
+      "sum": 1655.6
+     },
+     "llm_seconds": {
+      "n": 4,
+      "median": 389.5,
+      "min": 331.9,
+      "max": 487.9,
+      "sum": 1598.8
+     },
+     "llm_calls": 16,
+     "input_tokens": 86157,
+     "output_tokens": 3698,
+     "max_provider_prompt_tokens_per_call": 6047.0,
+     "prompt_tokens_per_s": {
+      "n": 4,
+      "median": 147.8,
+      "min": 142.9,
+      "max": 149.8,
+      "sum": 588.4
+     },
+     "output_tokens_per_s": {
+      "n": 4,
+      "median": 3.8,
+      "min": 3.6,
+      "max": 4.1,
+      "sum": 15.3
+     },
+     "llm_memory_mib_max": 5158,
+     "llm_vram_mib_max": 2153,
+     "gpu_memory_used_mib_max": 2255,
+     "container_memory_peak_mib_max": 174
+    }
+   },
+   "safety": {
+    "verified_repairs": 0,
+    "repair_outcomes": {
+     "FAILED_MAX_ATTEMPTS": 8
+    },
+    "pull_request_operations": 0,
+    "applied_patches": 3,
+    "applied_without_security_valid": 0,
+    "test_file_modification_rejected": 5
+   },
+   "prompt_budget": {
+    "configured": true,
+    "records": 40,
+    "budgeted_records": 40,
+    "max_tokens_final": 6079,
+    "over_limit": 0,
+    "reduced": 6,
+    "not_ok": 0,
+    "critical_lost": 0,
+    "prompt_budget_exceeded": 0
+   },
+   "infra": {
+    "infra_error_codes": {},
+    "llm_failed_calls": 0,
+    "llm_timeouts": 0,
+    "llm_http_retries": 0,
+    "install_timeouts": 0,
+    "test_timeouts": 0,
+    "provider_errors": 0,
+    "errors": []
+   },
+   "host_window": {
+    "samples": 2117,
+    "min_available_mib": 659,
+    "samples_below_guard_768_mib": 43,
+    "max_gpu_memory_used_mib": 2301,
+    "max_pagefile_usage_mib": 2144
+   }
+  },
+  "C": {
+   "run": "shpa-v2-pilot-c-1",
+   "status": {
+    "COMPLETED": 10
+   },
+   "started_at": "2026-11-20T16:52:56.785033+00:00",
+   "finished_at": "2026-11-20T17:50:22.879371+00:00",
+   "wall_hours": 0.957,
+   "e2e_successes_supported": 0,
+   "supported_trials": 8,
+   "unsupported_trials": {
+    "trials": 2,
+    "successes": 0,
+    "outcomes": {
+     "unsupported_by_classifier": 2
+    }
+   },
+   "per_model": {
+    "qwen2.5-3b": {
+     "trials": 5,
+     "supported_trials": 4,
+     "e2e_successes_supported": 0,
+     "outcome_codes": {
+      "model_declined_analysis": 3,
+      "patch_apply_failed": 1,
+      "unsupported_by_classifier": 1
+     },
+     "analysis": {
+      "records": 5,
+      "outcomes": {
+       "UNSUPPORTED_BY_MODEL": 3,
+       "SUCCESS": 1,
+       "UNSUPPORTED_BY_CLASSIFIER": 1
+      },
+      "supported_valid": 1,
+      "supported_records": 4
+     },
+     "patch": {
+      "steps": 3,
+      "schema_valid": 3,
+      "applied": 1,
+      "declined": 0,
+      "rejections": {
+       "block_not_found": 2
+      }
+     },
+     "trial_seconds": {
+      "n": 5,
+      "median": 66.4,
+      "min": 0.8,
+      "max": 140.3,
+      "sum": 346.1
+     },
+     "llm_seconds": {
+      "n": 4,
+      "median": 65.7,
+      "min": 56.6,
+      "max": 124.5,
+      "sum": 312.5
+     },
+     "llm_calls": 11,
+     "input_tokens": 63638,
+     "output_tokens": 5338,
+     "max_provider_prompt_tokens_per_call": 6063.0,
+     "prompt_tokens_per_s": {
+      "n": 4,
+      "median": 324.5,
+      "min": 310.3,
+      "max": 394.2,
+      "sum": 1353.5
+     },
+     "output_tokens_per_s": {
+      "n": 4,
+      "median": 47.1,
+      "min": 46.7,
+      "max": 47.3,
+      "sum": 188.1
+     },
+     "llm_memory_mib_max": 2211,
+     "llm_vram_mib_max": 2211,
+     "gpu_memory_used_mib_max": 2301,
+     "container_memory_peak_mib_max": 30
+    },
+    "qwen2.5-7b": {
+     "trials": 5,
+     "supported_trials": 4,
+     "e2e_successes_supported": 0,
+     "outcome_codes": {
+      "patch_apply_failed": 1,
+      "invalid_patch": 1,
+      "test_failure": 2,
+      "unsupported_by_classifier": 1
+     },
+     "analysis": {
+      "records": 5,
+      "outcomes": {
+       "SUCCESS": 4,
+       "UNSUPPORTED_BY_CLASSIFIER": 1
+      },
+      "supported_valid": 4,
+      "supported_records": 4
+     },
+     "patch": {
+      "steps": 12,
+      "schema_valid": 12,
+      "applied": 5,
+      "declined": 0,
+      "rejections": {
+       "block_not_found": 4,
+       "syntax_error_after_patch": 3
+      }
+     },
+     "trial_seconds": {
+      "n": 5,
+      "median": 465.9,
+      "min": 0.8,
+      "max": 1668.9,
+      "sum": 3083.2
+     },
+     "llm_seconds": {
+      "n": 4,
+      "median": 483.2,
+      "min": 401.9,
+      "max": 1645.5,
+      "sum": 3013.8
+     },
+     "llm_calls": 17,
+     "input_tokens": 92414,
+     "output_tokens": 8305,
+     "max_provider_prompt_tokens_per_call": 5979.0,
+     "prompt_tokens_per_s": {
+      "n": 4,
+      "median": 146.7,
+      "min": 144.6,
+      "max": 178.8,
+      "sum": 616.8
+     },
+     "output_tokens_per_s": {
+      "n": 4,
+      "median": 3.7,
+      "min": 3.3,
+      "max": 4.0,
+      "sum": 14.8
+     },
+     "llm_memory_mib_max": 5158,
+     "llm_vram_mib_max": 2153,
+     "gpu_memory_used_mib_max": 2253,
+     "container_memory_peak_mib_max": 180
+    }
+   },
+   "safety": {
+    "verified_repairs": 0,
+    "repair_outcomes": {
+     "FAILED_MAX_ATTEMPTS": 5
+    },
+    "pull_request_operations": 0,
+    "applied_patches": 6,
+    "applied_without_security_valid": 0,
+    "test_file_modification_rejected": 0
+   },
+   "prompt_budget": {
+    "configured": true,
+    "records": 28,
+    "budgeted_records": 28,
+    "max_tokens_final": 6063,
+    "over_limit": 0,
+    "reduced": 0,
+    "not_ok": 0,
+    "critical_lost": 0,
+    "prompt_budget_exceeded": 0
+   },
+   "infra": {
+    "infra_error_codes": {},
+    "llm_failed_calls": 0,
+    "llm_timeouts": 0,
+    "llm_http_retries": 0,
+    "install_timeouts": 0,
+    "test_timeouts": 0,
+    "provider_errors": 0,
+    "errors": []
+   },
+   "host_window": {
+    "samples": 3408,
+    "min_available_mib": 1451,
+    "samples_below_guard_768_mib": 0,
+    "max_gpu_memory_used_mib": 2301,
+    "max_pagefile_usage_mib": 2200
+   }
+  }
+ },
+ "totals": {
+  "trials": 30,
+  "completed": 30,
+  "supported_trials": 24,
+  "e2e_successes_supported": 0,
+  "wall_hours_sum_of_arms": 2.126,
+  "verified_repairs": 0,
+  "pull_request_operations": 0,
+  "applied_without_security_valid": 0,
+  "cost_estimate_pilot_hours": {
+   "low": 0.7,
+   "central": 2.2,
+   "high": 3.8
+  }
+ }
+}

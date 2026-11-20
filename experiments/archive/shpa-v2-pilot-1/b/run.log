@@ -1,0 +1,56 @@
+{
+  "experiment": "shpa-v2-pilot-b",
+  "config_sha256": "5fde744dd5fc8dfd2a856acff7adf63112f002b605eac1452f7cb3654283f96d",
+  "benchmark": "shpa-validation 1.0.0 (db8e18eb8759)",
+  "system_version": {
+    "context_builder": "v3",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1",
+    "verification": "fail-closed-v1",
+    "analysis_prompt": "analysis-v1",
+    "analysis_validation": "analysis-validation-v1",
+    "patch_apply": "exact-v1",
+    "prompt_budget": "prompt-budget-v1",
+    "context_max_tokens": "3500",
+    "context_builder_settings": "5a10d96005a1e69c"
+  },
+  "cases": 5,
+  "models": [
+    "qwen2.5-3b",
+    "qwen2.5-7b"
+  ],
+  "feedback": [
+    "retry_no_feedback"
+  ],
+  "patch_formats": [
+    "block_replacement"
+  ],
+  "repetitions": 1,
+  "trials": 10,
+  "warmup": true,
+  "runner": "docker",
+  "order": "blocked",
+  "ollama_url": "http://127.0.0.1:11434",
+  "llm_connection": "per_request"
+}
+{
+  "experiment_run_id": "shpa-v2-pilot-b-1",
+  "directory": "data\\benchmarks\\shpa-v2-pilot-b-1",
+  "trial_status": {
+    "COMPLETED": 10
+  },
+  "overall_supported": {
+    "trials": 8,
+    "cases": 4,
+    "e2e_rsr": 0.0,
+    "cluster_bootstrap_ci95": [
+      0.0,
+      0.0
+    ],
+    "median_case_success": 0.0
+  },
+  "stop_reason": null
+}

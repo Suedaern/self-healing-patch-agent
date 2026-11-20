@@ -1,0 +1,33 @@
+[
+  {
+    "factor": "model",
+    "a": {
+      "model_key": "qwen2.5-3b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement"
+    },
+    "b": {
+      "model_key": "qwen2.5-7b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement"
+    },
+    "unit": "case",
+    "cases": 4,
+    "pairs": 4,
+    "repetitions_per_case": 1.0,
+    "success_a": 0.0,
+    "success_b": 0.0,
+    "difference": 0.0,
+    "difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "cases_a_better": [],
+    "cases_b_better": [],
+    "sign_test_p": 1.0,
+    "trial_discordant_a_only": 0,
+    "trial_discordant_b_only": 0,
+    "trial_level_mcnemar_p": 1.0,
+    "sign_test_p_holm": 1.0
+  }
+]

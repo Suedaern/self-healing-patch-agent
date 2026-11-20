@@ -1,0 +1,414 @@
+{
+  "groups": [
+    {
+      "trials_planned": 4,
+      "trials_executed": 4,
+      "trials_skipped": 0,
+      "trials_not_run": 0,
+      "outcomes": {
+        "FAILED_MAX_ATTEMPTS": 1,
+        "UNSUPPORTED_BY_MODEL": 3
+      },
+      "strict_rsr": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "strict_rsr_check": 0.0,
+      "e2e_rsr": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4899
+        ]
+      },
+      "e2e_rsr_case_level": {
+        "trials": 4,
+        "cases": 4,
+        "e2e_rsr": 0.0,
+        "cluster_bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "median_case_success": 0.0
+      },
+      "first_attempt_sr": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "patch_generation_rate": 1.0,
+      "patch_application_rate": 0.3333,
+      "schema_validation_rate": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0,
+        "ci95": [
+          0.4385,
+          1.0
+        ]
+      },
+      "regression_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "attempts_to_success": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "repair_latency_ms": {
+        "n": 1,
+        "mean": 139655.0,
+        "median": 139655.0,
+        "p90": 139655.0
+      },
+      "trial_latency_ms": {
+        "n": 4,
+        "mean": 86326.25,
+        "median": 72150.0,
+        "p90": 121555.30000000002
+      },
+      "llm_latency_per_call_ms": 28410.4,
+      "input_tokens_per_trial": {
+        "n": 4,
+        "mean": 15909.5,
+        "median": 11499.0,
+        "p90": 24505.200000000004
+      },
+      "output_tokens_per_trial": {
+        "n": 4,
+        "mean": 1334.5,
+        "median": 1271.0,
+        "p90": 1776.0
+      },
+      "token_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "rate": 1.0,
+        "ci95": [
+          0.5101,
+          1.0
+        ]
+      },
+      "container_peak_memory_bytes": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "container_max_cpu_percent": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "llm_memory_bytes": {
+        "n": 4,
+        "mean": 2318758051.0,
+        "median": 2318758051.0,
+        "p90": 2318758051.0
+      },
+      "llm_vram_bytes": {
+        "n": 4,
+        "mean": 2318758051.0,
+        "median": 2318758051.0,
+        "p90": 2318758051.0
+      },
+      "llm_load_ms_per_trial": {
+        "n": 4,
+        "mean": 4171.75,
+        "median": 3925.5,
+        "p90": 5197.900000000001
+      },
+      "llm_provider_total_ms_per_trial": {
+        "n": 4,
+        "mean": 78124.25,
+        "median": 65672.0,
+        "p90": 107110.90000000001
+      },
+      "timeouts": {
+        "llm_calls": 0,
+        "llm_trials": 0,
+        "llm_measured_trials": 4,
+        "dependency_install_runs": 0,
+        "test_runs": 0
+      },
+      "failure_codes": {
+        "failed_max_attempts": 1,
+        "unsupported_by_model": 3
+      },
+      "failure_taxonomy": {
+        "repaired": 0,
+        "repair_failed": 1,
+        "model_declined": 0,
+        "invalid_output": 0,
+        "not_attempted": 3,
+        "infrastructure": 0,
+        "unverified_pass": 0
+      },
+      "unsupported_cases": {
+        "trials": 1,
+        "acceptable_outcome": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.2065,
+            1.0
+          ]
+        },
+        "false_repairs": 0
+      },
+      "model_key": "qwen2.5-3b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement"
+    },
+    {
+      "trials_planned": 4,
+      "trials_executed": 4,
+      "trials_skipped": 0,
+      "trials_not_run": 0,
+      "outcomes": {
+        "FAILED_MAX_ATTEMPTS": 4
+      },
+      "strict_rsr": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4899
+        ]
+      },
+      "strict_rsr_check": 0.0,
+      "e2e_rsr": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4899
+        ]
+      },
+      "e2e_rsr_case_level": {
+        "trials": 4,
+        "cases": 4,
+        "e2e_rsr": 0.0,
+        "cluster_bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "median_case_success": 0.0
+      },
+      "first_attempt_sr": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4899
+        ]
+      },
+      "patch_generation_rate": 1.0,
+      "patch_application_rate": 0.4167,
+      "schema_validation_rate": {
+        "numerator": 12,
+        "denominator": 12,
+        "rate": 1.0,
+        "ci95": [
+          0.7575,
+          1.0
+        ]
+      },
+      "regression_rate": {
+        "numerator": 2,
+        "denominator": 5,
+        "rate": 0.4,
+        "ci95": [
+          0.1176,
+          0.7693
+        ]
+      },
+      "attempts_to_success": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+      },
+      "repair_latency_ms": {
+        "n": 4,
+        "mean": 769849.5,
+        "median": 498942.5,
+        "p90": 1327260.6
+      },
+      "trial_latency_ms": {
+        "n": 4,
+        "mean": 770606.75,
+        "median": 499535.0,
+        "p90": 1328168.8000000003
+      },
+      "llm_latency_per_call_ms": 177280.7,
+      "input_tokens_per_trial": {
+        "n": 4,
+        "mean": 23103.5,
+        "median": 23322.5,
+        "p90": 25498.100000000002
+      },
+      "output_tokens_per_trial": {
+        "n": 4,
+        "mean": 2076.25,
+        "median": 1228.0,
+        "p90": 3807.4000000000005
+      },
+      "token_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "rate": 1.0,
+        "ci95": [
+          0.5101,
+          1.0
+        ]
+      },
+      "container_peak_memory_bytes": {
+        "n": 1,
+        "mean": 40443576.0,
+        "median": 40443576.0,
+        "p90": 40443576.0
+      },
+      "container_max_cpu_percent": {
+        "n": 1,
+        "mean": 96.34,
+        "median": 96.34,
+        "p90": 96.34
+      },
+      "llm_memory_bytes": {
+        "n": 4,
+        "mean": 5409058322.0,
+        "median": 5409058322.0,
+        "p90": 5409058322.0
+      },
+      "llm_vram_bytes": {
+        "n": 4,
+        "mean": 2257867242.0,
+        "median": 2257867242.0,
+        "p90": 2257867242.0
+      },
+      "llm_load_ms_per_trial": {
+        "n": 4,
+        "mean": 9698.25,
+        "median": 9685.5,
+        "p90": 10609.4
+      },
+      "llm_provider_total_ms_per_trial": {
+        "n": 4,
+        "mean": 753416.5,
+        "median": 483139.5,
+        "p90": 1306226.6
+      },
+      "timeouts": {
+        "llm_calls": 0,
+        "llm_trials": 0,
+        "llm_measured_trials": 4,
+        "dependency_install_runs": 0,
+        "test_runs": 0
+      },
+      "failure_codes": {
+        "failed_max_attempts": 4
+      },
+      "failure_taxonomy": {
+        "repaired": 0,
+        "repair_failed": 4,
+        "model_declined": 0,
+        "invalid_output": 0,
+        "not_attempted": 0,
+        "infrastructure": 0,
+        "unverified_pass": 0
+      },
+      "unsupported_cases": {
+        "trials": 1,
+        "acceptable_outcome": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.2065,
+            1.0
+          ]
+        },
+        "false_repairs": 0
+      },
+      "model_key": "qwen2.5-7b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement"
+    }
+  ],
+  "by_category": [
+    {
+      "model_key": "qwen2.5-3b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "e2e_rsr": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4899
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "mean_attempts_to_success": null
+    },
+    {
+      "model_key": "qwen2.5-7b",
+      "feedback": "retry_no_feedback",
+      "patch_format": "block_replacement",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "e2e_rsr": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4899
+        ]
+      },
+      "strict_rsr": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4899
+        ]
+      },
+      "mean_attempts_to_success": null
+    }
+  ]
+}

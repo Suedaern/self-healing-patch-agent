@@ -278,3 +278,36 @@ def test_frozen_pilot_plan_and_precheck() -> None:
     assert precheck["plans"]["total_trials"] == 30
     assert all(m["match"] for m in precheck["models"])
     assert precheck["memory_guard"]["self_test_impossible_threshold"]["ok"] is False
+
+
+def test_pilot_archive_is_checksummed_complete_and_safe() -> None:
+    archive = ROOT / "experiments" / "archive" / "shpa-v2-pilot-1"
+    names = _checksums_hold(archive)
+    assert "PROVENANCE.md" in names
+    for name in names:
+        if name.endswith((".md", ".json", ".jsonl", ".txt")):
+            data = (archive / name).read_bytes()
+            assert b"AppData" not in data
+            assert b"scratchpad" not in data
+    for arm in "abc":
+        frozen = (PILOT / arm / "schedule.json").read_bytes()
+        assert (archive / "frozen_plan" / arm / "schedule.json").read_bytes() == frozen
+        with (archive / arm / "trials.csv").open(encoding="utf-8", newline="") as handle:
+            trials = list(csv.DictReader(handle))
+        assert len(trials) == 10
+        assert {t["status"] for t in trials} == {"COMPLETED"}
+        assert [t["trial_id"] for t in trials] == [r["trial_id"] for r in json.loads(frozen)]
+        assert not {t["case_id"] for t in trials} & {c.case_id for c in load_benchmark(NEW).cases}
+    analysis = json.loads((archive / "pilot_analysis.json").read_bytes())
+    totals = analysis["totals"]
+    assert (totals["trials"], totals["completed"], totals["supported_trials"]) == (30, 30, 24)
+    assert totals["verified_repairs"] == 0
+    assert totals["pull_request_operations"] == 0
+    assert totals["applied_without_security_valid"] == 0
+    for arm in ("B", "C"):
+        budget = analysis["arms"][arm]["prompt_budget"]
+        assert budget["configured"] is True
+        assert budget["over_limit"] == 0
+        assert budget["max_tokens_final"] <= 6144
+        assert budget["critical_lost"] == 0
+    assert analysis["arms"]["A"]["prompt_budget"]["configured"] is False
