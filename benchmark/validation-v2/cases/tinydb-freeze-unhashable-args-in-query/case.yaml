@@ -1,0 +1,35 @@
+case_id: tinydb-freeze-unhashable-args-in-query
+title: 'fix: freeze unhashable args in Query.test to prevent TypeError (#618)'
+category: UNKNOWN
+supported: false
+difficulty: hard
+family: tinydb.770486f
+description: 'fix: freeze unhashable args in Query.test to prevent TypeError (#618) Passing list or dict
+  values as extra arguments to Query().field.test() raised TypeError: unhashable type when the resulting
+  QueryInstance was hashed (e.g. on first use with a caching Table). The other query methods (any, all,
+  one_of, fragment) already call freeze() on their arguments; apply the same treatment to each element
+  of the *args tuple in Query.test(). Fixes #517'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_queries.py::test_custom_with_unhashable_params
+expected_baseline: FAILED
+snapshot:
+  repository: msiemens/tinydb
+source:
+  type: open_source
+  author: tinydb contributors
+  license: MIT
+  url: https://github.com/msiemens/tinydb/commit/770486ff8217eb50c8fecb6ce9f54c140c8225c5
+  derived_from: parent e70f9b1d91b6145b5083042eebe266ef0e4ccd27 with the regression tests of the fix commit
+  commit: 770486ff8217eb50c8fecb6ce9f54c140c8225c5
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (TypeError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

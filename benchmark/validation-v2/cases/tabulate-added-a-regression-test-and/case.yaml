@@ -1,0 +1,31 @@
+case_id: tabulate-added-a-regression-test-and
+title: 'fix #365 - added a regression test and a fix based on pull request #393'
+category: UNKNOWN
+supported: false
+difficulty: easy
+family: tabulate.87a9a4e
+description: 'fix #365 - added a regression test and a fix based on pull request #393'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- test/test_regression.py::test_empty_table_with_maxheadercolwidths
+expected_baseline: FAILED
+snapshot:
+  repository: astanin/python-tabulate
+source:
+  type: open_source
+  author: tabulate contributors
+  license: MIT
+  url: https://github.com/astanin/python-tabulate/commit/87a9a4e07a5efb39b81fdb6ac513b1d345bb21fb
+  derived_from: parent e13a4d0dd292cade200e653eb9155a1ca0f1dbea with the regression tests of the fix commit
+  commit: 87a9a4e07a5efb39b81fdb6ac513b1d345bb21fb
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (IndexError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

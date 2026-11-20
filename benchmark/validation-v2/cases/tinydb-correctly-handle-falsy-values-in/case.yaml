@@ -1,0 +1,25 @@
+case_id: tinydb-correctly-handle-falsy-values-in
+title: 'fix: correctly handle falsy values in LRUCache'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: easy
+family: tinydb.dcf0a01
+description: 'fix: correctly handle falsy values in LRUCache'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_utils.py::test_lru_cache_falsy_values_bug
+expected_baseline: FAILED
+snapshot:
+  repository: msiemens/tinydb
+source:
+  type: open_source
+  author: tinydb contributors
+  license: MIT
+  url: https://github.com/msiemens/tinydb/commit/dcf0a0137b62d5a2d7bfea842d60cc529ebfba2e
+  derived_from: parent 10644a0e07ad180c5b756aba272ee6b0dbd12df8 with the regression tests of the fix commit
+  commit: dcf0a0137b62d5a2d7bfea842d60cc529ebfba2e
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

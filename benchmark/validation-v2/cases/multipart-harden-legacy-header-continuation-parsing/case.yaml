@@ -1,0 +1,30 @@
+case_id: multipart-harden-legacy-header-continuation-parsing
+title: 'fix: harden legacy header continuation parsing'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: multipart.80564f4
+description: 'fix: harden legacy header continuation parsing In non-strict mode the parser allows legacy
+  Long Header Fields in multipart segment headers. This change hardens the parser against certain malicious
+  inputs while still supporting valid legacy use cases.'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- test/test_push_parser.py::TestPushParser::test_header_continuation_empty
+- test/test_push_parser.py::TestPushParser::test_header_continuation_long_whitespace_padded
+- test/test_push_parser.py::TestPushParser::test_header_continuation_many_unicode_whitespace
+- test/test_push_parser.py::TestPushParser::test_header_continuation_unicode_whitespace_only
+expected_baseline: FAILED
+snapshot:
+  repository: defnull/multipart
+source:
+  type: open_source
+  author: multipart contributors
+  license: MIT
+  url: https://github.com/defnull/multipart/commit/80564f45cca6f1ea4b90956ec4b61557e6f8ff30
+  derived_from: parent 6acc6db86221111bf78e05b77c118cd6fd7db6dd with the regression tests of the fix commit
+  commit: 80564f45cca6f1ea4b90956ec4b61557e6f8ff30
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

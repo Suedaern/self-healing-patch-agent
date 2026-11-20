@@ -1,0 +1,35 @@
+case_id: xmltodict-allow-doctype-with-disable-entities
+title: 'fix: allow DOCTYPE with disable_entities=True (default)'
+category: UNKNOWN
+supported: false
+difficulty: hard
+family: xmltodict.25b61a4
+description: 'fix: allow DOCTYPE with disable_entities=True (default) Simplify disable_entities overly
+  defensive parser config. Fixes #397.'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_xmltodict.py::test_disable_entities_true_allows_doctype_without_entities
+- tests/test_xmltodict.py::test_disable_entities_true_rejects_xmlbomb
+- tests/test_xmltodict.py::test_external_entity
+- tests/test_xmltodict.py::test_external_entity_with_custom_expat
+expected_baseline: FAILED
+snapshot:
+  repository: martinblech/xmltodict
+source:
+  type: open_source
+  author: xmltodict contributors
+  license: MIT
+  url: https://github.com/martinblech/xmltodict/commit/25b61a41f580cfc211df07c5fbbf603bd8eb5a5f
+  derived_from: parent a2a9ab7e0692a62f64d97ff12553d0d53368c854 with the regression tests of the fix commit
+  commit: 25b61a41f580cfc211df07c5fbbf603bd8eb5a5f
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (ExpatError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

@@ -1,0 +1,45 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+......................F................................................. [ 83%]
+..............                                                           [100%]
+=================================== FAILURES ===================================
+____________ DictToXMLTestCase.test_non_string_text_with_attributes ____________
+
+self = <tests.test_dicttoxml.DictToXMLTestCase testMethod=test_non_string_text_with_attributes>
+
+    def test_non_string_text_with_attributes(self):
+        """Test that non-string #text values work when tag has attributes.
+    
+        This test covers GitHub issue #366: Tag value (#text) must be a string
+        when tag has additional parameters - unparse.
+    
+        Also tests that plain values and explicit #text values are treated
+        consistently (both go through the same conversion logic).
+        """
+        # Test cases for explicit #text values with attributes
+>       self.assertEqual(unparse({"a": {"@param": "test", "#text": 1}}, full_document=False),
+                         '<a param="test">1</a>')
+
+tests/test_dicttoxml.py:474: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+xmltodict.py:552: in unparse
+    _emit(key, value, content_handler, full_document=full_document,
+xmltodict.py:514: in _emit
+    content_handler.characters(cdata)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <xml.sax.saxutils.XMLGenerator object at 0x7fcaf1c39450>, content = 1
+
+    def characters(self, content):
+        if content:
+            self._finish_pending_start_element()
+            if not isinstance(content, str):
+>               content = str(content, self._encoding)
+E               TypeError: decoding to str: need a bytes-like object, int found
+
+/usr/local/lib/python3.13/xml/sax/saxutils.py:213: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_dicttoxml.py::DictToXMLTestCase::test_non_string_text_with_attributes
+1 failed, 85 passed in 0.76s
+##[error]Process completed with exit code 1.

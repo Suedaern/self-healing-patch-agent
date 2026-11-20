@@ -1,0 +1,25 @@
+case_id: tinydb-lrucache-set-update-cache-value
+title: 'fix: LRUCache.set update cache value when key exists'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: easy
+family: tinydb.781fb6c
+description: 'fix: LRUCache.set update cache value when key exists'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_utils.py::test_lru_cache_set_update
+expected_baseline: FAILED
+snapshot:
+  repository: msiemens/tinydb
+source:
+  type: open_source
+  author: tinydb contributors
+  license: MIT
+  url: https://github.com/msiemens/tinydb/commit/781fb6ca72ee9e26389d3c162854bbf1c570b15d
+  derived_from: parent 87e7ed360fa0cb64d166e3bbe35d0bfb15b4adeb with the regression tests of the fix commit
+  commit: 781fb6ca72ee9e26389d3c162854bbf1c570b15d
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

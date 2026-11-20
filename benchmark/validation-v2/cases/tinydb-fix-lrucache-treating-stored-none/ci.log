@@ -1,0 +1,44 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.3.4, pluggy-1.7.0
+rootdir: /work
+configfile: pytest.ini
+collected 223 items
+
+tests/test_middlewares.py ........                                       [  3%]
+tests/test_operations.py ..............                                  [  9%]
+tests/test_queries.py .................................                  [ 24%]
+tests/test_storages.py ...........s..                                    [ 30%]
+tests/test_tables.py ..............................                      [ 44%]
+tests/test_tinydb.py ................................................... [ 67%]
+.............................................................            [ 94%]
+tests/test_utils.py ....F.......                                         [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_lru_cache_none_value ___________________________
+
+    def test_lru_cache_none_value():
+        cache = LRUCache(capacity=3)
+        cache["a"] = None
+    
+        assert "a" in cache
+>       assert cache["a"] is None
+
+tests/test_utils.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tinydb.utils.LRUCache object at 0x7760b84d0e90>, key = 'a'
+
+    def __getitem__(self, key) -> V:
+        value = self.get(key)
+        if value is None:
+>           raise KeyError(key)
+E           KeyError: 'a'
+
+tinydb/utils.py:83: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_utils.py::test_lru_cache_none_value - KeyError: 'a'
+=================== 1 failed, 221 passed, 1 skipped in 0.61s ===================
+##[error]Process completed with exit code 1.

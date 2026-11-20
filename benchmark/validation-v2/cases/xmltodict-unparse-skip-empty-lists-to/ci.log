@@ -1,0 +1,85 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+.......F..................F............................................. [ 84%]
+.............                                                            [100%]
+=================================== FAILURES ===================================
+_________________ DictToXMLTestCase.test_empty_list_filtering __________________
+
+self = <tests.test_dicttoxml.DictToXMLTestCase testMethod=test_empty_list_filtering>
+
+    def test_empty_list_filtering(self):
+        """Test that empty lists are filtered out and don't create empty child elements."""
+        # Test various cases with empty lists
+        test_cases = [
+            # Case 1: Single empty list child
+            ({"Foos": {"Foo": []}}, "<Foos/>"),
+            # Case 2: Multiple empty list children
+            ({"Foos": {"Foo": [], "Bar": []}}, "<Foos/>"),
+            # Case 3: Mixed empty and non-empty children
+            ({"Foos": {"Foo": [], "Bar": "value"}}, "<Foos><Bar>value</Bar></Foos>"),
+            # Case 4: Nested empty lists
+            ({"Foos": {"Foo": {"Bar": []}}}, "<Foos><Foo/></Foos>"),
+            # Case 5: Empty list with attributes
+            ({"Foos": {"@attr": "value", "Foo": []}}, '<Foos attr="value"/>'),
+        ]
+    
+        for input_dict, expected_compact in test_cases:
+            with self.subTest(input_dict=input_dict):
+                # Test compact mode
+                compact = unparse(
+                    input_dict,
+                    pretty=False,
+                    short_empty_elements=True,
+                    full_document=False,
+                )
+                self.assertEqual(compact, expected_compact)
+    
+                # Test pretty mode
+                pretty = unparse(
+                    input_dict,
+                    pretty=True,
+                    short_empty_elements=True,
+                    full_document=False,
+                )
+                pretty_compacted = pretty.replace("\n", "").replace("\t", "")
+>               self.assertEqual(pretty_compacted, expected_compact)
+E               AssertionError: '<Foos></Foos>' != '<Foos/>'
+E               - <Foos></Foos>
+E               + <Foos/>
+
+tests/test_dicttoxml.py:399: AssertionError
+___ DictToXMLTestCase.test_pretty_print_and_short_empty_elements_consistency ___
+
+self = <tests.test_dicttoxml.DictToXMLTestCase testMethod=test_pretty_print_and_short_empty_elements_consistency>
+
+    def test_pretty_print_and_short_empty_elements_consistency(self):
+        """Test that pretty and compact modes produce equivalent results when stripped.
+    
+        This test covers issue #352: Edge case with pretty_print and short_empty_elements.
+        When short_empty_elements=True, empty elements should be written as <tag/>
+        regardless of whether pretty printing is enabled.
+        """
+        # Test case from issue #352: empty list child
+        input_dict = {"Foos": {"Foo": []}}
+    
+        compact = unparse(
+            input_dict, pretty=False, short_empty_elements=True, full_document=False
+        )
+        pretty = unparse(
+            input_dict, pretty=True, short_empty_elements=True, full_document=False
+        )
+        pretty_compacted = pretty.replace("\n", "").replace("\t", "")
+    
+        # They should be equal when pretty formatting is stripped
+>       self.assertEqual(pretty_compacted, compact)
+E       AssertionError: '<Foos></Foos>' != '<Foos/>'
+E       - <Foos></Foos>
+E       + <Foos/>
+
+tests/test_dicttoxml.py:360: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_dicttoxml.py::DictToXMLTestCase::test_empty_list_filtering
+FAILED tests/test_dicttoxml.py::DictToXMLTestCase::test_pretty_print_and_short_empty_elements_consistency
+2 failed, 83 passed in 0.81s
+##[error]Process completed with exit code 1.

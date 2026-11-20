@@ -1,0 +1,34 @@
+case_id: xmltodict-unparse-handle-non-string-text
+title: 'fix(unparse): handle non-string `#text` with attributes; unify value conversion'
+category: UNKNOWN
+supported: false
+difficulty: hard
+family: xmltodict.927a025
+description: 'fix(unparse): handle non-string `#text` with attributes; unify value conversion - Fix TypeError
+  when #text contains non-string values (int, float, bool) with attributes - Add _convert_value_to_string()
+  helper to eliminate duplicated conversion logic - Ensure consistent boolean conversion (lowercase) for
+  both plain and #text values - Add comprehensive test coverage for GitHub issue #366 Fixes #366'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_dicttoxml.py::DictToXMLTestCase::test_non_string_text_with_attributes
+expected_baseline: FAILED
+snapshot:
+  repository: martinblech/xmltodict
+source:
+  type: open_source
+  author: xmltodict contributors
+  license: MIT
+  url: https://github.com/martinblech/xmltodict/commit/927a025ae8a62cbb542d5caff38b29161a2096fa
+  derived_from: parent ab4c86fed24dc8ef0e932a524edfb01c6453ecf6 with the regression tests of the fix commit
+  commit: 927a025ae8a62cbb542d5caff38b29161a2096fa
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (TypeError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

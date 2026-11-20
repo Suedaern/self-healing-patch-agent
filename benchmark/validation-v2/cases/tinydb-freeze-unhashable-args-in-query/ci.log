@@ -1,0 +1,50 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.3.4, pluggy-1.7.0
+rootdir: /work
+configfile: pytest.ini
+collected 219 items
+
+tests/test_middlewares.py ........                                       [  3%]
+tests/test_operations.py ..............                                  [ 10%]
+tests/test_queries.py ..................F..............                  [ 25%]
+tests/test_storages.py ...........s..                                    [ 31%]
+tests/test_tables.py ..............................                      [ 45%]
+tests/test_tinydb.py ................................................... [ 68%]
+..........................................................               [ 94%]
+tests/test_utils.py ...........                                          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_custom_with_unhashable_params ______________________
+
+    def test_custom_with_unhashable_params():
+        """Test that Query.test works when extra args contain lists or dicts."""
+    
+        def in_allowed(value, allowed):
+            return value in allowed
+    
+        # list argument must not raise TypeError when hashing the query
+        query = Query().val.test(in_allowed, [1, 2, 3])
+        assert query({'val': 1})
+        assert not query({'val': 4})
+>       assert hash(query)
+
+tests/test_queries.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = QueryImpl('test', ('val',), <function test_custom_with_unhashable_params.<locals>.in_allowed at 0x791d8f621d00>, ([1, 2, 3],))
+
+    def __hash__(self) -> int:
+        # We calculate the query hash by using the ``hashval`` object which
+        # describes this query uniquely, so we can calculate a stable hash
+        # value by simply hashing it
+>       return hash(self._hash)
+E       TypeError: unhashable type: 'list'
+
+tinydb/queries.py:93: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_queries.py::test_custom_with_unhashable_params - TypeError:...
+=================== 1 failed, 217 passed, 1 skipped in 0.60s ===================
+##[error]Process completed with exit code 1.

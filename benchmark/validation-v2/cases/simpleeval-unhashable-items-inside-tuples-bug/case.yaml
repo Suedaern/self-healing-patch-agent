@@ -1,0 +1,32 @@
+case_id: simpleeval-unhashable-items-inside-tuples-bug
+title: Fix unhashable items inside tuples bug.
+category: UNKNOWN
+supported: false
+difficulty: hard
+family: simpleeval.713a096
+description: 'Merge pull request #174 from danthedeckie/fix-hashable Fix unhashable items inside tuples
+  bug.'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- test_simpleeval.py::TestFunctions::test_function_with_list_args
+expected_baseline: FAILED
+snapshot:
+  repository: danthedeckie/simpleeval
+source:
+  type: open_source
+  author: simpleeval contributors
+  license: MIT
+  url: https://github.com/danthedeckie/simpleeval/commit/713a096233a6bfb453e19de46d6a7228ddcecaca
+  derived_from: parent a4659fad8f3fb855acaf7667b2a48ff9f5576b5d with the regression tests of the fix commit
+  commit: 713a096233a6bfb453e19de46d6a7228ddcecaca
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (TypeError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

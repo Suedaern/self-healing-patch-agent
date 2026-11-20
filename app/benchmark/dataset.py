@@ -18,6 +18,7 @@ run (see ``app.benchmark.executor``).
 
 from __future__ import annotations
 
+import ast
 import difflib
 import hashlib
 import json
@@ -212,9 +213,7 @@ def validate_case(case: BenchmarkCase, *, require_log: bool = True) -> list[str]
     if not tests:
         problems.append(f"{cid}: repo has no test files")
     for nodeid in case.meta.target_tests:
-        path, _, name = nodeid.partition("::")
-        body = case.repo_files.get(path)
-        if body is None or not re.search(rf"^def {re.escape(name)}\(", body, re.MULTILINE):
+        if not _target_test_exists(case.repo_files, nodeid):
             problems.append(f"{cid}: target test {nodeid} not found")
     for rel, content in case.reference_files.items():
         if rel not in case.repo_files:
@@ -234,6 +233,34 @@ def validate_case(case: BenchmarkCase, *, require_log: bool = True) -> list[str]
     if case.meta.ci_log == "authored" and not case.ci_log:
         problems.append(f"{cid}: authored ci.log missing")
     return problems
+
+
+def _target_test_exists(files: dict[str, str], nodeid: str) -> bool:
+    """``path::test`` (top-level function) or ``path::Class::test`` (method of a test class,
+    FAZ 8C-2A); the test may be sync or async."""
+    path, _, rest = nodeid.partition("::")
+    body = files.get(path)
+    if body is None or not rest:
+        return False
+    parts = rest.split("::")
+    if len(parts) == 1:
+        return re.search(rf"^(async )?def {re.escape(parts[0])}\(", body, re.MULTILINE) is not None
+    if len(parts) != 2:
+        return False
+    cls, name = parts
+    try:
+        tree = ast.parse(body)
+    except (SyntaxError, ValueError):
+        return False
+    return any(
+        isinstance(node, ast.ClassDef)
+        and node.name == cls
+        and any(
+            isinstance(item, ast.FunctionDef | ast.AsyncFunctionDef) and item.name == name
+            for item in node.body
+        )
+        for node in tree.body
+    )
 
 
 def _source_text(case: BenchmarkCase) -> str:

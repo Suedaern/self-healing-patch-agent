@@ -1,0 +1,100 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 22%]
+........................................................................ [ 29%]
+........................................................................ [ 36%]
+........................................................................ [ 44%]
+........................................................................ [ 51%]
+........................................................................ [ 59%]
+........................................................................ [ 66%]
+........................................................................ [ 73%]
+........................................................................ [ 81%]
+........................................................................ [ 88%]
+........................................................................ [ 96%]
+..................FFFF................                                   [100%]
+=================================== FAILURES ===================================
+_____________ TestMarkdownRendererRoundTrip.test_escaped_backtick ______________
+
+self = <tests.test_renderers.TestMarkdownRendererRoundTrip testMethod=test_escaped_backtick>
+
+    def test_escaped_backtick(self):
+>       self.assert_round_trip(r"\`not code\`" + "\n")
+
+tests/test_renderers.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_renderers.py:30: in assert_round_trip
+    self.assertEqual(
+E   AssertionError: '<p><code>not code</code></p>\n' != '<p>`not code`</p>\n'
+E   - <p><code>not code</code></p>
+E   + <p>`not code`</p>
+___________ TestMarkdownRendererRoundTrip.test_escaped_block_markers ___________
+
+self = <tests.test_renderers.TestMarkdownRendererRoundTrip testMethod=test_escaped_block_markers>
+
+    def test_escaped_block_markers(self):
+        # an escaped leading marker is literal text, not a new block
+        for marker in (r"\*", r"\-", r"\+", r"\#", r"\##", r"\>", r"1\.", r"3\)"):
+>           self.assert_round_trip(marker + " literal\n")
+
+tests/test_renderers.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_renderers.py:30: in assert_round_trip
+    self.assertEqual(
+E   AssertionError: '<ul>\n<li>literal</li>\n</ul>\n' != '<p>* literal</p>\n'
+E   - <ul>
+E   - <li>literal</li>
+E   ?  ^^          ^^
+E   + <p>* literal</p>
+E   ?  ^ ++         ^
+E   - </ul>
+______ TestMarkdownRendererRoundTrip.test_escaped_marker_inside_list_item ______
+
+self = <tests.test_renderers.TestMarkdownRendererRoundTrip testMethod=test_escaped_marker_inside_list_item>
+
+    def test_escaped_marker_inside_list_item(self):
+>       self.assert_round_trip("- item\n\n  \\# not a heading\n")
+
+tests/test_renderers.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_renderers.py:30: in assert_round_trip
+    self.assertEqual(
+E   AssertionError: '<ul>\n<li><p>item</p>\n<h1>not a heading</h1>\n</li>\n</ul>\n' != '<ul>\n<li><p>item</p>\n<p># not a heading</p>\n</li>\n</ul>\n'
+E     <ul>
+E     <li><p>item</p>
+E   - <h1>not a heading</h1>
+E   ?  ^^                ^^
+E   + <p># not a heading</p>
+E   ?  ^ ++               ^
+E     </li>
+E     </ul>
+____ TestMarkdownRendererRoundTrip.test_escaped_marker_on_continuation_line ____
+
+self = <tests.test_renderers.TestMarkdownRendererRoundTrip testMethod=test_escaped_marker_on_continuation_line>
+
+    def test_escaped_marker_on_continuation_line(self):
+>       self.assert_round_trip("paragraph\n\\* not a list\n")
+
+tests/test_renderers.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_renderers.py:30: in assert_round_trip
+    self.assertEqual(
+E   AssertionError: '<p>paragraph</p>\n<ul>\n<li>not a list</li>\n</ul>\n' != '<p>paragraph\n* not a list</p>\n'
+E   - <p>paragraph</p>
+E   ?             ----
+E   + <p>paragraph
+E   - <ul>
+E   - <li>not a list</li>
+E   ? ^^^^            ^^
+E   + * not a list</p>
+E   ? ^^            ^
+E   - </ul>
+=========================== short test summary info ============================
+FAILED tests/test_renderers.py::TestMarkdownRendererRoundTrip::test_escaped_backtick
+FAILED tests/test_renderers.py::TestMarkdownRendererRoundTrip::test_escaped_block_markers
+FAILED tests/test_renderers.py::TestMarkdownRendererRoundTrip::test_escaped_marker_inside_list_item
+FAILED tests/test_renderers.py::TestMarkdownRendererRoundTrip::test_escaped_marker_on_continuation_line
+4 failed, 970 passed in 1.29s
+##[error]Process completed with exit code 1.

@@ -1,0 +1,26 @@
+case_id: xmltodict-fail-closed-when-entities-disabled
+title: 'fix: fail closed when entities disabled'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: xmltodict.c986d2d
+description: 'fix: fail closed when entities disabled'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_xmltodict.py::test_disable_entities_true_rejects_external_dtd
+- tests/test_xmltodict.py::test_disable_entities_true_rejects_xmlbomb
+expected_baseline: FAILED
+snapshot:
+  repository: martinblech/xmltodict
+source:
+  type: open_source
+  author: xmltodict contributors
+  license: MIT
+  url: https://github.com/martinblech/xmltodict/commit/c986d2d37a93d45fcc059b09063d9d9c45a655ec
+  derived_from: parent 3d4d2d3a4cd0f68d1211dba549010261fa87b969 with the regression tests of the fix commit
+  commit: c986d2d37a93d45fcc059b09063d9d9c45a655ec
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

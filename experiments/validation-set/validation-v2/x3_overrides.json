@@ -1,0 +1,5 @@
+{
+ "pathspec-06bb47c": "X3 (U5): target tests/test_06_gitignore.py::GitIgnoreSpecTest::test_12_issue_137_a is skipped with the reference fix (No module named 'hyperscan'), not passed",
+ "pathspec-45bd0ab": "X3 (U5): target tests/test_05_pathspec.py::PathSpecTest::test_05_match_entries_directories is not passed with the reference fix (skipped)",
+ "pathspec-547a38e": "X3 (U5): target tests/test_06_gitignore.py::GitIgnoreSpecTest::test_globstars_match_newlines_in_directory_names is not passed with the reference fix (skipped)"
+}

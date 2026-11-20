@@ -1,0 +1,31 @@
+case_id: pathspec-keep-non-space-filename-characters
+title: Keep non-space filename characters when trimming gitignore patterns
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: pathspec.25e1bdf
+description: 'Merge pull request #150 from Metis-dot/fix/preserve-literal-trailing-characters Keep non-space
+  filename characters when trimming gitignore patterns'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_02_gitignore_base.py::GitIgnoreBasePatternTest::test_02_strip_trailing_ws_3_literal_whitespace
+- tests/test_07_gitignore_trailing_chars.py::GitIgnoreTrailingCharsTest::test_01_literal_whitespace
+- tests/test_07_gitignore_trailing_chars.py::GitIgnoreTrailingCharsTest::test_02_bytes
+- tests/test_07_gitignore_trailing_chars.py::GitIgnoreTrailingCharsTest::test_03_stream_lines
+- tests/test_07_gitignore_trailing_chars.py::GitIgnoreTrailingCharsTest::test_05_negation_and_directories
+- tests/test_07_gitignore_trailing_chars.py::GitIgnoreTrailingCharsTest::test_06_character_after_slash
+expected_baseline: FAILED
+snapshot:
+  repository: cpburnz/python-pathspec
+source:
+  type: open_source
+  author: pathspec contributors
+  license: MIT
+  url: https://github.com/cpburnz/python-pathspec/commit/25e1bdf195ad7b86296b4e21b323715a8a9bd4c4
+  derived_from: parent 522f4ffda02efade6c06c5a5888d383e91f0d3e4 with the regression tests of the fix commit
+  commit: 25e1bdf195ad7b86296b4e21b323715a8a9bd4c4
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

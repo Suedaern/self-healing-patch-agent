@@ -1,0 +1,226 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+...........................F.F.F........................................ [ 24%]
+........................................................................ [ 30%]
+........................................................................ [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 54%]
+........................................................................ [ 60%]
+........................................................................ [ 66%]
+........................................................................ [ 72%]
+........................................................................ [ 78%]
+........................................................................ [ 84%]
+........................................................................ [ 90%]
+........................................................................ [ 96%]
+..............................................                           [100%]
+=================================== FAILURES ===================================
+____________ LengthFieldLimitTestCase.testErrorMessageContainsLimit ____________
+
+self = <tests.codec.ber.test_decoder.LengthFieldLimitTestCase testMethod=testErrorMessageContainsLimit>
+
+    def testErrorMessageContainsLimit(self):
+        """Error message must indicate the length field size limit."""
+        payload = b'\x02\x89' + b'\xFF' * 9 + b'\x01'
+        try:
+>           decoder.decode(payload)
+
+tests/codec/ber/test_decoder.py:2181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pyasn1/codec/ber/decoder.py:2123: in __call__
+    for asn1Object in streamingDecoder:
+pyasn1/codec/ber/decoder.py:1993: in __iter__
+    for asn1Object in self._singleItemDecoder(
+pyasn1/codec/ber/decoder.py:1849: in __call__
+    for value in concreteDecoder.valueDecoder(
+pyasn1/codec/ber/decoder.py:144: in valueDecoder
+    for chunk in readFromStream(substrate, length, options):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+substrate = <_io.BytesIO object at 0x786829b32430>
+size = 4722366482869645213695, context = {}
+
+    def readFromStream(substrate, size=-1, context=None):
+        """Read from the stream.
+    
+        Parameters
+        ----------
+        substrate: :py:class:`IOBase`
+            Stream to read from.
+    
+        Keyword parameters
+        ------------------
+        size: :py:class:`int`
+            How many bytes to read (-1 = all available)
+    
+        context: :py:class:`dict`
+            Opaque caller context will be attached to exception objects created
+            by this function.
+    
+        Yields
+        ------
+        : :py:class:`bytes` or :py:class:`str` or :py:class:`SubstrateUnderrunError`
+            Read data or :py:class:`~pyasn1.error.SubstrateUnderrunError`
+            object if no `size` bytes is readily available in the stream. The
+            data type depends on Python major version
+    
+        Raises
+        ------
+        : :py:class:`~pyasn1.error.EndOfStreamError`
+            Input stream is exhausted
+        """
+        while True:
+            # this will block unless stream is non-blocking
+>           received = substrate.read(size)
+E           OverflowError: cannot fit 'int' into an index-sized integer
+
+pyasn1/codec/streaming.py:219: OverflowError
+_________________ LengthFieldLimitTestCase.testNoOverflowError _________________
+
+self = <tests.codec.ber.test_decoder.LengthFieldLimitTestCase testMethod=testNoOverflowError>
+
+    def testNoOverflowError(self):
+        """Must raise PyAsn1Error, not OverflowError."""
+        payload = b'\x02\x90' + b'\xFF' * 16 + b'\x01'
+        try:
+>           decoder.decode(payload)
+
+tests/codec/ber/test_decoder.py:2152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pyasn1/codec/ber/decoder.py:2123: in __call__
+    for asn1Object in streamingDecoder:
+pyasn1/codec/ber/decoder.py:1993: in __iter__
+    for asn1Object in self._singleItemDecoder(
+pyasn1/codec/ber/decoder.py:1849: in __call__
+    for value in concreteDecoder.valueDecoder(
+pyasn1/codec/ber/decoder.py:144: in valueDecoder
+    for chunk in readFromStream(substrate, length, options):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+substrate = <_io.BytesIO object at 0x786829d27b50>
+size = 340282366920938463463374607431768211455, context = {}
+
+    def readFromStream(substrate, size=-1, context=None):
+        """Read from the stream.
+    
+        Parameters
+        ----------
+        substrate: :py:class:`IOBase`
+            Stream to read from.
+    
+        Keyword parameters
+        ------------------
+        size: :py:class:`int`
+            How many bytes to read (-1 = all available)
+    
+        context: :py:class:`dict`
+            Opaque caller context will be attached to exception objects created
+            by this function.
+    
+        Yields
+        ------
+        : :py:class:`bytes` or :py:class:`str` or :py:class:`SubstrateUnderrunError`
+            Read data or :py:class:`~pyasn1.error.SubstrateUnderrunError`
+            object if no `size` bytes is readily available in the stream. The
+            data type depends on Python major version
+    
+        Raises
+        ------
+        : :py:class:`~pyasn1.error.EndOfStreamError`
+            Input stream is exhausted
+        """
+        while True:
+            # this will block unless stream is non-blocking
+>           received = substrate.read(size)
+E           OverflowError: cannot fit 'int' into an index-sized integer
+
+pyasn1/codec/streaming.py:219: OverflowError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.codec.ber.test_decoder.LengthFieldLimitTestCase testMethod=testNoOverflowError>
+
+    def testNoOverflowError(self):
+        """Must raise PyAsn1Error, not OverflowError."""
+        payload = b'\x02\x90' + b'\xFF' * 16 + b'\x01'
+        try:
+            decoder.decode(payload)
+        except error.PyAsn1Error:
+            pass
+        except OverflowError:
+>           assert False, 'Got OverflowError instead of PyAsn1Error'
+E           AssertionError: Got OverflowError instead of PyAsn1Error
+E           assert False
+
+tests/codec/ber/test_decoder.py:2156: AssertionError
+______________ LengthFieldLimitTestCase.testOversizedLengthField _______________
+
+self = <tests.codec.ber.test_decoder.LengthFieldLimitTestCase testMethod=testOversizedLengthField>
+
+    def testOversizedLengthField(self):
+        """Length field exceeding MAX_LENGTH_OCTETS must raise PyAsn1Error."""
+        # 0x89 = long form, 9-byte length (exceeds 8-byte limit)
+        payload = b'\x02\x89' + b'\xFF' * 9 + b'\x01'
+        try:
+>           decoder.decode(payload)
+
+tests/codec/ber/test_decoder.py:2142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pyasn1/codec/ber/decoder.py:2123: in __call__
+    for asn1Object in streamingDecoder:
+pyasn1/codec/ber/decoder.py:1993: in __iter__
+    for asn1Object in self._singleItemDecoder(
+pyasn1/codec/ber/decoder.py:1849: in __call__
+    for value in concreteDecoder.valueDecoder(
+pyasn1/codec/ber/decoder.py:144: in valueDecoder
+    for chunk in readFromStream(substrate, length, options):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+substrate = <_io.BytesIO object at 0x786829d27a60>
+size = 4722366482869645213695, context = {}
+
+    def readFromStream(substrate, size=-1, context=None):
+        """Read from the stream.
+    
+        Parameters
+        ----------
+        substrate: :py:class:`IOBase`
+            Stream to read from.
+    
+        Keyword parameters
+        ------------------
+        size: :py:class:`int`
+            How many bytes to read (-1 = all available)
+    
+        context: :py:class:`dict`
+            Opaque caller context will be attached to exception objects created
+            by this function.
+    
+        Yields
+        ------
+        : :py:class:`bytes` or :py:class:`str` or :py:class:`SubstrateUnderrunError`
+            Read data or :py:class:`~pyasn1.error.SubstrateUnderrunError`
+            object if no `size` bytes is readily available in the stream. The
+            data type depends on Python major version
+    
+        Raises
+        ------
+        : :py:class:`~pyasn1.error.EndOfStreamError`
+            Input stream is exhausted
+        """
+        while True:
+            # this will block unless stream is non-blocking
+>           received = substrate.read(size)
+E           OverflowError: cannot fit 'int' into an index-sized integer
+
+pyasn1/codec/streaming.py:219: OverflowError
+=========================== short test summary info ============================
+FAILED tests/codec/ber/test_decoder.py::LengthFieldLimitTestCase::testErrorMessageContainsLimit
+FAILED tests/codec/ber/test_decoder.py::LengthFieldLimitTestCase::testNoOverflowError
+FAILED tests/codec/ber/test_decoder.py::LengthFieldLimitTestCase::testOversizedLengthField
+3 failed, 1195 passed in 3.59s
+##[error]Process completed with exit code 1.

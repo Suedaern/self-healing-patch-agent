@@ -1,0 +1,27 @@
+case_id: multipart-hardened-header-parsing
+title: 'fix: Hardened header parsing.'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: hard
+family: multipart.a6cdc6d
+description: 'fix: Hardened header parsing. Raise if there is more than one Content-Length header per
+  segment. Improve tests a bit. Minor refactoring.'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- test/test_push_parser.py::TestPushParser::test_header_empty_name
+- test/test_push_parser.py::TestPushParser::test_segment_clen_repeated
+expected_baseline: FAILED
+snapshot:
+  repository: defnull/multipart
+source:
+  type: open_source
+  author: multipart contributors
+  license: MIT
+  url: https://github.com/defnull/multipart/commit/a6cdc6d4a9aba7ed7cd001f41bfee1925113cbfa
+  derived_from: parent 90a72973f179c3b327007e4c8ca6b955d8739b57 with the regression tests of the fix commit
+  commit: a6cdc6d4a9aba7ed7cd001f41bfee1925113cbfa
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

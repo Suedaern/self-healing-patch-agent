@@ -1,0 +1,44 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+............................................F........................... [ 70%]
+F.............................                                           [100%]
+=================================== FAILURES ===================================
+____________________ TestPushParser.test_header_empty_name _____________________
+multipart.ParserError: Malformed segment header
+
+During handling of the above exception, another exception occurred:
+
+self = <test.test_push_parser.TestPushParser testMethod=test_header_empty_name>
+
+    def test_header_empty_name(self):
+>       with self.assertParseError("Invalid segment header name"):
+
+test/test_push_parser.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/contextlib.py:162: in __exit__
+    self.gen.throw(value)
+test/test_push_parser.py:39: in assertParseError
+    self.assertTrue(errortext in fullmsg, f"{errortext!r} not in {fullmsg!r}")
+E   AssertionError: False is not true : 'Invalid segment header name' not in 'Malformed segment header'
+__________________ TestPushParser.test_segment_clen_repeated ___________________
+
+self = <test.test_push_parser.TestPushParser testMethod=test_segment_clen_repeated>
+
+    def test_segment_clen_repeated(self):
+        self.parse("--boundary\r\n")
+        self.parse("Content-Disposition: form-data; name=foo\r\n")
+>       with self.assertParseError("Multiple segment Content-Length headers"):
+
+test/test_push_parser.py:321: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/contextlib.py:148: in __exit__
+    next(self.gen)
+test/test_push_parser.py:36: in assertParseError
+    with self.assertRaises(klass) as r:
+E   AssertionError: MultipartError not raised
+=========================== short test summary info ============================
+FAILED test/test_push_parser.py::TestPushParser::test_header_empty_name - Ass...
+FAILED test/test_push_parser.py::TestPushParser::test_segment_clen_repeated
+2 failed, 100 passed in 0.33s
+##[error]Process completed with exit code 1.

@@ -1,0 +1,40 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [  6%]
+........................................................................ [ 13%]
+........................................................................ [ 20%]
+........................................................................ [ 27%]
+........................................................................ [ 33%]
+........................................................................ [ 40%]
+........................................................................ [ 47%]
+........................................................................ [ 54%]
+........................................................................ [ 61%]
+........................................................................ [ 67%]
+........................................................................ [ 74%]
+........................................................................ [ 81%]
+........................................................................ [ 88%]
+........................................................................ [ 94%]
+............................................F.........                   [100%]
+=================================== FAILURES ===================================
+____ TestSafeUrlSecurity.test_percent_encoded_harmful_url_scheme_is_blocked ____
+
+self = <tests.test_security_urls.TestSafeUrlSecurity testMethod=test_percent_encoded_harmful_url_scheme_is_blocked>
+
+    def test_percent_encoded_harmful_url_scheme_is_blocked(self):
+        for text in [
+            "[h](javascript%3Aalert(1))",
+            "[h](javascript%253Aalert(1))",
+            "[h][r]\n\n[r]: javascript%3Aalert(1)",
+            "![h](data%3Atext/html;base64,PHNjcmlwdD4=)",
+            "[h](view-source:javascript:alert(1))",
+        ]:
+            html = create_markdown()(text)
+>           self.assertIn("#harmful-link", html, text)
+E           AssertionError: '#harmful-link' not found in '<p><a href="javascript%3Aalert(1)">h</a></p>\n' : [h](javascript%3Aalert(1))
+
+tests/test_security_urls.py:16: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_security_urls.py::TestSafeUrlSecurity::test_percent_encoded_harmful_url_scheme_is_blocked
+1 failed, 1061 passed in 1.49s
+##[error]Process completed with exit code 1.

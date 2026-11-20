@@ -1,0 +1,60 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+......................................................FFF............... [ 69%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+_____________________ test_non_string_text_with_attributes _____________________
+
+    def test_non_string_text_with_attributes():
+        """Test that non-string #text values work when tag has attributes.
+    
+        This test covers GitHub issue #366: Tag value (#text) must be a string
+        when tag has additional parameters - unparse.
+    
+        Also tests that plain values and explicit #text values are treated
+        consistently (both go through the same conversion logic).
+        """
+        # Test cases for explicit #text values with attributes
+        assert unparse({"a": {"@param": "test", "#text": 1}}, full_document=False) == '<a param="test">1</a>'
+    
+        assert unparse({"a": {"@param": 42, "#text": 3.14}}, full_document=False) == '<a param="42">3.14</a>'
+    
+        assert unparse({"a": {"@param": "flag", "#text": True}}, full_document=False) == '<a param="flag">true</a>'
+    
+>       assert unparse({"a": {"@param": "test", "#text": None}}, full_document=False) == '<a param="test"></a>'
+E       assert '<a param="test">None</a>' == '<a param="test"></a>'
+E         
+E         - <a param="test"></a>
+E         + <a param="test">None</a>
+E         ?                 ++++
+
+tests/test_dicttoxml.py:576: AssertionError
+___________ test_none_text_with_short_empty_elements_and_attributes ____________
+
+    def test_none_text_with_short_empty_elements_and_attributes():
+        obj = {"x": {"#text": None, "@pro": None}, "y": None}
+>       assert unparse(obj, short_empty_elements=True, full_document=False) == '<x pro=""/><y/>'
+E       assert '<x pro="None">None</x><y/>' == '<x pro=""/><y/>'
+E         
+E         - <x pro=""/><y/>
+E         + <x pro="None">None</x><y/>
+
+tests/test_dicttoxml.py:602: AssertionError
+________________ test_none_attribute_serializes_as_empty_string ________________
+
+    def test_none_attribute_serializes_as_empty_string():
+>       assert unparse({"x": {"@pro": None}}, full_document=False) == '<x pro=""></x>'
+E       assert '<x pro="None"></x>' == '<x pro=""></x>'
+E         
+E         - <x pro=""></x>
+E         + <x pro="None"></x>
+E         ?         ++++
+
+tests/test_dicttoxml.py:606: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_dicttoxml.py::test_non_string_text_with_attributes - assert...
+FAILED tests/test_dicttoxml.py::test_none_text_with_short_empty_elements_and_attributes
+FAILED tests/test_dicttoxml.py::test_none_attribute_serializes_as_empty_string
+3 failed, 101 passed in 0.75s
+##[error]Process completed with exit code 1.

@@ -1,0 +1,32 @@
+case_id: mistune-cap-block-quote-and-list
+title: Cap block quote and list nesting jointly to avoid RecursionError
+category: UNKNOWN
+supported: false
+difficulty: hard
+family: mistune.7d10484
+description: 'Merge pull request #444 from sarathfrancis90/fix/nested-block-quote-list-recursion Cap block
+  quote and list nesting jointly to avoid RecursionError'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_misc.py::TestMiscCases::test_deeply_nested_block_quote_and_list
+expected_baseline: FAILED
+snapshot:
+  repository: lepture/mistune
+source:
+  type: open_source
+  author: mistune contributors
+  license: BSD-3-Clause
+  url: https://github.com/lepture/mistune/commit/7d104849a40728724ebc6464e6347ba9d4b4732c
+  derived_from: parent 2a3fd25623d0a96d7dc839c26e60e268852b07cf with the regression tests of the fix commit
+  commit: 7d104849a40728724ebc6464e6347ba9d4b4732c
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (RecursionError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

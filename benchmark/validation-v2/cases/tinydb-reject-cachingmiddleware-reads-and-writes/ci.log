@@ -1,0 +1,37 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.3.4, pluggy-1.7.0
+rootdir: /work
+configfile: pytest.ini
+collected 226 items
+
+tests/test_middlewares.py ........F                                      [  3%]
+tests/test_operations.py ..............                                  [ 10%]
+tests/test_queries.py .................................                  [ 24%]
+tests/test_storages.py ...........s..                                    [ 30%]
+tests/test_tables.py ..............................                      [ 44%]
+tests/test_tinydb.py ................................................... [ 66%]
+...............................................................          [ 94%]
+tests/test_utils.py ............                                         [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_caching_rejects_use_after_close _____________________
+
+tmpdir = local('/tmp/pytest-of-nobody/pytest-0/test_caching_rejects_use_after0')
+
+    def test_caching_rejects_use_after_close(tmpdir):
+        path = str(tmpdir.join('closed.db'))
+        db = TinyDB(path, storage=CachingMiddleware(JSONStorage))
+        db.insert({'key': 'value'})
+        db.close()
+    
+>       with pytest.raises(ValueError, match='closed'):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_middlewares.py:116: Failed
+=========================== short test summary info ============================
+FAILED tests/test_middlewares.py::test_caching_rejects_use_after_close - Fail...
+=================== 1 failed, 224 passed, 1 skipped in 0.66s ===================
+##[error]Process completed with exit code 1.

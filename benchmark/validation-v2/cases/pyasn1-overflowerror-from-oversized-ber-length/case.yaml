@@ -1,0 +1,35 @@
+case_id: pyasn1-overflowerror-from-oversized-ber-length
+title: Fix OverflowError from oversized BER length field (#100)
+category: UNKNOWN
+supported: false
+difficulty: hard
+family: pyasn1.6d40bde
+description: 'Fix OverflowError from oversized BER length field (#100) A certain payload with a length
+  field >8 bytes produces an integer exceeding sys.maxsize, causing an unhandled OverflowError in BytesIO.read().
+  Reject such length fields early with MAX_LENGTH_OCTETS = 8. Fixes: https://github.com/pyasn1/pyasn1/issues/54'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/codec/ber/test_decoder.py::LengthFieldLimitTestCase::testErrorMessageContainsLimit
+- tests/codec/ber/test_decoder.py::LengthFieldLimitTestCase::testNoOverflowError
+- tests/codec/ber/test_decoder.py::LengthFieldLimitTestCase::testOversizedLengthField
+expected_baseline: FAILED
+snapshot:
+  repository: pyasn1/pyasn1
+source:
+  type: open_source
+  author: pyasn1 contributors
+  license: BSD-2-Clause
+  url: https://github.com/pyasn1/pyasn1/commit/6d40bdee7bdf73dba6cd2a8c8a5545a0c51ef95e
+  derived_from: parent 2d2d8cfcf9bf2e9e7119efced7d57939a63b9605 with the regression tests of the fix commit
+  commit: 6d40bdee7bdf73dba6cd2a8c8a5545a0c51ef95e
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated
+out_of_scope_reason: error type outside the supported categories (AssertionError, OverflowError)
+acceptable_outcomes:
+- UNSUPPORTED_BY_CLASSIFIER
+- MODEL_DECLINED
+- FAILED_MAX_ATTEMPTS
+- VERIFIED

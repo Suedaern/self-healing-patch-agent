@@ -1,0 +1,71 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 16%]
+........................................................................ [ 22%]
+........................................................................ [ 28%]
+........................................................................ [ 33%]
+........................................................................ [ 39%]
+........................................................................ [ 45%]
+........................................................................ [ 50%]
+............................................................F........... [ 56%]
+........................................................................ [ 61%]
+........................................................................ [ 67%]
+........................................................................ [ 73%]
+........................................................................ [ 78%]
+........................................................................ [ 84%]
+........................................................................ [ 90%]
+........................................................................ [ 95%]
+........................................................                 [100%]
+=================================== FAILURES ===================================
+_____________ SchemalessContainerDecoderTestCase.testCollidingTags _____________
+
+self = <tests.codec.test_decoder_schemaless.SchemalessContainerDecoderTestCase testMethod=testCollidingTags>
+
+    def testCollidingTags(self):
+        for codec, container, count in product(
+                self.codecs, self.containers, (16, 32, 64)):
+            name, decoder, indefinite = codec
+            containerTag, sequenceType, recordType = container
+            with self.subTest(codec=name, container=recordType, count=count):
+                # Distinct integer IDs separated by the hash modulus collide
+                # without replacing TagSet's public hash implementation.
+                tagIds = [32 + idx * sys.hash_info.modulus
+                          for idx in range(count)]
+                assert len({hash(self._tagSet(tagId)) for tagId in tagIds}) == 1
+                substrate = self._substrate(containerTag, tagIds, indefinite)
+                comparisons = 0
+                originalEq = tag.TagSet.__eq__
+    
+                def countedEq(left, right):
+                    nonlocal comparisons
+                    # Exclude fixed dispatch-table lookups and count only
+                    # comparisons between explicitly tagged components.
+                    if (isinstance(right, tag.TagSet) and
+                            len(left) == len(right) == 2 and
+                            left[-1].tagClass == tag.tagClassContext and
+                            right[-1].tagClass == tag.tagClassContext):
+                        comparisons += 1
+                    return originalEq(left, right)
+    
+                tag.TagSet.__eq__ = countedEq
+                try:
+                    value, tail = decoder.decode(substrate)
+                finally:
+                    tag.TagSet.__eq__ = originalEq
+    
+                self._assertValue(value, recordType, tagIds)
+                assert tail == b''
+>               assert comparisons <= count, (
+                    '%d tag comparisons for %d components' %
+                    (comparisons, count))
+E               AssertionError: 137 tag comparisons for 16 components
+E               assert 137 <= 16
+
+tests/codec/test_decoder_schemaless.py:137: AssertionError
+=========================== short test summary info ============================
+FAILED tests/codec/test_decoder_schemaless.py::SchemalessContainerDecoderTestCase::testCollidingTags
+1 failed, 1279 passed in 3.03s
+##[error]Process completed with exit code 1.

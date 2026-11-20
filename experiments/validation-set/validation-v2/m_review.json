@@ -1,0 +1,227 @@
+{
+ "mistune-ac53009": {
+  "accepted": true,
+  "M1": "commit 'fix: fix render_toc_url method for rendering empty iterable' (PR #407)",
+  "M2": "no timing/memory/network in target test"
+ },
+ "mistune-71ec947": {
+  "accepted": true,
+  "M1": "PR #440 'fix: remove double-encoding of image alt text'",
+  "M2": "ok"
+ },
+ "mistune-7d10484": {
+  "accepted": true,
+  "M1": "PR #444 'Cap block quote and list nesting jointly to avoid RecursionError' (crash fix)",
+  "M2": "ok"
+ },
+ "mistune-803d9e1": {
+  "accepted": true,
+  "M1": "PR #449 'fix/markdown-renderer-escape-block-prefix' (round-trip output was wrong)",
+  "M2": "ok"
+ },
+ "mistune-c7101fc": {
+  "accepted": true,
+  "M1": "'fix(renderer): block encoded unsafe URL schemes' (security bug)",
+  "M2": "ok"
+ },
+ "mistune-2b04d7b": {
+  "accepted": false,
+  "M1": "'fix(block): avoid quadratic ref link scans' (bug fix)",
+  "M2": "REJECT: target test test_many_reference_links_return_quickly measures wall-clock time (time.monotonic)"
+ },
+ "mistune-e3e51de": {
+  "accepted": true,
+  "M1": "'fix(image): validate figure width option' (CSS injection)",
+  "M2": "ok"
+ },
+ "multipart-f6ad3a7": {
+  "accepted": true,
+  "M1": "'fix: Closing a MultipartPart should set its file to None, not False.'",
+  "M2": "ok"
+ },
+ "multipart-d62526c": {
+  "accepted": false,
+  "M1": "REJECT: commit typed 'feat: Throw a more helpful exception when reading a closed part' (new behaviour/feature, not a defect fix)",
+  "M2": "ok"
+ },
+ "multipart-a6cdc6d": {
+  "accepted": true,
+  "M1": "'fix: Hardened header parsing. Raise if there is more than one Content-Length header per segment.'",
+  "M2": "ok"
+ },
+ "multipart-6acc6db": {
+  "accepted": true,
+  "M1": "'fix: parse_form_data should pass down strict mode.'",
+  "M2": "ok"
+ },
+ "multipart-80564f4": {
+  "accepted": true,
+  "M1": "'fix: harden legacy header continuation parsing' (malicious input handling)",
+  "M2": "ok"
+ },
+ "pathspec-7728546": {
+  "accepted": false,
+  "M1": "REJECT: PR #110 'fix: nicer debug print outs (and str for regex pattern)' changes repr/str presentation (enhancement, no documented defect)",
+  "M2": "ok"
+ },
+ "pathspec-114589a": {
+  "accepted": true,
+  "M1": "PR #123 'fix: ignore invalid gitignore bracket ranges'",
+  "M2": "ok"
+ },
+ "pathspec-e7e0830": {
+  "accepted": true,
+  "M1": "PR #135 'Escape trailing spaces in GitIgnoreSpecPattern.escape()'",
+  "M2": "ok"
+ },
+ "pathspec-547a38e": {
+  "accepted": true,
+  "M1": "PR #139 'Match newlines in gitignore globstar path segments'",
+  "M2": "ok"
+ },
+ "pathspec-06bb47c": {
+  "accepted": true,
+  "M1": "PR #138 'Keep trailing globstars from matching their parent directory'",
+  "M2": "ok"
+ },
+ "pathspec-8fcc051": {
+  "accepted": true,
+  "M1": "PR #141 'Allow subtree traversal from filesystem roots' (ValueError on root)",
+  "M2": "ok"
+ },
+ "pathspec-ea7c7fd": {
+  "accepted": false,
+  "M1": "REJECT: 'Add errors arg and fix #146' adds a new API argument together with the fix (feature mixed in)",
+  "M2": "ok"
+ },
+ "pathspec-45bd0ab": {
+  "accepted": true,
+  "M1": "PR #147 'Match directory entries with directory-only patterns'",
+  "M2": "ok"
+ },
+ "pyasn1-6d40bde": {
+  "accepted": true,
+  "M1": "'Fix OverflowError from oversized BER length field (#100)'",
+  "M2": "ok"
+ },
+ "pyasn1-4c29231": {
+  "accepted": true,
+  "M1": "'Fix asDateTime incorrect fractional seconds parsing (#102)', fixes issue #81",
+  "M2": "ok"
+ },
+ "pyasn1-3dee1c2": {
+  "accepted": true,
+  "M1": "'Fix quadratic CPU use in schemaless container decoding' (target test checks decoded values/order, no timing)",
+  "M2": "ok"
+ },
+ "simpleeval-713a096": {
+  "accepted": true,
+  "M1": "PR #174 'Fix unhashable items inside tuples bug.'",
+  "M2": "ok"
+ },
+ "tabulate-87a9a4e": {
+  "accepted": true,
+  "M1": "'fix #365 - added a regression test and a fix'",
+  "M2": "ok"
+ },
+ "tabulate-d54e6eb": {
+  "accepted": true,
+  "M1": "PR #386 'Fix asciidoc alignment'",
+  "M2": "ok"
+ },
+ "tinydb-781fb6c": {
+  "accepted": true,
+  "M1": "'fix: LRUCache.set update cache value when key exists'",
+  "M2": "ok"
+ },
+ "tinydb-dcf0a01": {
+  "accepted": true,
+  "M1": "'fix: correctly handle falsy values in LRUCache'",
+  "M2": "ok"
+ },
+ "tinydb-770486f": {
+  "accepted": true,
+  "M1": "'fix: freeze unhashable args in Query.test to prevent TypeError (#618)'",
+  "M2": "ok"
+ },
+ "tinydb-19066e0": {
+  "accepted": true,
+  "M1": "'fix: fix LRUCache treating stored None values as missing (#635)'",
+  "M2": "ok"
+ },
+ "tinydb-bd034d0": {
+  "accepted": true,
+  "M1": "'fix: don't reuse IDs in mixed insert_multiple batches (#633)'",
+  "M2": "ok"
+ },
+ "tinydb-18d73a1": {
+  "accepted": true,
+  "M1": "'fix: reject CachingMiddleware reads and writes after close (#634)'",
+  "M2": "ok"
+ },
+ "tinydb-e83efcd": {
+  "accepted": true,
+  "M1": "'fix: include regex flags in matches/search query hash (#640)', fixes #637",
+  "M2": "ok"
+ },
+ "xmltodict-f0322e5": {
+  "accepted": true,
+  "M1": "'fix(namespaces): attach @xmlns to declaring element when process_namespaces=True'",
+  "M2": "ok"
+ },
+ "xmltodict-220240c": {
+  "accepted": false,
+  "M1": "'fix(streaming): avoid parent accumulation at item_depth' (bug fix)",
+  "M2": "REJECT: target test test_streaming_memory_usage measures memory with tracemalloc (environment-dependent)"
+ },
+ "xmltodict-ab4c86f": {
+  "accepted": true,
+  "M1": "'fix(unparse): skip empty lists to keep pretty/compact outputs consistent'",
+  "M2": "ok"
+ },
+ "xmltodict-927a025": {
+  "accepted": true,
+  "M1": "'fix(unparse): handle non-string #text with attributes' (TypeError)",
+  "M2": "ok"
+ },
+ "xmltodict-a497fed": {
+  "accepted": false,
+  "M1": "REJECT: commit typed 'feat(unparse): add selective force_cdata support' (feature)",
+  "M2": "ok"
+ },
+ "xmltodict-3d4d2d3": {
+  "accepted": true,
+  "M1": "'fix: validate XML comments' (unparse produced invalid XML comments)",
+  "M2": "ok"
+ },
+ "xmltodict-c986d2d": {
+  "accepted": true,
+  "M1": "'fix: fail closed when entities disabled' (security behaviour)",
+  "M2": "ok"
+ },
+ "xmltodict-25b61a4": {
+  "accepted": true,
+  "M1": "'fix: allow DOCTYPE with disable_entities=True (default)', fixes #397",
+  "M2": "ok"
+ },
+ "xmltodict-aa16511": {
+  "accepted": true,
+  "M1": "'fix(unparse): serialize None text/attrs as empty values (fixes #401)'",
+  "M2": "ok"
+ },
+ "pathspec-3c50f2c": {
+  "accepted": true,
+  "M1": "PR #149 'Handle directory-open errors through on_error during tree walks'",
+  "M2": "ok (filesystem errors produced inside the test's own temporary tree; reproducible in X5)"
+ },
+ "pathspec-25e1bdf": {
+  "accepted": true,
+  "M1": "PR #150 'Keep non-space filename characters when trimming gitignore patterns'",
+  "M2": "ok"
+ },
+ "pathspec-f77f12b": {
+  "accepted": true,
+  "M1": "'Clean up #156 and add fix to iter_tree_entries()'",
+  "M2": "ok"
+ }
+}

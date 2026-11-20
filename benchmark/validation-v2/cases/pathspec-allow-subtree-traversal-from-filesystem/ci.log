@@ -1,0 +1,55 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+.....................sF................................................. [ 32%]
+........................................................................ [ 65%]
+..........sssssssss.ssssss......ssssssssssssss..ssssssssssssssssssssssss [ 98%]
+sss                                                                      [100%]
+=================================== FAILURES ===================================
+________________ IterTreeTest.test_subdir_from_filesystem_root _________________
+
+self = <tests.test_01_util.IterTreeTest testMethod=test_subdir_from_filesystem_root>
+
+    def test_subdir_from_filesystem_root(self):
+    	"""Traverse only the requested subtree when the root ends in a separator."""
+    	self.make_files(['a.txt'])
+    	root = Path(self.temp_dir).anchor
+    	expected = {os.path.relpath(os.path.join(self.temp_dir, 'a.txt'), root)}
+    	for subdir in (self.temp_dir, os.path.relpath(self.temp_dir, root)):
+    		with self.subTest(subdir=subdir):
+>   			self.assertEqual(set(iter_tree_files(root, subdir=subdir)), expected)
+
+tests/test_01_util.py:228: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pathspec/util.py:410: in iter_tree_files
+    dir_rel = _get_sub_path_safe(root_abs, subdir)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = '/', sub_dir = PosixPath('/tmp/tmpwasy9f34')
+
+    def _get_sub_path_safe(root: str, sub_dir: StrPath) -> str:
+    	"""
+    	Get the sub-directory path relative to the root directory. This ensures the
+    	root path cannot be escaped.
+    
+    	*root* (:class:`str`) is the root directory.
+    
+    	*sub_dir* (:class:`str` or :class:`os.PathLike`) is the sub-directory path.
+    	This path can be relative or absolute.
+    
+    	Returns the sub-directory path relative to the root directory (:class:`str`).
+    	"""
+    	sub_abs = os.path.normpath(os.path.join(root, sub_dir))
+    	if sub_abs == root:
+    		return ''
+    	elif sub_abs.startswith(root + os.sep):
+    		return os.path.relpath(sub_abs, root)
+    	else:
+>   		raise ValueError(f"{sub_dir=!r} must be relative to {root=!r}.")
+E     ValueError: sub_dir=PosixPath('/tmp/tmpwasy9f34') must be relative to root='/'.
+
+pathspec/util.py:217: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_01_util.py::IterTreeTest::test_subdir_from_filesystem_root
+1 failed, 161 passed, 57 skipped in 0.66s
+##[error]Process completed with exit code 1.

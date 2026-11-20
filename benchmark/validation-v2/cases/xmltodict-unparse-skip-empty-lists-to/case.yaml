@@ -1,0 +1,26 @@
+case_id: xmltodict-unparse-skip-empty-lists-to
+title: 'fix(unparse): skip empty lists to keep pretty/compact outputs consistent'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: easy
+family: xmltodict.ab4c86f
+description: 'fix(unparse): skip empty lists to keep pretty/compact outputs consistent'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_dicttoxml.py::DictToXMLTestCase::test_empty_list_filtering
+- tests/test_dicttoxml.py::DictToXMLTestCase::test_pretty_print_and_short_empty_elements_consistency
+expected_baseline: FAILED
+snapshot:
+  repository: martinblech/xmltodict
+source:
+  type: open_source
+  author: xmltodict contributors
+  license: MIT
+  url: https://github.com/martinblech/xmltodict/commit/ab4c86fed24dc8ef0e932a524edfb01c6453ecf6
+  derived_from: parent 220240c5eb2d12b75adf26cc84ec9c803ce8bb2b with the regression tests of the fix commit
+  commit: ab4c86fed24dc8ef0e932a524edfb01c6453ecf6
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

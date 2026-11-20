@@ -1,0 +1,87 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+.................sssssssss...............................s..s........... [ 22%]
+..s.......................s......s......s......s......s......s......s... [ 45%]
+....s....s..s..s..s..s..s..s...........FF............................... [ 67%]
+..............s.................ssss...............................ss.s. [ 90%]
+...........s......sss..........                                          [100%]
+=================================== FAILURES ===================================
+________________________________ test_asciidoc _________________________________
+
+    def test_asciidoc():
+        "Output: asciidoc with headers"
+        expected = "\n".join(
+            [
+                '[cols="<11,>11",options="header"]',
+                "|====",
+                "| strings   |   numbers ",
+                "| spam      |   41.9999 ",
+                "| eggs      |  451      ",
+                "|====",
+            ]
+        )
+        result = tabulate(_test_table, _test_table_headers, tablefmt="asciidoc")
+>       assert_equal(expected, result)
+
+test/test_output.py:2113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = '[cols="<11,>11",options="header"]\n|====\n| strings   |   numbers \n| spam      |   41.9999 \n| eggs      |  451      \n|===='
+result = '[cols="11<,11>",options="header"]\n|====\n| strings   |   numbers \n| spam      |   41.9999 \n| eggs      |  451      \n|===='
+
+    def assert_equal(expected, result):
+        print("Expected:\n%r\n" % expected)
+        print("Got:\n%r\n" % result)
+>       assert expected == result
+E       AssertionError
+
+test/common.py:9: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Expected:
+'[cols="<11,>11",options="header"]\n|====\n| strings   |   numbers \n| spam      |   41.9999 \n| eggs      |  451      \n|===='
+
+Got:
+'[cols="11<,11>",options="header"]\n|====\n| strings   |   numbers \n| spam      |   41.9999 \n| eggs      |  451      \n|===='
+
+___________________________ test_asciidoc_headerless ___________________________
+
+    def test_asciidoc_headerless():
+        "Output: asciidoc without headers"
+        expected = "\n".join(
+            [
+                '[cols="<6,>10"]',
+                "|====",
+                "| spam |  41.9999 ",
+                "| eggs | 451      ",
+                "|====",
+            ]
+        )
+        result = tabulate(_test_table, tablefmt="asciidoc")
+>       assert_equal(expected, result)
+
+test/test_output.py:2128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = '[cols="<6,>10"]\n|====\n| spam |  41.9999 \n| eggs | 451      \n|===='
+result = '[cols="6<,10>"]\n|====\n| spam |  41.9999 \n| eggs | 451      \n|===='
+
+    def assert_equal(expected, result):
+        print("Expected:\n%r\n" % expected)
+        print("Got:\n%r\n" % result)
+>       assert expected == result
+E       AssertionError
+
+test/common.py:9: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Expected:
+'[cols="<6,>10"]\n|====\n| spam |  41.9999 \n| eggs | 451      \n|===='
+
+Got:
+'[cols="6<,10>"]\n|====\n| spam |  41.9999 \n| eggs | 451      \n|===='
+
+=========================== short test summary info ============================
+FAILED test/test_output.py::test_asciidoc - AssertionError
+FAILED test/test_output.py::test_asciidoc_headerless - AssertionError
+2 failed, 278 passed, 39 skipped in 1.23s
+##[error]Process completed with exit code 1.

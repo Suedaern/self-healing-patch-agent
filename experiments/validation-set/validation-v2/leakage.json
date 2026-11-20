@@ -1,0 +1,378 @@
+{
+ "L1": {
+  "earlier_projects": [
+   "boltons",
+   "docstring_parser",
+   "parse",
+   "schema"
+  ],
+  "overlap_with_earlier_projects": [],
+  "names_in_earlier_cases": [],
+  "names_in_prompts_or_agents": []
+ },
+ "L2_threshold": 0.85,
+ "L2_max_source_ratio": 0.3,
+ "L3_max_patch_ratio": 0.662,
+ "L4": {
+  "categories": {
+   "UNKNOWN (unsupported)": 11,
+   "PYTEST_ASSERTION_FAILURE": 24
+  },
+  "family_overlap": [],
+  "case_id_overlap": []
+ },
+ "L5": "no model call in scan/validation/build scripts; no model output used",
+ "L6_frozen_components_diff_vs_7113650": "(empty)",
+ "cases": [
+  {
+   "case": "mistune-cap-block-quote-and-list",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "mistune.7d10484",
+   "max_source_ratio": 0.296,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.293,
+   "max_patch_case": "mnf-01-misspelled-stdlib"
+  },
+  {
+   "case": "mistune-fix-render-toc-url-method",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "mistune.ac53009",
+   "max_source_ratio": 0.272,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.408,
+   "max_patch_case": "nam-04-missing-self"
+  },
+  {
+   "case": "mistune-image-validate-figure-width-option",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "mistune.e3e51de",
+   "max_source_ratio": 0.298,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.394,
+   "max_patch_case": "boltons-tbutils-truncated-tb"
+  },
+  {
+   "case": "mistune-merge-pull-request-from-sarathfrancis90",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "mistune.803d9e1",
+   "max_source_ratio": 0.286,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.284,
+   "max_patch_case": "imp-06-typo-imported-name"
+  },
+  {
+   "case": "mistune-remove-double-encoding-of-image",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "mistune.71ec947",
+   "max_source_ratio": 0.295,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.489,
+   "max_patch_case": "att-04-list-push"
+  },
+  {
+   "case": "mistune-renderer-block-encoded-unsafe-url",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "mistune.c7101fc",
+   "max_source_ratio": 0.296,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.298,
+   "max_patch_case": "boltons-barrellist-sort-multi"
+  },
+  {
+   "case": "multipart-closing-a-multipartpart-should-set",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "multipart.f6ad3a7",
+   "max_source_ratio": 0.288,
+   "max_source_case": "docstring-rest-trailing-block",
+   "max_patch_ratio": 0.662,
+   "max_patch_case": "boltons-barrellist-sort-multi"
+  },
+  {
+   "case": "multipart-harden-legacy-header-continuation-parsing",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "multipart.80564f4",
+   "max_source_ratio": 0.295,
+   "max_source_case": "docstring-epydoc-field-header",
+   "max_patch_ratio": 0.429,
+   "max_patch_case": "boltons-iset-negative-index"
+  },
+  {
+   "case": "multipart-hardened-header-parsing",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "multipart.a6cdc6d",
+   "max_source_ratio": 0.288,
+   "max_source_case": "docstring-rest-trailing-block",
+   "max_patch_ratio": 0.294,
+   "max_patch_case": "schema-wrong-key-custom-error"
+  },
+  {
+   "case": "multipart-parse-form-data-should-pass",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "multipart.6acc6db",
+   "max_source_ratio": 0.295,
+   "max_source_case": "docstring-epydoc-field-header",
+   "max_patch_ratio": 0.418,
+   "max_patch_case": "docstring-google-multiline-param"
+  },
+  {
+   "case": "pathspec-allow-subtree-traversal-from-filesystem",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "pathspec.8fcc051",
+   "max_source_ratio": 0.297,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.307,
+   "max_patch_case": "att-03-module-function-typo"
+  },
+  {
+   "case": "pathspec-clean-up-and-add-fix",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "pathspec.f77f12b",
+   "max_source_ratio": 0.295,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.299,
+   "max_patch_case": "imp-07-removed-constant"
+  },
+  {
+   "case": "pathspec-escape-trailing-spaces-in-gitignorespecpattern",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "pathspec.e7e0830",
+   "max_source_ratio": 0.29,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.291,
+   "max_patch_case": "imp-02-missing-reexport"
+  },
+  {
+   "case": "pathspec-ignore-invalid-gitignore-bracket-ranges",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "pathspec.114589a",
+   "max_source_ratio": 0.299,
+   "max_source_case": "parse-microsecond-precision",
+   "max_patch_ratio": 0.297,
+   "max_patch_case": "parse-microsecond-precision"
+  },
+  {
+   "case": "pathspec-keep-non-space-filename-characters",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "pathspec.25e1bdf",
+   "max_source_ratio": 0.238,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.299,
+   "max_patch_case": "imp-01-renamed-function"
+  },
+  {
+   "case": "pyasn1-asdatetime-incorrect-fractional-seconds-parsing",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "pyasn1.4c29231",
+   "max_source_ratio": 0.291,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.339,
+   "max_patch_case": "boltons-iset-negative-index"
+  },
+  {
+   "case": "pyasn1-overflowerror-from-oversized-ber-length",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "pyasn1.6d40bde",
+   "max_source_ratio": 0.296,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.338,
+   "max_patch_case": "boltons-tbutils-truncated-tb"
+  },
+  {
+   "case": "pyasn1-quadratic-cpu-use-in-schemaless",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "pyasn1.3dee1c2",
+   "max_source_ratio": 0.3,
+   "max_source_case": "docstring-google-union-returns",
+   "max_patch_ratio": 0.389,
+   "max_patch_case": "docstring-google-title-first"
+  },
+  {
+   "case": "simpleeval-unhashable-items-inside-tuples-bug",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "simpleeval.713a096",
+   "max_source_ratio": 0.242,
+   "max_source_case": "docstring-rest-trailing-block",
+   "max_patch_ratio": 0.284,
+   "max_patch_case": "nam-06-renamed-helper"
+  },
+  {
+   "case": "tabulate-added-a-regression-test-and",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "tabulate.87a9a4e",
+   "max_source_ratio": 0.283,
+   "max_source_case": "docstring-rest-trailing-block",
+   "max_patch_ratio": 0.482,
+   "max_patch_case": "nam-04-missing-self"
+  },
+  {
+   "case": "tabulate-asciidoc-alignment",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "tabulate.d54e6eb",
+   "max_source_ratio": 0.283,
+   "max_source_case": "docstring-google-union-returns",
+   "max_patch_ratio": 0.376,
+   "max_patch_case": "docstring-google-multiline-param"
+  },
+  {
+   "case": "tinydb-correctly-handle-falsy-values-in",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "tinydb.dcf0a01",
+   "max_source_ratio": 0.294,
+   "max_source_case": "boltons-barrellist-sort-multi",
+   "max_patch_ratio": 0.652,
+   "max_patch_case": "att-02-instance-attribute-typo"
+  },
+  {
+   "case": "tinydb-don-t-reuse-ids-in",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "tinydb.bd034d0",
+   "max_source_ratio": 0.276,
+   "max_source_case": "docstring-rest-trailing-block",
+   "max_patch_ratio": 0.304,
+   "max_patch_case": "boltons-tbutils-truncated-tb"
+  },
+  {
+   "case": "tinydb-fix-lrucache-treating-stored-none",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "tinydb.19066e0",
+   "max_source_ratio": 0.293,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.297,
+   "max_patch_case": "schema-tuple-key-message"
+  },
+  {
+   "case": "tinydb-freeze-unhashable-args-in-query",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "tinydb.770486f",
+   "max_source_ratio": 0.3,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.296,
+   "max_patch_case": "att-07-renamed-class-attribute"
+  },
+  {
+   "case": "tinydb-include-regex-flags-in-matches",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "tinydb.e83efcd",
+   "max_source_ratio": 0.246,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.298,
+   "max_patch_case": "schema-json-null-type"
+  },
+  {
+   "case": "tinydb-lrucache-set-update-cache-value",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "tinydb.781fb6c",
+   "max_source_ratio": 0.296,
+   "max_source_case": "boltons-barrellist-sort-multi",
+   "max_patch_ratio": 0.374,
+   "max_patch_case": "att-02-instance-attribute-typo"
+  },
+  {
+   "case": "tinydb-reject-cachingmiddleware-reads-and-writes",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "tinydb.18d73a1",
+   "max_source_ratio": 0.267,
+   "max_source_case": "boltons-tbutils-truncated-tb",
+   "max_patch_ratio": 0.376,
+   "max_patch_case": "boltons-iset-negative-index"
+  },
+  {
+   "case": "xmltodict-allow-doctype-with-disable-entities",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "xmltodict.25b61a4",
+   "max_source_ratio": 0.267,
+   "max_source_case": "docstring-rest-trailing-block",
+   "max_patch_ratio": 0.33,
+   "max_patch_case": "schema-json-null-type"
+  },
+  {
+   "case": "xmltodict-fail-closed-when-entities-disabled",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "xmltodict.c986d2d",
+   "max_source_ratio": 0.271,
+   "max_source_case": "docstring-rest-trailing-block",
+   "max_patch_ratio": 0.279,
+   "max_patch_case": "schema-wrong-key-custom-error"
+  },
+  {
+   "case": "xmltodict-namespaces-attach-xmlns-to-declaring",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "xmltodict.f0322e5",
+   "max_source_ratio": 0.294,
+   "max_source_case": "docstring-rest-trailing-block",
+   "max_patch_ratio": 0.451,
+   "max_patch_case": "boltons-omd-eq-plain-mapping"
+  },
+  {
+   "case": "xmltodict-unparse-handle-non-string-text",
+   "supported": false,
+   "category": "UNKNOWN",
+   "family": "xmltodict.927a025",
+   "max_source_ratio": 0.286,
+   "max_source_case": "docstring-rest-trailing-block",
+   "max_patch_ratio": 0.3,
+   "max_patch_case": "boltons-research-shared-subtrees"
+  },
+  {
+   "case": "xmltodict-unparse-serialize-none-text-attrs",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "xmltodict.aa16511",
+   "max_source_ratio": 0.272,
+   "max_source_case": "docstring-rest-trailing-block",
+   "max_patch_ratio": 0.399,
+   "max_patch_case": "schema-json-null-type"
+  },
+  {
+   "case": "xmltodict-unparse-skip-empty-lists-to",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "xmltodict.ab4c86f",
+   "max_source_ratio": 0.288,
+   "max_source_case": "docstring-rest-trailing-block",
+   "max_patch_ratio": 0.513,
+   "max_patch_case": "schema-json-subschema-title"
+  },
+  {
+   "case": "xmltodict-validate-xml-comments",
+   "supported": true,
+   "category": "PYTEST_ASSERTION_FAILURE",
+   "family": "xmltodict.3d4d2d3",
+   "max_source_ratio": 0.277,
+   "max_source_case": "docstring-rest-trailing-block",
+   "max_patch_ratio": 0.29,
+   "max_patch_case": "nam-04-missing-self"
+  }
+ ]
+}

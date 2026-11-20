@@ -1,0 +1,404 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+src/mistune/list_parser.py:66: in parse_list
+    groups = _parse_list_item(block, bullet, groups, token, state, rules)
+src/mistune/list_parser.py:164: in _parse_list_item
+    end_pos = block.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:378: in parse_block_quote
+    self.parse(child, rules)
+src/mistune/block_parser.py:458: in parse
+    end_pos2 = self.parse_method(m, state)
+src/mistune/core.py:217: in parse_method
+    return func(m, state)
+src/mistune/block_parser.py:388: in parse_list
+    return parse_list(self, m, state)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+block = <mistune.block_parser.BlockParser object at 0x743e00a44ed0>
+m = <re.Match object; span=(0, 280), match='- - - - - - - - - - - - - - - - - - - - - - - - ->
+state = <mistune.core.BlockState object at 0x743e00ae1850>
+
+    def parse_list(block: "BlockParser", m: Match[str], state: "BlockState") -> int:
+        """Parse tokens for ordered and unordered list."""
+        text = m.group("list_3")
+        if not text.strip():
+            # Example 285
+            # an empty list item cannot interrupt a paragraph
+            end_pos = state.append_paragraph()
+            if end_pos:
+                return end_pos
+    
+        marker = m.group("list_2")
+        ordered = len(marker) > 1
+>       depth = state.depth()
+E       RecursionError: maximum recursion depth exceeded
+
+src/mistune/list_parser.py:34: RecursionError
+=========================== short test summary info ============================
+FAILED tests/test_misc.py::TestMiscCases::test_deeply_nested_block_quote_and_list
+1 failed, 966 passed in 3.66s
+##[error]Process completed with exit code 1.

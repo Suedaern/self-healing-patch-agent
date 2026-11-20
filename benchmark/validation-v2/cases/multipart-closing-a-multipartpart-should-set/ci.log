@@ -1,0 +1,27 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+.............F.......................................................... [ 78%]
+....................                                                     [100%]
+=================================== FAILURES ===================================
+____________________ TestMultipartParser.test_segment_close ____________________
+
+self = <test.test_legacy_parser.TestMultipartParser testMethod=test_segment_close>
+
+    def test_segment_close(self):
+        self.write_field("file1", 'x'*1024, filename="foo.bin")
+        self.write_end()
+    
+        # Correct content length
+        file1 = self.parser().get("file1")
+        self.assertIsNotNone(file1.file)
+        self.assertFalse(file1.file.closed)
+        file1.close()
+>       self.assertIsNone(file1.file)
+E       AssertionError: False is not None
+
+test/test_legacy_parser.py:198: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_legacy_parser.py::TestMultipartParser::test_segment_close - ...
+1 failed, 91 passed in 0.21s
+##[error]Process completed with exit code 1.

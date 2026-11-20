@@ -1,0 +1,25 @@
+case_id: mistune-image-validate-figure-width-option
+title: 'fix(image): validate figure width option'
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: mistune.e3e51de
+description: 'fix(image): validate figure width option'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- tests/test_security_image.py::TestImageDirectiveSecurity::test_figure_directive_escapes_class_and_rejects_figwidth_css_injection
+expected_baseline: FAILED
+snapshot:
+  repository: lepture/mistune
+source:
+  type: open_source
+  author: mistune contributors
+  license: BSD-3-Clause
+  url: https://github.com/lepture/mistune/commit/e3e51de9cf0a72dc30191248dccf22087c57f046
+  derived_from: parent 96d0f57f8fe9eeb06bb4cff521962a27d7c402e7 with the regression tests of the fix commit
+  commit: e3e51de9cf0a72dc30191248dccf22087c57f046
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

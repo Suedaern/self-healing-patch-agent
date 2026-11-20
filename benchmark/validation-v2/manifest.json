@@ -1,0 +1,322 @@
+{
+  "name": "shpa-validation",
+  "version": "2.0.0",
+  "schema_version": 1,
+  "cases": [
+    {
+      "case_id": "mistune-cap-block-quote-and-list",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "hard",
+      "family": "mistune.7d10484",
+      "sha256": "5d82e345cf6ed3fa060e4a6884a8de15a4ad99c6f09184d8256a6448e41e2afb",
+      "commit_sha": "f3a1bcd1699e9ea83493372e724dc3dd952645ab"
+    },
+    {
+      "case_id": "mistune-fix-render-toc-url-method",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "mistune.ac53009",
+      "sha256": "fdaf85f0cb263521338f473a3a58cbf9541713c441508054d4b206d5233d8bf9",
+      "commit_sha": "78a8ba094ff843ef64587e5857db077d5753dd7e"
+    },
+    {
+      "case_id": "mistune-image-validate-figure-width-option",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "mistune.e3e51de",
+      "sha256": "9efd8c010bc408ef52cd177db7ccf00ee98753a023b407ce6a5655bcc774a2d1",
+      "commit_sha": "bfb69a67763314b4e9958c916518491f435e536f"
+    },
+    {
+      "case_id": "mistune-merge-pull-request-from-sarathfrancis90",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "mistune.803d9e1",
+      "sha256": "014f1a1a6a64713e17d85316d05feaac77d447717669d99fadc27c6955494a59",
+      "commit_sha": "806bf5a701b56a20068d57521f540631c6b618ff"
+    },
+    {
+      "case_id": "mistune-remove-double-encoding-of-image",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "mistune.71ec947",
+      "sha256": "4e23cd2e6a98316da2e4c358c584a709b3c95f767800bbbc14bfd512ee4913dd",
+      "commit_sha": "020df54277d86405744bee0ebbb130c71d89accf"
+    },
+    {
+      "case_id": "mistune-renderer-block-encoded-unsafe-url",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "mistune.c7101fc",
+      "sha256": "7415c1d037bc70a0ea2f6b26202e9962fa6da2f0425556f334d0155eaf714233",
+      "commit_sha": "58e02ca07f3bf4adb3f7e41525dfaba87a0a3f89"
+    },
+    {
+      "case_id": "multipart-closing-a-multipartpart-should-set",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "multipart.f6ad3a7",
+      "sha256": "51f4e55b2d274a214657e749d312dc0420d7a3cafbf713f3af26f91a14055d7f",
+      "commit_sha": "aa1bf11eb2c8702b3ec74a3ab6b43571588ba995"
+    },
+    {
+      "case_id": "multipart-harden-legacy-header-continuation-parsing",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "multipart.80564f4",
+      "sha256": "41524445fb1bb3150e2f5bba49269bb510f30f4101d8bc5f0920dc9d7e210dee",
+      "commit_sha": "f767bf0ff45f0fdc190a9dcb4f8f65097fe43bca"
+    },
+    {
+      "case_id": "multipart-hardened-header-parsing",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "multipart.a6cdc6d",
+      "sha256": "1c6aa40b0acabb1b7a638170b43e9a44226f791b74528055c1be5b71aa08ebd3",
+      "commit_sha": "564ec704ceacf41d1e03c53945b6bf4ef984e8f0"
+    },
+    {
+      "case_id": "multipart-parse-form-data-should-pass",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "multipart.6acc6db",
+      "sha256": "21bd8f9f481e4ae453509fb9a30d9073651ecd1d73b328c3c06ebd6047a60a60",
+      "commit_sha": "32e174bbe64ab2c1339ecfa58023773366dee4d7"
+    },
+    {
+      "case_id": "pathspec-allow-subtree-traversal-from-filesystem",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "medium",
+      "family": "pathspec.8fcc051",
+      "sha256": "f588a2995e92e3ab1525e3de3358bb946c488d2e843cb84d02855fe5a004ed93",
+      "commit_sha": "9778b91de5643bfa01b7191eb0081b7875166154"
+    },
+    {
+      "case_id": "pathspec-clean-up-and-add-fix",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "pathspec.f77f12b",
+      "sha256": "2380d46d4fb42221756cd49bcb28cdd9c8ed7b618735e97492f7b0876807101d",
+      "commit_sha": "c3ba04c5028f200818d16490b2c4b9de4d2737ab"
+    },
+    {
+      "case_id": "pathspec-escape-trailing-spaces-in-gitignorespecpattern",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "pathspec.e7e0830",
+      "sha256": "724ecbf1cd8443cb584875c5f059f40d27f0a85875d0ee92bc8712a43088d6b1",
+      "commit_sha": "22876d01cb67700e7f32479617fb1a3c11cb5309"
+    },
+    {
+      "case_id": "pathspec-ignore-invalid-gitignore-bracket-ranges",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "medium",
+      "family": "pathspec.114589a",
+      "sha256": "90c9f51ec82015ed6138ed2a3d584d7ee71599101e6c14ef3b810227a5b44d54",
+      "commit_sha": "0b9fc048fa898218e3c81e7cb6b265783dd48cf6"
+    },
+    {
+      "case_id": "pathspec-keep-non-space-filename-characters",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "pathspec.25e1bdf",
+      "sha256": "d3c13e064bffab0a976c87d9481af9e983875ac93541319fd45b30d9a3e6a1c9",
+      "commit_sha": "a75ada77ff35c4778f60dbc348c6c7ceada5f438"
+    },
+    {
+      "case_id": "pyasn1-asdatetime-incorrect-fractional-seconds-parsing",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "medium",
+      "family": "pyasn1.4c29231",
+      "sha256": "0bc8743814f880bbda241f0a900dd7a01c46249823664360237369f696780cb9",
+      "commit_sha": "62012d350cdfaf95887afb371ca60ae6840dcb0f"
+    },
+    {
+      "case_id": "pyasn1-overflowerror-from-oversized-ber-length",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "hard",
+      "family": "pyasn1.6d40bde",
+      "sha256": "cc84891cc459f3ccfb487a262fd86e63f17211449230bf3313bee67a683d9f54",
+      "commit_sha": "0a6190ac5dc502059e32bcd9ae82265ee8ab37fa"
+    },
+    {
+      "case_id": "pyasn1-quadratic-cpu-use-in-schemaless",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "pyasn1.3dee1c2",
+      "sha256": "897936f3dab0a965dd569153c0586f3e743b7719720d9917f6f716e63ae33abc",
+      "commit_sha": "46a0a7ad81406bbd2d6ea4e1b4c393cbbb24c78f"
+    },
+    {
+      "case_id": "simpleeval-unhashable-items-inside-tuples-bug",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "hard",
+      "family": "simpleeval.713a096",
+      "sha256": "86c176cef466e4c889f330aa38aeddbde271df1ef17e0c9e64a5ded52ebce56f",
+      "commit_sha": "13293c8f2fa539ad5e7fdf440d5c066fac9ad60b"
+    },
+    {
+      "case_id": "tabulate-added-a-regression-test-and",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "easy",
+      "family": "tabulate.87a9a4e",
+      "sha256": "c708a125d7f6656c9d5a5ddf0a0837184e37b5501a965ad06502bdee90ede477",
+      "commit_sha": "656067efaaf481405d9b09968be152f8f0364fe5"
+    },
+    {
+      "case_id": "tabulate-asciidoc-alignment",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "tabulate.d54e6eb",
+      "sha256": "2b551bc781b36e57916bcb85ad465c58bdc7bb78def34cb37374c549cc1b110e",
+      "commit_sha": "d2563a9bce35cdf8e6e8f691b4e0f68633e2d06f"
+    },
+    {
+      "case_id": "tinydb-correctly-handle-falsy-values-in",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "tinydb.dcf0a01",
+      "sha256": "aeaf1e13707d7facd681b9338578b1b26eb5e8bb72ab79734170859ad1b9114c",
+      "commit_sha": "eef408f9c018d9ef11949d34be29ff94ec89a9fa"
+    },
+    {
+      "case_id": "tinydb-don-t-reuse-ids-in",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "tinydb.bd034d0",
+      "sha256": "f760ee11f510c47d700f20e24bda11f25bfa3ce549219379f4d7cebaabd00051",
+      "commit_sha": "cc628e9f811233d3ddd2ce9ad1f9b214cb43773e"
+    },
+    {
+      "case_id": "tinydb-fix-lrucache-treating-stored-none",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "hard",
+      "family": "tinydb.19066e0",
+      "sha256": "5317a32b54b7ae17092d367fea3205ab12ad6092abccc0eaa5930622a248ab93",
+      "commit_sha": "665ab5d05fe7493c1e1f74822ec751cbb27258b9"
+    },
+    {
+      "case_id": "tinydb-freeze-unhashable-args-in-query",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "hard",
+      "family": "tinydb.770486f",
+      "sha256": "1a0640e0c362d298fb9eb5d3585464c2d1d3a7a7bdab60af0262fbbee2ce0b3a",
+      "commit_sha": "62d523604a23d59ced5b8c62030af80fbeafffa6"
+    },
+    {
+      "case_id": "tinydb-include-regex-flags-in-matches",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "tinydb.e83efcd",
+      "sha256": "05a4f0452a9732672e23735a44b536430699895b5a0fa6dc9a004783d0aba9b5",
+      "commit_sha": "be04fe5e219f278c424e7b363917e471d054e0b6"
+    },
+    {
+      "case_id": "tinydb-lrucache-set-update-cache-value",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "tinydb.781fb6c",
+      "sha256": "26dedd4997cfd123a9f201951bc2ed7e7cc0a753fc1faf334586fa2faf8a3ea7",
+      "commit_sha": "f9ee120cd34c8098909810a87e6faccc61ffcd45"
+    },
+    {
+      "case_id": "tinydb-reject-cachingmiddleware-reads-and-writes",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "tinydb.18d73a1",
+      "sha256": "5fdd5468f66bb56501c9af388f439539fbd7b82957ce243c1e13f198a62e5a7c",
+      "commit_sha": "8d7f2a5ca632cd2e7c224968a8efe75d9b0522bc"
+    },
+    {
+      "case_id": "xmltodict-allow-doctype-with-disable-entities",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "hard",
+      "family": "xmltodict.25b61a4",
+      "sha256": "220da857be66a2fba476a35f1a1db854163ce08d63235a52c5a99f61d29b758c",
+      "commit_sha": "b636b10f51417c1258ba1e948924db3b7de8d952"
+    },
+    {
+      "case_id": "xmltodict-fail-closed-when-entities-disabled",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "xmltodict.c986d2d",
+      "sha256": "5ae4caea29de3d2b0ef12b357b5f0290da3f752c9435bd0c13da5ff5e641cdc3",
+      "commit_sha": "d853dfb414a53b00c51fcfb45421a0fc162e4351"
+    },
+    {
+      "case_id": "xmltodict-namespaces-attach-xmlns-to-declaring",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "medium",
+      "family": "xmltodict.f0322e5",
+      "sha256": "dd6c90fa90afe7760468fc7d28207bac3657d1beed13b61c9c484cd189484a41",
+      "commit_sha": "94609550553f738eeb60ddb45ee34d52491bcbcf"
+    },
+    {
+      "case_id": "xmltodict-unparse-handle-non-string-text",
+      "category": "UNKNOWN",
+      "supported": false,
+      "difficulty": "hard",
+      "family": "xmltodict.927a025",
+      "sha256": "4a1f886ba97d11e75730833770130421120e8c465a0180cf89ad47724b1e2011",
+      "commit_sha": "9b5dd0e52b780c94662c712575bacbae867c383e"
+    },
+    {
+      "case_id": "xmltodict-unparse-serialize-none-text-attrs",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "xmltodict.aa16511",
+      "sha256": "e52a8b88ea9571a5c9cee7a65d2f2d5e62f34baec943628f5b14750901e9cfc8",
+      "commit_sha": "7e8515caba6630298d7714f7a3c7b17d8688d179"
+    },
+    {
+      "case_id": "xmltodict-unparse-skip-empty-lists-to",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "easy",
+      "family": "xmltodict.ab4c86f",
+      "sha256": "86d7e0a77293d65282b33ac7f251f12608b5d8556bce35a5a4f1099caab42edf",
+      "commit_sha": "da000aef3438b6c6592e55ff6dd4a37fffa8ed05"
+    },
+    {
+      "case_id": "xmltodict-validate-xml-comments",
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "supported": true,
+      "difficulty": "hard",
+      "family": "xmltodict.3d4d2d3",
+      "sha256": "d557f3484ecd65e57d120f95079549da525f9dd8872168c20b3cf77fcadf5a47",
+      "commit_sha": "640611404c00bdd600e375377559ef3bfe43279c"
+    }
+  ]
+}

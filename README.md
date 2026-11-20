@@ -415,6 +415,23 @@ python scripts/reanalyze_archive.py --archive experiments/archive/feedback-ablat
 
 Pilot ve ana deney **ayrı onay olmadan çalıştırılmaz**.
 
+### FAZ 8C-2A: bağımsız benchmark ve SHPA-v2 ablation planı
+
+Bu aşama hazırlanmıştır ama çalıştırılmamıştır.
+
+- **Benchmark:** `benchmark/validation-v2` (`shpa-validation` 2.0.0). 24 desteklenen vaka
+  (7 proje) ve 11 desteklenmeyen vaka içerir. Seçim modelsiz yapıldı. Kural ve sonuçlar:
+  [docs/validation-set-protocol-v2.md](docs/validation-set-protocol-v2.md). Kayıt:
+  `experiments/validation-set/validation-v2/`.
+- **Ablation:** A/B/C kollarıyla blok dengeli bir plan (`abc-latin-blocks-v1`), önceden kayıtlı
+  analiz ve pilot. Ayrıntılar: [docs/ablation-protocol-v2.md](docs/ablation-protocol-v2.md).
+
+```bash
+python scripts/validate_benchmark.py --root benchmark/validation-v2 --execute docker   # 35/35
+python scripts/run_ablation.py --plan experiments/plans/shpa-v2-ablation/plan.json \
+    --output data/benchmarks/shpa-v2-ablation --i-have-approval    # yalnızca onaydan sonra
+```
+
 ## Veritabanı ve migration'lar (Alembic)
 
 Şema Alembic migration'larıyla yönetilir ve uygulama açılışında otomatik olarak `head`'e yükseltilir.

@@ -1,0 +1,26 @@
+case_id: tabulate-asciidoc-alignment
+title: Fix asciidoc alignment
+category: PYTEST_ASSERTION_FAILURE
+supported: true
+difficulty: medium
+family: tabulate.d54e6eb
+description: 'Merge pull request #386 from DimitriPapadopoulos/fix/asciidoc-align Fix asciidoc alignment'
+expected_behavior: The regression tests added or changed by the upstream fix pass.
+target_tests:
+- test/test_output.py::test_asciidoc
+- test/test_output.py::test_asciidoc_headerless
+expected_baseline: FAILED
+snapshot:
+  repository: astanin/python-tabulate
+source:
+  type: open_source
+  author: tabulate contributors
+  license: MIT
+  url: https://github.com/astanin/python-tabulate/commit/d54e6eb0a0ef77fa2f393916ebae3089ae631798
+  derived_from: parent 8ca340f59e079e3b513068c76be9654205350542 with the regression tests of the fix commit
+  commit: d54e6eb0a0ef77fa2f393916ebae3089ae631798
+environment:
+  python: '3.13'
+  test_runner_image: self-healing-test-runner:py3.13
+  requirements_file: null
+ci_log: generated

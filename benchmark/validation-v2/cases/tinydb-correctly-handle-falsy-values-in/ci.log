@@ -1,0 +1,50 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.3.4, pluggy-1.7.0
+rootdir: /work
+configfile: pytest.ini
+collected 205 items
+
+tests/test_middlewares.py ........                                       [  3%]
+tests/test_operations.py ..............                                  [ 10%]
+tests/test_queries.py ................................                   [ 26%]
+tests/test_storages.py ...........s.                                     [ 32%]
+tests/test_tables.py ..............................                      [ 47%]
+tests/test_tinydb.py ................................................... [ 72%]
+..............................................                           [ 94%]
+tests/test_utils.py .........F.                                          [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_lru_cache_falsy_values_bug ________________________
+
+    def test_lru_cache_falsy_values_bug():
+        """
+        Test for GitHub issue #596: LRU cache should handle falsy values correctly.
+    
+        Bug: `if self.cache.get(key):` treated falsy values as non-existent keys,
+        breaking LRU ordering when updating existing keys with falsy values.
+        """
+        cache = LRUCache(capacity=3)
+    
+        # Set up cache with falsy value
+        cache["a"] = 0      # Falsy value
+        cache["b"] = 1
+        cache["c"] = 2
+    
+        assert cache.lru == ["a", "b", "c"]
+    
+        # Update existing key with falsy value - should move to end
+        cache.set("a", 3)
+>       assert cache.lru == ["b", "c", "a"]
+E       AssertionError: assert ['a', 'b', 'c'] == ['b', 'c', 'a']
+E         
+E         At index 0 diff: 'a' != 'b'
+E         Use -v to get more diff
+
+tests/test_utils.py:117: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_utils.py::test_lru_cache_falsy_values_bug - AssertionError:...
+=================== 1 failed, 203 passed, 1 skipped in 0.59s ===================
+##[error]Process completed with exit code 1.

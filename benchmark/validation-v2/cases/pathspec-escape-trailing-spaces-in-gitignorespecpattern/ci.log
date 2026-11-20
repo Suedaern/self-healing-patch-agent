@@ -1,0 +1,68 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+..........................FF............................................ [ 35%]
+..........................................F............................. [ 70%]
+.....sssssssss.ssssss......ssssssssssssss..ssssssssssssssssss            [100%]
+=================================== FAILURES ===================================
+________________ GitIgnoreBasePatternTest.test_01_escape_bytes _________________
+
+self = <tests.test_02_gitignore_base.GitIgnoreBasePatternTest testMethod=test_01_escape_bytes>
+
+    def test_01_escape_bytes(self):
+    	"""
+    	Test escaping binary strings.
+    	"""
+    	byte_to_escaped = {__b: b'\\' + __b for __b in (
+    		__c.encode(_BYTES_ENCODING) for __c in '\\[]!*#? '
+    	)}
+    	for char_ord in range(256):
+    		char_byte = chr(char_ord).encode(_BYTES_ENCODING)
+    		escape_val = _GitIgnoreBasePattern.escape(char_byte)
+    		expect_val = byte_to_escaped.get(char_byte, char_byte)
+>   		self.assertEqual(escape_val, expect_val)
+E     AssertionError: b' ' != b'\\ '
+
+tests/test_02_gitignore_base.py:29: AssertionError
+_________________ GitIgnoreBasePatternTest.test_01_escape_str __________________
+
+self = <tests.test_02_gitignore_base.GitIgnoreBasePatternTest testMethod=test_01_escape_str>
+
+    def test_01_escape_str(self):
+    	"""
+    	Test escaping unicode strings.
+    	"""
+    	char_to_escaped = {__c: f"\\{__c}" for __c in '\\[]!*#? '}
+    	for char_ord in range(128):
+    		char = chr(char_ord)
+    		escape_val = _GitIgnoreBasePattern.escape(char)
+    		expect_val = char_to_escaped.get(char, char)
+>   		self.assertEqual(escape_val, expect_val)
+E     AssertionError: ' ' != '\\ '
+E     -  
+E     + \ 
+E     ? +
+
+tests/test_02_gitignore_base.py:40: AssertionError
+____________ GitIgnoreSpecPatternTest.test_08_escape_trailing_space ____________
+
+self = <tests.test_04_gitignore_spec.GitIgnoreSpecPatternTest testMethod=test_08_escape_trailing_space>
+
+    def test_08_escape_trailing_space(self):
+    	"""
+    	Test that escaping a filename with a trailing space keeps the space, so
+    	the escaped pattern still matches the file. Git strips unescaped trailing
+    	spaces from a pattern.
+    	"""
+    	for fname in ['foo ', 'trailing  ', ' ']:
+    		escaped = GitIgnoreSpecPattern.escape(fname)
+>   		self.assertTrue(escaped.endswith('\\ '), (fname, escaped))
+E     AssertionError: False is not true : ('foo ', 'foo ')
+
+tests/test_04_gitignore_spec.py:632: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_02_gitignore_base.py::GitIgnoreBasePatternTest::test_01_escape_bytes
+FAILED tests/test_02_gitignore_base.py::GitIgnoreBasePatternTest::test_01_escape_str
+FAILED tests/test_04_gitignore_spec.py::GitIgnoreSpecPatternTest::test_08_escape_trailing_space
+3 failed, 155 passed, 47 skipped in 0.40s
+##[error]Process completed with exit code 1.

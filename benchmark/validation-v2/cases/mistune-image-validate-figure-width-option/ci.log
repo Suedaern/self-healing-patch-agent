@@ -1,0 +1,44 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+........................................................................ [  6%]
+........................................................................ [ 13%]
+........................................................................ [ 20%]
+........................................................................ [ 26%]
+........................................................................ [ 33%]
+........................................................................ [ 40%]
+........................................................................ [ 46%]
+........................................................................ [ 53%]
+........................................................................ [ 60%]
+........................................................................ [ 67%]
+........................................................................ [ 73%]
+........................................................................ [ 80%]
+........................................................................ [ 87%]
+........................................................................ [ 93%]
+.............................................F...................        [100%]
+=================================== FAILURES ===================================
+_ TestImageDirectiveSecurity.test_figure_directive_escapes_class_and_rejects_figwidth_css_injection _
+
+self = <tests.test_security_image.TestImageDirectiveSecurity testMethod=test_figure_directive_escapes_class_and_rejects_figwidth_css_injection>
+
+    def test_figure_directive_escapes_class_and_rejects_figwidth_css_injection(self):
+        md = create_markdown(escape=True, plugins=[FencedDirective([Figure()])])
+        html = md(
+            "```{figure} x.jpg\n"
+            ':figclass: evil" onclick="alert(1)\n'
+            ":figwidth: 10px;position:fixed\n"
+            "\n"
+            "caption\n"
+            "```\n"
+        )
+    
+        self.assertIn('class="figure evil&quot; onclick=&quot;alert(1)"', html)
+        self.assertNotIn('onclick="alert(1)"', html)
+>       self.assertNotIn("position:fixed", html)
+E       AssertionError: 'position:fixed' unexpectedly found in '<figure class="figure evil&quot; onclick=&quot;alert(1)" style="width:10px;position:fixed">\n<div class="block-image"><img src="x.jpg" /></div>\n<figcaption>caption</figcaption>\n</figure>\n'
+
+tests/test_security_image.py:35: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_security_image.py::TestImageDirectiveSecurity::test_figure_directive_escapes_class_and_rejects_figwidth_css_injection
+1 failed, 1072 passed in 1.48s
+##[error]Process completed with exit code 1.

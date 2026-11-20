@@ -1,0 +1,62 @@
+##[group]Run python -m pytest -q
+python -m pytest -q
+##[endgroup]
+....................F................................................... [ 45%]
+........................................................................ [ 90%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+__________________ TestFunctions.test_function_with_list_args __________________
+
+self = <test_simpleeval.TestFunctions testMethod=test_function_with_list_args>
+
+    def test_function_with_list_args(self):
+        # Regression test, makes sure we can pass lists (non-hashable) items as
+        # kwargs to functions.
+    
+        def func(*args, **kwargs):
+            return 42
+    
+>       simple_eval("test(boo=x)", functions={"test": func}, names={"x": [1, 2]})
+
+test_simpleeval.py:359: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+simpleeval.py:1027: in simple_eval
+    return s.eval(expr)
+simpleeval.py:658: in eval
+    return self._eval(previously_parsed or self.parse(expr))
+simpleeval.py:670: in _eval
+    result = handler(node)
+simpleeval.py:675: in _eval_expr
+    return self._eval(node.value)
+simpleeval.py:670: in _eval
+    result = handler(node)
+simpleeval.py:774: in _eval_call
+    *(self._eval(a) for a in node.args), **dict(self._eval(k) for k in node.keywords)
+simpleeval.py:774: in <genexpr>
+    *(self._eval(a) for a in node.args), **dict(self._eval(k) for k in node.keywords)
+simpleeval.py:671: in _eval
+    self._check_disallowed_items(result)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <simpleeval.SimpleEval object at 0x7f0b4f4dcc20>, item = ('boo', [1, 2])
+
+    def _check_disallowed_items(self, item):
+        """Check if item contains disallowed functions or modules.
+        Recursively checks containers (list, dict, tuple).
+        Raises FeatureNotAvailable if forbidden content found.
+        ModuleWrapper instances are allowed (explicit opt-in to module access).
+        """
+        # Allow ModuleWrapper (explicit opt-in to module access)
+        if isinstance(item, ModuleWrapper):
+            return
+    
+        if isinstance(item, types.ModuleType):
+            raise FeatureNotAvailable("Sorry, modules are not allowed")
+>       if isinstance(item, Hashable) and item in DISALLOW_FUNCTIONS:
+E       TypeError: unhashable type: 'list'
+
+simpleeval.py:626: TypeError
+=========================== short test summary info ============================
+FAILED test_simpleeval.py::TestFunctions::test_function_with_list_args - Type...
+1 failed, 158 passed in 1.46s
+##[error]Process completed with exit code 1.
