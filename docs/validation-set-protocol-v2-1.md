@@ -107,6 +107,88 @@ Ek olarak:
 - **Kategoriler:** diğer kategorilerden doğal ve doğrulanabilir vakalar çıkarsa dahil edilir.
   Yapay çeşitlilik üretilmez. Sonuçlar yalnızca kapsanan hata kategorileri için yorumlanır.
 
+## 4a. F1/F3 sonucu ve yeni proje taraması (ikinci önceden kayıt)
+
+**F1/F3 yeniden doğrulamasının sonucu** (`validation.json`; ayrıntılar seçim kaydında):
+- **cachetools:** 2 desteklenen, 5 desteklenmeyen aday kabul edildi (M incelemesi bekleniyor).
+- **Diğer yedi projede kabul yok.** Hatalı sürüm, izin verilen düzeltmelerin dışındaki nedenlerle
+  temiz çalışmadı:
+  - testlerin, anlık görüntüye girmeyen `data/` veya `docs/` dizinlerine ihtiyacı var
+    (charset_normalizer, click, semver);
+  - eksik üçüncü taraf bağımlılık var (marshmallow: simplejson; validators: isteğe bağlı eth
+    paketi);
+  - testler 120 s zaman aşımına uğruyor (websockets);
+  - F3 koşulu sağlanmıyor (python-statemachine: `tests/test_profiling.py` eklentiyi kullanıyor).
+- **Sonuç:** 26 desteklenen vaka ve 8 proje. Alt sınıra ulaşılmadı. Bu yüzden 4. bölümdeki yeni
+  proje taraması uygulanır.
+
+**Yeni aday proje listesi:**
+- Bu liste, bu bölümle birlikte hiçbir depo klonlanmadan önce commit edildi.
+- Listede 56 projelik listede ya da önceki kümelerde bulunan proje yoktur.
+- Proje uygunluğu (E1–E5), tarama (C1–C4), turlar, yürütme (X1–X6, U5) ve elle inceleme
+  (M1–M4) 2.0.0'daki kurallarla mekanik olarak uygulanır.
+- F1 ve F3 aynı koşullarla uygulanır.
+- Klonlanamayan veya yapısal kuralı karşılamayan proje gerekçesiyle dışlanır. Listeye proje
+  eklenmez.
+- **Kriter:** Liste, saf Python olduğu ve çalışma zamanı bağımlılığı bulunmadığı bilinen, pytest
+  ile test edilen, etkin görünen projelerden yazıldı. Hiçbir hata, commit veya sonuç
+  incelenmedi. Uygunluğa betik karar verir.
+
+| Proje | Depo |
+|---|---|
+| backrefs | github.com/facelessuser/backrefs |
+| beartype | github.com/beartype/beartype |
+| bracex | github.com/facelessuser/bracex |
+| cbor2 | github.com/agronholm/cbor2 |
+| configargparse | github.com/bw2/ConfigArgParse |
+| crc | github.com/Nicoretti/crc |
+| diff-match-patch | github.com/diff-match-patch-python/diff-match-patch |
+| dnspython | github.com/rthalley/dnspython |
+| exceptiongroup | github.com/agronholm/exceptiongroup |
+| gitignore-parser | github.com/mherrmann/gitignore_parser |
+| gpxpy | github.com/tkrajina/gpxpy |
+| html2text | github.com/Alir3z4/html2text |
+| identify | github.com/pre-commit/identify |
+| ijson | github.com/ICRAR/ijson |
+| installer | github.com/pypa/installer |
+| itemadapter | github.com/scrapy/itemadapter |
+| itsdangerous | github.com/pallets/itsdangerous |
+| jmespath | github.com/jmespath/jmespath.py |
+| jsonpickle | github.com/jsonpickle/jsonpickle |
+| kdl-py | github.com/tabatkins/kdlpy |
+| listparser | github.com/kurtmckee/listparser |
+| m3u8 | github.com/globocom/m3u8 |
+| markdown2 | github.com/trentm/python-markdown2 |
+| marko | github.com/frostming/marko |
+| markupsafe | github.com/pallets/markupsafe |
+| mido | github.com/mido/mido |
+| msgpack | github.com/msgpack/msgpack-python |
+| oauthlib | github.com/oauthlib/oauthlib |
+| objprint | github.com/gaogaotiantian/objprint |
+| orderly-set | github.com/seperman/orderly-set |
+| parsy | github.com/python-parsy/parsy |
+| protego | github.com/scrapy/protego |
+| pyjwt | github.com/jpadilla/pyjwt |
+| pyproject-metadata | github.com/pypa/pyproject-metadata |
+| pytest-mock | github.com/pytest-dev/pytest-mock |
+| pytest-rerunfailures | github.com/pytest-dev/pytest-rerunfailures |
+| python-jsonpath | github.com/jg-rp/python-jsonpath |
+| python-minifier | github.com/dflook/python-minifier |
+| simplejson | github.com/simplejson/simplejson |
+| sqids | github.com/sqids/sqids-python |
+| tatsu | github.com/neogeny/TatSu |
+| tblib | github.com/ionelmc/python-tblib |
+| termcolor | github.com/termcolor/termcolor |
+| tomli | github.com/hukkin/tomli |
+| tomli-w | github.com/hukkin/tomli-w |
+| typing_extensions | github.com/python/typing_extensions |
+| unidiff | github.com/matiasb/python-unidiff |
+| uuid6 | github.com/oittaa/uuid6-python |
+| w3lib | github.com/scrapy/w3lib |
+| webvtt-py | github.com/glut23/webvtt-py |
+| websocket-client | github.com/websocket-client/websocket-client |
+| wrapt | github.com/GrahamDumpleton/wrapt |
+
 ## 5. Dondurma ve deney planı
 
 - **Kimlik:** `shpa-validation` 2.1.0; yeni manifest, `provenance.json` dosyaları, seçim günlüğü
