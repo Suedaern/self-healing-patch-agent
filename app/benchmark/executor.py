@@ -57,7 +57,14 @@ from app.benchmark.environment import (
     ollama_loaded_memory,
     ollama_models,
 )
-from app.benchmark.llm_recording import CallLog, CallSequence, RecordingProvider, warm_up
+from app.benchmark.llm_recording import (
+    CallLog,
+    CallSequence,
+    PromptDiagnostics,
+    RecordingProvider,
+    warm_up,
+)
+from app.benchmark.memory_guard import GatedTestRunner, MemoryPressureAbort, TrialMemoryMonitor
 from app.benchmark.local_runner import LocalPytestRunner
 from app.domain.enums import ErrorType, PatchFormat, TrialStatus
 from app.domain.models import BenchmarkTrial, ExperimentRun, TrialExecution
@@ -270,6 +277,8 @@ class BenchmarkExecutor:
         # prompt-budget-v1: exact tokenizer per model, loaded before the first trial
         self._tokenizer_factory = tokenizer_factory or _ollama_tokenizer
         self._budgets: dict[str, PromptBudget] = {}
+        # prompt-diag-v1 (FAZ 8C-2D-1): exact prompt size per call, measurement only
+        self._diagnostics: dict[str, PromptDiagnostics] = {}
         self._sleep = sleep
         self._now = now
 
@@ -289,6 +298,27 @@ class BenchmarkExecutor:
             self._budgets[model.key] = PromptBudget(
                 counter, num_ctx=spec.num_ctx, reserve_output=spec.reserve_output
             )
+
+    def _load_diagnostics(self) -> None:
+        if not self.config.prompt_diagnostics:
+            return
+        for model in self.config.models:
+            if model.provider != "ollama" or model.key in self._diagnostics:
+                continue
+            try:
+                counter = self._tokenizer_factory(model)
+            except (TokenizerLoadError, OSError) as exc:
+                raise PromptBudgetUnavailableError(
+                    f"prompt_diagnostics: no exact tokenizer for {model.key}: {exc}"
+                ) from exc
+            assert model.num_ctx is not None  # noqa: S101 - checked by the configuration
+            self._diagnostics[model.key] = PromptDiagnostics(
+                counter, num_ctx=model.num_ctx, reserve_output=model.max_output_tokens
+            )
+
+    def _guard_v2(self) -> bool:
+        guard = self.config.memory_guard
+        return guard is not None and guard.version == "memory-guard-v2"
 
     def _default_runner(self) -> ProjectTestRunner:
         if self.config.runner == "local":
@@ -415,6 +445,7 @@ class BenchmarkExecutor:
                 f"{expected_schedule_sha256[:12]}"
             )
         self._load_budgets()  # fail closed before anything is written
+        self._load_diagnostics()
         directory = self.output_dir / run_id
         database = self._database(directory)
         summary = ExecutionSummary(run_id, directory, planned=len(plan))
@@ -503,11 +534,13 @@ class BenchmarkExecutor:
                         summary.interrupted = True
                         summary.stop_reason = "memory_guard"
                         break
+                loaded_now = False
                 if self.config.model_isolation:
                     try:
                         if trial.model.key != current_model:
                             self._switch_model(database, run_id, trial)
                             current_model = trial.model.key
+                            loaded_now = True
                         if trial.model.provider == "ollama":
                             pre_trial["model_check"] = verify_before_trial(
                                 self._manager, trial.model
@@ -522,7 +555,30 @@ class BenchmarkExecutor:
                 elif trial.model.key not in warmed:
                     warmed.add(trial.model.key)
                     self._warm_up(database, run_id, trial.model)
-                self._execute(database, directory, trial, stored, run_id, pre_trial)
+                    loaded_now = True
+                if loaded_now and self._guard_v2():
+                    # memory-guard-v2: the same rule again after the model switch / load
+                    assert self.config.memory_guard is not None  # noqa: S101
+                    check = check_memory(self.config.memory_guard, self._memory_probe, self._sleep)
+                    pre_trial["memory_guard_after_model_load"] = check
+                    if not check["ok"]:
+                        self._record_event(
+                            database,
+                            run_id,
+                            "memory_guard_stops",
+                            trial,
+                            check=check,
+                            phase="after_model_load",
+                        )
+                        summary.interrupted = True
+                        summary.stop_reason = "memory_guard"
+                        break
+                try:
+                    self._execute(database, directory, trial, stored, run_id, pre_trial)
+                except MemoryPressureAbort:
+                    summary.interrupted = True  # recorded by _execute; trial is PENDING again
+                    summary.stop_reason = "memory_guard"
+                    break
                 summary.executed_now += 1
         except KeyboardInterrupt:
             summary.interrupted = True
@@ -673,19 +729,33 @@ class BenchmarkExecutor:
         values: dict[str, Any]
         factory = self._provider_factory(trial.model, trial.seed)
         calls = CallLog()
+        monitor: TrialMemoryMonitor | None = None
+        if self._guard_v2():
+            assert self.config.memory_guard is not None  # noqa: S101
+            monitor = TrialMemoryMonitor(
+                self.config.memory_guard, self._memory_probe, sleep=self._sleep
+            )
+            monitor.start()
+        diagnostics = self._diagnostics.get(trial.model.key)
+        gate = monitor.gate if monitor is not None else None
         recorded: Callable[[], LLMProvider] | None = None
         if factory is not None:
             inner = factory
 
             def recorded() -> LLMProvider:
-                return RecordingProvider(inner(), calls, self._sequence)
+                return RecordingProvider(
+                    inner(), calls, self._sequence, diagnostics=diagnostics, gate=gate
+                )
 
         try:
+            runner = self._runner_factory()  # inside: a failing runner is a recorded harness error
+            if monitor is not None:
+                runner = GatedTestRunner(runner, monitor)
             result = run_scenario(
                 scenario_for(trial.case, trial.patch_format),
                 workdir=directory / "runs",
                 database=database,
-                test_runner=self._runner_factory(),
+                test_runner=runner,
                 provider_factory=recorded,
                 experiment_id=run_id,
                 max_attempts=trial.max_attempts,
@@ -701,6 +771,8 @@ class BenchmarkExecutor:
                 prompt_budget=self._budgets.get(trial.model.key),
                 analysis_prompt_version=self.config.analysis_prompt_version,
                 patch_apply_policy=self.config.patch_apply_policy,
+                patch_marker_escape=self.config.patch_marker_escape,
+                analysis_validation=self.config.analysis_validation,
             )
             memory, vram = self._resources(trial.model)
             gpu_used, gpu_status = self._gpu()
@@ -719,15 +791,42 @@ class BenchmarkExecutor:
                 "error": None,
             }
         except KeyboardInterrupt:
+            if monitor is not None:
+                monitor.stop()
             with database.session() as session:
                 BenchmarkTrialRepository(session).update(trial.trial_id, status=TrialStatus.PENDING)
                 TrialExecutionRepository(session).finish(
                     execution_id, status="INTERRUPTED", finished_at=self._now()
                 )
             raise
+        except MemoryPressureAbort as abort:
+            # memory-guard-v2: the partial execution is never a result. The trial goes back to
+            # PENDING (``--resume`` re-runs it from the start); what happened is recorded.
+            assert monitor is not None  # noqa: S101 - only raised by the v2 gates
+            monitor.stop()
+            with database.session() as session:
+                BenchmarkTrialRepository(session).update(trial.trial_id, status=TrialStatus.PENDING)
+                TrialExecutionRepository(session).finish(
+                    execution_id, status="ABORTED_MEMORY", finished_at=self._now()
+                )
+            self._record_event(
+                database,
+                run_id,
+                "memory_guard_aborts",
+                trial,
+                phase=abort.phase,
+                check=abort.check,
+                execution_id=execution_id,
+                memory_monitor=monitor.summary(),
+                llm_calls_before_abort=calls.summary(),
+            )
+            raise
         except Exception as exc:
             logger.exception("benchmark trial failed", extra={"trial": trial.trial_id})
             values = {"status": TrialStatus.ERROR, "error": f"{type(exc).__name__}: {exc}"[:1000]}
+        finally:
+            if monitor is not None:
+                monitor.stop()
         values.update(
             finished_at=self._now(),
             duration_ms=round((time.monotonic() - started) * 1000),
@@ -736,6 +835,7 @@ class BenchmarkExecutor:
                     **calls.summary(),
                     **({"reset": reset} if reset else {}),
                     **({"pre_trial": pre_trial} if pre_trial else {}),
+                    **({"memory_monitor": monitor.summary()} if monitor is not None else {}),
                 }
             )
             if factory is not None

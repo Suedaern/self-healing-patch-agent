@@ -1,0 +1,65 @@
+"""FAZ 8C-2D-1: duration estimate for r3 from the MEASURED pilot (shpa-v2-pilot-1), no LLM.
+
+Per arm and model: mean wall time of the pilot's supported trials and of its unsupported trials
+(experiments/archive/shpa-v2-pilot-1/<arm>/trials.csv, ``trial_ms``), plus the measured model
+switches. r3 adds no LLM call: the memory-guard-v2 gates take one memory reading each (no wait
+unless memory is low) and prompt-diag-v1 counts tokens locally (milliseconds). Ranges: low =
+0.75 x, high = 1.5 x the central value (memory pressure and longer C/7B trials). An estimate,
+not a measurement.
+Usage (project root): python cost_estimate_pilot_based.py <out.json>
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from pathlib import Path
+from statistics import mean
+
+ARCH = Path("experiments/archive/shpa-v2-pilot-1")
+SUPPORTED_V21, UNSUPPORTED_V21 = 40, 12  # shpa-validation 2.1.0
+SUPPORTED_DEV, UNSUPPORTED_DEV = 12, 5  # benchmark/validation-v1 development cases
+
+per: dict[str, dict[str, dict[str, float]]] = {}
+for arm in "abc":
+    with (ARCH / arm / "trials.csv").open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    for model in ("qwen2.5-3b", "qwen2.5-7b"):
+        sup = [int(r["trial_ms"]) / 1000 for r in rows
+               if r["model_key"] == model and r["supported"] == "True"]
+        uns = [int(r["trial_ms"]) / 1000 for r in rows
+               if r["model_key"] == model and r["supported"] != "True"]
+        per.setdefault(arm.upper(), {})[model] = {
+            "supported_mean_s": round(mean(sup), 1), "unsupported_mean_s": round(mean(uns), 1),
+            "pilot_trials": len(sup) + len(uns),
+        }
+
+
+def hours(supported: int, unsupported: int, reps: int) -> dict[str, object]:
+    by_model = {}
+    for model in ("qwen2.5-3b", "qwen2.5-7b"):
+        seconds = sum(
+            reps * (supported * per[a][model]["supported_mean_s"]
+                    + unsupported * per[a][model]["unsupported_mean_s"])
+            for a in "ABC"
+        )
+        by_model[model] = round(seconds / 3600, 2)
+    central = round(sum(by_model.values()), 2)
+    return {"trials": 3 * 2 * reps * (supported + unsupported), "central_hours": central,
+            "low_hours": round(0.75 * central, 2), "high_hours": round(1.5 * central, 2),
+            "central_hours_per_model": by_model}
+
+
+result = {
+    "basis": "measured pilot shpa-v2-pilot-1 (4 supported + 1 unsupported dev cases, 1 rep)",
+    "per_arm_model": per,
+    "options": {
+        "pilot-r3 (same 5 dev cases, 1 rep)": hours(4, 1, 1),
+        "pilot-r3 extended (12 + 5 dev cases, 1 rep)": hours(SUPPORTED_DEV, UNSUPPORTED_DEV, 1),
+        "medium (2.1.0, 1 rep)": hours(SUPPORTED_V21, UNSUPPORTED_V21, 1),
+        "full ablation r3 (2.1.0, 3 reps)": hours(SUPPORTED_V21, UNSUPPORTED_V21, 3),
+    },
+}
+Path(sys.argv[1]).write_text(json.dumps(result, indent=1) + "\n", "utf-8", newline="\n")
+print(json.dumps(result["options"], indent=1))

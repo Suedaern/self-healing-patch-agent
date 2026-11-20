@@ -30,6 +30,7 @@ from app.agents.structured import CallStats, call_structured
 from app.domain.enums import PatchFormat
 from app.llm.base import ChatMessage, LLMError, LLMProvider
 from app.services.context_builder import estimate_tokens
+from app.services.patching.marker_escape import MARKER_ESCAPES, escape_v2
 from app.services.patching.models import OUTPUT_MODELS, PatchOutput
 from app.services.patching.validator import PatchPolicy
 from app.services.prompt_budget import PromptBudget, PromptFit
@@ -96,7 +97,12 @@ class PatchGenerationAgent:
         json_repair_attempts: int = 1,
         max_context_chars: int = 30_000,
         budget: PromptBudget | None = None,
+        marker_escape: str = "zwsp-v1",
     ) -> None:
+        if marker_escape not in MARKER_ESCAPES:
+            raise ValueError(f"unknown marker escape {marker_escape!r}")
+        # zwsp-v1: neutralize_markers (unchanged); reversible-v2: escape_v2 (FAZ 8C-2D-1)
+        self._escape_body = escape_v2 if marker_escape == "reversible-v2" else neutralize_markers
         self._provider = provider
         self._prompts = prompts
         self._format = patch_format
@@ -146,7 +152,7 @@ class PatchGenerationAgent:
             safe_path = neutralize_markers(path)
             blocks.append(
                 f'<<<BEGIN_UNTRUSTED_FILE id={boundary} path="{safe_path}" {label}>>>\n'
-                f"{neutralize_markers(body)}\n"
+                f"{self._escape_body(body)}\n"
                 f"<<<END_UNTRUSTED_FILE id={boundary}>>>"
             )
         return blocks, shown, shown_ranges

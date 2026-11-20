@@ -14,6 +14,7 @@ from __future__ import annotations
 import copy
 import json
 import re
+from collections.abc import Sequence
 from typing import Any, TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -328,3 +329,136 @@ def ground_analysis_v2(
         update={"affected_files": kept, "is_supported": supported, "requires_human_review": review}
     )
     return validated.model_copy(update={"result": adjusted, "warnings": warnings})
+
+
+# ------------------------------------------------------------------ analysis-validation-v3
+# FAZ 8C-2D-1. Same rules as v2 with two changes found in the pilot audit (FAZ 8C-2C, §4.3):
+# 1. the repair message for a test-only / test-blaming analysis no longer offers
+#    ``is_supported=false`` as an alternative; it asks to re-assess the production-code target;
+# 2. every decline gets a deterministic reason class; a decline whose reason claims that
+#    repository code cannot be changed, or that merely describes the defect, is rejected (a
+#    JSON-repair turn if attempts remain). Genuine declines (missing context, cause outside the
+#    repository code, unclear evidence, refusals) are kept and classified.
+ANALYSIS_VALIDATION_V3 = "analysis-validation-v3"
+DECLINE_CLASSES = (
+    "code_claimed_unmodifiable",
+    "insufficient_context",
+    "outside_repository_code",
+    "policy_or_sensitivity",
+    "limitation_describes_defect",
+    "unspecified",
+)
+REJECTED_DECLINE_CLASSES = frozenset({"code_claimed_unmodifiable", "limitation_describes_defect"})
+_DECLINE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "code_claimed_unmodifiable",
+        re.compile(
+            r"third[- ]party|cannot be (?:modified|changed)|can'?t be (?:modified|changed)|"
+            r"not (?:allowed|permitted) to (?:modify|change)|(?:is|are) not allowed|ground rules|"
+            r"read[- ]only|must not be (?:modified|changed)|outside (?:of )?(?:our|the system'?s) "
+            r"control|vendored",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "insufficient_context",
+        re.compile(
+            r"(?:not|no|in)(?:sufficient| enough) (?:context|information|evidence|code)|"
+            r"(?:was|were|is|are) not (?:shown|provided|included|visible)|cannot (?:determine|see|"
+            r"locate|find)|unable to (?:determine|locate|find|see)|missing (?:file|source|code|"
+            r"context|definition)|contradictory|inconclusive",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "outside_repository_code",
+        re.compile(
+            r"environment|dependenc|network|install|configuration|flaky|platform|"
+            r"external (?:service|system)|permission|infrastructure|operating system",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "policy_or_sensitivity",
+        re.compile(r"sensitive|security|confidential|secret|unsafe|malicious|privacy", re.I),
+    ),
+    (
+        "limitation_describes_defect",
+        re.compile(
+            r"does not (?:handle|support|convert|return|work|parse)|doesn'?t (?:handle|work)|"
+            r"incorrect(?:ly)?|fails? to|not (?:properly|correctly)|\bbug\b|is wrong|returns? "
+            r"(?:the )?wrong",
+            re.IGNORECASE,
+        ),
+    ),
+)
+_TEST_ONLY_V3 = (
+    "affected_files lists only test files. The failing tests are the specification and must not "
+    "be changed. Re-read the traceback and the shown production code, name the production "
+    "file(s) and function(s) whose behaviour must change, and describe that change"
+)
+
+
+def classify_decline(limitations: Sequence[str]) -> str:
+    """Deterministic class of a decline reason (first matching class in ``DECLINE_CLASSES``)."""
+    text = " ".join(limitations)
+    for name, pattern in _DECLINE_PATTERNS:
+        if pattern.search(text):
+            return name
+    return "unspecified"
+
+
+def ground_analysis_v3(
+    result: AnalysisResult,
+    *,
+    allowed_files: set[str],
+    classifier_category: ErrorType,
+    review_threshold: float,
+    context_ranges: dict[str, list[tuple[int, int]]],
+    allow_test_modification: bool = False,
+) -> ValidatedAnalysis:
+    from app.services.patching.validator import is_test_path
+
+    decline_class: str | None = None
+    if not result.is_supported:
+        if not result.limitations:
+            raise OutputValidationError(
+                "is_supported=false requires at least one concrete reason in 'limitations'"
+            )
+        decline_class = classify_decline(result.limitations)
+        if decline_class in REJECTED_DECLINE_CLASSES:
+            why = (
+                "claims that repository code cannot be changed"
+                if decline_class == "code_claimed_unmodifiable"
+                else "describes the defect itself"
+            )
+            raise OutputValidationError(
+                f"invalid_decline_reason:{decline_class}: the limitation {why}. Production files "
+                "of this repository may be changed (tests may not): describe the production-code "
+                "change and set is_supported=true. Decline only if the source needed is missing "
+                "from the context or the cause lies outside the repository code"
+            )
+    elif not allow_test_modification:
+        named = [p.strip() for p in result.affected_files]
+        if named and all(is_test_path(p) for p in named):
+            raise OutputValidationError(_TEST_ONLY_V3)
+        for text in (result.proposed_fix, result.root_cause):
+            match = _TEST_CHANGE.search(text) or _TEST_WRONG.search(text)
+            if match:
+                raise OutputValidationError(
+                    f"the analysis blames or changes the test ('{match.group(0)[:60]}'); the "
+                    "failing test is the specification: describe the change to the production "
+                    "code that makes it pass"
+                )
+    validated = ground_analysis_v2(
+        result,
+        allowed_files=allowed_files,
+        classifier_category=classifier_category,
+        review_threshold=review_threshold,
+        context_ranges=context_ranges,
+        allow_test_modification=allow_test_modification,
+    )
+    if decline_class is None:
+        return validated
+    warnings = [*validated.warnings, f"decline_reason:{decline_class}"]
+    return validated.model_copy(update={"warnings": warnings})

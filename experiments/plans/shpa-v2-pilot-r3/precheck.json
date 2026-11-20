@@ -1,0 +1,219 @@
+{
+ "started_at": "2026-11-20T20:39:24.178545+00:00",
+ "llm_calls_made": 0,
+ "configurations": {
+  "pilot_suffix": "-r3",
+  "main_suffix": "-r3"
+ },
+ "arm_isolation": {
+  "a": {
+   "config_sha256": "0e6c02eb005cd1653df4e7e6e1bddefa5b8889d98642159695692bae37d7bc9f",
+   "differs_outside_components": [],
+   "components_equal_frozen_ablation_arm": true,
+   "system_version": {
+    "context_builder": "v2",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1",
+    "verification": "fail-closed-v1",
+    "analysis_prompt": "analysis-v1",
+    "analysis_validation": "analysis-validation-v1",
+    "patch_apply": "exact-v1",
+    "prompt_budget": "off",
+    "patch_marker_escape": "reversible-v2",
+    "prompt_diagnostics": "prompt-diag-v1",
+    "memory_guard": "memory-guard-v2"
+   }
+  },
+  "b": {
+   "config_sha256": "1da36a7da491ba709379b17d2f82e0c924b3870ed9dd53da83f179fe5991f664",
+   "differs_outside_components": [],
+   "components_equal_frozen_ablation_arm": true,
+   "system_version": {
+    "context_builder": "v4",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1",
+    "verification": "fail-closed-v1",
+    "analysis_prompt": "analysis-v1",
+    "analysis_validation": "analysis-validation-v1",
+    "patch_apply": "exact-v1",
+    "prompt_budget": "prompt-budget-v1",
+    "context_max_tokens": "3500",
+    "context_builder_settings": "9e7ec9b497da153c",
+    "patch_marker_escape": "reversible-v2",
+    "prompt_diagnostics": "prompt-diag-v1",
+    "memory_guard": "memory-guard-v2"
+   }
+  },
+  "c": {
+   "config_sha256": "13a440147c1da955eb58f244fe8b2b06d4e94914ff722da11b8418cf3407c096",
+   "differs_outside_components": [],
+   "components_equal_frozen_ablation_arm": true,
+   "system_version": {
+    "context_builder": "v4",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1",
+    "verification": "fail-closed-v1",
+    "analysis_prompt": "analysis-v2",
+    "analysis_validation": "analysis-validation-v3",
+    "patch_apply": "safe-v2",
+    "prompt_budget": "prompt-budget-v1",
+    "context_max_tokens": "3500",
+    "context_builder_settings": "9e7ec9b497da153c",
+    "patch_marker_escape": "reversible-v2",
+    "prompt_diagnostics": "prompt-diag-v1",
+    "memory_guard": "memory-guard-v2"
+   }
+  }
+ },
+ "plans": {
+  "arms": {
+   "a": {
+    "schedule_sha256": "4a510cbd847a76538ffea8fa9cbea22d4d834aea28ee340fb121bd52c3eb5c8a",
+    "trials": 10,
+    "matches_frozen_plan": true,
+    "benchmark": "shpa-validation 1.0.0 (db8e18eb8759)",
+    "cases_from_independent_benchmark": []
+   },
+   "b": {
+    "schedule_sha256": "18b56d5dbd0ce5c4624a9c4c3ad02ff371d06142b21569dba0dec80996d8e326",
+    "trials": 10,
+    "matches_frozen_plan": true,
+    "benchmark": "shpa-validation 1.0.0 (db8e18eb8759)",
+    "cases_from_independent_benchmark": []
+   },
+   "c": {
+    "schedule_sha256": "7d0ee96f080260494564c40fbd32f8736598cec9a9106cfaacbed05c63db93d9",
+    "trials": 10,
+    "matches_frozen_plan": true,
+    "benchmark": "shpa-validation 1.0.0 (db8e18eb8759)",
+    "cases_from_independent_benchmark": []
+   }
+  },
+  "total_trials": 30,
+  "max_trials": 30,
+  "same_trials_in_every_arm": true
+ },
+ "models": [
+  {
+   "model_key": "qwen2.5-3b",
+   "model": "qwen2.5:3b-instruct-q4_K_M",
+   "configured": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+   "installed": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+   "match": true
+  },
+  {
+   "model_key": "qwen2.5-7b",
+   "model": "qwen2.5:7b-instruct-q4_K_M",
+   "configured": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+   "installed": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+   "match": true
+  }
+ ],
+ "ollama_version": "0.40.15",
+ "loaded_models_now": [],
+ "prompt_budget": {
+  "a": {
+   "prompt_budget": null,
+   "tokenizers": {
+    "qwen2.5-3b": "qwen2-bpe:f6e16ab7b947",
+    "qwen2.5-7b": "qwen2-bpe:3ab1be885e8d"
+   }
+  },
+  "b": {
+   "prompt_budget": {
+    "num_ctx": 8192,
+    "reserve_output": 2048,
+    "tokenizer": "ollama-model-gguf"
+   },
+   "max_prompt_tokens": 6144,
+   "tokenizers": {
+    "qwen2.5-3b": "qwen2-bpe:f6e16ab7b947",
+    "qwen2.5-7b": "qwen2-bpe:3ab1be885e8d"
+   }
+  },
+  "c": {
+   "prompt_budget": {
+    "num_ctx": 8192,
+    "reserve_output": 2048,
+    "tokenizer": "ollama-model-gguf"
+   },
+   "max_prompt_tokens": 6144,
+   "tokenizers": {
+    "qwen2.5-3b": "qwen2-bpe:f6e16ab7b947",
+    "qwen2.5-7b": "qwen2-bpe:3ab1be885e8d"
+   }
+  }
+ },
+ "settings": {
+  "a": {
+   "verification": "fail-closed-v1",
+   "model_isolation": true,
+   "llm_reset": "unload_before_trial",
+   "warmup": true,
+   "runner": "docker",
+   "docker_image": "self-healing-test-runner:py3.13",
+   "memory_guard": "memory-guard-v2",
+   "prompt_diagnostics": true,
+   "patch_marker_escape": "reversible-v2"
+  },
+  "b": {
+   "verification": "fail-closed-v1",
+   "model_isolation": true,
+   "llm_reset": "unload_before_trial",
+   "warmup": true,
+   "runner": "docker",
+   "docker_image": "self-healing-test-runner:py3.13",
+   "memory_guard": "memory-guard-v2",
+   "prompt_diagnostics": true,
+   "patch_marker_escape": "reversible-v2"
+  },
+  "c": {
+   "verification": "fail-closed-v1",
+   "model_isolation": true,
+   "llm_reset": "unload_before_trial",
+   "warmup": true,
+   "runner": "docker",
+   "docker_image": "self-healing-test-runner:py3.13",
+   "memory_guard": "memory-guard-v2",
+   "prompt_diagnostics": true,
+   "patch_marker_escape": "reversible-v2"
+  }
+ },
+ "memory_guard": {
+  "configured": {
+   "min_available_mib": 768,
+   "recheck_seconds": 15.0,
+   "rechecks": 4,
+   "version": "memory-guard-v2",
+   "monitor_seconds": 2.0,
+   "cancel_after_seconds": 15.0
+  },
+  "real_reading": {
+   "ok": true,
+   "threshold_mib": 768,
+   "readings_mib": [
+    5701
+   ]
+  },
+  "self_test_impossible_threshold": {
+   "ok": false,
+   "threshold_mib": 1048576,
+   "readings_mib": [
+    5701
+   ],
+   "reason": "below_threshold"
+  }
+ },
+ "problems": [],
+ "passed": true,
+ "finished_at": "2026-11-20T20:39:37.127454+00:00"
+}

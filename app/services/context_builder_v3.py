@@ -45,7 +45,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass, field
 from typing import TYPE_CHECKING
 
@@ -74,7 +74,15 @@ from app.services.token_counter import CharEstimate, TokenCounter
 if TYPE_CHECKING:
     from app.services.context_builder import ContextBudget
 
-__all__ = ["V3_DEFAULT_COUNTER", "V3Settings", "build_v3", "settings_digest"]
+__all__ = [
+    "CONDENSED_VIEW_VERSION",
+    "V3_DEFAULT_COUNTER",
+    "V3Settings",
+    "build_v3",
+    "build_v4",
+    "settings_digest",
+    "settings_digest_v4",
+]
 
 V3_DEFAULT_COUNTER = CharEstimate(4.0)
 
@@ -110,6 +118,30 @@ def settings_digest(settings: V3Settings | None = None) -> str:
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:16]
 
 
+# ------------------------------------------------------------------ v4 (FAZ 8C-2D-1)
+# v4 = v3 + condensed views. v3 is unchanged. Where v3 reduces a dependency that exceeds its
+# per-definition cap to the head of the definition (often only signature + docstring), or drops
+# it because the budget is exhausted, v4 offers a CONDENSED VIEW of the same definition:
+# signature lines kept; docstring, comment-only and blank lines left out; if that is still too
+# large, statements nested deeper than d levels are left out for the largest d that fits.
+# The view is chosen from the code's structure only (never from reference fixes). It is shown
+# as ONE truncated snippet whose left-out runs are replaced by explicit marker lines
+# ("... [condensed view: lines a-b omitted] ..."), and every left-out range is recorded in
+# ``RepositoryContext.dropped`` with a reason starting with "condensed view".
+CONDENSED_VIEW_VERSION = "condensed-v1"
+CONDENSED_MARKER = "... [condensed view: lines {start}-{end} omitted] ..."
+
+
+def settings_digest_v4(settings: V3Settings | None = None) -> str:
+    payload = {
+        "settings": asdict(settings or V3Settings()),
+        "counter": V3_DEFAULT_COUNTER.name,
+        "condensed": CONDENSED_VIEW_VERSION,
+        "marker": CONDENSED_MARKER,
+    }
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:16]
+
+
 @dataclass(slots=True)
 class _Span:
     path: str
@@ -121,6 +153,9 @@ class _Span:
     focus: int | None = None  # line to keep when the span must be reduced
     header_end: int | None = None
     partial: bool = False
+    # v4 condensed view: the kept line numbers (None = the whole start..end range)
+    lines: tuple[int, ...] | None = None
+    depth: int | None = None
 
 
 @dataclass(slots=True)
@@ -157,10 +192,13 @@ class _V3:
         source: SourceProvider,
         counter: TokenCounter,
         settings: V3Settings,
+        *,
+        condense: bool = False,
     ) -> None:
         self.budget = budget
         self.settings = settings
         self.counter = counter
+        self.condense = condense
         self.state = _State()
         self.resolver = SymbolResolver(
             source, max_modules=settings.max_modules, max_file_bytes=budget.max_file_bytes
@@ -663,13 +701,16 @@ class _V3:
             nonlocal used
             lines = texts[part.path]
             done = covered.get(part.path, set())
-            new_lines = [n for n in range(part.start, part.end + 1) if n not in done]
+            wanted = part.lines if part.lines is not None else range(part.start, part.end + 1)
+            new_lines = [n for n in wanted if n not in done]
             if not new_lines:
                 chosen.append(part)  # its reason merges into an existing range
                 return None
             if part.path not in covered and len(covered) >= self.budget.max_files:
                 return "max_files limit reached"
             cost = self.counter.count("\n".join(lines[n - 1] for n in new_lines)) + 1
+            if part.lines is not None:
+                cost += self._marker_cost(part, done)
             if not any(n - 1 in done or n + 1 in done for n in (part.start, part.end)):
                 # starts a new block: its prompt header counts as well
                 cost += self._header_cost(
@@ -715,6 +756,52 @@ class _V3:
             problem = place(part, use_caps=False)
             if problem is not None and id(part) not in reoffered:
                 rejected.append((part, problem))  # re-offers are reported as remainders
+        if self.condense:
+            # v4 pass 3. v3's selection above is the starting point and every other candidate
+            # keeps its place. (a) A definition v3 could only show as a head (not whole) gets a
+            # condensed view instead of that head, paid from the head's own budget plus what is
+            # left; if no view fits, v3's head is restored. (b) A candidate dropped for lack of
+            # budget gets a condensed view if one fits in what is left.
+
+            def rebuild(parts: list[_Span]) -> None:
+                nonlocal used, chosen
+                chosen = []
+                covered.clear()
+                group_used.clear()
+                used = 0
+                for kept_part in parts:
+                    place(kept_part, use_caps=False)
+
+            whole_placed = {(s.path, s.start, s.end) for s in chosen if not s.partial}
+            for span, _limit in sorted(reduced, key=lambda r: (r[0].priority, r[0].order)):
+                if (span.path, span.start, span.end) in whole_placed:
+                    continue
+                heads = [
+                    c
+                    for c in chosen
+                    if c.partial
+                    and c.lines is None
+                    and c.order == span.order
+                    and c.path == span.path
+                ]
+                # the view must keep every code line the head showed (only docstring, comment
+                # and blank lines may go), so v4 never shows less code than v3
+                code = self._code_lines(span, texts[span.path])
+                require = {n for h in heads for n in range(h.start, h.end + 1) if n in code}
+                snapshot = list(chosen)
+                rebuild([c for c in snapshot if all(c is not h for h in heads)])
+                if self._try_view(span, texts, covered, budget - used, place, require):
+                    continue
+                rebuild(snapshot)
+            still: list[tuple[_Span, str]] = []
+            for part, problem in sorted(rejected, key=lambda r: (r[0].priority, r[0].order)):
+                if problem == "token budget exhausted" and self._try_view(
+                    part, texts, covered, budget - used, place
+                ):
+                    reduced.append((part, -1))
+                    continue
+                still.append((part, problem))
+            rejected = still
         for span, limit in reduced:
             done = covered.get(span.path, set())
             for start, end in _runs(n for n in range(span.start, span.end + 1) if n not in done):
@@ -723,8 +810,13 @@ class _V3:
                         path=span.path,
                         start_line=start,
                         end_line=end,
-                        reason=f"definition exceeds the per-definition cap ({limit} tokens) "
-                        f"and the remaining budget: {span.reason}"[:300],
+                        reason=(
+                            f"condensed view ({CONDENSED_VIEW_VERSION}): docstring, comments, "
+                            f"blank lines or deeper nesting omitted: {span.reason}"
+                            if self._condensed_chosen(span, chosen)
+                            else f"definition exceeds the per-definition cap ({limit} tokens) "
+                            f"and the remaining budget: {span.reason}"
+                        )[:300],
                     )
                 )
         for part, problem in sorted(rejected, key=lambda r: (r[0].priority, r[0].order)):
@@ -816,6 +908,117 @@ class _V3:
             )
         return parts
 
+    def _try_view(
+        self,
+        span: _Span,
+        texts: dict[str, list[str]],
+        covered: dict[str, set[int]],
+        left: int,
+        place: Callable[..., str | None],
+        require: set[int] | None = None,
+    ) -> bool:
+        """Place a condensed view of ``span`` if one fits in ``left`` tokens (v4)."""
+        done = covered.get(span.path, set())
+        header = 0
+        if not any(span.start - 1 <= n <= span.end + 1 for n in done):
+            header = self._header_cost(
+                span.path, span.start, span.end, _short_reason([span.reason])
+            )
+        view = self._condense(span, texts[span.path], left - header, done, require)
+        return view is not None and place(view, use_caps=False) is None
+
+    def _condensed_chosen(self, span: _Span, chosen: list[_Span]) -> bool:
+        return self.condense and any(
+            c.lines is not None and c.order == span.order and c.path == span.path for c in chosen
+        )
+
+    def _code_lines(self, span: _Span, lines: list[str]) -> set[int]:
+        """Signature and body code lines of ``span`` (no docstring, comment or blank line)."""
+        structure = self._structure(span, lines)
+        if structure is None:
+            return set(range(span.start, span.end + 1))
+        head, depth = structure
+        return set(head) | set(depth)
+
+    def _structure(self, span: _Span, lines: list[str]) -> tuple[list[int], dict[int, int]] | None:
+        start, end = span.start, span.end
+        signature_end = start
+        for n in range(start, min(end, start + 40) + 1):
+            if lines[n - 1].rstrip().endswith(":"):
+                signature_end = n
+                break
+        header_end = max(signature_end, min(span.header_end or signature_end, end))
+        body = [
+            n
+            for n in range(header_end + 1, end + 1)
+            if lines[n - 1].strip() and not lines[n - 1].lstrip().startswith("#")
+        ]
+        if not body:
+            return None
+
+        def indent(n: int) -> int:
+            return len(lines[n - 1]) - len(lines[n - 1].lstrip(" \t"))
+
+        base = min(indent(n) for n in body)
+        steps = sorted({indent(n) - base for n in body if indent(n) > base})
+        unit = steps[0] if steps else 4
+        return list(range(start, signature_end + 1)), {
+            n: (indent(n) - base) // max(unit, 1) for n in body
+        }
+
+    def _condense(
+        self,
+        span: _Span,
+        lines: list[str],
+        allowance: int,
+        done: set[int] | None = None,
+        require: set[int] | None = None,
+    ) -> _Span | None:
+        """Condensed view of ``span`` whose NEW lines (not in ``done``) and marker lines fit
+        ``allowance`` tokens, or None (v4). The largest nesting depth that fits is used; lines
+        in ``require`` are always kept."""
+        done = done or set()
+        require = require or set()
+        if allowance <= 0 or span.end - span.start < 2:
+            return None
+        start, end = span.start, span.end
+        structure = self._structure(span, lines)
+        if structure is None:
+            return None
+        head, depth = structure
+        body = sorted(depth)
+        for level in range(max(depth.values()), -1, -1):
+            kept = tuple(sorted(set(head + [n for n in body if depth[n] <= level]) | require))
+            view = _Span(
+                span.path,
+                start,
+                end,
+                span.priority,
+                span.order,
+                f"{span.reason}; condensed view (depth <= {level})",
+                partial=True,
+                lines=kept,
+                depth=level,
+            )
+            new = [n for n in kept if n not in done]
+            if not new:
+                return None  # nothing the reader has not seen already
+            cost = (
+                self.counter.count("\n".join(lines[n - 1] for n in new))
+                + 1
+                + self._marker_cost(view, done)
+            )
+            if cost <= allowance:
+                return view
+        return None
+
+    def _marker_cost(self, part: _Span, done: set[int] | None = None) -> int:
+        if part.lines is None:
+            return 0
+        kept = set(part.lines) | (done or set())
+        gaps = _runs(n for n in range(part.start, part.end + 1) if n not in kept)
+        return sum(self.counter.count(CONDENSED_MARKER.format(start=a, end=b)) + 1 for a, b in gaps)
+
     def _drop(self, span: _Span, reason: str) -> None:
         self.state.dropped.append(
             DroppedRange(
@@ -832,7 +1035,7 @@ class _V3:
         blocks: list[tuple[tuple[int, int], ContextSnippet]] = []
         for path, numbers in covered.items():
             lines = texts[path]
-            for start, end in _runs(sorted(numbers)):
+            for start, end, gaps in self._blocks(path, numbers, chosen):
                 parts = [s for s in chosen if s.path == path and s.start <= end and s.end >= start]
                 rank = min(((s.priority, s.order) for s in parts), default=(9, 0))
                 reasons = list(
@@ -840,7 +1043,7 @@ class _V3:
                         s.reason for s in sorted(parts, key=lambda s: (s.priority, s.order))
                     )
                 )
-                content = "\n".join(lines[start - 1 : end])
+                content = _render(lines, start, end, gaps)
                 redacted = redact_secrets(content)
                 blocks.append(
                     (
@@ -851,7 +1054,7 @@ class _V3:
                             end_line=end,
                             content=redacted,
                             reason=_short_reason(reasons),
-                            truncated=any(s.partial for s in parts),
+                            truncated=any(s.partial for s in parts) or bool(gaps),
                             redacted=redacted != content,
                         ),
                     )
@@ -860,6 +1063,25 @@ class _V3:
         snippets = [b[1] for b in blocks]
         used = sum(self._snippet_cost(s) for s in snippets)
         return snippets, used
+
+    def _blocks(
+        self, path: str, numbers: set[int], chosen: list[_Span]
+    ) -> list[tuple[int, int, list[tuple[int, int]]]]:
+        """Line runs of ``path``; v4 joins runs separated only by lines a condensed view left
+        out into one block (the left-out runs become marker lines)."""
+        runs = _runs(sorted(numbers))
+        if not self.condense:
+            return [(a, b, []) for a, b in runs]
+        views = [s for s in chosen if s.path == path and s.lines is not None]
+        merged: list[tuple[int, int, list[tuple[int, int]]]] = []
+        for a, b in runs:
+            if merged:
+                pa, pb, gaps = merged[-1]
+                if any(v.start <= pa and b <= v.end for v in views):
+                    merged[-1] = (pa, b, [*gaps, (pb + 1, a - 1)])
+                    continue
+            merged.append((a, b, []))
+        return merged
 
     def _snippet_cost(self, snippet: ContextSnippet) -> int:
         """Content plus the block header/footer the analysis prompt renders around it."""
@@ -876,6 +1098,19 @@ class _V3:
 
 
 # ------------------------------------------------------------------ helpers
+def _render(lines: list[str], start: int, end: int, gaps: list[tuple[int, int]]) -> str:
+    if not gaps:
+        return "\n".join(lines[start - 1 : end])
+    out: list[str] = []
+    n = start
+    for a, b in gaps:
+        out.extend(lines[n - 1 : a - 1])
+        out.append(CONDENSED_MARKER.format(start=a, end=b))
+        n = b + 1
+    out.extend(lines[n - 1 : end])
+    return "\n".join(out)
+
+
 def _ordered_findings(classification: Classification) -> list[ErrorFinding]:
     findings: list[ErrorFinding] = []
     if classification.primary is not None:
@@ -929,11 +1164,12 @@ def build_v3(
     counter: TokenCounter | None = None,
     tokenizer: TokenCounter | None = None,
     settings: V3Settings | None = None,
+    condense: bool = False,
 ) -> RepositoryContext:
     from app.services.context_builder import estimate_tokens
 
     counter = counter or V3_DEFAULT_COUNTER
-    builder = _V3(budget, source, counter, settings or V3Settings())
+    builder = _V3(budget, source, counter, settings or V3Settings(), condense=condense)
     builder.collect(classification)
     snippets, used = builder.pack()
     state = builder.state
@@ -956,11 +1192,32 @@ def build_v3(
         total_chars=total_chars,
         estimated_tokens=estimate_tokens(total_chars),
         budget_tokens=budget.max_tokens,
-        builder_version="v3",
+        builder_version="v4" if condense else "v3",
         budget_counter=counter.name,
         budget_tokens_used=used,
         measured_tokens=measured,
         tokenizer=tokenizer.name if tokenizer is not None else None,
         dropped=state.dropped,
         unresolved=state.unresolved,
+    )
+
+
+def build_v4(
+    classification: Classification,
+    source: SourceProvider,
+    budget: ContextBudget,
+    *,
+    counter: TokenCounter | None = None,
+    tokenizer: TokenCounter | None = None,
+    settings: V3Settings | None = None,
+) -> RepositoryContext:
+    """Context builder v4 = v3 + condensed views (FAZ 8C-2D-1)."""
+    return build_v3(
+        classification,
+        source,
+        budget,
+        counter=counter,
+        tokenizer=tokenizer,
+        settings=settings,
+        condense=True,
     )

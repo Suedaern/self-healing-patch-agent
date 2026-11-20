@@ -61,8 +61,12 @@ ARM_FIELDS = frozenset(
         "prompt_budget",
         "analysis_prompt_version",
         "patch_apply_policy",
+        "analysis_validation",  # FAZ 8C-2D-1 (r3)
     }
 )
+# Component fields added later are left out of ``components`` while at their default, so the
+# components recorded in earlier frozen plans (r2) are reproduced unchanged.
+LATER_COMPONENT_DEFAULTS: dict[str, object] = {"analysis_validation": None}
 DONE = {TrialStatus.COMPLETED.value, TrialStatus.ERROR.value, TrialStatus.SKIPPED.value}
 DB_NAME = "experiment.db"
 BOOTSTRAP_ITERATIONS = 10_000
@@ -104,6 +108,7 @@ def check_arms(arms: Sequence[Arm]) -> dict[str, Any]:
                 k: v
                 for k, v in arm.config.model_dump(mode="json").items()
                 if k in ARM_FIELDS - {"name", "description"}
+                and not (k in LATER_COMPONENT_DEFAULTS and v == LATER_COMPONENT_DEFAULTS[k])
             },
         }
         for arm in arms

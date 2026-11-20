@@ -56,11 +56,21 @@ def _components(config: Any) -> dict[str, Any]:
     return {k: v for k, v in config.model_dump(mode="json").items() if k in COMPONENTS}
 
 
-def run(plans: Path, max_trials: int) -> dict[str, Any]:
+def run(
+    plans: Path, max_trials: int, pilot_suffix: str = "", main_suffix: str = "-r2"
+) -> dict[str, Any]:
+    """``pilot_suffix`` / ``main_suffix`` select a revision (FAZ 8C-2D-1: ``-r3`` / ``-r3``)."""
     problems: list[str] = []
     result: dict[str, Any] = {"started_at": datetime.now(UTC).isoformat(), "llm_calls_made": 0}
-    configs = {a: load_config(ROOT / f"experiments/configs/shpa-v2-pilot-{a}.yaml") for a in "abc"}
-    mains = {a: load_config(ROOT / f"experiments/configs/shpa-v2-{a}-r2.yaml") for a in "abc"}
+    configs = {
+        a: load_config(ROOT / f"experiments/configs/shpa-v2-pilot-{a}{pilot_suffix}.yaml")
+        for a in "abc"
+    }
+    mains = {
+        a: load_config(ROOT / f"experiments/configs/shpa-v2-{a}{main_suffix}.yaml") for a in "abc"
+    }
+    if pilot_suffix or main_suffix != "-r2":
+        result["configurations"] = {"pilot_suffix": pilot_suffix, "main_suffix": main_suffix}
 
     # 1. arm isolation
     base = {k: v for k, v in configs["a"].model_dump(mode="json").items() if k not in ARM_FIELDS}
@@ -91,7 +101,7 @@ def run(plans: Path, max_trials: int) -> dict[str, Any]:
         frozen_rows = json.loads((plans / arm / "schedule.json").read_bytes())
         benchmark = load_benchmark(ROOT / config.benchmark)
         cases = config.cases.select(benchmark.cases)
-        rows = schedule(expand(config, cases, f"shpa-v2-pilot-{arm}-1"))
+        rows = schedule(expand(config, cases, f"shpa-v2-pilot-{arm}{pilot_suffix}-1"))
         ok = rows == frozen_rows and schedule_sha256(rows) == frozen["schedule_sha256"]
         units[arm] = {(r["case_id"], r["model_key"]) for r in rows}
         total += len(rows)
@@ -144,10 +154,11 @@ def run(plans: Path, max_trials: int) -> dict[str, Any]:
     for arm, config in configs.items():
         pb = config.prompt_budget
         entry: dict[str, Any] = {"prompt_budget": None if pb is None else pb.model_dump()}
-        if pb is not None:
-            entry["max_prompt_tokens"] = pb.num_ctx - pb.reserve_output
-            if entry["max_prompt_tokens"] != 6144:
-                problems.append(f"pilot {arm}: full prompt limit is not 6144")
+        if pb is not None or config.prompt_diagnostics:  # both need the exact tokenizer
+            if pb is not None:
+                entry["max_prompt_tokens"] = pb.num_ctx - pb.reserve_output
+                if entry["max_prompt_tokens"] != 6144:
+                    problems.append(f"pilot {arm}: full prompt limit is not 6144")
             tokenizers = {}
             for spec in config.models:
                 try:
@@ -174,6 +185,12 @@ def run(plans: Path, max_trials: int) -> dict[str, Any]:
             "runner": config.runner,
             "docker_image": config.docker_image,
         }
+        if pilot_suffix:  # FAZ 8C-2D-1 components
+            settings[arm].update(
+                memory_guard=config.memory_guard.version if config.memory_guard else None,
+                prompt_diagnostics=config.prompt_diagnostics,
+                patch_marker_escape=config.patch_marker_escape,
+            )
         if sv.get("verification") != "fail-closed-v1":
             problems.append(f"pilot {arm}: verification is not fail-closed-v1")
         if not config.model_isolation:
@@ -204,8 +221,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--plans", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--max-trials", type=int, default=30)
+    parser.add_argument("--pilot-suffix", default="", help="revision, e.g. -r3")
+    parser.add_argument("--main-suffix", default="-r2", help="ablation arms compared, e.g. -r3")
     args = parser.parse_args(argv)
-    result = run(args.plans, args.max_trials)
+    result = run(args.plans, args.max_trials, args.pilot_suffix, args.main_suffix)
     args.out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"passed": result["passed"], "problems": result["problems"]}, indent=1))
     return 0 if result["passed"] else 1

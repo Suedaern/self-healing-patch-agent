@@ -96,7 +96,7 @@ def test_reads_stay_inside_the_agent_visible_repository(snapshots, benchmark) ->
 
 def test_unknown_version_rejected() -> None:
     with pytest.raises(ValueError, match="unknown context builder version"):
-        ContextBuilder(version="v4")  # type: ignore[arg-type]
+        ContextBuilder(version="v9")  # type: ignore[arg-type]  # (v4 exists since FAZ 8C-2D-1)
 
 
 # ------------------------------------------------------------------ R1

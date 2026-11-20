@@ -45,7 +45,12 @@ from app.domain.analysis import Classification, RepositoryContext
 from app.domain.enums import ErrorType, PatchFormat
 from app.infrastructure.source.providers import LocalRepositorySource
 from app.llm.base import LLMProvider
-from app.services.context_builder import ContextBudget, ContextBuilder, ContextBuilderVersion
+from app.services.context_builder import (
+    ContextBudget,
+    ContextBuilder,
+    ContextBuilderVersion,
+    shown_line_ranges,
+)
 from app.services.patching.validator import PatchPolicy, PatchValidator, is_test_path
 from app.services.python_index import index_module, parse_python
 from app.services.token_counter import TokenCounter, chat_prompt_text
@@ -110,6 +115,8 @@ def case_oracle(case: BenchmarkCase) -> Oracle:
 
 # ------------------------------------------------------------------ metrics
 def _ranges(context: RepositoryContext) -> dict[str, list[tuple[int, int]]]:
+    if context.builder_version == "v4":  # condensed views: only the lines actually shown
+        return shown_line_ranges(context)
     result: dict[str, list[tuple[int, int]]] = {}
     for s in context.snippets:
         end = s.start_line + s.content.count("\n") if s.truncated else s.end_line

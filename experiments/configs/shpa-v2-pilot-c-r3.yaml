@@ -1,0 +1,66 @@
+# FAZ 8C-2D-1 pilot of SHPA-v2 arm C r3 (prepared; NOT run, requires approval).
+# shpa-v2-pilot-c.yaml + the r3 component versions; development cases of
+# benchmark/validation-v1 only. NOT an independent validation; never pooled with the ablation.
+name: shpa-v2-pilot-c-r3
+description: >-
+  SHPA-v2-C (r3): v2-B (r3) + analysis-v2 / analysis-validation-v3 + patch apply policy safe-v2.
+benchmark: benchmark/validation-v1
+cases:
+  ids:
+  - boltons-research-shared-subtrees
+  - docstring-rest-trailing-block
+  - parse-microsecond-precision
+  - schema-json-null-type
+  - schema-tuple-key-message
+models:
+  - key: qwen2.5-3b
+    provider: ollama
+    model: qwen2.5:3b-instruct-q4_K_M
+    digest: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 600
+  - key: qwen2.5-7b
+    provider: ollama
+    model: qwen2.5:7b-instruct-q4_K_M
+    digest: 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 600
+feedback: [retry_no_feedback]
+patch_formats: [block_replacement]
+repetitions: 1
+seed_strategy: per_repetition
+runner: docker
+docker_image: self-healing-test-runner:py3.13
+test_timeout_seconds: 120
+ollama_url: http://127.0.0.1:11434
+warmup: true
+order: blocked
+llm_reset: unload_before_trial
+retry_notice: retry-neutral-v1
+llm_connection: per_request
+connection_probe: true
+model_isolation: true
+memory_guard:
+  min_available_mib: 768
+  recheck_seconds: 15
+  rechecks: 4
+  version: memory-guard-v2
+  monitor_seconds: 2
+  cancel_after_seconds: 15
+patch_marker_escape: reversible-v2
+prompt_diagnostics: true
+context_builder: v4
+context_max_tokens: 3500
+prompt_budget:
+  num_ctx: 8192
+  reserve_output: 2048
+analysis_prompt_version: analysis-v2
+analysis_validation: analysis-validation-v3
+patch_apply_policy: safe-v2
+output_dir: data/benchmarks

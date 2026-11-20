@@ -82,6 +82,8 @@ class AnalysisSettings:
     review_threshold: float = 0.5
     patch_format: PatchFormat = PatchFormat.BLOCK_REPLACEMENT
     experiment_id: str | None = None
+    # None = derived from the prompt version (unchanged); "analysis-validation-v3" (FAZ 8C-2D-1)
+    validation_version: str | None = None
 
 
 def _ms(start: float, end: float) -> int:
@@ -262,6 +264,7 @@ class AnalysisStage:
             json_repair_attempts=self._settings.json_repair_attempts,
             review_threshold=self._settings.review_threshold,
             budget=self._budget,
+            validation_policy=self._settings.validation_version,
         )
         try:
             outcome = agent.analyze(classification, context)

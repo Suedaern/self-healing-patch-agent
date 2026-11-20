@@ -1,0 +1,59 @@
+"""FAZ 8C-2D-1: full analysis prompt after prompt-budget-v1 fitting, context v3 vs v4 (no LLM).
+
+For every development case of benchmark/validation-v1 the context is built with budget 3500
+(v3 and v4), then fitted to the full-prompt limit 6144 (num_ctx 8192 - reserve 2048) with the
+exact local Qwen2 tokenizer, for the analysis prompts of arm B (analysis-v1) and C (analysis-v2).
+Usage (project root, PYTHONPATH=.): python prompt_fit.py <out.json>
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+from app.agents.analysis_agent import AnalysisAgent
+from app.agents.prompts import load_prompts
+from app.benchmark.context_snapshot import build_case_context
+from app.benchmark.dataset import load_benchmark
+from app.llm.mock_provider import MockLLMProvider
+from app.services.context_builder import ContextBudget, ContextBuilder
+from app.services.prompt_budget import PromptBudget, fit_analysis_context
+from app.services.token_counter import BpeTokenizer, resolve_ollama_gguf
+
+DIGEST = "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+tok = BpeTokenizer.from_gguf(resolve_ollama_gguf("qwen2.5:3b-instruct-q4_K_M", expected_digest=DIGEST))
+budget = PromptBudget(tok, num_ctx=8192, reserve_output=2048)
+rows = []
+for case in load_benchmark(Path("benchmark/validation-v1")).cases:
+    for version in ("v3", "v4"):
+        builder = ContextBuilder(ContextBudget(max_tokens=3500), version=version)  # type: ignore[arg-type]
+        with tempfile.TemporaryDirectory() as work:
+            classification, context, _req = build_case_context(case, builder, Path(work))
+        for prompt in ("analysis-v1", "analysis-v2"):
+            agent = AnalysisAgent(MockLLMProvider(["{}"]), load_prompts(prompt))
+            _fitted, fit = fit_analysis_context(
+                classification, context, budget,
+                lambda ctx, c=classification, a=agent: a.messages(a.render(c, ctx)),
+            )
+            rows.append({"case": case.case_id, "supported": case.meta.supported,
+                         "context_builder": version, "analysis_prompt": prompt,
+                         "tokens_initial": fit.tokens_initial, "tokens_final": fit.tokens_final,
+                         "reduced": fit.reduced, "steps": fit.steps, "ok": fit.ok,
+                         "critical_kept": fit.critical_kept})
+summary = {
+    f"{v}/{p}": {
+        "cases": len(sel),
+        "max_tokens_final": max(r["tokens_final"] for r in sel),
+        "over_6144": sum(r["tokens_final"] > 6144 for r in sel),
+        "reduced": sum(bool(r["reduced"]) for r in sel),
+        "not_ok": sum(not r["ok"] for r in sel),
+        "critical_lost": sum(r["critical_kept"] is False for r in sel),
+    }
+    for v in ("v3", "v4") for p in ("analysis-v1", "analysis-v2")
+    for sel in [[r for r in rows if r["context_builder"] == v and r["analysis_prompt"] == p]]
+}
+Path(sys.argv[1]).write_text(json.dumps({"tokenizer": tok.name, "limit": 6144, "summary": summary,
+                                         "rows": rows}, indent=1) + "\n", "utf-8", newline="\n")
+print(json.dumps(summary, indent=1))

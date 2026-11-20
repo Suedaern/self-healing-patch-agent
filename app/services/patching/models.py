@@ -49,6 +49,8 @@ class PatchRejectionCode(StrEnum):
     # apply policy safe-v2 (FAZ 8C-1C)
     BLOCK_OUTSIDE_SHOWN_CONTEXT = "block_outside_shown_context"
     SYNTAX_ERROR_AFTER_PATCH = "syntax_error_after_patch"
+    # marker escape reversible-v2 (FAZ 8C-2D-1)
+    MARKER_ESCAPE_INVALID = "marker_escape_invalid"
 
 
 class PatchRejected(Exception):  # noqa: N818 - domain name
@@ -160,13 +162,15 @@ class PatchProposal(BaseModel):
     # apply policy safe-v2 only (None for exact-v1, whose proposals are unchanged)
     apply_policy: str | None = None
     applied_changes: list[dict[str, object]] | None = None
+    # marker escape reversible-v2 only: what the reversal did per change (FAZ 8C-2D-1)
+    marker_escape: list[dict[str, object]] | None = None
 
     @model_serializer(mode="wrap")
     def _omit_unset_policy_fields(self, handler: SerializerFunctionWrapHandler) -> Any:
-        # exact-v1 proposals serialise byte-for-byte as before FAZ 8C-1C
+        # exact-v1 / zwsp-v1 proposals serialise byte-for-byte as before FAZ 8C-1C
         data = handler(self)
         if isinstance(data, dict):
-            for key in ("apply_policy", "applied_changes"):
+            for key in ("apply_policy", "applied_changes", "marker_escape"):
                 if data.get(key) is None:
                     data.pop(key, None)
         return data

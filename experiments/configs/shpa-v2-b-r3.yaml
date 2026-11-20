@@ -1,0 +1,60 @@
+# FAZ 8C-2D-1 SHPA-v2 ablation arm B, revision r3 (prepared; NOT run, requires approval).
+# shpa-v2-b-r2.yaml + the FAZ 8C-2D-1 component versions (docs/faz8c2d1-system-fixes.md);
+# benchmark shpa-validation 2.1.0, design abc-latin-blocks-v1, analysis ablation-analysis-v1.
+name: shpa-v2-b-r3
+description: >-
+  SHPA-v2-B (r3): v2-A + context builder v4 (v3 + condensed views, 3500 tokens) + prompt-budget-v1 (6144) + the r3 system fixes.
+benchmark: benchmark/validation-v2-1
+cases:
+  include_unsupported: true
+models:
+  - key: qwen2.5-3b
+    provider: ollama
+    model: qwen2.5:3b-instruct-q4_K_M
+    digest: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 600
+  - key: qwen2.5-7b
+    provider: ollama
+    model: qwen2.5:7b-instruct-q4_K_M
+    digest: 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 600
+feedback: [retry_no_feedback]
+patch_formats: [block_replacement]
+repetitions: 3
+seed_strategy: per_repetition
+runner: docker
+docker_image: self-healing-test-runner:py3.13
+test_timeout_seconds: 120
+ollama_url: http://127.0.0.1:11434
+warmup: true
+order: model_blocks
+order_seed: 20261122
+min_case_gap: 3
+llm_reset: unload_before_trial
+retry_notice: retry-neutral-v1
+llm_connection: per_request
+connection_probe: true
+model_isolation: true
+memory_guard:
+  min_available_mib: 768
+  recheck_seconds: 15
+  rechecks: 4
+  version: memory-guard-v2
+  monitor_seconds: 2
+  cancel_after_seconds: 15
+patch_marker_escape: reversible-v2
+prompt_diagnostics: true
+context_builder: v4
+context_max_tokens: 3500
+prompt_budget:
+  num_ctx: 8192
+  reserve_output: 2048
+output_dir: data/benchmarks

@@ -168,6 +168,8 @@ def run_scenario(
     prompt_budget: PromptBudget | None = None,
     analysis_prompt_version: str = "analysis-v1",
     patch_apply_policy: str = "exact-v1",
+    patch_marker_escape: str = "zwsp-v1",
+    analysis_validation: str | None = None,
 ) -> ScenarioResult:
     """``pull_requests``: ``fake`` = in-memory GitHub double; ``git`` = the same double backed
     by a local bare repository that receives a REAL ``git push`` (never a real GitHub)."""
@@ -238,6 +240,7 @@ def run_scenario(
             prompt_version=patch_prompt_version,
             experiment_id=experiment_id,
             apply_policy=patch_apply_policy,
+            marker_escape=patch_marker_escape,
         ),
         prompt_budget=prompt_budget,
     )
@@ -270,6 +273,7 @@ def run_scenario(
             experiment_id=experiment_id,
             patch_format=patch_format,
             prompt_version=analysis_prompt_version,
+            validation_version=analysis_validation,
         ),
         patch_stage=controller,
         preflight=lambda: check_runner_health(runner),

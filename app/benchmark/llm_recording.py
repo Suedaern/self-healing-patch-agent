@@ -9,6 +9,19 @@ The warm-up sends one tiny request before a model's first measured trial, so the
 load is recorded on its own (``warmup``) and not mixed into the first trial's latency. A later
 reload (e.g. after Ollama's keep-alive expired) stays visible through per-call ``load`` times.
 Values that a provider does not report are stored as ``None``, never estimated.
+
+FAZ 8C-2D-1 additions (both optional; without them the recorder behaves and records exactly as
+before):
+
+* ``prompt-diag-v1`` (``PromptDiagnostics``): the exact token count of the full prompt (local
+  tokenizer, chat template included), the configured context window and output reserve and the
+  provider's reported prompt count are stored per call, with an explicit diagnosis. Ollama's
+  ``prompt_eval_count`` excludes a cached prefix, so a lower provider count after an earlier
+  call of the same session is NOT treated as truncation; a missing provider count is never
+  evidence. ``prompt_truncation_suspected`` is a suspicion flag, not a proof, and is never
+  mapped to a model decline or a wrong analysis. Behaviour is unchanged (measurement only).
+* ``gate``: a callable run before every call (memory-guard-v2); it may raise to stop the trial
+  before a new heavy operation starts.
 """
 
 from __future__ import annotations
@@ -21,6 +34,8 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any
 
+from collections.abc import Callable
+
 from app.llm.base import (
     ChatMessage,
     GenerationConfig,
@@ -29,6 +44,54 @@ from app.llm.base import (
     LLMRequest,
     LLMResponse,
 )
+from app.benchmark.config import PROMPT_DIAGNOSTICS_VERSION
+from app.services.token_counter import TokenCounter, chat_messages_text
+
+
+@dataclass(frozen=True, slots=True)
+class PromptDiagnostics:
+    """Exact prompt-size measurement for one model (prompt-diag-v1)."""
+
+    counter: TokenCounter
+    num_ctx: int
+    reserve_output: int  # the configured output limit (num_predict)
+
+    def measure(self, request: LLMRequest) -> int:
+        return self.counter.count(
+            chat_messages_text([(m.role, m.content) for m in request.messages])
+        )
+
+    def diagnose(
+        self, exact: int, provider: int | None, *, cache_possible: bool
+    ) -> dict[str, Any]:
+        exceeds = exact > self.num_ctx
+        if provider is None:
+            count, diagnosis = "missing", "provider_count_missing"
+        elif provider == exact:
+            count, diagnosis = "equal", "consistent"
+        elif provider > exact:
+            count, diagnosis = "higher", "provider_count_higher"
+        elif cache_possible:
+            count, diagnosis = "lower", "provider_count_lower_prompt_cache_possible"
+        else:
+            count, diagnosis = "lower", "provider_count_lower_without_cache"
+        if exceeds:
+            diagnosis = "exceeds_context_window"
+        suspected = exceeds or diagnosis == "provider_count_lower_without_cache"
+        return {
+            "version": PROMPT_DIAGNOSTICS_VERSION,
+            "exact_prompt_tokens": exact,
+            "num_ctx": self.num_ctx,
+            "reserve_output": self.reserve_output,
+            "output_space_tokens": self.num_ctx - exact,
+            "exceeds_context_window": exceeds,
+            "output_reserve_violated": exact > self.num_ctx - self.reserve_output,
+            "provider_prompt_tokens": provider,
+            "provider_count": count,
+            "prompt_cache_possible": cache_possible,
+            "prompt_truncation_suspected": suspected,
+            "diagnosis": diagnosis,
+        }
 
 # Asks for JSON: providers run in JSON mode, and a non-JSON prompt in JSON mode can make a
 # model emit whitespace until the output limit.
@@ -56,6 +119,8 @@ class CallRecord:
     # (retries included). ``None`` = the provider does not expose HTTP requests (e.g. mocks).
     call_id: str | None = None
     http_attempts: list[dict[str, Any]] | None = None
+    # FAZ 8C-2D-1 prompt-diag-v1 (only when configured; omitted from as_dict otherwise)
+    prompt_diagnostics: dict[str, Any] | None = None
 
     @property
     def http_requests(self) -> int | None:
@@ -71,6 +136,12 @@ class CallRecord:
         return self.latency_ms - total
 
     def as_dict(self) -> dict[str, Any]:
+        data = self._base_dict()
+        if self.prompt_diagnostics is not None:
+            data["prompt_diagnostics"] = self.prompt_diagnostics
+        return data
+
+    def _base_dict(self) -> dict[str, Any]:
         return {
             "latency_ms": self.latency_ms,
             "timings_ms": self.timings_ms,
@@ -141,7 +212,21 @@ class CallLog:
 
         observed = [c for c in self.calls if c.http_attempts is not None]
         http_known = bool(self.calls) and len(observed) == len(self.calls)
+        diagnosed = [c.prompt_diagnostics for c in self.calls if c.prompt_diagnostics is not None]
+        extra: dict[str, Any] = {}
+        if diagnosed:
+            extra = {
+                "prompt_diagnostics_version": PROMPT_DIAGNOSTICS_VERSION,
+                "prompt_truncation_suspected_calls": sum(
+                    1 for d in diagnosed if d["prompt_truncation_suspected"]
+                ),
+                "prompt_exceeds_context_window_calls": sum(
+                    1 for d in diagnosed if d["exceeds_context_window"]
+                ),
+                "max_exact_prompt_tokens": max(d["exact_prompt_tokens"] for d in diagnosed),
+            }
         return {
+            **extra,
             "calls": len(self.calls),
             "failed_calls": len(self.calls) - len(ok),
             # FAZ 7D-1: logical calls vs physical HTTP requests (None if not observable)
@@ -178,11 +263,19 @@ class RecordingProvider:
     """Transparent ``LLMProvider`` decorator that appends one ``CallRecord`` per call."""
 
     def __init__(
-        self, inner: LLMProvider, log: CallLog, sequence: CallSequence | None = None
+        self,
+        inner: LLMProvider,
+        log: CallLog,
+        sequence: CallSequence | None = None,
+        *,
+        diagnostics: PromptDiagnostics | None = None,
+        gate: Callable[[str], None] | None = None,
     ) -> None:
         self._inner = inner
         self._log = log
         self._sequence = sequence
+        self._diagnostics = diagnostics
+        self._gate = gate
 
     @property
     def name(self) -> str:
@@ -197,6 +290,11 @@ class RecordingProvider:
         return self._inner.config
 
     def generate(self, request: LLMRequest) -> LLMResponse:
+        if self._gate is not None:
+            self._gate("llm_call")  # may stop the trial before a new heavy operation
+        exact = self._diagnostics.measure(request) if self._diagnostics else None
+        # Ollama keeps only the previous prompt's prefix cached (cleared by a model unload)
+        cache_possible = self._sequence is not None and self._sequence.last_input is not None
         started_at = datetime.now(UTC).isoformat()
         input_sha = request_sha256(request, self._inner.config, self._inner.model)
         position, same = self._sequence.next(input_sha) if self._sequence else (None, None)
@@ -225,6 +323,7 @@ class RecordingProvider:
                     same_input_as_previous_call=same,
                     call_id=call_id,
                     http_attempts=attempts,
+                    prompt_diagnostics=self._diagnose(exact, None, cache_possible),
                 )
             )
             raise
@@ -244,9 +343,17 @@ class RecordingProvider:
                 same_input_as_previous_call=same,
                 call_id=call_id,
                 http_attempts=attempts,
+                prompt_diagnostics=self._diagnose(exact, response.input_tokens, cache_possible),
             )
         )
         return response
+
+    def _diagnose(
+        self, exact: int | None, provider: int | None, cache_possible: bool
+    ) -> dict[str, Any] | None:
+        if self._diagnostics is None or exact is None:
+            return None
+        return self._diagnostics.diagnose(exact, provider, cache_possible=cache_possible)
 
     def close(self) -> None:
         self._inner.close()

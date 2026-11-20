@@ -199,7 +199,23 @@ def test_shpa_components_are_unchanged_since_the_frozen_commit() -> None:
         text=True,
         check=True,
     )
-    assert diff.stdout.strip() == ""
+    # FAZ 8C-2A/8C-2B: no change at all. FAZ 8C-2D-1 adds opt-in component versions in exactly
+    # these files (docs/faz8c2d1-system-fixes.md); their defaults reproduce the frozen
+    # components, which the configuration-hash, system_version, golden and replay tests check.
+    faz8c2d1_versioned = {
+        "app/agents/analysis_agent.py",  # analysis-validation-v3 selection, shown line ranges
+        "app/agents/output_models.py",  # analysis-validation-v3
+        "app/agents/patch_agent.py",  # patch marker escape reversible-v2 (rendering)
+        "app/experiments/runner.py",  # passes the new versions through
+        "app/services/analysis_service.py",  # passes the validation version through
+        "app/services/context_builder.py",  # context builder v4 selection, shown_line_ranges
+        "app/services/context_builder_v3.py",  # v4 condensed views (v3 path unchanged)
+        "app/services/patch_service.py",  # reversible-v2 reversal before matching
+        "app/services/patching/models.py",  # marker_escape_invalid, proposal.marker_escape
+        "app/services/patching/marker_escape.py",  # new module
+    }
+    changed = set(diff.stdout.split())
+    assert changed <= faz8c2d1_versioned, sorted(changed - faz8c2d1_versioned)
 
 
 def _arms() -> list[Arm]:

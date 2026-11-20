@@ -1,0 +1,43 @@
+{
+  "experiment": "shpa-v2-pilot-a-r3",
+  "experiment_run_id": "shpa-v2-pilot-a-r3-1",
+  "config_sha256": "0e6c02eb005cd1653df4e7e6e1bddefa5b8889d98642159695692bae37d7bc9f",
+  "benchmark": "shpa-validation 1.0.0 (db8e18eb8759)",
+  "system_version": {
+    "context_builder": "v2",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1",
+    "verification": "fail-closed-v1",
+    "analysis_prompt": "analysis-v1",
+    "analysis_validation": "analysis-validation-v1",
+    "patch_apply": "exact-v1",
+    "prompt_budget": "off",
+    "patch_marker_escape": "reversible-v2",
+    "prompt_diagnostics": "prompt-diag-v1",
+    "memory_guard": "memory-guard-v2"
+  },
+  "trials": 10,
+  "schedule_sha256": "4a510cbd847a76538ffea8fa9cbea22d4d834aea28ee340fb121bd52c3eb5c8a",
+  "plan_check": {
+    "planned": 10,
+    "expected": 10,
+    "unique_combinations": 10,
+    "unique_trial_ids": 10,
+    "positions_contiguous": true,
+    "min_case_gap": 4,
+    "adjacent_same_case": 0
+  },
+  "position_balance": {
+    "retry_no_feedback/block_replacement": {
+      "early": 4,
+      "middle": 3,
+      "late": 3
+    }
+  },
+  "order_algorithm": "blocked",
+  "analysis_version": "strategy-analysis-v2",
+  "taxonomy_version": "outcome-taxonomy-v1"
+}

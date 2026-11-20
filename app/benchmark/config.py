@@ -57,6 +57,8 @@ from app.agents.analysis_agent import VALIDATION_POLICIES
 from app.services.prompt_budget import PROMPT_BUDGET_VERSION
 from app.services.verification import VERIFICATION_POLICY
 
+PROMPT_DIAGNOSTICS_VERSION = "prompt-diag-v1"  # used by app/benchmark/llm_recording.py
+
 Strategy = Literal["single", "feedback", "retry_no_feedback", "retry_with_feedback"]
 # strategy -> (patch attempt budget, what the model receives about earlier attempts)
 STRATEGIES: dict[str, tuple[int, RetryFeedback]] = {
@@ -81,6 +83,17 @@ POST_V1_DEFAULTS: dict[str, Any] = {
     "prompt_budget": None,
     "analysis_prompt_version": "analysis-v1",
     "patch_apply_policy": "exact-v1",
+    # FAZ 8C-2D-1 (SHPA-v2 r3 components and measurements); defaults = earlier behaviour
+    "patch_marker_escape": "zwsp-v1",
+    "prompt_diagnostics": False,
+    "analysis_validation": None,
+}
+# memory_guard sub-fields added in FAZ 8C-2D-1: omitted from the identity at their default, so
+# configurations with a memory-guard-v1 guard keep their hash.
+MEMORY_GUARD_V2_DEFAULTS: dict[str, Any] = {
+    "version": "memory-guard-v1",
+    "monitor_seconds": 2.0,
+    "cancel_after_seconds": 15.0,
 }
 # Only meaningful together with another setting; omitted from the identity otherwise.
 DEPENDENT_FIELDS: dict[str, Any] = {
@@ -135,6 +148,14 @@ class MemoryGuard(BaseModel):
     min_available_mib: int = Field(ge=64, le=1_048_576)
     recheck_seconds: float = Field(default=15.0, ge=0, le=600)
     rechecks: int = Field(default=4, ge=0, le=100)
+    # FAZ 8C-2D-1 memory-guard-v2 (``app/benchmark/memory_guard.py``): the same rule is also
+    # applied after a model switch/load and before every LLM call and test run of a trial; a
+    # background monitor samples every ``monitor_seconds`` during the trial and a running
+    # Docker test is cancelled after ``cancel_after_seconds`` of continuous pressure. A stopped
+    # trial is aborted (never recorded as a result) and stays resumable.
+    version: Literal["memory-guard-v1", "memory-guard-v2"] = "memory-guard-v1"
+    monitor_seconds: float = Field(default=2.0, gt=0, le=60)
+    cancel_after_seconds: float = Field(default=15.0, ge=0, le=3600)
 
 
 class PromptBudgetSpec(BaseModel):
@@ -224,6 +245,14 @@ class ExperimentConfig(BaseModel):
     prompt_budget: PromptBudgetSpec | None = None
     analysis_prompt_version: str = "analysis-v1"
     patch_apply_policy: Literal["exact-v1", "safe-v2"] = "exact-v1"
+    # FAZ 8C-2D-1: prompt-marker escaping of the patch prompt (zwsp-v1 = unchanged behaviour,
+    # reversible-v2 = patching/marker_escape.py), exact prompt-size diagnostics per LLM call
+    # (measurement only, prompt-diag-v1) and an explicit analysis validation version
+    # (None = derived from the analysis prompt, as before; analysis-validation-v3 needs
+    # analysis-v2).
+    patch_marker_escape: Literal["zwsp-v1", "reversible-v2"] = "zwsp-v1"
+    prompt_diagnostics: bool = False
+    analysis_validation: Literal["analysis-validation-v3"] | None = None
 
     @model_validator(mode="after")
     def _checks(self) -> ExperimentConfig:
@@ -264,6 +293,15 @@ class ExperimentConfig(BaseModel):
                     raise ValueError(
                         f"model {model.key}: prompt_budget needs the model digest (tokenizer check)"
                     )
+        if self.analysis_validation is not None and self.analysis_prompt_version != "analysis-v2":
+            raise ValueError(f"{self.analysis_validation} requires analysis_prompt_version analysis-v2")
+        if self.prompt_diagnostics:
+            for model in self.models:
+                if model.provider == "ollama" and (model.digest is None or model.num_ctx is None):
+                    raise ValueError(
+                        f"model {model.key}: prompt_diagnostics needs the model digest "
+                        "(tokenizer) and num_ctx"
+                    )
         if self.runner == "local" and any(m.provider != "oracle" for m in self.models):
             # The local runner has no isolation: model-generated code must run in Docker.
             raise ValueError("runner 'local' is only allowed with oracle models (trusted code)")
@@ -285,6 +323,11 @@ class ExperimentConfig(BaseModel):
         for name, default in POST_V1_DEFAULTS.items():
             if data.get(name) == default:
                 del data[name]
+        guard = data.get("memory_guard")
+        if isinstance(guard, dict):
+            for name, default in MEMORY_GUARD_V2_DEFAULTS.items():
+                if guard.get(name) == default:
+                    del guard[name]
         for name, relevant in DEPENDENT_FIELDS.items():
             if not relevant(self):
                 del data[name]
@@ -307,7 +350,7 @@ class ExperimentConfig(BaseModel):
         version["verification"] = VERIFICATION_POLICY  # FAZ 8C-1A fail-closed verification
         # FAZ 8C-1C components (recorded always; defaults reproduce the earlier behaviour)
         version["analysis_prompt"] = self.analysis_prompt_version
-        version["analysis_validation"] = VALIDATION_POLICIES.get(
+        version["analysis_validation"] = self.analysis_validation or VALIDATION_POLICIES.get(
             self.analysis_prompt_version, "analysis-validation-v1"
         )
         version["patch_apply"] = self.patch_apply_policy
@@ -318,6 +361,17 @@ class ExperimentConfig(BaseModel):
             from app.services.context_builder_v3 import settings_digest
 
             version["context_builder_settings"] = settings_digest()
+        if self.context_builder == "v4":  # FAZ 8C-2D-1: v3 limits + condensed views
+            from app.services.context_builder_v3 import settings_digest_v4
+
+            version["context_builder_settings"] = settings_digest_v4()
+        # FAZ 8C-2D-1 entries appear only when used, so earlier system versions stay identical
+        if self.patch_marker_escape != "zwsp-v1":
+            version["patch_marker_escape"] = self.patch_marker_escape
+        if self.prompt_diagnostics:
+            version["prompt_diagnostics"] = PROMPT_DIAGNOSTICS_VERSION
+        if self.memory_guard is not None and self.memory_guard.version != "memory-guard-v1":
+            version["memory_guard"] = self.memory_guard.version
         return version
 
     def sha256(self) -> str:

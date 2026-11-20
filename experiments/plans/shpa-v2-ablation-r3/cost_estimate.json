@@ -1,0 +1,111 @@
+{
+ "inputs": {
+  "faz8b_trial_seconds": {
+   "qwen2.5-3b": {
+    "n": 36,
+    "mean": 73.87305555555555,
+    "p90": 122.003
+   },
+   "qwen2.5-7b": {
+    "n": 36,
+    "mean": 440.7177222222222,
+    "p90": 772.657
+   }
+  },
+  "faz7d2_trial_seconds": {
+   "qwen2.5-3b": {
+    "n": 147,
+    "mean": 32.2635306122449,
+    "p90": 41.038
+   },
+   "qwen2.5-7b": {
+    "n": 147,
+    "mean": 117.66414285714286,
+    "p90": 168.127
+   }
+  },
+  "model_load_seconds": {
+   "qwen2.5-3b": 4.87,
+   "qwen2.5-7b": 10.045666666666666
+  },
+  "test_runs_per_trial_faz8b": 1.0,
+  "baseline_test_seconds_faz8b_cases": 7.69,
+  "baseline_test_seconds_new_cases": 3.07,
+  "added_test_seconds_per_trial": 0.0,
+  "new_benchmark": {
+   "supported": 40,
+   "unsupported": 12
+  },
+  "unsupported_llm_share_assumed": 0.5,
+  "wall_overhead": 0.1
+ },
+ "options": {
+  "pilot (dev cases, 1 rep, 3 arms)": {
+   "supported_cases": 4,
+   "unsupported_cases": 1,
+   "repetitions": 1,
+   "arms": 3,
+   "trials": 30,
+   "low_hours": 0.7,
+   "low_hours_per_model": {
+    "qwen2.5-3b": 0.2,
+    "qwen2.5-7b": 0.5
+   },
+   "central_hours": 2.2,
+   "central_hours_per_model": {
+    "qwen2.5-3b": 0.3,
+    "qwen2.5-7b": 1.9
+   },
+   "high_hours": 3.8,
+   "high_hours_per_model": {
+    "qwen2.5-3b": 0.5,
+    "qwen2.5-7b": 3.2
+   }
+  },
+  "medium (all cases, 1 rep, 3 arms)": {
+   "supported_cases": 40,
+   "unsupported_cases": 12,
+   "repetitions": 1,
+   "arms": 3,
+   "trials": 312,
+   "low_hours": 7.0,
+   "low_hours_per_model": {
+    "qwen2.5-3b": 1.6,
+    "qwen2.5-7b": 5.4
+   },
+   "central_hours": 22.4,
+   "central_hours_per_model": {
+    "qwen2.5-3b": 3.3,
+    "qwen2.5-7b": 19.0
+   },
+   "high_hours": 38.4,
+   "high_hours_per_model": {
+    "qwen2.5-3b": 5.4,
+    "qwen2.5-7b": 33.0
+   }
+  },
+  "full ablation (all cases, 3 reps, 3 arms)": {
+   "supported_cases": 40,
+   "unsupported_cases": 12,
+   "repetitions": 3,
+   "arms": 3,
+   "trials": 936,
+   "low_hours": 21.0,
+   "low_hours_per_model": {
+    "qwen2.5-3b": 4.8,
+    "qwen2.5-7b": 16.2
+   },
+   "central_hours": 67.1,
+   "central_hours_per_model": {
+    "qwen2.5-3b": 10.0,
+    "qwen2.5-7b": 57.1
+   },
+   "high_hours": 115.2,
+   "high_hours_per_model": {
+    "qwen2.5-3b": 16.1,
+    "qwen2.5-7b": 99.1
+   }
+  }
+ },
+ "note": "Estimate, not a measurement; the pilot measures the real per-trial time of the three arms. 7B dominates the cost (FAZ 8B mean 441 s vs 74 s per trial)."
+}

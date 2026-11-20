@@ -18,6 +18,7 @@ from app.agents.output_models import (
     analysis_json_schema,
     ground_analysis,
     ground_analysis_v2,
+    ground_analysis_v3,
     parse_model_output,
     parse_model_output_v2,
 )
@@ -25,11 +26,13 @@ from app.agents.prompts import PromptTemplates
 from app.agents.structured import CallStats, call_structured
 from app.domain.analysis import Classification, RepositoryContext
 from app.llm.base import ChatMessage, LLMError, LLMProvider
-from app.services.context_builder import estimate_tokens
+from app.services.context_builder import estimate_tokens, shown_line_ranges
 from app.services.prompt_budget import PromptBudget, fit_analysis_context
 
 # Prompt version -> validation policy. analysis-v1 keeps the original checks unchanged.
 VALIDATION_POLICIES = {"analysis-v2": "analysis-validation-v2"}
+# Explicit override (FAZ 8C-2D-1): analysis-validation-v3 keeps the analysis-v2 prompt.
+VALIDATION_OVERRIDES = {"analysis-validation-v3": "analysis-v2"}
 
 logger = logging.getLogger(__name__)
 
@@ -78,7 +81,14 @@ class AnalysisAgent:
         json_repair_attempts: int = 1,
         review_threshold: float = 0.5,
         budget: PromptBudget | None = None,
+        validation_policy: str | None = None,
     ) -> None:
+        if validation_policy is not None and VALIDATION_OVERRIDES.get(validation_policy) != (
+            prompts.version
+        ):
+            raise ValueError(
+                f"{validation_policy!r} is not available for prompt {prompts.version!r}"
+            )
         self._provider = provider
         self._prompts = prompts
         self._allow_tests = allow_test_modification
@@ -86,7 +96,9 @@ class AnalysisAgent:
         self._review_threshold = review_threshold
         self._schema = analysis_json_schema()
         self._budget = budget
-        self.validation_policy = VALIDATION_POLICIES.get(prompts.version, "analysis-validation-v1")
+        self.validation_policy = validation_policy or VALIDATION_POLICIES.get(
+            prompts.version, "analysis-validation-v1"
+        )
 
     # ------------------------------------------------------------------ prompt
     def render(self, classification: Classification, context: RepositoryContext) -> RenderedPrompt:
@@ -168,14 +180,18 @@ class AnalysisAgent:
                 outcome.provider_error = fit.error()  # no model call
                 return outcome
         allowed = self.allowed_files(classification, context)
-        ranges: dict[str, list[tuple[int, int]]] = {}
-        for snippet in context.snippets:
-            ranges.setdefault(snippet.path, []).append((snippet.start_line, snippet.end_line))
-        strict = self.validation_policy == "analysis-validation-v2"
+        # lines the model saw (v4 condensed views leave lines out; v1-v3: snippet ranges)
+        ranges = shown_line_ranges(context)
+        strict = self.validation_policy in ("analysis-validation-v2", "analysis-validation-v3")
+        ground = (
+            ground_analysis_v3
+            if self.validation_policy == "analysis-validation-v3"
+            else ground_analysis_v2
+        )
 
         def parse(text: str) -> ValidatedAnalysis:
             if strict:
-                return ground_analysis_v2(
+                return ground(
                     parse_model_output_v2(text),
                     allowed_files=allowed,
                     classifier_category=classification.category,

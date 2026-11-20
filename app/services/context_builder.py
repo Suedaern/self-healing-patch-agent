@@ -65,7 +65,7 @@ _MAX_FUNCTION_LINES = 80
 _MAX_IMPORT_BLOCK_LINES = 40
 _MIN_USEFUL_CHARS = 200
 
-ContextBuilderVersion = Literal["v1", "v2", "v3"]
+ContextBuilderVersion = Literal["v1", "v2", "v3", "v4"]
 CONTEXT_BUILDER_VERSIONS: tuple[str, ...] = get_args(ContextBuilderVersion)
 _MAX_R2_MODULES = 3  # additional modules R2 may add per failing test file
 _MAX_INCLUDE_DEPTH = 2  # R3: requirements.txt -> include -> include
@@ -84,6 +84,38 @@ _DEPENDENCY_CATEGORIES = (
 
 def estimate_tokens(chars: int) -> int:
     return math.ceil(chars / 4)
+
+
+CONDENSED_REASON_PREFIX = "condensed view"
+
+
+def shown_line_ranges(context: RepositoryContext) -> dict[str, list[tuple[int, int]]]:
+    """Line ranges whose text the model actually saw, per file.
+
+    A snippet covers ``start_line..end_line``; a v4 condensed view leaves lines out of that
+    range (recorded in ``dropped`` with a reason starting with "condensed view"), and those are
+    removed here. For v1-v3 contexts this equals the plain snippet ranges."""
+    omitted: dict[str, set[int]] = {}
+    for dropped in context.dropped:
+        if dropped.reason.startswith(CONDENSED_REASON_PREFIX):
+            omitted.setdefault(dropped.path, set()).update(
+                range(dropped.start_line, dropped.end_line + 1)
+            )
+    ranges: dict[str, list[tuple[int, int]]] = {}
+    for snippet in context.snippets:
+        gone = omitted.get(snippet.path)
+        if not gone:
+            ranges.setdefault(snippet.path, []).append((snippet.start_line, snippet.end_line))
+            continue
+        run_start: int | None = None
+        for n in range(snippet.start_line, snippet.end_line + 2):
+            inside = n <= snippet.end_line and n not in gone
+            if inside and run_start is None:
+                run_start = n
+            elif not inside and run_start is not None:
+                ranges.setdefault(snippet.path, []).append((run_start, n - 1))
+                run_start = None
+    return ranges
 
 
 @dataclass(frozen=True, slots=True)
@@ -131,6 +163,10 @@ class ContextBuilder:
             from app.services.context_builder_v3 import build_v3
 
             return build_v3(classification, source, self.budget, tokenizer=self.tokenizer)
+        if self.version == "v4":  # FAZ 8C-2D-1: v3 + condensed views
+            from app.services.context_builder_v3 import build_v4
+
+            return build_v4(classification, source, self.budget, tokenizer=self.tokenizer)
         cache: dict[str, str] = {}  # read cache (may hold files that are never selected)
         texts: dict[str, str] = {}  # selected files, bounded by max_files
         omitted: dict[str, str] = {}

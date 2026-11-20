@@ -464,6 +464,20 @@ python scripts/pilot_precheck.py --plans experiments/plans/shpa-v2-pilot \
   - Bellek koruması yalnızca deneme başında ölçüyor.
 - **Öneriler uygulanmadı;** onay bekliyor. Tam ablation onaylanmadı.
 
+### FAZ 8C-2D-1: sistem hatalarının giderilmesi (çevrimdışı; gerçek LLM yok)
+
+- **Rapor:** [docs/faz8c2d1-system-fixes.md](docs/faz8c2d1-system-fixes.md).
+- **Yeni bileşen sürümleri** (varsayılanlar eski davranışı ve karmaları korur):
+  - `patch_marker_escape: reversible-v2` (U+200B geri çevirme);
+  - `prompt_diagnostics` (prompt-diag-v1, salt ölçüm);
+  - `memory-guard-v2`;
+  - `analysis-validation-v3`;
+  - `context_builder: v4` (kısaltılmış görünüm).
+- **r3 taslağı:** kollar `experiments/configs/shpa-v2-{a,b,c}-r3.yaml` ve
+  `shpa-v2-pilot-{a,b,c}-r3.yaml`; planlar `experiments/plans/shpa-v2-ablation-r3/` ve
+  `experiments/plans/shpa-v2-pilot-r3/`. Hiçbiri çalıştırılmadı.
+- **Düzeltme:** `experiments/errata/shpa-v2-pilot-1-e3/`.
+
 ## Veritabanı ve migration'lar (Alembic)
 
 Şema Alembic migration'larıyla yönetilir ve uygulama açılışında otomatik olarak `head`'e yükseltilir.

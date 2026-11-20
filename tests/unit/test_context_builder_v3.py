@@ -598,9 +598,10 @@ def test_symlinked_module_is_not_followed(tmp_path: Path) -> None:
 
 # ------------------------------------------------------------------ 15. version selection
 def test_versions_are_selected_explicitly_and_v2_is_untouched(tmp_path: Path) -> None:
-    assert CONTEXT_BUILDER_VERSIONS == ("v1", "v2", "v3")
+    # v4 (FAZ 8C-2D-1, condensed views) is a separate, explicitly selected version
+    assert CONTEXT_BUILDER_VERSIONS == ("v1", "v2", "v3", "v4")
     with pytest.raises(ValueError, match="unknown context builder version"):
-        ContextBuilder(version="v4")  # type: ignore[arg-type]
+        ContextBuilder(version="v9")  # type: ignore[arg-type]
     module = "def f():\n    return 1\n"
     test = TEST_HEAD + "from pkg.m import f\n\n\ndef test_f():\n    assert f() == 2\n"
     files: dict[str, str | bytes] = {

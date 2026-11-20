@@ -1,0 +1,83 @@
+{
+ "basis": "measured pilot shpa-v2-pilot-1 (4 supported + 1 unsupported dev cases, 1 rep)",
+ "per_arm_model": {
+  "A": {
+   "qwen2.5-3b": {
+    "supported_mean_s": 78.8,
+    "unsupported_mean_s": 0.6,
+    "pilot_trials": 5
+   },
+   "qwen2.5-7b": {
+    "supported_mean_s": 434.0,
+    "unsupported_mean_s": 0.8,
+    "pilot_trials": 5
+   }
+  },
+  "B": {
+   "qwen2.5-3b": {
+    "supported_mean_s": 117.5,
+    "unsupported_mean_s": 0.7,
+    "pilot_trials": 5
+   },
+   "qwen2.5-7b": {
+    "supported_mean_s": 413.7,
+    "unsupported_mean_s": 0.8,
+    "pilot_trials": 5
+   }
+  },
+  "C": {
+   "qwen2.5-3b": {
+    "supported_mean_s": 86.3,
+    "unsupported_mean_s": 0.8,
+    "pilot_trials": 5
+   },
+   "qwen2.5-7b": {
+    "supported_mean_s": 770.6,
+    "unsupported_mean_s": 0.8,
+    "pilot_trials": 5
+   }
+  }
+ },
+ "options": {
+  "pilot-r3 (same 5 dev cases, 1 rep)": {
+   "trials": 30,
+   "central_hours": 2.11,
+   "low_hours": 1.58,
+   "high_hours": 3.17,
+   "central_hours_per_model": {
+    "qwen2.5-3b": 0.31,
+    "qwen2.5-7b": 1.8
+   }
+  },
+  "pilot-r3 extended (12 + 5 dev cases, 1 rep)": {
+   "trials": 102,
+   "central_hours": 6.34,
+   "low_hours": 4.75,
+   "high_hours": 9.51,
+   "central_hours_per_model": {
+    "qwen2.5-3b": 0.94,
+    "qwen2.5-7b": 5.4
+   }
+  },
+  "medium (2.1.0, 1 rep)": {
+   "trials": 312,
+   "central_hours": 21.14,
+   "low_hours": 15.86,
+   "high_hours": 31.71,
+   "central_hours_per_model": {
+    "qwen2.5-3b": 3.15,
+    "qwen2.5-7b": 17.99
+   }
+  },
+  "full ablation r3 (2.1.0, 3 reps)": {
+   "trials": 936,
+   "central_hours": 63.41,
+   "low_hours": 47.56,
+   "high_hours": 95.11,
+   "central_hours_per_model": {
+    "qwen2.5-3b": 9.44,
+    "qwen2.5-7b": 53.97
+   }
+  }
+ }
+}

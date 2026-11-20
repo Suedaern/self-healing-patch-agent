@@ -43,7 +43,14 @@ from app.services.analysis_service import AnalysisHandoff
 from app.services.patch_diagnostics import AttemptDiagnostics, build_record
 from app.services.patching.builder import build_edits
 from app.services.patching.canonical import diff_stats, render_unified_diff
+from app.services.patching.marker_escape import (
+    MARKER_ESCAPES,
+    MarkerEscapeError,
+    unescape_block,
+    unescape_v2,
+)
 from app.services.patching.models import (
+    BlockReplacementOutput,
     FileEdit,
     PatchOutput,
     PatchProposal,
@@ -87,6 +94,9 @@ class PatchSettings:
     record_diagnostics: bool = True
     # Block application policy: exact-v1 (unchanged default) or safe-v2 (FAZ 8C-1C).
     apply_policy: str = "exact-v1"
+    # Prompt-marker escaping of shown file content: zwsp-v1 (unchanged default) or
+    # reversible-v2 (FAZ 8C-2D-1, ``patching/marker_escape.py``).
+    marker_escape: str = "zwsp-v1"
 
 
 @dataclass(frozen=True, slots=True)
@@ -137,6 +147,42 @@ def _ms(start: float, end: float) -> int:
     return max(0, round((end - start) * 1000))
 
 
+def _reverse_marker_escape(
+    output: PatchOutput, bases: dict[str, str]
+) -> tuple[PatchOutput, list[dict[str, object]] | None]:
+    """marker escape reversible-v2: undo the prompt's separators in the model output.
+
+    Unknown paths are left untouched (the apply step rejects them as before). An undecodable
+    U+200B rejects the proposal (``marker_escape_invalid``); nothing is guessed."""
+    report: list[dict[str, object]] = []
+    try:
+        if isinstance(output, BlockReplacementOutput):
+            changes = []
+            for number, change in enumerate(output.changes, start=1):
+                base = bases.get(change.path.strip())
+                if base is None:
+                    changes.append(change)
+                    continue
+                old, new, info = unescape_block(change.old_block, change.new_block, base)
+                if info.old_mode != "unchanged" or info.new_mode != "unchanged":
+                    report.append({"path": change.path.strip(), "change": number, **info.as_dict()})
+                changes.append(change.model_copy(update={"old_block": old, "new_block": new}))
+            output = output.model_copy(update={"changes": changes})
+        else:
+            diffs = []
+            for number, diff_change in enumerate(output.changes, start=1):
+                decoded = unescape_v2(diff_change.diff)
+                if decoded != diff_change.diff:
+                    report.append(
+                        {"path": diff_change.path.strip(), "change": number, "diff": "decoded"}
+                    )
+                diffs.append(diff_change.model_copy(update={"diff": decoded}))
+            output = output.model_copy(update={"changes": diffs})
+    except MarkerEscapeError as exc:
+        raise PatchRejected(PatchRejectionCode.MARKER_ESCAPE_INVALID, str(exc)) from exc
+    return output, (report or None)
+
+
 class PatchStage:
     def __init__(
         self,
@@ -167,6 +213,8 @@ class PatchStage:
         self._prompts = load_prompts(self._settings.prompt_version)
         if self._settings.apply_policy not in APPLY_POLICIES:
             raise ValueError(f"unknown apply policy {self._settings.apply_policy!r}")
+        if self._settings.marker_escape not in MARKER_ESCAPES:
+            raise ValueError(f"unknown marker escape {self._settings.marker_escape!r}")
 
     @property
     def patch_format(self) -> PatchFormat:
@@ -503,6 +551,7 @@ class PatchStage:
             json_repair_attempts=self._settings.json_repair_attempts,
             max_context_chars=self._settings.max_context_chars,
             budget=self._budget,
+            marker_escape=self._settings.marker_escape,
         )
         try:
             outcome = agent.generate(
@@ -604,6 +653,11 @@ class PatchStage:
         # Only files whose verified content the model actually saw are editable.
         changed = self._validator.check_declared(output, shown_files)
         visible = {p: bases[p] for p in shown_files}
+        escape_report: list[dict[str, object]] | None = None
+        if self._settings.marker_escape == "reversible-v2":
+            # Reverse only the separators the prompt inserted (position-bound where possible),
+            # BEFORE matching, the security checks and the syntax check below.
+            output, escape_report = _reverse_marker_escape(output, visible)
         for path in changed:
             self._validator.check_workspace_file(workspace, path)
         policy = self._settings.apply_policy
@@ -639,6 +693,7 @@ class PatchStage:
                 if policy != "exact-v1"
                 else None
             ),
+            marker_escape=escape_report,
         )
         return proposal, stats, edits
 

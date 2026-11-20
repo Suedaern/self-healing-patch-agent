@@ -15,4 +15,5 @@ experiments/context-eval/** -text
 experiments/dev-eval/** -text
 experiments/errata/validation-v1-1-e3/** -text
 experiments/errata/shpa-v2-pilot-1/** -text
+experiments/errata/shpa-v2-pilot-1-e3/** -text
 experiments/audits/shpa-v2-pilot-1-rca/** -text
