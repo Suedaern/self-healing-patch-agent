@@ -1,0 +1,45 @@
+{
+  "experiment": "shpa-v2-eval-b-r3",
+  "experiment_run_id": "shpa-v2-eval-b-r3-1",
+  "config_sha256": "ac25c1c789fba72eca3a93ec79f506563d9bb8f442e868759c3c63ba1fb3a3b7",
+  "benchmark": "shpa-validation 2.1.0 (80ae73ac402c)",
+  "system_version": {
+    "context_builder": "v4",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1",
+    "verification": "fail-closed-v1",
+    "analysis_prompt": "analysis-v1",
+    "analysis_validation": "analysis-validation-v1",
+    "patch_apply": "exact-v1",
+    "prompt_budget": "prompt-budget-v1",
+    "context_max_tokens": "3500",
+    "context_builder_settings": "9e7ec9b497da153c",
+    "patch_marker_escape": "reversible-v2",
+    "prompt_diagnostics": "prompt-diag-v1",
+    "memory_guard": "memory-guard-v2"
+  },
+  "trials": 8,
+  "schedule_sha256": "503ef3e48c1362b8e37e94bd3f840fcdc7945c4016114d27a3092fe4f48c9d45",
+  "plan_check": {
+    "planned": 8,
+    "expected": 8,
+    "unique_combinations": 8,
+    "unique_trial_ids": 8,
+    "positions_contiguous": true,
+    "min_case_gap": 3,
+    "adjacent_same_case": 0
+  },
+  "position_balance": {
+    "retry_no_feedback/block_replacement": {
+      "early": 3,
+      "middle": 3,
+      "late": 2
+    }
+  },
+  "order_algorithm": "blocked",
+  "analysis_version": "strategy-analysis-v2",
+  "taxonomy_version": "outcome-taxonomy-v1"
+}

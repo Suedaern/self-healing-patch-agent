@@ -1,0 +1,42 @@
+{
+  "rule": "outcome-blind stratified hash selection (experiments/final-results/scripts/select_eval_cases.py)",
+  "benchmark": "shpa-validation 2.1.0",
+  "benchmark_manifest_sha256": "80ae73ac402c35254fae7fe1b80d8abe7aae704034081b84744cc2ece6d7ecc8",
+  "salt": "shpa-final-eval-1",
+  "strata": {
+    "supported": 3,
+    "unsupported": 1
+  },
+  "pool": {
+    "supported_cases": 40,
+    "unsupported_cases": 12,
+    "projects": 18
+  },
+  "design": "4 cases x arms A/B/C x models 3B/7B x 1 repetition = 24 trials, fully paired",
+  "cases": [
+    {
+      "case_id": "cachetools-merge-branch-gaoflow-fix-tlru",
+      "project": "cachetools",
+      "supported": true,
+      "candidates_in_project": 1
+    },
+    {
+      "case_id": "webvtt-py-hls-segment-boundaries-and-empty",
+      "project": "webvtt_py",
+      "supported": true,
+      "candidates_in_project": 2
+    },
+    {
+      "case_id": "xmltodict-validate-xml-comments",
+      "project": "xmltodict",
+      "supported": true,
+      "candidates_in_project": 5
+    },
+    {
+      "case_id": "pyasn1-asdatetime-incorrect-fractional-seconds-parsing",
+      "project": "pyasn1",
+      "supported": false,
+      "candidates_in_project": 2
+    }
+  ]
+}
