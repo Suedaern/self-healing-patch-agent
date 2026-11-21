@@ -1,0 +1,321 @@
+{
+ "created_at": "2026-11-21T04:46:01.258795+00:00",
+ "llm_calls_made": 0,
+ "source_commit": "8dd84998ad6dd21683411a14fadba8e149e52798",
+ "source_tree_dirty_app_scripts_configs": false,
+ "max_real_trials": 54,
+ "experiments": {
+  "pilot": {
+   "arms": {
+    "a": {
+     "config": "experiments/configs/shpa-v2-pilot-a-r3.yaml",
+     "config_sha256": "0e6c02eb005cd1653df4e7e6e1bddefa5b8889d98642159695692bae37d7bc9f",
+     "experiment_run_id": "shpa-v2-pilot-a-r3-1",
+     "schedule_sha256": "4a510cbd847a76538ffea8fa9cbea22d4d834aea28ee340fb121bd52c3eb5c8a",
+     "trials": 10,
+     "benchmark": "shpa-validation 1.0.0 (db8e18eb8759)",
+     "cases": [
+      "boltons-research-shared-subtrees",
+      "docstring-rest-trailing-block",
+      "parse-microsecond-precision",
+      "schema-json-null-type",
+      "schema-tuple-key-message"
+     ],
+     "full_prompt_limit": null,
+     "system_version": {
+      "context_builder": "v2",
+      "classifier": "v1",
+      "patch_prompt": "patch-v2",
+      "retry_notice": "retry-neutral-v1",
+      "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+      "patch_diagnostics": "patch-diag-v1",
+      "verification": "fail-closed-v1",
+      "analysis_prompt": "analysis-v1",
+      "analysis_validation": "analysis-validation-v1",
+      "patch_apply": "exact-v1",
+      "prompt_budget": "off",
+      "patch_marker_escape": "reversible-v2",
+      "prompt_diagnostics": "prompt-diag-v1",
+      "memory_guard": "memory-guard-v2"
+     }
+    },
+    "b": {
+     "config": "experiments/configs/shpa-v2-pilot-b-r3.yaml",
+     "config_sha256": "1da36a7da491ba709379b17d2f82e0c924b3870ed9dd53da83f179fe5991f664",
+     "experiment_run_id": "shpa-v2-pilot-b-r3-1",
+     "schedule_sha256": "18b56d5dbd0ce5c4624a9c4c3ad02ff371d06142b21569dba0dec80996d8e326",
+     "trials": 10,
+     "benchmark": "shpa-validation 1.0.0 (db8e18eb8759)",
+     "cases": [
+      "boltons-research-shared-subtrees",
+      "docstring-rest-trailing-block",
+      "parse-microsecond-precision",
+      "schema-json-null-type",
+      "schema-tuple-key-message"
+     ],
+     "full_prompt_limit": 6144,
+     "system_version": {
+      "context_builder": "v4",
+      "classifier": "v1",
+      "patch_prompt": "patch-v2",
+      "retry_notice": "retry-neutral-v1",
+      "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+      "patch_diagnostics": "patch-diag-v1",
+      "verification": "fail-closed-v1",
+      "analysis_prompt": "analysis-v1",
+      "analysis_validation": "analysis-validation-v1",
+      "patch_apply": "exact-v1",
+      "prompt_budget": "prompt-budget-v1",
+      "context_max_tokens": "3500",
+      "context_builder_settings": "9e7ec9b497da153c",
+      "patch_marker_escape": "reversible-v2",
+      "prompt_diagnostics": "prompt-diag-v1",
+      "memory_guard": "memory-guard-v2"
+     }
+    },
+    "c": {
+     "config": "experiments/configs/shpa-v2-pilot-c-r3.yaml",
+     "config_sha256": "13a440147c1da955eb58f244fe8b2b06d4e94914ff722da11b8418cf3407c096",
+     "experiment_run_id": "shpa-v2-pilot-c-r3-1",
+     "schedule_sha256": "7d0ee96f080260494564c40fbd32f8736598cec9a9106cfaacbed05c63db93d9",
+     "trials": 10,
+     "benchmark": "shpa-validation 1.0.0 (db8e18eb8759)",
+     "cases": [
+      "boltons-research-shared-subtrees",
+      "docstring-rest-trailing-block",
+      "parse-microsecond-precision",
+      "schema-json-null-type",
+      "schema-tuple-key-message"
+     ],
+     "full_prompt_limit": 6144,
+     "system_version": {
+      "context_builder": "v4",
+      "classifier": "v1",
+      "patch_prompt": "patch-v2",
+      "retry_notice": "retry-neutral-v1",
+      "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+      "patch_diagnostics": "patch-diag-v1",
+      "verification": "fail-closed-v1",
+      "analysis_prompt": "analysis-v2",
+      "analysis_validation": "analysis-validation-v3",
+      "patch_apply": "safe-v2",
+      "prompt_budget": "prompt-budget-v1",
+      "context_max_tokens": "3500",
+      "context_builder_settings": "9e7ec9b497da153c",
+      "patch_marker_escape": "reversible-v2",
+      "prompt_diagnostics": "prompt-diag-v1",
+      "memory_guard": "memory-guard-v2"
+     }
+    }
+   },
+   "same_units_in_every_arm": true
+  },
+  "eval": {
+   "arms": {
+    "a": {
+     "config": "experiments/configs/shpa-v2-eval-a-r3.yaml",
+     "config_sha256": "c9d042b050a779a4be8dfc0d28bce4f77f2f803d42dfc1278ad25ddb1b71e540",
+     "experiment_run_id": "shpa-v2-eval-a-r3-1",
+     "schedule_sha256": "792dd670ef34177b0430df8d8e16152769dcff587736d00ec29a2d52de7f8b56",
+     "trials": 8,
+     "benchmark": "shpa-validation 2.1.0 (80ae73ac402c)",
+     "cases": [
+      "cachetools-merge-branch-gaoflow-fix-tlru",
+      "pyasn1-asdatetime-incorrect-fractional-seconds-parsing",
+      "webvtt-py-hls-segment-boundaries-and-empty",
+      "xmltodict-validate-xml-comments"
+     ],
+     "full_prompt_limit": null,
+     "system_version": {
+      "context_builder": "v2",
+      "classifier": "v1",
+      "patch_prompt": "patch-v2",
+      "retry_notice": "retry-neutral-v1",
+      "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+      "patch_diagnostics": "patch-diag-v1",
+      "verification": "fail-closed-v1",
+      "analysis_prompt": "analysis-v1",
+      "analysis_validation": "analysis-validation-v1",
+      "patch_apply": "exact-v1",
+      "prompt_budget": "off",
+      "patch_marker_escape": "reversible-v2",
+      "prompt_diagnostics": "prompt-diag-v1",
+      "memory_guard": "memory-guard-v2"
+     }
+    },
+    "b": {
+     "config": "experiments/configs/shpa-v2-eval-b-r3.yaml",
+     "config_sha256": "ac25c1c789fba72eca3a93ec79f506563d9bb8f442e868759c3c63ba1fb3a3b7",
+     "experiment_run_id": "shpa-v2-eval-b-r3-1",
+     "schedule_sha256": "503ef3e48c1362b8e37e94bd3f840fcdc7945c4016114d27a3092fe4f48c9d45",
+     "trials": 8,
+     "benchmark": "shpa-validation 2.1.0 (80ae73ac402c)",
+     "cases": [
+      "cachetools-merge-branch-gaoflow-fix-tlru",
+      "pyasn1-asdatetime-incorrect-fractional-seconds-parsing",
+      "webvtt-py-hls-segment-boundaries-and-empty",
+      "xmltodict-validate-xml-comments"
+     ],
+     "full_prompt_limit": 6144,
+     "system_version": {
+      "context_builder": "v4",
+      "classifier": "v1",
+      "patch_prompt": "patch-v2",
+      "retry_notice": "retry-neutral-v1",
+      "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+      "patch_diagnostics": "patch-diag-v1",
+      "verification": "fail-closed-v1",
+      "analysis_prompt": "analysis-v1",
+      "analysis_validation": "analysis-validation-v1",
+      "patch_apply": "exact-v1",
+      "prompt_budget": "prompt-budget-v1",
+      "context_max_tokens": "3500",
+      "context_builder_settings": "9e7ec9b497da153c",
+      "patch_marker_escape": "reversible-v2",
+      "prompt_diagnostics": "prompt-diag-v1",
+      "memory_guard": "memory-guard-v2"
+     }
+    },
+    "c": {
+     "config": "experiments/configs/shpa-v2-eval-c-r3.yaml",
+     "config_sha256": "7e8706b4e5e405c7d73093229319c6f32070a1d23e148dc9b3cdf762d33b26c8",
+     "experiment_run_id": "shpa-v2-eval-c-r3-1",
+     "schedule_sha256": "78520d2279ac18cd12710ec29ca508a4b5cead4e6438570942ffbc251b690688",
+     "trials": 8,
+     "benchmark": "shpa-validation 2.1.0 (80ae73ac402c)",
+     "cases": [
+      "cachetools-merge-branch-gaoflow-fix-tlru",
+      "pyasn1-asdatetime-incorrect-fractional-seconds-parsing",
+      "webvtt-py-hls-segment-boundaries-and-empty",
+      "xmltodict-validate-xml-comments"
+     ],
+     "full_prompt_limit": 6144,
+     "system_version": {
+      "context_builder": "v4",
+      "classifier": "v1",
+      "patch_prompt": "patch-v2",
+      "retry_notice": "retry-neutral-v1",
+      "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+      "patch_diagnostics": "patch-diag-v1",
+      "verification": "fail-closed-v1",
+      "analysis_prompt": "analysis-v2",
+      "analysis_validation": "analysis-validation-v3",
+      "patch_apply": "safe-v2",
+      "prompt_budget": "prompt-budget-v1",
+      "context_max_tokens": "3500",
+      "context_builder_settings": "9e7ec9b497da153c",
+      "patch_marker_escape": "reversible-v2",
+      "prompt_diagnostics": "prompt-diag-v1",
+      "memory_guard": "memory-guard-v2"
+     }
+    }
+   },
+   "same_units_in_every_arm": true
+  }
+ },
+ "run_order": [
+  {
+   "step": 1,
+   "experiment_run_id": "shpa-v2-pilot-a-r3-1",
+   "trials": 10
+  },
+  {
+   "step": 2,
+   "experiment_run_id": "shpa-v2-pilot-b-r3-1",
+   "trials": 10
+  },
+  {
+   "step": 3,
+   "experiment_run_id": "shpa-v2-pilot-c-r3-1",
+   "trials": 10
+  },
+  {
+   "step": 4,
+   "experiment_run_id": "shpa-v2-eval-a-r3-1",
+   "trials": 8
+  },
+  {
+   "step": 5,
+   "experiment_run_id": "shpa-v2-eval-b-r3-1",
+   "trials": 8
+  },
+  {
+   "step": 6,
+   "experiment_run_id": "shpa-v2-eval-c-r3-1",
+   "trials": 8
+  }
+ ],
+ "total_planned_trials": 54,
+ "models": [
+  {
+   "model_key": "qwen2.5-3b",
+   "model": "qwen2.5:3b-instruct-q4_K_M",
+   "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+   "installed_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+   "match": true,
+   "tokenizer": "qwen2-bpe:f6e16ab7b947",
+   "temperature": 0.0,
+   "seed": 42,
+   "num_ctx": 8192,
+   "max_output_tokens": 2048
+  },
+  {
+   "model_key": "qwen2.5-7b",
+   "model": "qwen2.5:7b-instruct-q4_K_M",
+   "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+   "installed_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+   "match": true,
+   "tokenizer": "qwen2-bpe:3ab1be885e8d",
+   "temperature": 0.0,
+   "seed": 42,
+   "num_ctx": 8192,
+   "max_output_tokens": 2048
+  }
+ ],
+ "ollama_version": "0.40.15",
+ "loaded_models_now": [],
+ "memory_guard": {
+  "configured": {
+   "min_available_mib": 768,
+   "recheck_seconds": 15.0,
+   "rechecks": 4,
+   "version": "memory-guard-v2",
+   "monitor_seconds": 2.0,
+   "cancel_after_seconds": 15.0
+  },
+  "real_reading": {
+   "ok": true,
+   "threshold_mib": 768,
+   "readings_mib": [
+    6334
+   ]
+  },
+  "self_test_impossible_threshold_stops": true
+ },
+ "files_sha256": {
+  "experiments/configs/shpa-v2-a-r3.yaml": "487735fd35cd9cd4d414de176c12954b8a47f5c7ce466b446e75e244b3bcdd65",
+  "experiments/configs/shpa-v2-b-r3.yaml": "b909d7080505ce44ce7e1e2f59d2ace358d8bec259b194f0b4b2b37ae5e86e2f",
+  "experiments/configs/shpa-v2-c-r3.yaml": "0c6acaa7f1a365809d738b6b7ed35f6e6b2f2f98a7cbc7b2beb009a77f735cc5",
+  "experiments/configs/shpa-v2-eval-a-r3.yaml": "a7379eb784c64f5e3547310bbc78e8e385a229dc4518a4ba601c3ae396f4af85",
+  "experiments/configs/shpa-v2-eval-b-r3.yaml": "f026d04ca51fde0c8caa084ed8ae2d450fe242b0c736ccaefc0ed634e4101e83",
+  "experiments/configs/shpa-v2-eval-c-r3.yaml": "8aaf18046c3c126fa9f80f601952ad0da142245323be0cbd5fff92a7d4e88308",
+  "experiments/configs/shpa-v2-pilot-a-r3.yaml": "7b7a34043eb4717ab6a1eb3e69877322b97ee6049188f3c9be6f8a0154d520b2",
+  "experiments/configs/shpa-v2-pilot-b-r3.yaml": "fc96c3dbe5df5def5285d0b8d2f6fb04e9f5945af634b399d8c37fbfecd74012",
+  "experiments/configs/shpa-v2-pilot-c-r3.yaml": "0f1ccf644249d4fe5d2233dbc6d172c4a3f40e972c89b13b03bc9939fabfef97",
+  "experiments/final-results/freeze/eval_selection.json": "ba93cef540668399d83c1621cd908090d1a8ff36b9ab4a4490c4af8809b6f46f",
+  "experiments/plans/shpa-v2-eval-r3/a/plan.json": "e19b211d00066da797fb9e24f55ceaf697e332864727155b9053fbd8cddee2fa",
+  "experiments/plans/shpa-v2-eval-r3/a/schedule.json": "22a7ac33d313b9a60c540d7ed44d8f8b0e25ad195c663bb4dc9ba29ac74eaaa1",
+  "experiments/plans/shpa-v2-eval-r3/b/plan.json": "ff5b7d871e0d36b6f104949b1c94be8dee1a95a44322a6e1e848f06f64a98119",
+  "experiments/plans/shpa-v2-eval-r3/b/schedule.json": "2f577f720d953c53589a78d4b518bfc1cb60e90767d41ec3850bceef05543b2a",
+  "experiments/plans/shpa-v2-eval-r3/c/plan.json": "2f4532b0da67abdc6836932ee06695b26e6be7dd1739501ad354cca168439f7f",
+  "experiments/plans/shpa-v2-eval-r3/c/schedule.json": "356e01601fc6d12e68523df398e929df455bed6250be923dd61ab678815e2b68",
+  "experiments/plans/shpa-v2-pilot-r3/a/plan.json": "7169f99bbbf560b67f6647ea1b2ba75c9b0b89f09398fb9a08070e707dfbff4d",
+  "experiments/plans/shpa-v2-pilot-r3/a/schedule.json": "b65851d2d9a578a92b88d8c653f2bc14440786d4379918f6dabc527668a7f10a",
+  "experiments/plans/shpa-v2-pilot-r3/b/plan.json": "96b70a35caf8646ced8cb70d34184d6b10b3039b7a135524e7d5b2cf23dda698",
+  "experiments/plans/shpa-v2-pilot-r3/b/schedule.json": "3806c3ca3061b33a722961b27130eeae0ab53c58ef94af72c826744fc4d0ba46",
+  "experiments/plans/shpa-v2-pilot-r3/c/plan.json": "f0182cae7361cc1187d6d4f4088e7fb42015d62e23114eb52987ab368056284d",
+  "experiments/plans/shpa-v2-pilot-r3/c/schedule.json": "2e46375cf450538ee7f90364eafcb13c1f8e95584f2159fc83d79ecd5387c513"
+ },
+ "problems": [],
+ "passed": true
+}
