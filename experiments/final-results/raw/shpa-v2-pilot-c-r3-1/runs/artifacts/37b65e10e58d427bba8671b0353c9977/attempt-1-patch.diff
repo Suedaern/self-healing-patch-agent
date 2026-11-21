@@ -1,0 +1,11 @@
+--- a/boltons/iterutils.py
++++ b/boltons/iterutils.py
+@@ -1381,7 +1381,7 @@
+ 
+     def _enter(path, key, value):
+         try:
+-            if query(path, key, value):
++            if query(path, key, value) and value not in {v for _, v in ret}:
+                 ret.append((path + (key,), value))
+         except Exception:
+             if reraise:

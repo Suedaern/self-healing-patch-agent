@@ -17,3 +17,6 @@ experiments/errata/validation-v1-1-e3/** -text
 experiments/errata/shpa-v2-pilot-1/** -text
 experiments/errata/shpa-v2-pilot-1-e3/** -text
 experiments/audits/shpa-v2-pilot-1-rca/** -text
+
+# Final experiment raw data (2026-11-21): checksummed in raw/SHA256SUMS, kept byte-exact.
+experiments/final-results/raw/** -text

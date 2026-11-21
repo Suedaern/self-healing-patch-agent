@@ -1,0 +1,153 @@
+{
+  "outcome": "SUCCESS",
+  "record_id": "09d94197dc6a4a20963767a73218487d",
+  "classification": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "primary": {
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "exception_type": "AssertionError",
+      "message": "1 unexpectedly found in TLRUCache({1: 5}, maxsize=2, currsize=1)",
+      "raw_path": "tests/test_tlru.py",
+      "file": "tests/test_tlru.py",
+      "line": 161,
+      "symbol": null,
+      "frames": [
+        {
+          "raw_path": "tests/test_tlru.py",
+          "repo_path": "tests/test_tlru.py",
+          "line": 161,
+          "function": null
+        }
+      ],
+      "evidence": [
+        "self = <tests.test_tlru.TLRUCacheTest testMethod=test_overwrite_existing_with_expired>",
+        "    def test_overwrite_existing_with_expired(self):",
+        "        # Overwriting an existing key with an already-expired value must not",
+        "        # silently retain the previous value: the assignment cannot store the",
+        "        # new (dead-on-arrival) value, so the key has to be evicted instead.",
+        "        def ttu(_k, value, t):",
+        "            return t + value",
+        "        cache = TLRUCache[int, int, int](maxsize=2, ttu=ttu, timer=Timer())",
+        "        cache[1] = 5",
+        "        self.assertEqual(cache[1], 5)",
+        "        self.assertEqual(len(cache), 1)",
+        "        self.assertEqual(cache.currsize, 1)",
+        "        cache[1] = 0  # ttu -> t, i.e. not (t < t): immediately expired",
+        ">       self.assertNotIn(1, cache)",
+        "E       AssertionError: 1 unexpectedly found in TLRUCache({1: 5}, maxsize=2, currsize=1)"
+      ],
+      "job": "test",
+      "log_line": 29,
+      "occurrences": 1
+    },
+    "findings": [
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "1 unexpectedly found in TLRUCache({1: 5}, maxsize=2, currsize=1)",
+        "raw_path": "tests/test_tlru.py",
+        "file": "tests/test_tlru.py",
+        "line": 161,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "tests/test_tlru.py",
+            "repo_path": "tests/test_tlru.py",
+            "line": 161,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "self = <tests.test_tlru.TLRUCacheTest testMethod=test_overwrite_existing_with_expired>",
+          "    def test_overwrite_existing_with_expired(self):",
+          "        # Overwriting an existing key with an already-expired value must not",
+          "        # silently retain the previous value: the assignment cannot store the",
+          "        # new (dead-on-arrival) value, so the key has to be evicted instead.",
+          "        def ttu(_k, value, t):",
+          "            return t + value",
+          "        cache = TLRUCache[int, int, int](maxsize=2, ttu=ttu, timer=Timer())",
+          "        cache[1] = 5",
+          "        self.assertEqual(cache[1], 5)",
+          "        self.assertEqual(len(cache), 1)",
+          "        self.assertEqual(cache.currsize, 1)",
+          "        cache[1] = 0  # ttu -> t, i.e. not (t < t): immediately expired",
+          ">       self.assertNotIn(1, cache)",
+          "E       AssertionError: 1 unexpectedly found in TLRUCache({1: 5}, maxsize=2, currsize=1)"
+        ],
+        "job": "test",
+        "log_line": 29,
+        "occurrences": 1
+      }
+    ],
+    "ambiguous": false,
+    "reason": "highest-priority finding (PYTEST_ASSERTION_FAILURE)",
+    "log_excerpt": "## Primary error evidence\nself = <tests.test_tlru.TLRUCacheTest testMethod=test_overwrite_existing_with_expired>\n    def test_overwrite_existing_with_expired(self):\n        # Overwriting an existing key with an already-expired value must not\n        # silently retain the previous value: the assignment cannot store the\n        # new (dead-on-arrival) value, so the key has to be evicted instead.\n        def ttu(_k, value, t):\n            return t + value\n        cache = TLRUCache[int, int, int](maxsize=2, ttu=ttu, timer=Timer())\n        cache[1] = 5\n        self.assertEqual(cache[1], 5)\n        self.assertEqual(len(cache), 1)\n        self.assertEqual(cache.currsize, 1)\n        cache[1] = 0  # ttu -> t, i.e. not (t < t): immediately expired\n>       self.assertNotIn(1, cache)\nE       AssertionError: 1 unexpectedly found in TLRUCache({1: 5}, maxsize=2, currsize=1)"
+  },
+  "context": {
+    "snippets": [
+      {
+        "path": "tests/test_tlru.py",
+        "start_line": 1,
+        "end_line": 6,
+        "content": "import math\nimport unittest\n\nfrom cachetools import TLRUCache\n\nfrom . import CacheTestMixin",
+        "reason": "module imports",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/test_tlru.py",
+        "start_line": 147,
+        "end_line": 165,
+        "content": "    def test_overwrite_existing_with_expired(self):\n        # Overwriting an existing key with an already-expired value must not\n        # silently retain the previous value: the assignment cannot store the\n        # new (dead-on-arrival) value, so the key has to be evicted instead.\n        def ttu(_k, value, t):\n            return t + value\n\n        cache = TLRUCache[int, int, int](maxsize=2, ttu=ttu, timer=Timer())\n        cache[1] = 5\n        self.assertEqual(cache[1], 5)\n        self.assertEqual(len(cache), 1)\n        self.assertEqual(cache.currsize, 1)\n\n        cache[1] = 0  # ttu -> t, i.e. not (t < t): immediately expired\n        self.assertNotIn(1, cache)\n        self.assertIsNone(cache.get(1))\n        self.assertEqual(len(cache), 0)\n        self.assertEqual(cache.currsize, 0)\n        self.assertEqual(set(cache), set())",
+        "reason": "primary error location (AssertionError); enclosing definition",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "src/cachetools/__init__.py",
+        "start_line": 587,
+        "end_line": 713,
+        "content": "class TLRUCache(_TimedCache):\n    \"\"\"Time aware Least Recently Used (TLRU) cache implementation.\"\"\"\n\n    __HEAP_CLEANUP_FACTOR = 2  # clean up the heap if size > N * len(items)\n\n    @functools.total_ordering\n    class _Item:\n        __slots__ = (\"key\", \"expires\", \"removed\")\n\n        def __init__(self, key=None, expires=None):\n            self.key = key\n            self.expires = expires\n            self.removed = False\n\n        def __lt__(self, other):\n            return self.expires < other.expires\n\n    def __init__(self, maxsize, ttu, timer=time.monotonic, getsizeof=None):\n        _TimedCache.__init__(self, maxsize, timer, getsizeof)\n        self.__items = collections.OrderedDict()\n        self.__order = []\n        self.__ttu = ttu\n\n    def __contains__(self, key):\n        try:\n            item = self.__items[key]  # no reordering\n        except KeyError:\n            return False\n        else:\n            return self.timer() < item.expires\n\n    def __getitem__(self, key, cache_getitem=Cache.__getitem__):\n        try:\n            item = self.__getitem(key)\n        except KeyError:\n            expired = False\n        else:\n            expired = not (self.timer() < item.expires)\n        if expired:\n            return self.__missing__(key)\n        else:\n            return cache_getitem(self, key)\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        with self.timer as time:\n            expires = self.__ttu(key, value, time)\n            if not (time < expires):\n                return  # skip expired items\n            self.expire(time)\n            cache_setitem(self, key, value)\n        # removing an existing item would break the heap structure, so\n        # only mark it as removed for now\n        try:\n            self.__getitem(key).removed = True\n        except KeyError:\n            pass\n        self.__items[key] = item = TLRUCache._Item(key, expires)\n        heapq.heappush(self.__order, item)\n\n    def __delitem__(self, key, cache_delitem=Cache.__delitem__):\n        with self.timer as time:\n            # no self.expire() for performance reasons, e.g. self.clear() [#67]\n            cache_delitem(self, key)\n        item = self.__items.pop(key)\n        item.removed = True\n        if not (time < item.expires):\n            raise KeyError(key)\n\n    def __iter__(self):\n        for curr in self.__order:\n            # \"freeze\" time for iterator access\n            with self.timer as time:\n                if time < curr.expires and not curr.removed:\n                    yield curr.key\n\n    @property\n    def ttu(self):\n        \"\"\"The local time-to-use function used by the cache.\"\"\"\n        return self.__ttu\n\n    def expire(self, time=None):\n        \"\"\"Remove expired items from the cache and return an iterable of the\n        expired `(key, value)` pairs.\n\n        \"\"\"\n        if time is None:\n            time = self.timer()\n        items = self.__items\n        order = self.__order\n        # clean up the heap if too many items are marked as removed\n        if len(order) > len(items) * self.__HEAP_CLEANUP_FACTOR:\n            self.__order = order = [item for item in order if not item.removed]\n            heapq.heapify(order)\n        expired = []\n        cache_delitem = Cache.__delitem__\n        cache_getitem = Cache.__getitem__\n        while order and (order[0].removed or not (time < order[0].expires)):\n            item = heapq.heappop(order)\n            if not item.removed:\n                expired.append((item.key, cache_getitem(self, item.key)))\n                cache_delitem(self, item.key)\n                del items[item.key]\n        return expired\n\n    def popitem(self):\n        \"\"\"Remove and return the `(key, value)` pair least recently used that\n        has not already expired.\n\n        \"\"\"\n        with self.timer as time:\n            self.expire(time)\n            try:\n                key = next(iter(self.__items))\n            except StopIteration:\n                raise KeyError(\"%s is empty\" % type(self).__name__) from None\n            else:\n                return (key, self.pop(key))\n\n    def clear(self):\n        _TimedCache.clear(self)\n        self.__items.clear()\n        del self.__order[:]\n\n    def __getitem(self, key):\n        value = self.__items[key]\n        self.__items.move_to_end(key)\n        return value",
+        "reason": "definitions imported by failing test tests/test_tlru.py: TLRUCache [TLRUCache]",
+        "truncated": false,
+        "redacted": false
+      }
+    ],
+    "omitted": [],
+    "total_chars": 5237,
+    "estimated_tokens": 1310,
+    "budget_tokens": 6000,
+    "builder_version": null,
+    "budget_counter": null,
+    "budget_tokens_used": null,
+    "measured_tokens": null,
+    "tokenizer": null,
+    "dropped": [],
+    "unresolved": []
+  },
+  "analysis": {
+    "result": {
+      "error_category": "PYTEST_ASSERTION_FAILURE",
+      "root_cause": "The test `test_overwrite_existing_with_expired` in `tests/test_tlru.py` asserts that the key `1` should not be found in the cache after overwriting it with an expired value, but the assertion fails.",
+      "explanation": "The test sets a value `5` for key `1` in the cache, then overwrites it with `0`, which is immediately expired. However, the cache still retains the previous value `5` for key `1`, which causes the assertion to fail.",
+      "affected_files": [
+        "tests/test_tlru.py"
+      ],
+      "evidence": [
+        "AssertionError: 1 unexpectedly found in TLRUCache({1: 5}, maxsize=2, currsize=1)",
+        "cache[1] = 5",
+        "cache[1] = 0  # ttu -> t, i.e. not (t < t): immediately expired",
+        "self.assertNotIn(1, cache)"
+      ],
+      "proposed_fix": "Ensure that the cache properly evicts the key when the new value is expired. This might involve modifying the `__setitem__` method in `src/cachetools/__init__.py` to handle expired items more strictly.",
+      "confidence": 0.95,
+      "is_supported": true,
+      "requires_human_review": false,
+      "limitations": []
+    },
+    "classifier_category": "PYTEST_ASSERTION_FAILURE",
+    "final_category": "PYTEST_ASSERTION_FAILURE",
+    "warnings": []
+  },
+  "invalid_reason": null
+}

@@ -1,0 +1,12 @@
+--- a/parse.py
++++ b/parse.py
+@@ -92,6 +92,9 @@
+                     base = 8
+                 elif string[number_start + 1] in "xX":
+                     base = 16
++                elif string[number_start + 1] in "fF":
++                    base = 16
++                    number_start += 1
+ 
+         chars = int_convert.CHARS[:base]
+         string = re.sub("[^%s]" % chars, "", string.lower())

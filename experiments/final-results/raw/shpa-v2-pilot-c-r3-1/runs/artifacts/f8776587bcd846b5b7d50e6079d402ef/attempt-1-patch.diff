@@ -1,0 +1,18 @@
+--- a/schema/__init__.py
++++ b/schema/__init__.py
+@@ -362,13 +362,13 @@
+         description: Union[str, None] = None,
+         as_reference: bool = False,
+     ) -> None:
+-        self._schema: Any = schema
++        self._schema: Any = {} if schema is None else schema
+         self._error: Union[str, None] = error
+         self._ignore_extra_keys: bool = ignore_extra_keys
+         self._name: Union[str, None] = name
+         self._description: Union[str, None] = description
+         self.as_reference: bool = as_reference
+-
++    
+         if as_reference and name is None:
+             raise ValueError("Schema used as reference should have a name")
+ 

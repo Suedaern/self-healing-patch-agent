@@ -1,0 +1,2437 @@
+{
+  "result": {
+    "status": "FAILED",
+    "source_ref": "d30dc183a1cbdf41ac431a01b18c2d841cf52188",
+    "exit_code": 1,
+    "timed_out": false,
+    "collected": 291,
+    "total": 291,
+    "passed": 268,
+    "failed": 23,
+    "errors": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "duration_ms": 5996,
+    "tests": [
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_clear",
+        "outcome": "passed",
+        "duration_s": 0.00056,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_clear_empty",
+        "outcome": "passed",
+        "duration_s": 0.000308,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_clear_getsizeof",
+        "outcome": "passed",
+        "duration_s": 0.000275,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_defaults",
+        "outcome": "passed",
+        "duration_s": 0.000302,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_delete",
+        "outcome": "passed",
+        "duration_s": 0.0003,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_getsizeof_negative",
+        "outcome": "passed",
+        "duration_s": 0.000278,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_getsizeof_param",
+        "outcome": "passed",
+        "duration_s": 0.000412,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_getsizeof_subclass",
+        "outcome": "passed",
+        "duration_s": 0.000351,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_insert",
+        "outcome": "passed",
+        "duration_s": 0.000246,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_missing",
+        "outcome": "passed",
+        "duration_s": 0.000303,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_missing_getsizeof",
+        "outcome": "passed",
+        "duration_s": 0.000305,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_pickle",
+        "outcome": "passed",
+        "duration_s": 0.001813,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_pickle_maxsize",
+        "outcome": "passed",
+        "duration_s": 0.001898,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_pop",
+        "outcome": "passed",
+        "duration_s": 0.000263,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_popitem",
+        "outcome": "passed",
+        "duration_s": 0.000252,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_popitem_exception_context",
+        "outcome": "passed",
+        "duration_s": 0.000242,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cache.py::CacheTest::test_update",
+        "outcome": "passed",
+        "duration_s": 0.000278,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator",
+        "outcome": "passed",
+        "duration_s": 0.00034,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_attributes",
+        "outcome": "passed",
+        "duration_s": 0.000243,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_attributes_condition",
+        "outcome": "passed",
+        "duration_s": 0.000246,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_attributes_lock",
+        "outcome": "passed",
+        "duration_s": 0.000239,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_clear",
+        "outcome": "passed",
+        "duration_s": 0.000255,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_clear_condition",
+        "outcome": "passed",
+        "duration_s": 0.00027,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_clear_lock",
+        "outcome": "passed",
+        "duration_s": 0.00026,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_condition",
+        "outcome": "passed",
+        "duration_s": 0.000269,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_condition_info",
+        "outcome": "passed",
+        "duration_s": 0.000288,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_info",
+        "outcome": "passed",
+        "duration_s": 0.000272,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_lock",
+        "outcome": "passed",
+        "duration_s": 0.000262,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_lock_condition",
+        "outcome": "passed",
+        "duration_s": 0.000268,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_lock_condition_info",
+        "outcome": "passed",
+        "duration_s": 0.000304,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_lock_info",
+        "outcome": "passed",
+        "duration_s": 0.000314,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_typed",
+        "outcome": "passed",
+        "duration_s": 0.00029,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_wrapped",
+        "outcome": "passed",
+        "duration_s": 0.000256,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_zero_size_cache_decorator",
+        "outcome": "passed",
+        "duration_s": 0.000251,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_zero_size_cache_decorator_condition",
+        "outcome": "passed",
+        "duration_s": 0.000257,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_zero_size_cache_decorator_info",
+        "outcome": "passed",
+        "duration_s": 0.000263,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_zero_size_cache_decorator_lock",
+        "outcome": "passed",
+        "duration_s": 0.000253,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::CacheWrapperTest::test_zero_size_cache_decorator_lock_info",
+        "outcome": "passed",
+        "duration_s": 0.000285,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator",
+        "outcome": "passed",
+        "duration_s": 0.000343,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_attributes",
+        "outcome": "passed",
+        "duration_s": 0.000252,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_attributes_condition",
+        "outcome": "passed",
+        "duration_s": 0.000239,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_attributes_lock",
+        "outcome": "passed",
+        "duration_s": 0.000239,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_clear",
+        "outcome": "passed",
+        "duration_s": 0.000244,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_clear_condition",
+        "outcome": "passed",
+        "duration_s": 0.000252,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_clear_lock",
+        "outcome": "passed",
+        "duration_s": 0.000246,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_condition",
+        "outcome": "passed",
+        "duration_s": 0.000257,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_info",
+        "outcome": "passed",
+        "duration_s": 0.000306,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_lock",
+        "outcome": "passed",
+        "duration_s": 0.000255,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_lock_condition",
+        "outcome": "passed",
+        "duration_s": 0.000263,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_typed",
+        "outcome": "passed",
+        "duration_s": 0.000289,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_wrapped",
+        "outcome": "passed",
+        "duration_s": 0.00027,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::NoneWrapperTest::test_decorator",
+        "outcome": "passed",
+        "duration_s": 0.000286,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::NoneWrapperTest::test_decorator_attributes",
+        "outcome": "passed",
+        "duration_s": 0.000236,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::NoneWrapperTest::test_decorator_clear",
+        "outcome": "passed",
+        "duration_s": 0.000233,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cached.py::NoneWrapperTest::test_decorator_info",
+        "outcome": "passed",
+        "duration_s": 0.000315,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_cond_nospace",
+        "outcome": "passed",
+        "duration_s": 0.000386,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator",
+        "outcome": "passed",
+        "duration_s": 0.000281,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_attributes",
+        "outcome": "passed",
+        "duration_s": 0.000281,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_clear",
+        "outcome": "passed",
+        "duration_s": 0.000258,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_cond",
+        "outcome": "passed",
+        "duration_s": 0.00029,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_cond_clear",
+        "outcome": "passed",
+        "duration_s": 0.000261,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_cond_error",
+        "outcome": "passed",
+        "duration_s": 0.000316,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_cond_info",
+        "outcome": "passed",
+        "duration_s": 0.000326,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_different_names",
+        "outcome": "passed",
+        "duration_s": 0.000617,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_immutable_dict",
+        "outcome": "passed",
+        "duration_s": 0.000419,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_info",
+        "outcome": "passed",
+        "duration_s": 0.000305,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_lock",
+        "outcome": "passed",
+        "duration_s": 0.000282,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_lock_clear",
+        "outcome": "passed",
+        "duration_s": 0.00026,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_lock_cond_info",
+        "outcome": "passed",
+        "duration_s": 0.000335,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_lock_info",
+        "outcome": "passed",
+        "duration_s": 0.000318,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_no_set_name",
+        "outcome": "passed",
+        "duration_s": 0.000298,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_slots",
+        "outcome": "passed",
+        "duration_s": 0.000387,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_typed",
+        "outcome": "passed",
+        "duration_s": 0.000283,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_unhashable",
+        "outcome": "passed",
+        "duration_s": 0.000269,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_wrapped",
+        "outcome": "passed",
+        "duration_s": 0.000292,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_lock_nospace",
+        "outcome": "passed",
+        "duration_s": 0.000409,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_nospace",
+        "outcome": "passed",
+        "duration_s": 0.00031,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_shared_cache",
+        "outcome": "passed",
+        "duration_s": 0.000327,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_value_too_large",
+        "outcome": "passed",
+        "duration_s": 0.000297,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator",
+        "outcome": "passed",
+        "duration_s": 0.000301,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_attributes",
+        "outcome": "passed",
+        "duration_s": 0.000266,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_clear",
+        "outcome": "passed",
+        "duration_s": 0.000277,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_cond",
+        "outcome": "passed",
+        "duration_s": 0.000283,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_cond_clear",
+        "outcome": "passed",
+        "duration_s": 0.000272,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_cond_error",
+        "outcome": "passed",
+        "duration_s": 0.000269,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_cond_info",
+        "outcome": "passed",
+        "duration_s": 0.000314,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_different_names",
+        "outcome": "passed",
+        "duration_s": 0.000316,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_immutable_dict",
+        "outcome": "passed",
+        "duration_s": 0.000427,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_info",
+        "outcome": "passed",
+        "duration_s": 0.000291,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_lock",
+        "outcome": "passed",
+        "duration_s": 0.000268,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_lock_clear",
+        "outcome": "passed",
+        "duration_s": 0.000252,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_lock_cond_info",
+        "outcome": "passed",
+        "duration_s": 0.000316,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_lock_info",
+        "outcome": "passed",
+        "duration_s": 0.000297,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_no_set_name",
+        "outcome": "passed",
+        "duration_s": 0.000293,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_slots",
+        "outcome": "passed",
+        "duration_s": 0.000381,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_typed",
+        "outcome": "passed",
+        "duration_s": 0.000272,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_unhashable",
+        "outcome": "passed",
+        "duration_s": 0.000257,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_wrapped",
+        "outcome": "passed",
+        "duration_s": 0.00027,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::WeakRefMethodTest::test_weakref",
+        "outcome": "passed",
+        "duration_s": 0.008366,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::NoneMethodTest::test_none_info",
+        "outcome": "passed",
+        "duration_s": 0.000336,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_cachedmethod.py::AutospecTest::test_autospec_no_warnings",
+        "outcome": "passed",
+        "duration_s": 0.001689,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_classmethod.py::CachedClassMethodTest::test",
+        "outcome": "passed",
+        "duration_s": 0.000403,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_classmethod.py::CachedClassMethodTest::test_clear",
+        "outcome": "passed",
+        "duration_s": 0.000272,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_classmethod.py::CachedClassMethodTest::test_clear_condition",
+        "outcome": "passed",
+        "duration_s": 0.000285,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_classmethod.py::CachedClassMethodTest::test_clear_locked",
+        "outcome": "passed",
+        "duration_s": 0.000268,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_classmethod.py::CachedClassMethodTest::test_condition",
+        "outcome": "passed",
+        "duration_s": 0.000289,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_classmethod.py::CachedClassMethodTest::test_locked",
+        "outcome": "passed",
+        "duration_s": 0.000328,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_classmethod.py::CachedClassMethodTest::test_typed",
+        "outcome": "passed",
+        "duration_s": 0.000378,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_clear",
+        "outcome": "passed",
+        "duration_s": 0.000307,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_clear_empty",
+        "outcome": "passed",
+        "duration_s": 0.000237,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_clear_getsizeof",
+        "outcome": "passed",
+        "duration_s": 0.000247,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_defaults",
+        "outcome": "passed",
+        "duration_s": 0.000251,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_delete",
+        "outcome": "passed",
+        "duration_s": 0.00026,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_fifo",
+        "outcome": "passed",
+        "duration_s": 0.000255,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_fifo_getsizeof",
+        "outcome": "passed",
+        "duration_s": 0.000266,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_fifo_update_existing",
+        "outcome": "passed",
+        "duration_s": 0.000244,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_getsizeof_negative",
+        "outcome": "passed",
+        "duration_s": 0.00024,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_getsizeof_param",
+        "outcome": "passed",
+        "duration_s": 0.000274,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_getsizeof_subclass",
+        "outcome": "passed",
+        "duration_s": 0.000316,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_insert",
+        "outcome": "passed",
+        "duration_s": 0.000252,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_missing",
+        "outcome": "passed",
+        "duration_s": 0.000315,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_missing_getsizeof",
+        "outcome": "passed",
+        "duration_s": 0.0003,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_pickle",
+        "outcome": "passed",
+        "duration_s": 0.000343,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_pickle_maxsize",
+        "outcome": "passed",
+        "duration_s": 0.00255,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_pop",
+        "outcome": "passed",
+        "duration_s": 0.00035,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_popitem",
+        "outcome": "passed",
+        "duration_s": 0.000277,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_popitem_exception_context",
+        "outcome": "passed",
+        "duration_s": 0.000249,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_update",
+        "outcome": "passed",
+        "duration_s": 0.000282,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::FIFODecoratorTest::test_decorator",
+        "outcome": "passed",
+        "duration_s": 0.000355,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::FIFODecoratorTest::test_decorator_clear",
+        "outcome": "passed",
+        "duration_s": 0.000288,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::FIFODecoratorTest::test_decorator_needs_rlock",
+        "outcome": "passed",
+        "duration_s": 0.000297,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::FIFODecoratorTest::test_decorator_nocache",
+        "outcome": "passed",
+        "duration_s": 0.00032,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::FIFODecoratorTest::test_decorator_typed",
+        "outcome": "passed",
+        "duration_s": 0.000302,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::FIFODecoratorTest::test_decorator_unbound",
+        "outcome": "passed",
+        "duration_s": 0.000273,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::FIFODecoratorTest::test_decorator_user_function",
+        "outcome": "passed",
+        "duration_s": 0.0003,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::LFUDecoratorTest::test_decorator",
+        "outcome": "failed",
+        "duration_s": 0.000417,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_func.LFUDecoratorTest testMethod=test_decorator>\n\n    def test_decorator(self):\n        cached = self.decorator(maxsize=2)(lambda n: n)\n        self.assertEqual(cached.cache_parameters(), {\"maxsize\": 2, \"typed\": False})\n        self.assertEqual(cached.cache_info(), (0, 0, 2, 0))\n>       self.assertEqual(cached(1), 1)\n\ntests/test_func.py:19: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/cachetools/_cached.py:33: in wrapper\n    cache[k] = v\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({(1,): 1}, maxsize=2, currsize=1), key = (1,), value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_func.py::LFUDecoratorTest::test_decorator_clear",
+        "outcome": "failed",
+        "duration_s": 0.00049,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_func.LFUDecoratorTest testMethod=test_decorator_clear>\n\n    def test_decorator_clear(self):\n        cached = self.decorator(maxsize=2)(lambda n: n)\n        self.assertEqual(cached.cache_parameters(), {\"maxsize\": 2, \"typed\": False})\n        self.assertEqual(cached.cache_info(), (0, 0, 2, 0))\n>       self.assertEqual(cached(1), 1)\n\ntests/test_func.py:30: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/cachetools/_cached.py:33: in wrapper\n    cache[k] = v\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({(1,): 1}, maxsize=2, currsize=1), key = (1,), value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_func.py::LFUDecoratorTest::test_decorator_needs_rlock",
+        "outcome": "failed",
+        "duration_s": 0.000384,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_func.LFUDecoratorTest testMethod=test_decorator_needs_rlock>\n\n    def test_decorator_needs_rlock(self):\n        \"\"\"This will deadlock on a cache that uses a regular lock.\n        https://github.com/python/cpython/blob/3.13/Lib/test/test_functools.py#L1791\n    \n        \"\"\"\n    \n        cached = self.decorator(lambda n: n)\n    \n        class RecursiveEquals:\n            def __init__(self, use_cache):\n                self._use_cache = use_cache\n    \n            def __hash__(self):\n                return hash(self._use_cache)\n    \n            def __eq__(self, other):\n                if self._use_cache:\n                    # This call will happen while the cache-lock is held,\n                    # requiring a reentrant lock to avoid deadlock.\n                    cached(self)\n                return self._use_cache == other._use_cache\n    \n        # Prime the cache.\n>       cached(RecursiveEquals(False))\n\ntests/test_func.py:106: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/cachetools/_cached.py:33: in wrapper\n    cache[k] = v\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({(<tests.test_func.DecoratorTestMixin.test_decorator_needs_rlock.<locals>.RecursiveEquals object at 0x7717eb6...ratorTestMixin.test_decorator_needs_rlock.<locals>.RecursiveEquals object at 0x7717eb642cf0>}, maxsize=128, currsize=1)\nkey = (<tests.test_func.DecoratorTestMixin.test_decorator_needs_rlock.<locals>.RecursiveEquals object at 0x7717eb642cf0>,)\nvalue = <tests.test_func.DecoratorTestMixin.test_decorator_needs_rlock.<locals>.RecursiveEquals object at 0x7717eb642cf0>\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_func.py::LFUDecoratorTest::test_decorator_nocache",
+        "outcome": "passed",
+        "duration_s": 0.000393,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::LFUDecoratorTest::test_decorator_typed",
+        "outcome": "failed",
+        "duration_s": 0.000385,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_func.LFUDecoratorTest testMethod=test_decorator_typed>\n\n    def test_decorator_typed(self):\n        cached = self.decorator(maxsize=2, typed=True)(lambda n: n)\n        self.assertEqual(cached.cache_parameters(), {\"maxsize\": 2, \"typed\": True})\n        self.assertEqual(cached.cache_info(), (0, 0, 2, 0))\n>       self.assertEqual(cached(1), 1)\n\ntests/test_func.py:63: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/cachetools/_cached.py:33: in wrapper\n    cache[k] = v\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({(1, <class 'int'>): 1}, maxsize=2, currsize=1)\nkey = (1, <class 'int'>), value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_func.py::LFUDecoratorTest::test_decorator_unbound",
+        "outcome": "passed",
+        "duration_s": 0.00033,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::LFUDecoratorTest::test_decorator_user_function",
+        "outcome": "failed",
+        "duration_s": 0.000411,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_func.LFUDecoratorTest testMethod=test_decorator_user_function>\n\n    def test_decorator_user_function(self):\n        cached = self.decorator(lambda n: n)\n        self.assertEqual(cached.cache_parameters(), {\"maxsize\": 128, \"typed\": False})\n        self.assertEqual(cached.cache_info(), (0, 0, 128, 0))\n>       self.assertEqual(cached(1), 1)\n\ntests/test_func.py:76: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/cachetools/_cached.py:33: in wrapper\n    cache[k] = v\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({(1,): 1}, maxsize=128, currsize=1), key = (1,), value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_func.py::LRUDecoratorTest::test_decorator",
+        "outcome": "passed",
+        "duration_s": 0.0004,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::LRUDecoratorTest::test_decorator_clear",
+        "outcome": "passed",
+        "duration_s": 0.000316,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::LRUDecoratorTest::test_decorator_needs_rlock",
+        "outcome": "passed",
+        "duration_s": 0.000323,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::LRUDecoratorTest::test_decorator_nocache",
+        "outcome": "passed",
+        "duration_s": 0.00033,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::LRUDecoratorTest::test_decorator_typed",
+        "outcome": "passed",
+        "duration_s": 0.000329,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::LRUDecoratorTest::test_decorator_unbound",
+        "outcome": "passed",
+        "duration_s": 0.000294,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::LRUDecoratorTest::test_decorator_user_function",
+        "outcome": "passed",
+        "duration_s": 0.000322,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::RRDecoratorTest::test_decorator",
+        "outcome": "passed",
+        "duration_s": 0.000353,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::RRDecoratorTest::test_decorator_clear",
+        "outcome": "passed",
+        "duration_s": 0.000284,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::RRDecoratorTest::test_decorator_needs_rlock",
+        "outcome": "passed",
+        "duration_s": 0.000414,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::RRDecoratorTest::test_decorator_nocache",
+        "outcome": "passed",
+        "duration_s": 0.000529,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::RRDecoratorTest::test_decorator_typed",
+        "outcome": "passed",
+        "duration_s": 0.000459,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::RRDecoratorTest::test_decorator_unbound",
+        "outcome": "passed",
+        "duration_s": 0.000361,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::RRDecoratorTest::test_decorator_user_function",
+        "outcome": "passed",
+        "duration_s": 0.000441,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::TTLDecoratorTest::test_decorator",
+        "outcome": "passed",
+        "duration_s": 0.00041,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::TTLDecoratorTest::test_decorator_clear",
+        "outcome": "passed",
+        "duration_s": 0.000409,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::TTLDecoratorTest::test_decorator_needs_rlock",
+        "outcome": "passed",
+        "duration_s": 0.000463,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::TTLDecoratorTest::test_decorator_nocache",
+        "outcome": "passed",
+        "duration_s": 0.000448,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::TTLDecoratorTest::test_decorator_typed",
+        "outcome": "passed",
+        "duration_s": 0.000444,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::TTLDecoratorTest::test_decorator_unbound",
+        "outcome": "passed",
+        "duration_s": 0.000458,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::TTLDecoratorTest::test_decorator_user_function",
+        "outcome": "passed",
+        "duration_s": 0.000318,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_func.py::TTLDecoratorTest::test_ttl_datetime",
+        "outcome": "passed",
+        "duration_s": 0.00043,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_keys.py::CacheKeysTest::test_addkeys",
+        "outcome": "passed",
+        "duration_s": 0.000377,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_keys.py::CacheKeysTest::test_hashkey",
+        "outcome": "passed",
+        "duration_s": 0.000303,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_keys.py::CacheKeysTest::test_methodkey",
+        "outcome": "passed",
+        "duration_s": 0.000312,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_keys.py::CacheKeysTest::test_pickle",
+        "outcome": "passed",
+        "duration_s": 0.000379,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_keys.py::CacheKeysTest::test_typedkey",
+        "outcome": "passed",
+        "duration_s": 0.000393,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_keys.py::CacheKeysTest::test_typedmethodkey",
+        "outcome": "passed",
+        "duration_s": 0.000352,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_clear",
+        "outcome": "failed",
+        "duration_s": 0.000428,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_lfu.LFUCacheTest testMethod=test_clear>\n\n    def test_clear(self):\n        cache = self.Cache(maxsize=2)\n>       cache.update({1: 1, 2: 2})\n\ntests/__init__.py:306: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen _collections_abc>:991: in update\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_clear_empty",
+        "outcome": "passed",
+        "duration_s": 0.000554,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_clear_getsizeof",
+        "outcome": "failed",
+        "duration_s": 0.000461,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_lfu.LFUCacheTest testMethod=test_clear_getsizeof>\n\n    def test_clear_getsizeof(self):\n        cache = self.Cache(maxsize=10, getsizeof=lambda x: x)\n>       cache[1] = 1\n\ntests/__init__.py:338: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=10, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_defaults",
+        "outcome": "passed",
+        "duration_s": 0.000278,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_delete",
+        "outcome": "failed",
+        "duration_s": 0.000313,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_lfu.LFUCacheTest testMethod=test_delete>\n\n    def test_delete(self):\n        cache = self.Cache(maxsize=2)\n    \n>       cache.update({1: 1, 2: 2})\n\ntests/__init__.py:83: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen _collections_abc>:991: in update\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_getsizeof_negative",
+        "outcome": "passed",
+        "duration_s": 0.000306,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_getsizeof_param",
+        "outcome": "failed",
+        "duration_s": 0.00034,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_lfu.LFUCacheTest testMethod=test_getsizeof_param>\n\n    def test_getsizeof_param(self):\n>       self._test_getsizeof(self.Cache(maxsize=3, getsizeof=lambda x: x))\n\ntests/__init__.py:285: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/__init__.py:247: in _test_getsizeof\n    cache.update({1: 1, 2: 2})\n<frozen _collections_abc>:991: in update\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=3, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_getsizeof_subclass",
+        "outcome": "failed",
+        "duration_s": 0.000374,
+        "message": "AttributeError: 'Cache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_lfu.LFUCacheTest testMethod=test_getsizeof_subclass>\n\n    def test_getsizeof_subclass(self):\n        class Cache(self.Cache):\n            @staticmethod\n            def getsizeof(value):\n                return value\n    \n>       self._test_getsizeof(Cache(maxsize=3))\n\ntests/__init__.py:302: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/__init__.py:247: in _test_getsizeof\n    cache.update({1: 1, 2: 2})\n<frozen _collections_abc>:991: in update\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = Cache({1: 1}, maxsize=3, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'Cache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_insert",
+        "outcome": "failed",
+        "duration_s": 0.00039,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_lfu.LFUCacheTest testMethod=test_insert>\n\n    def test_insert(self):\n        cache = self.Cache(maxsize=2)\n    \n>       cache.update({1: 1, 2: 2})\n\ntests/__init__.py:47: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen _collections_abc>:991: in update\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_lfu",
+        "outcome": "failed",
+        "duration_s": 0.000541,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_lfu.LFUCacheTest testMethod=test_lfu>\n\n    def test_lfu(self):\n        cache = LFUCache[int, int](maxsize=2)\n    \n>       cache[1] = 1\n\ntests/test_lfu.py:14: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_lfu_clear",
+        "outcome": "failed",
+        "duration_s": 0.000394,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_lfu.LFUCacheTest testMethod=test_lfu_clear>\n\n    def test_lfu_clear(self):\n        cache = LFUCache[int, int](maxsize=2)\n    \n>       cache[1] = 1\n\ntests/test_lfu.py:71: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_lfu_getsizeof",
+        "outcome": "failed",
+        "duration_s": 0.000384,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_lfu.LFUCacheTest testMethod=test_lfu_getsizeof>\n\n    def test_lfu_getsizeof(self):\n        cache = LFUCache[int, int](maxsize=3, getsizeof=lambda x: x)\n    \n>       cache[1] = 1\n\ntests/test_lfu.py:37: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=3, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_lfu_update_existing",
+        "outcome": "failed",
+        "duration_s": 0.000513,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_lfu.LFUCacheTest testMethod=test_lfu_update_existing>\n\n    def test_lfu_update_existing(self):\n        cache = LFUCache[int, int | str](maxsize=2)\n    \n>       cache[1] = 1\n\ntests/test_lfu.py:59: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_missing",
+        "outcome": "failed",
+        "duration_s": 0.000428,
+        "message": "AttributeError: 'DefaultCache' object has no attribute 'timer'",
+        "traceback": "self = DefaultCache({1: 1}, maxsize=2, currsize=1), key = 1\n\n    def __getitem__(self, key):\n        try:\n>           return self.__data[key]\nE           KeyError: 1\n\nsrc/cachetools/__init__.py:71: KeyError\n\nDuring handling of the above exception, another exception occurred:\n\nself = <tests.test_lfu.LFUCacheTest testMethod=test_missing>\n\n    def test_missing(self):\n        class DefaultCache(self.Cache):\n            def __missing__(self, key):\n                self[key] = key\n                return key\n    \n        cache = DefaultCache(maxsize=2)\n    \n        self.assertEqual(0, cache.currsize)\n        self.assertEqual(2, cache.maxsize)\n        self.assertEqual(0, len(cache))\n>       self.assertEqual(1, cache[1])\n\ntests/__init__.py:159: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/cachetools/__init__.py:221: in __getitem__\n    value = cache_getitem(self, key)\nsrc/cachetools/__init__.py:73: in __getitem__\n    return self.__missing__(key)\ntests/__init__.py:151: in __missing__\n    self[key] = key\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = DefaultCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'DefaultCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_missing_getsizeof",
+        "outcome": "failed",
+        "duration_s": 0.000422,
+        "message": "AttributeError: 'DefaultCache' object has no attribute 'timer'",
+        "traceback": "self = DefaultCache({1: 1}, maxsize=2, currsize=1), key = 1\n\n    def __getitem__(self, key):\n        try:\n>           return self.__data[key]\nE           KeyError: 1\n\nsrc/cachetools/__init__.py:71: KeyError\n\nDuring handling of the above exception, another exception occurred:\n\nself = <tests.test_lfu.LFUCacheTest testMethod=test_missing_getsizeof>\n\n    def test_missing_getsizeof(self):\n        class DefaultCache(self.Cache):\n            def __missing__(self, key):\n                try:\n                    self[key] = key\n                except ValueError:\n                    pass  # not stored\n                return key\n    \n        cache = DefaultCache(maxsize=2, getsizeof=lambda x: x)\n    \n        self.assertEqual(0, cache.currsize)\n        self.assertEqual(2, cache.maxsize)\n    \n>       self.assertEqual(1, cache[1])\n\ntests/__init__.py:221: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/cachetools/__init__.py:221: in __getitem__\n    value = cache_getitem(self, key)\nsrc/cachetools/__init__.py:73: in __getitem__\n    return self.__missing__(key)\ntests/__init__.py:211: in __missing__\n    self[key] = key\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = DefaultCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'DefaultCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_pickle",
+        "outcome": "failed",
+        "duration_s": 0.000344,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_lfu.LFUCacheTest testMethod=test_pickle>\n\n    def test_pickle(self):\n        import pickle\n    \n        source = self.Cache(maxsize=2)\n>       source.update({1: 1, 2: 2})\n\ntests/__init__.py:359: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen _collections_abc>:991: in update\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_pickle_maxsize",
+        "outcome": "failed",
+        "duration_s": 0.000418,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_lfu.LFUCacheTest testMethod=test_pickle_maxsize>\n\n    def test_pickle_maxsize(self):\n        import pickle\n        import sys\n    \n        # test empty cache, single element, large cache (recursion limit)\n        for n in [0, 1, sys.getrecursionlimit() * 2]:\n            source = self.Cache(maxsize=n)\n>           source.update((i, i) for i in range(n))\n\ntests/__init__.py:387: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen _collections_abc>:997: in update\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({0: 0}, maxsize=1, currsize=1), key = 0, value = 0\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_pop",
+        "outcome": "failed",
+        "duration_s": 0.000365,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_lfu.LFUCacheTest testMethod=test_pop>\n\n    def test_pop(self):\n        cache = self.Cache(maxsize=2)\n    \n>       cache.update({1: 1, 2: 2})\n\ntests/__init__.py:107: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen _collections_abc>:991: in update\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_popitem",
+        "outcome": "failed",
+        "duration_s": 0.000338,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_lfu.LFUCacheTest testMethod=test_popitem>\n\n    def test_popitem(self):\n        cache = self.Cache(maxsize=2)\n    \n>       cache.update({1: 1, 2: 2})\n\ntests/__init__.py:127: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen _collections_abc>:991: in update\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_popitem_exception_context",
+        "outcome": "passed",
+        "duration_s": 0.0003,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lfu.py::LFUCacheTest::test_update",
+        "outcome": "failed",
+        "duration_s": 0.00033,
+        "message": "AttributeError: 'LFUCache' object has no attribute 'timer'",
+        "traceback": "self = <tests.test_lfu.LFUCacheTest testMethod=test_update>\n\n    def test_update(self):\n        cache = self.Cache(maxsize=2)\n    \n>       cache.update({1: 1, 2: 2})\n\ntests/__init__.py:65: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen _collections_abc>:991: in update\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError",
+        "exception_type": "AttributeError"
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_clear",
+        "outcome": "passed",
+        "duration_s": 0.000363,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_clear_empty",
+        "outcome": "passed",
+        "duration_s": 0.000239,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_clear_getsizeof",
+        "outcome": "passed",
+        "duration_s": 0.000257,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_defaults",
+        "outcome": "passed",
+        "duration_s": 0.000244,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_delete",
+        "outcome": "passed",
+        "duration_s": 0.000257,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_getsizeof_negative",
+        "outcome": "passed",
+        "duration_s": 0.000239,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_getsizeof_param",
+        "outcome": "passed",
+        "duration_s": 0.000292,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_getsizeof_subclass",
+        "outcome": "passed",
+        "duration_s": 0.000318,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_insert",
+        "outcome": "passed",
+        "duration_s": 0.000273,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_lru",
+        "outcome": "passed",
+        "duration_s": 0.000279,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_lru_clear",
+        "outcome": "passed",
+        "duration_s": 0.000285,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_lru_getsizeof",
+        "outcome": "passed",
+        "duration_s": 0.000276,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_lru_update_existing",
+        "outcome": "passed",
+        "duration_s": 0.000247,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_missing",
+        "outcome": "passed",
+        "duration_s": 0.000317,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_missing_getsizeof",
+        "outcome": "passed",
+        "duration_s": 0.000296,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_pickle",
+        "outcome": "passed",
+        "duration_s": 0.000342,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_pickle_maxsize",
+        "outcome": "passed",
+        "duration_s": 0.003746,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_pop",
+        "outcome": "passed",
+        "duration_s": 0.000267,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_popitem",
+        "outcome": "passed",
+        "duration_s": 0.000279,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_popitem_exception_context",
+        "outcome": "passed",
+        "duration_s": 0.000243,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_lru.py::LRUCacheTest::test_update",
+        "outcome": "passed",
+        "duration_s": 0.000278,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_clear",
+        "outcome": "passed",
+        "duration_s": 0.000307,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_clear_empty",
+        "outcome": "passed",
+        "duration_s": 0.000234,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_clear_getsizeof",
+        "outcome": "passed",
+        "duration_s": 0.000242,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_defaults",
+        "outcome": "passed",
+        "duration_s": 0.000236,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_delete",
+        "outcome": "passed",
+        "duration_s": 0.000252,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_getsizeof_negative",
+        "outcome": "passed",
+        "duration_s": 0.000241,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_getsizeof_param",
+        "outcome": "passed",
+        "duration_s": 0.00028,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_getsizeof_subclass",
+        "outcome": "passed",
+        "duration_s": 0.000336,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_insert",
+        "outcome": "passed",
+        "duration_s": 0.000252,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_missing",
+        "outcome": "passed",
+        "duration_s": 0.000315,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_missing_getsizeof",
+        "outcome": "passed",
+        "duration_s": 0.000299,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_pickle",
+        "outcome": "passed",
+        "duration_s": 0.000509,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_pickle_maxsize",
+        "outcome": "passed",
+        "duration_s": 0.002932,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_pop",
+        "outcome": "passed",
+        "duration_s": 0.000278,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_popitem",
+        "outcome": "passed",
+        "duration_s": 0.00026,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_popitem_exception_context",
+        "outcome": "passed",
+        "duration_s": 0.000259,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_rr",
+        "outcome": "passed",
+        "duration_s": 0.00025,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_rr_bad_choice",
+        "outcome": "passed",
+        "duration_s": 0.000259,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_rr_default_choice",
+        "outcome": "passed",
+        "duration_s": 0.00028,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_rr_getsizeof",
+        "outcome": "passed",
+        "duration_s": 0.000301,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_rr_update_existing",
+        "outcome": "passed",
+        "duration_s": 0.000255,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_rr.py::RRCacheTest::test_update",
+        "outcome": "passed",
+        "duration_s": 0.000271,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_threading.py::ThreadingTest::test_cached_locked",
+        "outcome": "passed",
+        "duration_s": 1.005408,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_threading.py::ThreadingTest::test_cached_stampede",
+        "outcome": "passed",
+        "duration_s": 1.00478,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_threading.py::ThreadingTest::test_cachedmethod_locked",
+        "outcome": "passed",
+        "duration_s": 1.006159,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_threading.py::ThreadingTest::test_cachedmethod_stampede",
+        "outcome": "passed",
+        "duration_s": 1.00595,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_clear",
+        "outcome": "passed",
+        "duration_s": 0.001837,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_clear_empty",
+        "outcome": "passed",
+        "duration_s": 0.001161,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_clear_getsizeof",
+        "outcome": "passed",
+        "duration_s": 0.001451,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_defaults",
+        "outcome": "passed",
+        "duration_s": 0.001387,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_delete",
+        "outcome": "passed",
+        "duration_s": 0.00098,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_getsizeof_negative",
+        "outcome": "passed",
+        "duration_s": 0.001049,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_getsizeof_param",
+        "outcome": "passed",
+        "duration_s": 0.001287,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_getsizeof_subclass",
+        "outcome": "passed",
+        "duration_s": 0.001165,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_insert",
+        "outcome": "passed",
+        "duration_s": 0.000739,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_missing",
+        "outcome": "passed",
+        "duration_s": 0.000971,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_missing_getsizeof",
+        "outcome": "passed",
+        "duration_s": 0.000766,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired",
+        "outcome": "failed",
+        "duration_s": 0.000608,
+        "message": "AssertionError: 1 unexpectedly found in TLRUCache({1: 5}, maxsize=2, currsize=1)",
+        "traceback": "self = <tests.test_tlru.TLRUCacheTest testMethod=test_overwrite_existing_with_expired>\n\n    def test_overwrite_existing_with_expired(self):\n        # Overwriting an existing key with an already-expired value must not\n        # silently retain the previous value: the assignment cannot store the\n        # new (dead-on-arrival) value, so the key has to be evicted instead.\n        def ttu(_k, value, t):\n            return t + value\n    \n        cache = TLRUCache[int, int, int](maxsize=2, ttu=ttu, timer=Timer())\n        cache[1] = 5\n        self.assertEqual(cache[1], 5)\n        self.assertEqual(len(cache), 1)\n        self.assertEqual(cache.currsize, 1)\n    \n        cache[1] = 0  # ttu -> t, i.e. not (t < t): immediately expired\n>       self.assertNotIn(1, cache)\nE       AssertionError: 1 unexpectedly found in TLRUCache({1: 5}, maxsize=2, currsize=1)\n\ntests/test_tlru.py:161: AssertionError",
+        "exception_type": "AssertionError"
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_pickle",
+        "outcome": "passed",
+        "duration_s": 0.000695,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_pickle_maxsize",
+        "outcome": "passed",
+        "duration_s": 0.01507,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_pop",
+        "outcome": "passed",
+        "duration_s": 0.000498,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_popitem",
+        "outcome": "passed",
+        "duration_s": 0.00032,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_popitem_exception_context",
+        "outcome": "passed",
+        "duration_s": 0.000275,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_tlru_clear",
+        "outcome": "passed",
+        "duration_s": 0.00032,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_tlru_datetime",
+        "outcome": "passed",
+        "duration_s": 0.000326,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu",
+        "outcome": "passed",
+        "duration_s": 0.000406,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu_atomic",
+        "outcome": "passed",
+        "duration_s": 0.000307,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu_expire",
+        "outcome": "passed",
+        "duration_s": 0.000299,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu_expired",
+        "outcome": "passed",
+        "duration_s": 0.000259,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu_heap_cleanup",
+        "outcome": "passed",
+        "duration_s": 0.000299,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu_lru",
+        "outcome": "passed",
+        "duration_s": 0.000377,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu_reverse_insert",
+        "outcome": "passed",
+        "duration_s": 0.000292,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu_tuple_key",
+        "outcome": "passed",
+        "duration_s": 0.000261,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_update",
+        "outcome": "passed",
+        "duration_s": 0.000307,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_clear",
+        "outcome": "passed",
+        "duration_s": 0.000369,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_clear_empty",
+        "outcome": "passed",
+        "duration_s": 0.000245,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_clear_getsizeof",
+        "outcome": "passed",
+        "duration_s": 0.000264,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_defaults",
+        "outcome": "passed",
+        "duration_s": 0.000248,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_delete",
+        "outcome": "passed",
+        "duration_s": 0.000282,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_getsizeof_negative",
+        "outcome": "passed",
+        "duration_s": 0.000252,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_getsizeof_param",
+        "outcome": "passed",
+        "duration_s": 0.000327,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_getsizeof_subclass",
+        "outcome": "passed",
+        "duration_s": 0.000377,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_insert",
+        "outcome": "passed",
+        "duration_s": 0.000321,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_missing",
+        "outcome": "passed",
+        "duration_s": 0.000386,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_missing_getsizeof",
+        "outcome": "passed",
+        "duration_s": 0.000378,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_pickle",
+        "outcome": "passed",
+        "duration_s": 0.000444,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_pickle_maxsize",
+        "outcome": "passed",
+        "duration_s": 0.010337,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_pop",
+        "outcome": "passed",
+        "duration_s": 0.000317,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_popitem",
+        "outcome": "passed",
+        "duration_s": 0.000286,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_popitem_exception_context",
+        "outcome": "passed",
+        "duration_s": 0.000253,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl",
+        "outcome": "passed",
+        "duration_s": 0.000331,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl_atomic",
+        "outcome": "passed",
+        "duration_s": 0.000279,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl_clear",
+        "outcome": "passed",
+        "duration_s": 0.000311,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl_datetime",
+        "outcome": "passed",
+        "duration_s": 0.000268,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl_expire",
+        "outcome": "passed",
+        "duration_s": 0.000302,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl_lru",
+        "outcome": "passed",
+        "duration_s": 0.000314,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl_timer",
+        "outcome": "passed",
+        "duration_s": 0.000254,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl_tuple_key",
+        "outcome": "passed",
+        "duration_s": 0.000263,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_ttl.py::TTLCacheTest::test_update",
+        "outcome": "passed",
+        "duration_s": 0.000307,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      }
+    ],
+    "install": {
+      "status": "skipped",
+      "exit_code": 0,
+      "duration_ms": 1013,
+      "output_tail": "\n",
+      "detail": "no requirements files"
+    },
+    "test_phase": {
+      "status": "failed",
+      "exit_code": 1,
+      "duration_ms": 5996,
+      "output_tail": "            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError\n____________________ LFUCacheTest.test_lfu_update_existing _____________________\n\nself = <tests.test_lfu.LFUCacheTest testMethod=test_lfu_update_existing>\n\n    def test_lfu_update_existing(self):\n        cache = LFUCache[int, int | str](maxsize=2)\n    \n>       cache[1] = 1\n\ntests/test_lfu.py:59: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError\n__________________________ LFUCacheTest.test_missing ___________________________\n\nself = DefaultCache({1: 1}, maxsize=2, currsize=1), key = 1\n\n    def __getitem__(self, key):\n        try:\n>           return self.__data[key]\nE           KeyError: 1\n\nsrc/cachetools/__init__.py:71: KeyError\n\nDuring handling of the above exception, another exception occurred:\n\nself = <tests.test_lfu.LFUCacheTest testMethod=test_missing>\n\n    def test_missing(self):\n        class DefaultCache(self.Cache):\n            def __missing__(self, key):\n                self[key] = key\n                return key\n    \n        cache = DefaultCache(maxsize=2)\n    \n        self.assertEqual(0, cache.currsize)\n        self.assertEqual(2, cache.maxsize)\n        self.assertEqual(0, len(cache))\n>       self.assertEqual(1, cache[1])\n\ntests/__init__.py:159: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/cachetools/__init__.py:221: in __getitem__\n    value = cache_getitem(self, key)\nsrc/cachetools/__init__.py:73: in __getitem__\n    return self.__missing__(key)\ntests/__init__.py:151: in __missing__\n    self[key] = key\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = DefaultCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'DefaultCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError\n_____________________ LFUCacheTest.test_missing_getsizeof ______________________\n\nself = DefaultCache({1: 1}, maxsize=2, currsize=1), key = 1\n\n    def __getitem__(self, key):\n        try:\n>           return self.__data[key]\nE           KeyError: 1\n\nsrc/cachetools/__init__.py:71: KeyError\n\nDuring handling of the above exception, another exception occurred:\n\nself = <tests.test_lfu.LFUCacheTest testMethod=test_missing_getsizeof>\n\n    def test_missing_getsizeof(self):\n        class DefaultCache(self.Cache):\n            def __missing__(self, key):\n                try:\n                    self[key] = key\n                except ValueError:\n                    pass  # not stored\n                return key\n    \n        cache = DefaultCache(maxsize=2, getsizeof=lambda x: x)\n    \n        self.assertEqual(0, cache.currsize)\n        self.assertEqual(2, cache.maxsize)\n    \n>       self.assertEqual(1, cache[1])\n\ntests/__init__.py:221: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/cachetools/__init__.py:221: in __getitem__\n    value = cache_getitem(self, key)\nsrc/cachetools/__init__.py:73: in __getitem__\n    return self.__missing__(key)\ntests/__init__.py:211: in __missing__\n    self[key] = key\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = DefaultCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'DefaultCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError\n___________________________ LFUCacheTest.test_pickle ___________________________\n\nself = <tests.test_lfu.LFUCacheTest testMethod=test_pickle>\n\n    def test_pickle(self):\n        import pickle\n    \n        source = self.Cache(maxsize=2)\n>       source.update({1: 1, 2: 2})\n\ntests/__init__.py:359: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen _collections_abc>:991: in update\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError\n_______________________ LFUCacheTest.test_pickle_maxsize _______________________\n\nself = <tests.test_lfu.LFUCacheTest testMethod=test_pickle_maxsize>\n\n    def test_pickle_maxsize(self):\n        import pickle\n        import sys\n    \n        # test empty cache, single element, large cache (recursion limit)\n        for n in [0, 1, sys.getrecursionlimit() * 2]:\n            source = self.Cache(maxsize=n)\n>           source.update((i, i) for i in range(n))\n\ntests/__init__.py:387: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen _collections_abc>:997: in update\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({0: 0}, maxsize=1, currsize=1), key = 0, value = 0\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError\n____________________________ LFUCacheTest.test_pop _____________________________\n\nself = <tests.test_lfu.LFUCacheTest testMethod=test_pop>\n\n    def test_pop(self):\n        cache = self.Cache(maxsize=2)\n    \n>       cache.update({1: 1, 2: 2})\n\ntests/__init__.py:107: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen _collections_abc>:991: in update\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError\n__________________________ LFUCacheTest.test_popitem ___________________________\n\nself = <tests.test_lfu.LFUCacheTest testMethod=test_popitem>\n\n    def test_popitem(self):\n        cache = self.Cache(maxsize=2)\n    \n>       cache.update({1: 1, 2: 2})\n\ntests/__init__.py:127: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen _collections_abc>:991: in update\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError\n___________________________ LFUCacheTest.test_update ___________________________\n\nself = <tests.test_lfu.LFUCacheTest testMethod=test_update>\n\n    def test_update(self):\n        cache = self.Cache(maxsize=2)\n    \n>       cache.update({1: 1, 2: 2})\n\ntests/__init__.py:65: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen _collections_abc>:991: in update\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = LFUCache({1: 1}, maxsize=2, currsize=1), key = 1, value = 1\ncache_setitem = <function Cache.__setitem__ at 0x7717eb94e480>\n\n    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n>       if not (self.timer() < link.expires):\nE       AttributeError: 'LFUCache' object has no attribute 'timer'\n\nsrc/cachetools/__init__.py:240: AttributeError\n______________ TLRUCacheTest.test_overwrite_existing_with_expired ______________\n\nself = <tests.test_tlru.TLRUCacheTest testMethod=test_overwrite_existing_with_expired>\n\n    def test_overwrite_existing_with_expired(self):\n        # Overwriting an existing key with an already-expired value must not\n        # silently retain the previous value: the assignment cannot store the\n        # new (dead-on-arrival) value, so the key has to be evicted instead.\n        def ttu(_k, value, t):\n            return t + value\n    \n        cache = TLRUCache[int, int, int](maxsize=2, ttu=ttu, timer=Timer())\n        cache[1] = 5\n        self.assertEqual(cache[1], 5)\n        self.assertEqual(len(cache), 1)\n        self.assertEqual(cache.currsize, 1)\n    \n        cache[1] = 0  # ttu -> t, i.e. not (t < t): immediately expired\n>       self.assertNotIn(1, cache)\nE       AssertionError: 1 unexpectedly found in TLRUCache({1: 5}, maxsize=2, currsize=1)\n\ntests/test_tlru.py:161: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_func.py::LFUDecoratorTest::test_decorator - AttributeError:...\nFAILED tests/test_func.py::LFUDecoratorTest::test_decorator_clear - Attribute...\nFAILED tests/test_func.py::LFUDecoratorTest::test_decorator_needs_rlock - Att...\nFAILED tests/test_func.py::LFUDecoratorTest::test_decorator_typed - Attribute...\nFAILED tests/test_func.py::LFUDecoratorTest::test_decorator_user_function - A...\nFAILED tests/test_lfu.py::LFUCacheTest::test_clear - AttributeError: 'LFUCach...\nFAILED tests/test_lfu.py::LFUCacheTest::test_clear_getsizeof - AttributeError...\nFAILED tests/test_lfu.py::LFUCacheTest::test_delete - AttributeError: 'LFUCac...\nFAILED tests/test_lfu.py::LFUCacheTest::test_getsizeof_param - AttributeError...\nFAILED tests/test_lfu.py::LFUCacheTest::test_getsizeof_subclass - AttributeEr...\nFAILED tests/test_lfu.py::LFUCacheTest::test_insert - AttributeError: 'LFUCac...\nFAILED tests/test_lfu.py::LFUCacheTest::test_lfu - AttributeError: 'LFUCache'...\nFAILED tests/test_lfu.py::LFUCacheTest::test_lfu_clear - AttributeError: 'LFU...\nFAILED tests/test_lfu.py::LFUCacheTest::test_lfu_getsizeof - AttributeError: ...\nFAILED tests/test_lfu.py::LFUCacheTest::test_lfu_update_existing - AttributeE...\nFAILED tests/test_lfu.py::LFUCacheTest::test_missing - AttributeError: 'Defau...\nFAILED tests/test_lfu.py::LFUCacheTest::test_missing_getsizeof - AttributeErr...\nFAILED tests/test_lfu.py::LFUCacheTest::test_pickle - AttributeError: 'LFUCac...\nFAILED tests/test_lfu.py::LFUCacheTest::test_pickle_maxsize - AttributeError:...\nFAILED tests/test_lfu.py::LFUCacheTest::test_pop - AttributeError: 'LFUCache'...\nFAILED tests/test_lfu.py::LFUCacheTest::test_popitem - AttributeError: 'LFUCa...\nFAILED tests/test_lfu.py::LFUCacheTest::test_update - AttributeError: 'LFUCac...\nFAILED tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired\n23 failed, 268 passed in 4.83s\n",
+      "detail": null
+    },
+    "environment": {
+      "runner": "docker",
+      "image": "self-healing-test-runner:py3.13",
+      "image_id": "sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45",
+      "image_digest": "self-healing-test-runner@sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45",
+      "python_version": "3.13.18",
+      "pytest_version": "8.3.4",
+      "install_network": "check",
+      "dependencies": [
+        "iniconfig==2.3.1",
+        "packaging==26.3",
+        "pip==26.2.2",
+        "pluggy==1.7.0",
+        "pytest==8.3.4"
+      ],
+      "dependencies_sha256": "bc926bde3d4946f6daa903346fc0e84bb89d5237373a9edc6f0b00b0adf4fd8c",
+      "limits": {
+        "memory": "1g",
+        "cpus": 1.0,
+        "pids_limit": 256,
+        "tmpfs_size": "256m",
+        "file_size_limit_bytes": 104857600,
+        "nofile_limit": 1024,
+        "test_timeout_seconds": 120,
+        "install_timeout_seconds": 300,
+        "user": "65534:65534",
+        "test_network": "none",
+        "install_network": "none"
+      }
+    },
+    "infra_error_code": null,
+    "infra_error_detail": null,
+    "peak_memory_bytes": 31876710,
+    "max_cpu_percent": 86.16,
+    "cgroup_memory_peak_bytes": 31952896,
+    "cgroup_cpu_usage_usec": 1105843
+  },
+  "comparison": {
+    "baseline_available": true,
+    "baseline_reproduced": true,
+    "target_tests": [
+      "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired"
+    ],
+    "fixed_targets": [],
+    "still_failing_targets": [
+      "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired"
+    ],
+    "new_failures": [
+      "tests/test_func.py::LFUDecoratorTest::test_decorator",
+      "tests/test_func.py::LFUDecoratorTest::test_decorator_clear",
+      "tests/test_func.py::LFUDecoratorTest::test_decorator_needs_rlock",
+      "tests/test_func.py::LFUDecoratorTest::test_decorator_typed",
+      "tests/test_func.py::LFUDecoratorTest::test_decorator_user_function",
+      "tests/test_lfu.py::LFUCacheTest::test_clear",
+      "tests/test_lfu.py::LFUCacheTest::test_clear_getsizeof",
+      "tests/test_lfu.py::LFUCacheTest::test_delete",
+      "tests/test_lfu.py::LFUCacheTest::test_getsizeof_param",
+      "tests/test_lfu.py::LFUCacheTest::test_getsizeof_subclass",
+      "tests/test_lfu.py::LFUCacheTest::test_insert",
+      "tests/test_lfu.py::LFUCacheTest::test_lfu",
+      "tests/test_lfu.py::LFUCacheTest::test_lfu_clear",
+      "tests/test_lfu.py::LFUCacheTest::test_lfu_getsizeof",
+      "tests/test_lfu.py::LFUCacheTest::test_lfu_update_existing",
+      "tests/test_lfu.py::LFUCacheTest::test_missing",
+      "tests/test_lfu.py::LFUCacheTest::test_missing_getsizeof",
+      "tests/test_lfu.py::LFUCacheTest::test_pickle",
+      "tests/test_lfu.py::LFUCacheTest::test_pickle_maxsize",
+      "tests/test_lfu.py::LFUCacheTest::test_pop",
+      "tests/test_lfu.py::LFUCacheTest::test_popitem",
+      "tests/test_lfu.py::LFUCacheTest::test_update"
+    ],
+    "removed_tests": [],
+    "newly_skipped": [],
+    "test_count_before": 291,
+    "test_count_after": 291
+  },
+  "verdict": "REGRESSION"
+}

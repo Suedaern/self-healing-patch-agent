@@ -1,0 +1,320 @@
+{
+  "analysis_version": "model-analysis-v1",
+  "unit": "case",
+  "models": [
+    "qwen2.5-3b",
+    "qwen2.5-7b"
+  ],
+  "summary": {
+    "qwen2.5-3b": {
+      "trials": 3,
+      "cases": 3,
+      "model_digests": [
+        "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      ],
+      "e2e_rsr_trials": 0.0,
+      "e2e_rsr_case_mean": 0,
+      "strict_rsr": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "first_attempt_successes": 0,
+      "trial_s": {
+        "n": 3,
+        "mean": 75.2,
+        "median": 108.6,
+        "p90": 114.8
+      },
+      "repair_s": {
+        "n": 2,
+        "mean": 111.6,
+        "median": 111.6,
+        "p90": 114.8
+      },
+      "per_successful_repair": {
+        "trial_s": null,
+        "tokens": null
+      },
+      "prompt_tokens_per_s": {
+        "n": 2,
+        "mean": 343.4,
+        "median": 343.4,
+        "p90": 367.6
+      },
+      "output_tokens_per_s": {
+        "n": 2,
+        "mean": 47.1,
+        "median": 47.1,
+        "p90": 47.4
+      },
+      "llm_logical_calls": 8,
+      "llm_failed_calls": 0,
+      "llm_http_requests": 8,
+      "llm_http_retries": 0,
+      "llm_calls_retried_then_ok": 0,
+      "trials_without_http_record": 1,
+      "llm_timeouts": 0,
+      "loaded_model_mib": {
+        "n": 2,
+        "mean": 2211.3,
+        "median": 2211.3,
+        "p90": 2211.3
+      },
+      "loaded_model_vram_mib": {
+        "n": 2,
+        "mean": 2211.3,
+        "median": 2211.3,
+        "p90": 2211.3
+      },
+      "gpu_memory_used_mib": {
+        "n": 3,
+        "mean": 1537.3,
+        "median": 2299.0,
+        "p90": 2300.6
+      },
+      "outcome_codes": {
+        "invalid_patch": 2,
+        "unsupported_by_classifier": 1
+      }
+    },
+    "qwen2.5-7b": {
+      "trials": 3,
+      "cases": 3,
+      "model_digests": [
+        "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+      ],
+      "e2e_rsr_trials": 0.0,
+      "e2e_rsr_case_mean": 0,
+      "strict_rsr": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "first_attempt_successes": 0,
+      "trial_s": {
+        "n": 3,
+        "mean": 356.9,
+        "median": 502.8,
+        "p90": 554.2
+      },
+      "repair_s": {
+        "n": 2,
+        "mean": 534.1,
+        "median": 534.1,
+        "p90": 559.8
+      },
+      "per_successful_repair": {
+        "trial_s": null,
+        "tokens": null
+      },
+      "prompt_tokens_per_s": {
+        "n": 2,
+        "mean": 155.6,
+        "median": 155.6,
+        "p90": 167.2
+      },
+      "output_tokens_per_s": {
+        "n": 2,
+        "mean": 3.6,
+        "median": 3.6,
+        "p90": 3.7
+      },
+      "llm_logical_calls": 8,
+      "llm_failed_calls": 0,
+      "llm_http_requests": 8,
+      "llm_http_retries": 0,
+      "llm_calls_retried_then_ok": 0,
+      "trials_without_http_record": 1,
+      "llm_timeouts": 0,
+      "loaded_model_mib": {
+        "n": 2,
+        "mean": 5158.5,
+        "median": 5158.5,
+        "p90": 5158.5
+      },
+      "loaded_model_vram_mib": {
+        "n": 2,
+        "mean": 2153.3,
+        "median": 2153.3,
+        "p90": 2153.3
+      },
+      "gpu_memory_used_mib": {
+        "n": 3,
+        "mean": 1505.3,
+        "median": 2251.0,
+        "p90": 2252.6
+      },
+      "outcome_codes": {
+        "invalid_patch": 1,
+        "patch_apply_failed": 1,
+        "unsupported_by_classifier": 1
+      }
+    }
+  },
+  "not_executed": [],
+  "model_switches": [
+    {
+      "session": 1,
+      "position": 0,
+      "block": null,
+      "model_key": "qwen2.5-3b",
+      "isolation": "verified",
+      "load_ms": 3849,
+      "warmup_latency_ms": 4271,
+      "unload_ms": 3,
+      "total_ms": 4444
+    },
+    {
+      "session": 1,
+      "position": 4,
+      "block": null,
+      "model_key": "qwen2.5-7b",
+      "isolation": "verified",
+      "load_ms": 9373,
+      "warmup_latency_ms": 11183,
+      "unload_ms": 3,
+      "total_ms": 11418
+    }
+  ],
+  "primary": {
+    "contrast": "qwen2.5-7b - qwen2.5-3b",
+    "metric": "e2e_rsr",
+    "shared_units": 3,
+    "units_only_in_a": [],
+    "units_only_in_b": [],
+    "success": {
+      "cases": 3,
+      "units": 3,
+      "mean_a": 0.0,
+      "mean_b": 0.0,
+      "difference": 0.0,
+      "median_case_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value": 1.0,
+      "test": "paired sign-flip permutation on case means (exact)",
+      "cases_b_better": [],
+      "cases_a_better": []
+    }
+  },
+  "secondary": {
+    "strict_success": {
+      "cases": 2,
+      "units": 2,
+      "mean_a": 0.0,
+      "mean_b": 0.0,
+      "difference": 0.0,
+      "median_case_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value": 1.0,
+      "test": "paired sign-flip permutation on case means (exact)",
+      "cases_b_better": [],
+      "cases_a_better": []
+    },
+    "first_attempt_success": {
+      "cases": 3,
+      "units": 3,
+      "mean_a": 0.0,
+      "mean_b": 0.0,
+      "difference": 0.0,
+      "median_case_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value": 1.0,
+      "test": "paired sign-flip permutation on case means (exact)",
+      "cases_b_better": [],
+      "cases_a_better": []
+    },
+    "repair_s": {
+      "cases": 2,
+      "units": 2,
+      "mean_a": 111.6025,
+      "mean_b": 534.0725,
+      "difference": 422.47,
+      "median_case_difference": 422.47,
+      "ci95": [
+        394.248,
+        450.692
+      ],
+      "p_value": 0.5,
+      "test": "paired sign-flip permutation on case means (exact)",
+      "cases_b_better": [
+        "cachetools-merge-branch-gaoflow-fix-tlru",
+        "webvtt-py-hls-segment-boundaries-and-empty"
+      ],
+      "cases_a_better": []
+    },
+    "trial_s": {
+      "cases": 3,
+      "units": 3,
+      "mean_a": 75.211,
+      "mean_b": 356.8703,
+      "difference": 281.6593,
+      "median_case_difference": 394.211,
+      "ci95": [
+        0.05,
+        450.717
+      ],
+      "p_value": 0.25,
+      "test": "paired sign-flip permutation on case means (exact)",
+      "cases_b_better": [
+        "cachetools-merge-branch-gaoflow-fix-tlru",
+        "webvtt-py-hls-segment-boundaries-and-empty",
+        "xmltodict-validate-xml-comments"
+      ],
+      "cases_a_better": []
+    },
+    "llm_provider_s": {
+      "cases": 2,
+      "units": 2,
+      "mean_a": 100.5655,
+      "mean_b": 519.4265,
+      "difference": 418.861,
+      "median_case_difference": 418.861,
+      "ci95": [
+        394.253,
+        443.469
+      ],
+      "p_value": 0.5,
+      "test": "paired sign-flip permutation on case means (exact)",
+      "cases_b_better": [
+        "cachetools-merge-branch-gaoflow-fix-tlru",
+        "webvtt-py-hls-segment-boundaries-and-empty"
+      ],
+      "cases_a_better": []
+    },
+    "tokens": {
+      "cases": 2,
+      "units": 2,
+      "mean_a": 24981.0,
+      "mean_b": 24347.0,
+      "difference": -634.0,
+      "median_case_difference": -634.0,
+      "ci95": [
+        -752.0,
+        -516.0
+      ],
+      "p_value": 0.5,
+      "test": "paired sign-flip permutation on case means (exact)",
+      "cases_b_better": [],
+      "cases_a_better": [
+        "cachetools-merge-branch-gaoflow-fix-tlru",
+        "webvtt-py-hls-segment-boundaries-and-empty"
+      ]
+    }
+  },
+  "notes": [
+    "Case = unit of inference; repetitions are averaged within a case.",
+    "Primary: E2E RSR only; secondary contrasts are unadjusted and exploratory.",
+    "Trial and repair times exclude model load / warm-up (isolation events, listed apart).",
+    "Latency reflects deployment on this machine (CPU/GPU split), not model capacity alone."
+  ]
+}

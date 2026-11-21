@@ -1,0 +1,872 @@
+{
+  "result": {
+    "status": "FAILED",
+    "source_ref": "75f223582c5333e6b8d33d45f70dc98d1a29fd91",
+    "exit_code": 1,
+    "timed_out": false,
+    "collected": 98,
+    "total": 98,
+    "passed": 95,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 1,
+    "xfailed": 0,
+    "xpassed": 0,
+    "duration_ms": 1412,
+    "tests": [
+      {
+        "nodeid": "tests/test_bugs.py::test_tz_compare_to_None",
+        "outcome": "passed",
+        "duration_s": 0.000265,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_bugs.py::test_named_date_issue7",
+        "outcome": "passed",
+        "duration_s": 0.001119,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_bugs.py::test_dotted_type_conversion_pull_8",
+        "outcome": "passed",
+        "duration_s": 0.000691,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_bugs.py::test_pm_overflow_issue16",
+        "outcome": "passed",
+        "duration_s": 0.000654,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_bugs.py::test_pm_handling_issue57",
+        "outcome": "passed",
+        "duration_s": 0.000278,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_bugs.py::test_user_type_with_group_count_issue60",
+        "outcome": "passed",
+        "duration_s": 0.000431,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_bugs.py::test_unmatched_brace_doesnt_match",
+        "outcome": "passed",
+        "duration_s": 0.000716,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_bugs.py::test_pickling_bug_110",
+        "outcome": "passed",
+        "duration_s": 0.000743,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_bugs.py::test_unused_centered_alignment_bug",
+        "outcome": "passed",
+        "duration_s": 0.001011,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_bugs.py::test_unused_left_alignment_bug",
+        "outcome": "passed",
+        "duration_s": 0.000585,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_bugs.py::test_match_trailing_newline",
+        "outcome": "passed",
+        "duration_s": 0.000419,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_bugs.py::test_microsecond_precision_issue162",
+        "outcome": "failed",
+        "duration_s": 0.00095,
+        "message": "assert 501901 == 501902\n +  where 501901 = datetime.datetime(2023, 10, 14, 15, 9, 8, 501901, tzinfo=<FixedTzOffset UTC 0:00:00>).microsecond",
+        "traceback": "def test_microsecond_precision_issue162():\n        # fractional seconds that previously suffered floating-point rounding\n        r = parse.parse(\"{:ti}\", \"2023-10-14T15:09:08.501902Z\")\n>       assert r[0].microsecond == 501902\nE       assert 501901 == 501902\nE        +  where 501901 = datetime.datetime(2023, 10, 14, 15, 9, 8, 501901, tzinfo=<FixedTzOffset UTC 0:00:00>).microsecond\n\ntests/test_bugs.py:109: AssertionError",
+        "exception_type": "AssertionError"
+      },
+      {
+        "nodeid": "tests/test_findall.py::test_findall",
+        "outcome": "passed",
+        "duration_s": 0.000397,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_findall.py::test_no_evaluate_result",
+        "outcome": "passed",
+        "duration_s": 0.000282,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_findall.py::test_case_sensitivity",
+        "outcome": "passed",
+        "duration_s": 0.000355,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_no_match",
+        "outcome": "passed",
+        "duration_s": 0.00027,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_nothing",
+        "outcome": "passed",
+        "duration_s": 0.000231,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_no_evaluate_result",
+        "outcome": "passed",
+        "duration_s": 0.000298,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_regular_expression",
+        "outcome": "passed",
+        "duration_s": 0.000341,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_question_mark",
+        "outcome": "passed",
+        "duration_s": 0.000314,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_pipe",
+        "outcome": "passed",
+        "duration_s": 0.000327,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_unicode",
+        "outcome": "passed",
+        "duration_s": 0.000233,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_hexadecimal",
+        "outcome": "passed",
+        "duration_s": 0.000463,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_fixed",
+        "outcome": "passed",
+        "duration_s": 0.000252,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_left",
+        "outcome": "passed",
+        "duration_s": 0.000323,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_right",
+        "outcome": "passed",
+        "duration_s": 0.000319,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_center",
+        "outcome": "passed",
+        "duration_s": 0.00036,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_typed",
+        "outcome": "passed",
+        "duration_s": 0.000618,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_sign",
+        "outcome": "passed",
+        "duration_s": 0.000418,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_precision",
+        "outcome": "passed",
+        "duration_s": 0.000445,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_custom_type",
+        "outcome": "passed",
+        "duration_s": 0.00048,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_typed_fail",
+        "outcome": "passed",
+        "duration_s": 0.000289,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_named",
+        "outcome": "passed",
+        "duration_s": 0.000355,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_named_repeated",
+        "outcome": "passed",
+        "duration_s": 0.000334,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_named_repeated_type",
+        "outcome": "passed",
+        "duration_s": 0.000502,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_named_repeated_fail_value",
+        "outcome": "passed",
+        "duration_s": 0.000265,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_named_repeated_type_fail_value",
+        "outcome": "passed",
+        "duration_s": 0.000253,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_named_repeated_type_mismatch",
+        "outcome": "passed",
+        "duration_s": 0.000305,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_mixed",
+        "outcome": "passed",
+        "duration_s": 0.000367,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_named_typed",
+        "outcome": "passed",
+        "duration_s": 0.000575,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_named_aligned_typed",
+        "outcome": "passed",
+        "duration_s": 0.001049,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_multiline",
+        "outcome": "passed",
+        "duration_s": 0.000286,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_spans",
+        "outcome": "passed",
+        "duration_s": 0.000503,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_numbers",
+        "outcome": "failed",
+        "duration_s": 0.002538,
+        "message": "assert 81985529206001135 == 1311768467294899695",
+        "traceback": "def test_numbers():\n        # pull a numbers out of a string\n        def y(fmt, s, e, str_equals=False):\n            p = parse.compile(fmt)\n            r = p.parse(s)\n            assert r is not None, \"{!r} does not match {!r} ({!r})\".format(s, fmt, p._expression)\n            r = r.fixed[0]\n            if str_equals:\n                assert str(r) == str(e)\n            else:\n                assert r == e\n    \n        def n(fmt, s, e):\n            assert parse.parse(fmt, s) is None\n    \n        y(\"a {:d} b\", \"a 0 b\", 0)\n        y(\"a {:d} b\", \"a 12 b\", 12)\n        y(\"a {:5d} b\", \"a    12 b\", 12)\n        y(\"a {:5d} b\", \"a   -12 b\", -12)\n        y(\"a {:d} b\", \"a -12 b\", -12)\n        y(\"a {:d} b\", \"a +12 b\", 12)\n        y(\"a {:d} b\", \"a  12 b\", 12)\n        y(\"a {:d} b\", \"a 0b1000 b\", 8)\n        y(\"a {:d} b\", \"a 0o1000 b\", 512)\n        y(\"a {:d} b\", \"a 0x1000 b\", 4096)\n        y(\"a {:d} b\", \"a 0xabcdef b\", 0xABCDEF)\n    \n        y(\"a {:%} b\", \"a 100% b\", 1)\n        y(\"a {:%} b\", \"a 50% b\", 0.5)\n        y(\"a {:%} b\", \"a 50.1% b\", 0.501)\n    \n        y(\"a {:n} b\", \"a 100 b\", 100)\n        y(\"a {:n} b\", \"a 1,000 b\", 1000)\n        y(\"a {:n} b\", \"a 1.000 b\", 1000)\n        y(\"a {:n} b\", \"a -1,000 b\", -1000)\n        y(\"a {:n} b\", \"a 10,000 b\", 10000)\n        y(\"a {:n} b\", \"a 100,000 b\", 100000)\n        n(\"a {:n} b\", \"a 100,00 b\", None)\n        y(\"a {:n} b\", \"a 100.000 b\", 100000)\n        y(\"a {:n} b\", \"a 1.000.000 b\", 1000000)\n    \n        y(\"a {:f} b\", \"a 12.0 b\", 12.0)\n        y(\"a {:f} b\", \"a -12.1 b\", -12.1)\n        y(\"a {:f} b\", \"a +12.1 b\", 12.1)\n        y(\"a {:f} b\", \"a .121 b\", 0.121)\n        y(\"a {:f} b\", \"a -.121 b\", -0.121)\n        n(\"a {:f} b\", \"a 12 b\", None)\n    \n        y(\"a {:e} b\", \"a 1.0e10 b\", 1.0e10)\n        y(\"a {:e} b\", \"a .0e10 b\", 0.0e10)\n        y(\"a {:e} b\", \"a 1.0E10 b\", 1.0e10)\n        y(\"a {:e} b\", \"a 1.10000e10 b\", 1.1e10)\n        y(\"a {:e} b\", \"a 1.0e-10 b\", 1.0e-10)\n        y(\"a {:e} b\", \"a 1.0e+10 b\", 1.0e10)\n        # can't actually test this one on values 'cos nan != nan\n        y(\"a {:e} b\", \"a nan b\", float(\"nan\"), str_equals=True)\n        y(\"a {:e} b\", \"a NAN b\", float(\"nan\"), str_equals=True)\n        y(\"a {:e} b\", \"a inf b\", float(\"inf\"))\n        y(\"a {:e} b\", \"a +inf b\", float(\"inf\"))\n        y(\"a {:e} b\", \"a -inf b\", float(\"-inf\"))\n        y(\"a {:e} b\", \"a INF b\", float(\"inf\"))\n        y(\"a {:e} b\", \"a +INF b\", float(\"inf\"))\n        y(\"a {:e} b\", \"a -INF b\", float(\"-inf\"))\n    \n        y(\"a {:g} b\", \"a 1 b\", 1)\n        y(\"a {:g} b\", \"a 1e10 b\", 1e10)\n        y(\"a {:g} b\", \"a 1.0e10 b\", 1.0e10)\n        y(\"a {:g} b\", \"a 1.0E10 b\", 1.0e10)\n    \n        y(\"a {:b} b\", \"a 1000 b\", 8)\n        y(\"a {:b} b\", \"a 0b1000 b\", 8)\n        y(\"a {:o} b\", \"a 12345670 b\", int(\"12345670\", 8))\n        y(\"a {:o} b\", \"a 0o12345670 b\", int(\"12345670\", 8))\n>       y(\"a {:x} b\", \"a 1234567890abcdef b\", 0x1234567890ABCDEF)\n\ntests/test_parse.py:306: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nfmt = 'a {:x} b', s = 'a 1234567890abcdef b', e = 1311768467294899695\nstr_equals = False\n\n    def y(fmt, s, e, str_equals=False):\n        p = parse.compile(fmt)\n        r = p.parse(s)\n        assert r is not None, \"{!r} does not match {!r} ({!r})\".format(s, fmt, p._expression)\n        r = r.fixed[0]\n        if str_equals:\n            assert str(r) == str(e)\n        else:\n>           assert r == e\nE           assert 81985529206001135 == 1311768467294899695\n\ntests/test_parse.py:243: AssertionError",
+        "exception_type": "AssertionError"
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_two_datetimes",
+        "outcome": "passed",
+        "duration_s": 0.00068,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_flexible_datetimes",
+        "outcome": "passed",
+        "duration_s": 0.008232,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_flexible_datetime_with_colon",
+        "outcome": "passed",
+        "duration_s": 0.000673,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_datetime_with_various_subsecond_precision",
+        "outcome": "passed",
+        "duration_s": 0.000915,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_flexible_datetime_with_timezone",
+        "outcome": "passed",
+        "duration_s": 0.000889,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_flexible_datetime_with_timezone_that_has_colons",
+        "outcome": "passed",
+        "duration_s": 0.000312,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_flexible_time",
+        "outcome": "passed",
+        "duration_s": 0.00056,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_flexible_time_no_hour",
+        "outcome": "passed",
+        "duration_s": 0.000496,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_flexible_time_ms",
+        "outcome": "passed",
+        "duration_s": 0.000561,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_flexible_dates_single_digit",
+        "outcome": "passed",
+        "duration_s": 0.000547,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_flexible_dates_j",
+        "outcome": "passed",
+        "duration_s": 0.000613,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_flexible_dates_year_current_year_inferred",
+        "outcome": "passed",
+        "duration_s": 0.000479,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_datetimes",
+        "outcome": "passed",
+        "duration_s": 0.004019,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_datetime_group_count",
+        "outcome": "passed",
+        "duration_s": 0.002718,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_mixed_types",
+        "outcome": "passed",
+        "duration_s": 0.003911,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_mixed_type_variant",
+        "outcome": "passed",
+        "duration_s": 0.003233,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_too_many_fields",
+        "outcome": "skipped",
+        "duration_s": 0.000152,
+        "message": "Skipped: Python 3.5 removed the limit of 100 named groups in a regular expression",
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_letters",
+        "outcome": "passed",
+        "duration_s": 0.000445,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_strftime_strptime_roundtrip",
+        "outcome": "passed",
+        "duration_s": 0.001569,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_parser_format",
+        "outcome": "passed",
+        "duration_s": 0.000245,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_hyphen_inside_field_name",
+        "outcome": "passed",
+        "duration_s": 0.000316,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parse.py::test_hyphen_inside_field_name_collision_handling",
+        "outcome": "passed",
+        "duration_s": 0.000341,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parsetype.py::test_pattern_should_be_used",
+        "outcome": "passed",
+        "duration_s": 0.000322,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parsetype.py::test_pattern_should_be_used2",
+        "outcome": "passed",
+        "duration_s": 0.000355,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parsetype.py::test_with_pattern",
+        "outcome": "passed",
+        "duration_s": 0.0003,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parsetype.py::test_with_pattern_and_regex_group_count",
+        "outcome": "passed",
+        "duration_s": 0.000513,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parsetype.py::test_with_pattern_and_wrong_regex_group_count_raises_error",
+        "outcome": "passed",
+        "duration_s": 0.000478,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parsetype.py::test_with_pattern_and_regex_group_count_is_none",
+        "outcome": "passed",
+        "duration_s": 0.000621,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parsetype.py::test_case_sensitivity",
+        "outcome": "passed",
+        "duration_s": 0.000508,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parsetype.py::test_decimal_value",
+        "outcome": "passed",
+        "duration_s": 0.000477,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parsetype.py::test_width_str",
+        "outcome": "passed",
+        "duration_s": 0.000681,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parsetype.py::test_width_constraints",
+        "outcome": "passed",
+        "duration_s": 0.000643,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parsetype.py::test_width_multi_int",
+        "outcome": "passed",
+        "duration_s": 0.001719,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parsetype.py::test_width_empty_input",
+        "outcome": "passed",
+        "duration_s": 0.000925,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_parsetype.py::test_int_convert_stateless_base",
+        "outcome": "passed",
+        "duration_s": 0.00026,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_pattern.py::test_braces",
+        "outcome": "passed",
+        "duration_s": 0.000248,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_pattern.py::test_fixed",
+        "outcome": "passed",
+        "duration_s": 0.00022,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_pattern.py::test_named",
+        "outcome": "passed",
+        "duration_s": 0.000223,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_pattern.py::test_named_typed",
+        "outcome": "passed",
+        "duration_s": 0.000237,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_pattern.py::test_numbered",
+        "outcome": "passed",
+        "duration_s": 0.000242,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_pattern.py::test_bird",
+        "outcome": "passed",
+        "duration_s": 0.000211,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_pattern.py::test_format_variety",
+        "outcome": "passed",
+        "duration_s": 0.00031,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_pattern.py::test_dot_separated_fields",
+        "outcome": "passed",
+        "duration_s": 0.000314,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_pattern.py::test_dict_style_fields",
+        "outcome": "passed",
+        "duration_s": 0.000351,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_pattern.py::test_dot_separated_fields_name_collisions",
+        "outcome": "passed",
+        "duration_s": 0.000323,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_pattern.py::test_invalid_groupnames_are_handled_gracefully",
+        "outcome": "passed",
+        "duration_s": 0.000261,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_result.py::test_fixed_access",
+        "outcome": "passed",
+        "duration_s": 0.000215,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_result.py::test_slice_access",
+        "outcome": "passed",
+        "duration_s": 0.000195,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_result.py::test_named_access",
+        "outcome": "passed",
+        "duration_s": 0.000216,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_result.py::test_contains",
+        "outcome": "passed",
+        "duration_s": 0.000195,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_search.py::test_basic",
+        "outcome": "passed",
+        "duration_s": 0.000266,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_search.py::test_multiline",
+        "outcome": "passed",
+        "duration_s": 0.000421,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_search.py::test_pos",
+        "outcome": "passed",
+        "duration_s": 0.000213,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "tests/test_search.py::test_no_evaluate_result",
+        "outcome": "passed",
+        "duration_s": 0.000233,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      }
+    ],
+    "install": {
+      "status": "skipped",
+      "exit_code": 0,
+      "duration_ms": 1166,
+      "output_tail": "\n",
+      "detail": "no requirements files"
+    },
+    "test_phase": {
+      "status": "failed",
+      "exit_code": 1,
+      "duration_ms": 1412,
+      "output_tail": "...........F...............................F................s........... [ 73%]\n..........................                                               [100%]\n=================================== FAILURES ===================================\n_____________________ test_microsecond_precision_issue162 ______________________\n\n    def test_microsecond_precision_issue162():\n        # fractional seconds that previously suffered floating-point rounding\n        r = parse.parse(\"{:ti}\", \"2023-10-14T15:09:08.501902Z\")\n>       assert r[0].microsecond == 501902\nE       assert 501901 == 501902\nE        +  where 501901 = datetime.datetime(2023, 10, 14, 15, 9, 8, 501901, tzinfo=<FixedTzOffset UTC 0:00:00>).microsecond\n\ntests/test_bugs.py:109: AssertionError\n_________________________________ test_numbers _________________________________\n\n    def test_numbers():\n        # pull a numbers out of a string\n        def y(fmt, s, e, str_equals=False):\n            p = parse.compile(fmt)\n            r = p.parse(s)\n            assert r is not None, \"{!r} does not match {!r} ({!r})\".format(s, fmt, p._expression)\n            r = r.fixed[0]\n            if str_equals:\n                assert str(r) == str(e)\n            else:\n                assert r == e\n    \n        def n(fmt, s, e):\n            assert parse.parse(fmt, s) is None\n    \n        y(\"a {:d} b\", \"a 0 b\", 0)\n        y(\"a {:d} b\", \"a 12 b\", 12)\n        y(\"a {:5d} b\", \"a    12 b\", 12)\n        y(\"a {:5d} b\", \"a   -12 b\", -12)\n        y(\"a {:d} b\", \"a -12 b\", -12)\n        y(\"a {:d} b\", \"a +12 b\", 12)\n        y(\"a {:d} b\", \"a  12 b\", 12)\n        y(\"a {:d} b\", \"a 0b1000 b\", 8)\n        y(\"a {:d} b\", \"a 0o1000 b\", 512)\n        y(\"a {:d} b\", \"a 0x1000 b\", 4096)\n        y(\"a {:d} b\", \"a 0xabcdef b\", 0xABCDEF)\n    \n        y(\"a {:%} b\", \"a 100% b\", 1)\n        y(\"a {:%} b\", \"a 50% b\", 0.5)\n        y(\"a {:%} b\", \"a 50.1% b\", 0.501)\n    \n        y(\"a {:n} b\", \"a 100 b\", 100)\n        y(\"a {:n} b\", \"a 1,000 b\", 1000)\n        y(\"a {:n} b\", \"a 1.000 b\", 1000)\n        y(\"a {:n} b\", \"a -1,000 b\", -1000)\n        y(\"a {:n} b\", \"a 10,000 b\", 10000)\n        y(\"a {:n} b\", \"a 100,000 b\", 100000)\n        n(\"a {:n} b\", \"a 100,00 b\", None)\n        y(\"a {:n} b\", \"a 100.000 b\", 100000)\n        y(\"a {:n} b\", \"a 1.000.000 b\", 1000000)\n    \n        y(\"a {:f} b\", \"a 12.0 b\", 12.0)\n        y(\"a {:f} b\", \"a -12.1 b\", -12.1)\n        y(\"a {:f} b\", \"a +12.1 b\", 12.1)\n        y(\"a {:f} b\", \"a .121 b\", 0.121)\n        y(\"a {:f} b\", \"a -.121 b\", -0.121)\n        n(\"a {:f} b\", \"a 12 b\", None)\n    \n        y(\"a {:e} b\", \"a 1.0e10 b\", 1.0e10)\n        y(\"a {:e} b\", \"a .0e10 b\", 0.0e10)\n        y(\"a {:e} b\", \"a 1.0E10 b\", 1.0e10)\n        y(\"a {:e} b\", \"a 1.10000e10 b\", 1.1e10)\n        y(\"a {:e} b\", \"a 1.0e-10 b\", 1.0e-10)\n        y(\"a {:e} b\", \"a 1.0e+10 b\", 1.0e10)\n        # can't actually test this one on values 'cos nan != nan\n        y(\"a {:e} b\", \"a nan b\", float(\"nan\"), str_equals=True)\n        y(\"a {:e} b\", \"a NAN b\", float(\"nan\"), str_equals=True)\n        y(\"a {:e} b\", \"a inf b\", float(\"inf\"))\n        y(\"a {:e} b\", \"a +inf b\", float(\"inf\"))\n        y(\"a {:e} b\", \"a -inf b\", float(\"-inf\"))\n        y(\"a {:e} b\", \"a INF b\", float(\"inf\"))\n        y(\"a {:e} b\", \"a +INF b\", float(\"inf\"))\n        y(\"a {:e} b\", \"a -INF b\", float(\"-inf\"))\n    \n        y(\"a {:g} b\", \"a 1 b\", 1)\n        y(\"a {:g} b\", \"a 1e10 b\", 1e10)\n        y(\"a {:g} b\", \"a 1.0e10 b\", 1.0e10)\n        y(\"a {:g} b\", \"a 1.0E10 b\", 1.0e10)\n    \n        y(\"a {:b} b\", \"a 1000 b\", 8)\n        y(\"a {:b} b\", \"a 0b1000 b\", 8)\n        y(\"a {:o} b\", \"a 12345670 b\", int(\"12345670\", 8))\n        y(\"a {:o} b\", \"a 0o12345670 b\", int(\"12345670\", 8))\n>       y(\"a {:x} b\", \"a 1234567890abcdef b\", 0x1234567890ABCDEF)\n\ntests/test_parse.py:306: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nfmt = 'a {:x} b', s = 'a 1234567890abcdef b', e = 1311768467294899695\nstr_equals = False\n\n    def y(fmt, s, e, str_equals=False):\n        p = parse.compile(fmt)\n        r = p.parse(s)\n        assert r is not None, \"{!r} does not match {!r} ({!r})\".format(s, fmt, p._expression)\n        r = r.fixed[0]\n        if str_equals:\n            assert str(r) == str(e)\n        else:\n>           assert r == e\nE           assert 81985529206001135 == 1311768467294899695\n\ntests/test_parse.py:243: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_bugs.py::test_microsecond_precision_issue162 - assert 50190...\nFAILED tests/test_parse.py::test_numbers - assert 81985529206001135 == 131176...\n2 failed, 95 passed, 1 skipped in 0.24s\n",
+      "detail": null
+    },
+    "environment": {
+      "runner": "docker",
+      "image": "self-healing-test-runner:py3.13",
+      "image_id": "sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45",
+      "image_digest": "self-healing-test-runner@sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45",
+      "python_version": "3.13.18",
+      "pytest_version": "8.3.4",
+      "install_network": "check",
+      "dependencies": [
+        "iniconfig==2.3.1",
+        "packaging==26.3",
+        "pip==26.2.2",
+        "pluggy==1.7.0",
+        "pytest==8.3.4"
+      ],
+      "dependencies_sha256": "bc926bde3d4946f6daa903346fc0e84bb89d5237373a9edc6f0b00b0adf4fd8c",
+      "limits": {
+        "memory": "1g",
+        "cpus": 1.0,
+        "pids_limit": 256,
+        "tmpfs_size": "256m",
+        "file_size_limit_bytes": 104857600,
+        "nofile_limit": 1024,
+        "test_timeout_seconds": 120,
+        "install_timeout_seconds": 300,
+        "user": "65534:65534",
+        "test_network": "none",
+        "install_network": "none"
+      }
+    },
+    "infra_error_code": null,
+    "infra_error_detail": null,
+    "peak_memory_bytes": null,
+    "max_cpu_percent": null,
+    "cgroup_memory_peak_bytes": 27770880,
+    "cgroup_cpu_usage_usec": 494231
+  },
+  "comparison": {
+    "baseline_available": true,
+    "baseline_reproduced": true,
+    "target_tests": [
+      "tests/test_bugs.py::test_microsecond_precision_issue162"
+    ],
+    "fixed_targets": [],
+    "still_failing_targets": [
+      "tests/test_bugs.py::test_microsecond_precision_issue162"
+    ],
+    "new_failures": [
+      "tests/test_parse.py::test_numbers"
+    ],
+    "removed_tests": [],
+    "newly_skipped": [],
+    "test_count_before": 98,
+    "test_count_after": 98
+  },
+  "verdict": "REGRESSION"
+}

@@ -1,0 +1,15 @@
+{
+  "workflow_run_id": 517655339913,
+  "jobs": [
+    {
+      "name": "test",
+      "content": "##[group]Run python -m pytest -q\npython -m pytest -q\n##[endgroup]\n........................................................................ [ 24%]\n........................................................................ [ 49%]\n........................................................................ [ 74%]\n.................................F...................................... [ 98%]\n...                                                                      [100%]\n=================================== FAILURES ===================================\n______________ TLRUCacheTest.test_overwrite_existing_with_expired ______________\n\nself = <tests.test_tlru.TLRUCacheTest testMethod=test_overwrite_existing_with_expired>\n\n    def test_overwrite_existing_with_expired(self):\n        # Overwriting an existing key with an already-expired value must not\n        # silently retain the previous value: the assignment cannot store the\n        # new (dead-on-arrival) value, so the key has to be evicted instead.\n        def ttu(_k, value, t):\n            return t + value\n    \n        cache = TLRUCache[int, int, int](maxsize=2, ttu=ttu, timer=Timer())\n        cache[1] = 5\n        self.assertEqual(cache[1], 5)\n        self.assertEqual(len(cache), 1)\n        self.assertEqual(cache.currsize, 1)\n    \n        cache[1] = 0  # ttu -> t, i.e. not (t < t): immediately expired\n>       self.assertNotIn(1, cache)\nE       AssertionError: 1 unexpectedly found in TLRUCache({1: 5}, maxsize=2, currsize=1)\n\ntests/test_tlru.py:161: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired\n1 failed, 290 passed in 4.57s\n##[error]Process completed with exit code 1.\n",
+      "steps": [],
+      "failed": true,
+      "conclusion": "failure"
+    }
+  ],
+  "archive_bytes": 1879,
+  "uncompressed_bytes": 1761,
+  "matched_failed_jobs": true
+}

@@ -1,0 +1,106 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='700' height='620' viewBox='0 0 700 620' role='img' font-family='Helvetica, Arial, sans-serif'>
+<title>Deneme süreleri</title>
+<rect width='700' height='620' fill='#fcfcfb'/>
+<text x='20.0' y='28.0' font-size='15' fill='#0b0b0b' text-anchor='start' font-weight='bold'>Deneme süresi (desteklenen denemeler, saniye)</text>
+<text x='20.0' y='48.0' font-size='12' fill='#52514e' text-anchor='start' font-weight='normal'>Nokta = deneme; çizgi = medyan; ayrı ölçekler. ~0 s: LLM&#x27;den önce sınıflandırıcı reddi.</text>
+<text x='60.0' y='62.0' font-size='12' fill='#0b0b0b' text-anchor='start' font-weight='bold'>Geliştirme pilotu · 3B</text>
+<line x1='60' x2='330' y1='280.0' y2='280.0' stroke='#e4e3df'/>
+<text x='54.0' y='284.0' font-size='10' fill='#52514e' text-anchor='end' font-weight='normal'>0</text>
+<line x1='60' x2='330' y1='227.2' y2='227.2' stroke='#e4e3df'/>
+<text x='54.0' y='231.2' font-size='10' fill='#52514e' text-anchor='end' font-weight='normal'>50</text>
+<line x1='60' x2='330' y1='174.5' y2='174.5' stroke='#e4e3df'/>
+<text x='54.0' y='178.5' font-size='10' fill='#52514e' text-anchor='end' font-weight='normal'>100</text>
+<line x1='60' x2='330' y1='121.7' y2='121.7' stroke='#e4e3df'/>
+<text x='54.0' y='125.7' font-size='10' fill='#52514e' text-anchor='end' font-weight='normal'>150</text>
+<circle cx='94.5' cy='206.5' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 3B: 70 s</title></circle>
+<circle cx='101.5' cy='197.9' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 3B: 78 s</title></circle>
+<circle cx='108.5' cy='184.7' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 3B: 90 s</title></circle>
+<circle cx='115.5' cy='173.5' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 3B: 101 s</title></circle>
+<line x1='83.0' x2='127.0' y1='191.3' y2='191.3' stroke='#0b0b0b' stroke-width='2'/>
+<text x='105.0' y='296.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='normal'>Kol A</text>
+<circle cx='184.5' cy='186.7' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 3B: 88 s</title></circle>
+<circle cx='191.5' cy='171.6' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 3B: 103 s</title></circle>
+<circle cx='198.5' cy='165.6' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 3B: 108 s</title></circle>
+<circle cx='205.5' cy='138.8' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 3B: 134 s</title></circle>
+<line x1='173.0' x2='217.0' y1='168.6' y2='168.6' stroke='#0b0b0b' stroke-width='2'/>
+<text x='195.0' y='296.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='normal'>Kol B</text>
+<circle cx='274.5' cy='219.1' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 3B: 58 s</title></circle>
+<circle cx='281.5' cy='159.0' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 3B: 115 s</title></circle>
+<circle cx='288.5' cy='149.7' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 3B: 123 s</title></circle>
+<circle cx='295.5' cy='89.1' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 3B: 181 s</title></circle>
+<line x1='263.0' x2='307.0' y1='154.3' y2='154.3' stroke='#0b0b0b' stroke-width='2'/>
+<text x='285.0' y='296.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='normal'>Kol C</text>
+<text x='400.0' y='62.0' font-size='12' fill='#0b0b0b' text-anchor='start' font-weight='bold'>Geliştirme pilotu · 7B</text>
+<line x1='400' x2='670' y1='280.0' y2='280.0' stroke='#e4e3df'/>
+<text x='394.0' y='284.0' font-size='10' fill='#52514e' text-anchor='end' font-weight='normal'>0</text>
+<line x1='400' x2='670' y1='217.9' y2='217.9' stroke='#e4e3df'/>
+<text x='394.0' y='221.9' font-size='10' fill='#52514e' text-anchor='end' font-weight='normal'>200</text>
+<line x1='400' x2='670' y1='155.7' y2='155.7' stroke='#e4e3df'/>
+<text x='394.0' y='159.7' font-size='10' fill='#52514e' text-anchor='end' font-weight='normal'>400</text>
+<line x1='400' x2='670' y1='93.6' y2='93.6' stroke='#e4e3df'/>
+<text x='394.0' y='97.6' font-size='10' fill='#52514e' text-anchor='end' font-weight='normal'>600</text>
+<circle cx='434.5' cy='214.0' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 7B: 213 s</title></circle>
+<circle cx='441.5' cy='169.0' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 7B: 357 s</title></circle>
+<circle cx='448.5' cy='100.9' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 7B: 576 s</title></circle>
+<circle cx='455.5' cy='89.1' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 7B: 614 s</title></circle>
+<line x1='423.0' x2='467.0' y1='135.0' y2='135.0' stroke='#0b0b0b' stroke-width='2'/>
+<text x='445.0' y='296.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='normal'>Kol A</text>
+<circle cx='524.5' cy='174.7' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 7B: 339 s</title></circle>
+<circle cx='531.5' cy='159.7' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 7B: 387 s</title></circle>
+<circle cx='538.5' cy='149.9' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 7B: 419 s</title></circle>
+<circle cx='545.5' cy='115.3' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 7B: 530 s</title></circle>
+<line x1='513.0' x2='557.0' y1='154.8' y2='154.8' stroke='#0b0b0b' stroke-width='2'/>
+<text x='535.0' y='296.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='normal'>Kol B</text>
+<circle cx='614.5' cy='152.2' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 7B: 411 s</title></circle>
+<circle cx='621.5' cy='150.1' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 7B: 418 s</title></circle>
+<circle cx='628.5' cy='135.5' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 7B: 465 s</title></circle>
+<circle cx='635.5' cy='114.7' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 7B: 532 s</title></circle>
+<line x1='603.0' x2='647.0' y1='142.8' y2='142.8' stroke='#0b0b0b' stroke-width='2'/>
+<text x='625.0' y='296.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='normal'>Kol C</text>
+<text x='60.0' y='332.0' font-size='12' fill='#0b0b0b' text-anchor='start' font-weight='bold'>Bağımsız değerlendirme · 3B</text>
+<line x1='60' x2='330' y1='550.0' y2='550.0' stroke='#e4e3df'/>
+<text x='54.0' y='554.0' font-size='10' fill='#52514e' text-anchor='end' font-weight='normal'>0</text>
+<line x1='60' x2='330' y1='476.8' y2='476.8' stroke='#e4e3df'/>
+<text x='54.0' y='480.8' font-size='10' fill='#52514e' text-anchor='end' font-weight='normal'>50</text>
+<line x1='60' x2='330' y1='403.6' y2='403.6' stroke='#e4e3df'/>
+<text x='54.0' y='407.6' font-size='10' fill='#52514e' text-anchor='end' font-weight='normal'>100</text>
+<circle cx='98.0' cy='548.9' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 3B: 1 s</title></circle>
+<circle cx='105.0' cy='391.0' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 3B: 109 s</title></circle>
+<circle cx='112.0' cy='379.7' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 3B: 116 s</title></circle>
+<line x1='83.0' x2='127.0' y1='391.0' y2='391.0' stroke='#0b0b0b' stroke-width='2'/>
+<text x='105.0' y='566.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='normal'>Kol A</text>
+<circle cx='188.0' cy='549.0' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 3B: 1 s</title></circle>
+<circle cx='195.0' cy='449.2' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 3B: 69 s</title></circle>
+<circle cx='202.0' cy='410.8' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 3B: 95 s</title></circle>
+<line x1='173.0' x2='217.0' y1='449.2' y2='449.2' stroke='#0b0b0b' stroke-width='2'/>
+<text x='195.0' y='566.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='normal'>Kol B</text>
+<circle cx='278.0' cy='548.9' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 3B: 1 s</title></circle>
+<circle cx='285.0' cy='493.3' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 3B: 39 s</title></circle>
+<circle cx='292.0' cy='359.1' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 3B: 130 s</title></circle>
+<line x1='263.0' x2='307.0' y1='493.3' y2='493.3' stroke='#0b0b0b' stroke-width='2'/>
+<text x='285.0' y='566.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='normal'>Kol C</text>
+<text x='400.0' y='332.0' font-size='12' fill='#0b0b0b' text-anchor='start' font-weight='bold'>Bağımsız değerlendirme · 7B</text>
+<line x1='400' x2='670' y1='550.0' y2='550.0' stroke='#e4e3df'/>
+<text x='394.0' y='554.0' font-size='10' fill='#52514e' text-anchor='end' font-weight='normal'>0</text>
+<line x1='400' x2='670' y1='493.8' y2='493.8' stroke='#e4e3df'/>
+<text x='394.0' y='497.8' font-size='10' fill='#52514e' text-anchor='end' font-weight='normal'>200</text>
+<line x1='400' x2='670' y1='437.6' y2='437.6' stroke='#e4e3df'/>
+<text x='394.0' y='441.6' font-size='10' fill='#52514e' text-anchor='end' font-weight='normal'>400</text>
+<line x1='400' x2='670' y1='381.4' y2='381.4' stroke='#e4e3df'/>
+<text x='394.0' y='385.4' font-size='10' fill='#52514e' text-anchor='end' font-weight='normal'>600</text>
+<circle cx='438.0' cy='549.8' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 7B: 1 s</title></circle>
+<circle cx='445.0' cy='408.7' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 7B: 503 s</title></circle>
+<circle cx='452.0' cy='390.7' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 7B: 567 s</title></circle>
+<line x1='423.0' x2='467.0' y1='408.7' y2='408.7' stroke='#0b0b0b' stroke-width='2'/>
+<text x='445.0' y='566.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='normal'>Kol A</text>
+<circle cx='528.0' cy='549.8' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 7B: 1 s</title></circle>
+<circle cx='535.0' cy='488.6' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 7B: 218 s</title></circle>
+<circle cx='542.0' cy='452.4' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 7B: 347 s</title></circle>
+<line x1='513.0' x2='557.0' y1='488.6' y2='488.6' stroke='#0b0b0b' stroke-width='2'/>
+<text x='535.0' y='566.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='normal'>Kol B</text>
+<circle cx='618.0' cy='549.6' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 7B: 1 s</title></circle>
+<circle cx='625.0' cy='399.8' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 7B: 535 s</title></circle>
+<circle cx='632.0' cy='359.1' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 7B: 680 s</title></circle>
+<line x1='603.0' x2='647.0' y1='399.8' y2='399.8' stroke='#0b0b0b' stroke-width='2'/>
+<text x='625.0' y='566.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='normal'>Kol C</text>
+</svg>

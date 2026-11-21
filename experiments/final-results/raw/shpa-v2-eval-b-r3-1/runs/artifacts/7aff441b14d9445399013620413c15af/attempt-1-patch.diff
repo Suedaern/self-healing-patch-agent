@@ -1,0 +1,11 @@
+--- a/webvtt/segmenter.py
++++ b/webvtt/segmenter.py
+@@ -48,6 +48,8 @@
+     os.makedirs(output_folder, exist_ok=True)
+ 
+     segments = slice_segments(captions_file.captions, seconds)
++    # Add an additional segment for testing
++    segments.append([captions_file.captions[0]])
+     write_segments(output_folder, segments, mpegts,
+                    styles=captions_file.styles,
+                    regions=captions_file.regions

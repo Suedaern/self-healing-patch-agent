@@ -1,0 +1,2291 @@
+{
+  "status": "FAILED",
+  "source_ref": "063a0a411fd0044cf792052c5c013512b32a3303",
+  "exit_code": 1,
+  "timed_out": false,
+  "collected": 278,
+  "total": 278,
+  "passed": 275,
+  "failed": 3,
+  "errors": 0,
+  "skipped": 0,
+  "xfailed": 0,
+  "xpassed": 0,
+  "duration_ms": 1517,
+  "tests": [
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_short_description[No __doc__]",
+      "outcome": "passed",
+      "duration_s": 0.00085,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_short_description[-None]",
+      "outcome": "passed",
+      "duration_s": 0.000414,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_short_description[\\n-None]",
+      "outcome": "passed",
+      "duration_s": 0.001253,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_short_description[Short description-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000393,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_short_description[\\nShort description\\n-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.00042,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_short_description[\\n   Short description\\n-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000405,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_long_description[Short description\\n\\nLong description-Short description-Long description-True]",
+      "outcome": "passed",
+      "duration_s": 0.000466,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_long_description[\\n            Short description\\n\\n            Long description\\n            -Short description-Long description-True]",
+      "outcome": "passed",
+      "duration_s": 0.00047,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_long_description[\\n            Short description\\n\\n            Long description\\n            Second line\\n            -Short description-Long description\\nSecond line-True]",
+      "outcome": "passed",
+      "duration_s": 0.000477,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_long_description[Short description\\nLong description-Short description-Long description-False]",
+      "outcome": "passed",
+      "duration_s": 0.000493,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_long_description[\\n            Short description\\n            Long description\\n            -Short description-Long description-False]",
+      "outcome": "passed",
+      "duration_s": 0.000479,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_long_description[\\nShort description\\nLong description\\n-Short description-Long description-False]",
+      "outcome": "passed",
+      "duration_s": 0.000457,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_long_description[\\n            Short description\\n            Long description\\n            Second line\\n            -Short description-Long description\\nSecond line-False]",
+      "outcome": "passed",
+      "duration_s": 0.000469,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_meta_newlines[\\n            Short description\\n            @meta: asd\\n            -Short description-None-False-False]",
+      "outcome": "passed",
+      "duration_s": 0.000536,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_meta_newlines[\\n            Short description\\n            Long description\\n            @meta: asd\\n            -Short description-Long description-False-False]",
+      "outcome": "passed",
+      "duration_s": 0.000527,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_meta_newlines[\\n            Short description\\n            First line\\n                Second line\\n            @meta: asd\\n            -Short description-First line\\n    Second line-False-False]",
+      "outcome": "passed",
+      "duration_s": 0.000523,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_meta_newlines[\\n            Short description\\n\\n            First line\\n                Second line\\n            @meta: asd\\n            -Short description-First line\\n    Second line-True-False]",
+      "outcome": "passed",
+      "duration_s": 0.000535,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_meta_newlines[\\n            Short description\\n\\n            First line\\n                Second line\\n\\n            @meta: asd\\n            -Short description-First line\\n    Second line-True-True]",
+      "outcome": "passed",
+      "duration_s": 0.000515,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_meta_newlines[\\n            @meta: asd\\n            -None-None-False-False]",
+      "outcome": "passed",
+      "duration_s": 0.000509,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_meta_with_multiline_description",
+      "outcome": "passed",
+      "duration_s": 0.000359,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_multiple_meta",
+      "outcome": "passed",
+      "duration_s": 0.000377,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_meta_with_args",
+      "outcome": "passed",
+      "duration_s": 0.000397,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_params",
+      "outcome": "passed",
+      "duration_s": 0.00062,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_attributes",
+      "outcome": "passed",
+      "duration_s": 0.000551,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_returns",
+      "outcome": "passed",
+      "duration_s": 0.000419,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_yields",
+      "outcome": "passed",
+      "duration_s": 0.000403,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_raises",
+      "outcome": "passed",
+      "duration_s": 0.000442,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_broken_meta",
+      "outcome": "passed",
+      "duration_s": 0.000574,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[-]",
+      "outcome": "passed",
+      "duration_s": 0.000382,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n-]",
+      "outcome": "passed",
+      "duration_s": 0.000422,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[Short description-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000395,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\nShort description\\n-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000414,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n   Short description\\n-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000394,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[Short description\\n\\nLong description-Short description\\n\\nLong description]",
+      "outcome": "passed",
+      "duration_s": 0.000393,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            Short description\\n\\n            Long description\\n            -Short description\\n\\nLong description]",
+      "outcome": "passed",
+      "duration_s": 0.0004,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            Short description\\n\\n            Long description\\n            Second line\\n            -Short description\\n\\nLong description\\nSecond line]",
+      "outcome": "passed",
+      "duration_s": 0.00044,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[Short description\\nLong description-Short description\\nLong description]",
+      "outcome": "passed",
+      "duration_s": 0.000395,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            Short description\\n            Long description\\n            -Short description\\nLong description]",
+      "outcome": "passed",
+      "duration_s": 0.000399,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\nShort description\\nLong description\\n-Short description\\nLong description]",
+      "outcome": "passed",
+      "duration_s": 0.000395,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            Short description\\n            Long description\\n            Second line\\n            -Short description\\nLong description\\nSecond line]",
+      "outcome": "passed",
+      "duration_s": 0.000401,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            Short description\\n            @meta: asd\\n            -Short description\\n@meta: asd]",
+      "outcome": "passed",
+      "duration_s": 0.000431,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            Short description\\n            Long description\\n            @meta: asd\\n            -Short description\\nLong description\\n@meta: asd]",
+      "outcome": "passed",
+      "duration_s": 0.000427,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            Short description\\n            First line\\n                Second line\\n            @meta: asd\\n            -Short description\\nFirst line\\n    Second line\\n@meta: asd]",
+      "outcome": "passed",
+      "duration_s": 0.000428,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            Short description\\n\\n            First line\\n                Second line\\n            @meta: asd\\n            -Short description\\n\\nFirst line\\n    Second line\\n@meta: asd]",
+      "outcome": "passed",
+      "duration_s": 0.000426,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            Short description\\n\\n            First line\\n                Second line\\n\\n            @meta: asd\\n            -Short description\\n\\nFirst line\\n    Second line\\n\\n@meta: asd]",
+      "outcome": "passed",
+      "duration_s": 0.000431,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            @meta: asd\\n            -@meta: asd]",
+      "outcome": "passed",
+      "duration_s": 0.000419,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            Short description\\n\\n            @meta: asd\\n                1\\n                    2\\n                3\\n            -Short description\\n\\n@meta: asd\\n    1\\n        2\\n    3]",
+      "outcome": "passed",
+      "duration_s": 0.000426,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            Short description\\n\\n            @meta1: asd\\n                1\\n                    2\\n                3\\n            @meta2: herp\\n            @meta3: derp\\n            -Short description\\n\\n@meta1: asd\\n    1\\n        2\\n    3\\n@meta2: herp\\n@meta3: derp]",
+      "outcome": "passed",
+      "duration_s": 0.000466,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            Short description\\n\\n            @meta ene due rabe: asd\\n            -Short description\\n\\n@meta ene due rabe: asd]",
+      "outcome": "passed",
+      "duration_s": 0.00032,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            Short description\\n\\n            @param name: description 1\\n            @param priority: description 2\\n            @type priority: int\\n            @param sender: description 3\\n            @type sender: str?\\n            @type message: str?\\n            @param message: description 4, defaults to 'hello'\\n            @type multiline: str?\\n            @param multiline: long description 5,\\n                defaults to 'bye'\\n    ",
+      "outcome": "passed",
+      "duration_s": 0.000417,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            Short description\\n            @raise: description\\n            -Short description\\n@raise: description]",
+      "outcome": "passed",
+      "duration_s": 0.000313,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose[\\n            Short description\\n            @raise ValueError: description\\n            -Short description\\n@raise ValueError: description]",
+      "outcome": "passed",
+      "duration_s": 0.000313,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose_clean[\\n            Short description\\n\\n            @param name: description 1\\n            @param priority: description 2\\n            @type priority: int\\n            @param sender: description 3\\n            @type sender: str?\\n            @type message: str?\\n            @param message: description 4, defaults to 'hello'\\n            @type multiline: str?\\n            @param multiline: long description 5,\\n                defaults to 'bye'",
+      "outcome": "passed",
+      "duration_s": 0.000421,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_compose_expanded[\\n            Short description\\n\\n            @param name: description 1\\n            @param priority: description 2\\n            @type priority: int\\n            @param sender: description 3\\n            @type sender: str?\\n            @type message: str?\\n            @param message: description 4, defaults to 'hello'\\n            @type multiline: str?\\n            @param multiline: long description 5,\\n                defaults to 'b",
+      "outcome": "passed",
+      "duration_s": 0.00044,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_epydoc.py::test_short_rtype",
+      "outcome": "passed",
+      "duration_s": 0.000248,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_parser_unknown_section",
+      "outcome": "passed",
+      "duration_s": 0.000467,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_parser_multi_line_parameter_type",
+      "outcome": "passed",
+      "duration_s": 0.0004,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_parser_custom_sections",
+      "outcome": "passed",
+      "duration_s": 0.000439,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_parser_custom_sections_after",
+      "outcome": "passed",
+      "duration_s": 0.000736,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_short_description[No __doc__]",
+      "outcome": "passed",
+      "duration_s": 0.000316,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_short_description[-None]",
+      "outcome": "passed",
+      "duration_s": 0.000282,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_short_description[\\n-None]",
+      "outcome": "passed",
+      "duration_s": 0.000288,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_short_description[Short description-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000284,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_short_description[\\nShort description\\n-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000322,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_short_description[\\n   Short description\\n-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000358,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_long_description[Short description\\n\\nLong description-Short description-Long description-True]",
+      "outcome": "passed",
+      "duration_s": 0.000331,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_long_description[\\n            Short description\\n\\n            Long description\\n            -Short description-Long description-True]",
+      "outcome": "passed",
+      "duration_s": 0.000354,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_long_description[\\n            Short description\\n\\n            Long description\\n            Second line\\n            -Short description-Long description\\nSecond line-True]",
+      "outcome": "passed",
+      "duration_s": 0.00037,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_long_description[Short description\\nLong description-Short description-Long description-False]",
+      "outcome": "passed",
+      "duration_s": 0.000344,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_long_description[\\n            Short description\\n            Long description\\n            -Short description-Long description-False]",
+      "outcome": "passed",
+      "duration_s": 0.000334,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_long_description[\\nShort description\\nLong description\\n-Short description-Long description-False]",
+      "outcome": "passed",
+      "duration_s": 0.00033,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_long_description[\\n            Short description\\n            Long description\\n            Second line\\n            -Short description-Long description\\nSecond line-False]",
+      "outcome": "passed",
+      "duration_s": 0.00036,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_meta_newlines[\\n            Short description\\n            Args:\\n                asd:\\n            -Short description-None-False-False]",
+      "outcome": "passed",
+      "duration_s": 0.000392,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_meta_newlines[\\n            Short description\\n            Long description\\n            Args:\\n                asd:\\n            -Short description-Long description-False-False]",
+      "outcome": "passed",
+      "duration_s": 0.000383,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_meta_newlines[\\n            Short description\\n            First line\\n                Second line\\n            Args:\\n                asd:\\n            -Short description-First line\\n    Second line-False-False]",
+      "outcome": "passed",
+      "duration_s": 0.000382,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_meta_newlines[\\n            Short description\\n\\n            First line\\n                Second line\\n            Args:\\n                asd:\\n            -Short description-First line\\n    Second line-True-False]",
+      "outcome": "passed",
+      "duration_s": 0.000381,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_meta_newlines[\\n            Short description\\n\\n            First line\\n                Second line\\n\\n            Args:\\n                asd:\\n            -Short description-First line\\n    Second line-True-True]",
+      "outcome": "passed",
+      "duration_s": 0.000389,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_meta_newlines[\\n            Args:\\n                asd:\\n            -None-None-False-False]",
+      "outcome": "passed",
+      "duration_s": 0.000441,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_meta_with_multiline_description",
+      "outcome": "passed",
+      "duration_s": 0.000283,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_default_args",
+      "outcome": "passed",
+      "duration_s": 0.00032,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_multiple_meta",
+      "outcome": "passed",
+      "duration_s": 0.000301,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_params",
+      "outcome": "passed",
+      "duration_s": 0.00037,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_params_without_summary",
+      "outcome": "passed",
+      "duration_s": 0.000336,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_returns_without_summary",
+      "outcome": "passed",
+      "duration_s": 0.000262,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_attributes",
+      "outcome": "passed",
+      "duration_s": 0.00035,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_returns",
+      "outcome": "passed",
+      "duration_s": 0.000461,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_raises",
+      "outcome": "passed",
+      "duration_s": 0.000268,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_examples",
+      "outcome": "passed",
+      "duration_s": 0.000264,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_broken_meta",
+      "outcome": "passed",
+      "duration_s": 0.000335,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_unknown_meta",
+      "outcome": "passed",
+      "duration_s": 0.000263,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_broken_arguments",
+      "outcome": "passed",
+      "duration_s": 0.000259,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_empty_example",
+      "outcome": "passed",
+      "duration_s": 0.000264,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[-]",
+      "outcome": "passed",
+      "duration_s": 0.00034,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\n-]",
+      "outcome": "passed",
+      "duration_s": 0.000303,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[Short description-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000298,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\nShort description\\n-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000298,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\n   Short description\\n-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.0003,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[Short description\\n\\nLong description-Short description\\n\\nLong description]",
+      "outcome": "passed",
+      "duration_s": 0.000299,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\n            Short description\\n\\n            Long description\\n            -Short description\\n\\nLong description]",
+      "outcome": "passed",
+      "duration_s": 0.000306,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\n            Short description\\n\\n            Long description\\n            Second line\\n            -Short description\\n\\nLong description\\nSecond line]",
+      "outcome": "passed",
+      "duration_s": 0.000304,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[Short description\\nLong description-Short description\\nLong description]",
+      "outcome": "passed",
+      "duration_s": 0.000298,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\n            Short description\\n            Long description\\n            -Short description\\nLong description]",
+      "outcome": "passed",
+      "duration_s": 0.000302,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\nShort description\\nLong description\\n-Short description\\nLong description]",
+      "outcome": "passed",
+      "duration_s": 0.000327,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\n            Short description\\n            Long description\\n            Second line\\n            -Short description\\nLong description\\nSecond line]",
+      "outcome": "passed",
+      "duration_s": 0.000304,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\n            Short description\\n            Meta:\\n                asd\\n            -Short description\\nMeta:\\n    asd]",
+      "outcome": "passed",
+      "duration_s": 0.000304,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\n            Short description\\n            Long description\\n            Meta:\\n                asd\\n            -Short description\\nLong description\\nMeta:\\n    asd]",
+      "outcome": "passed",
+      "duration_s": 0.000308,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\n            Short description\\n            First line\\n                Second line\\n            Meta:\\n                asd\\n            -Short description\\nFirst line\\n    Second line\\nMeta:\\n    asd]",
+      "outcome": "passed",
+      "duration_s": 0.000306,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\n            Short description\\n\\n            First line\\n                Second line\\n            Meta:\\n                asd\\n            -Short description\\n\\nFirst line\\n    Second line\\nMeta:\\n    asd]",
+      "outcome": "passed",
+      "duration_s": 0.000306,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\n            Short description\\n\\n            First line\\n                Second line\\n\\n            Meta:\\n                asd\\n            -Short description\\n\\nFirst line\\n    Second line\\n\\nMeta:\\n    asd]",
+      "outcome": "passed",
+      "duration_s": 0.000308,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\n            Short description\\n\\n            Meta:\\n                asd\\n                    1\\n                        2\\n                    3\\n            -Short description\\n\\nMeta:\\n    asd\\n        1\\n            2\\n        3]",
+      "outcome": "passed",
+      "duration_s": 0.000308,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\n            Short description\\n\\n            Meta1:\\n                asd\\n                1\\n                    2\\n                3\\n            Meta2:\\n                herp\\n            Meta3:\\n                derp\\n            -Short description\\n\\nMeta1:\\n    asd\\n    1\\n        2\\n    3\\nMeta2:\\n    herp\\nMeta3:\\n    derp]",
+      "outcome": "passed",
+      "duration_s": 0.000311,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\n            Short description\\n\\n            Args:\\n                name: description 1\\n                priority (int): description 2\\n                sender (str, optional): description 3\\n                message (str, optional): description 4, defaults to 'hello'\\n                multiline (str?):\\n                    long description 5,\\n                        defaults to 'bye'\\n            -Short description\\n\\nArgs:\\n    name: descript",
+      "outcome": "passed",
+      "duration_s": 0.00038,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose[\\n            Short description\\n            Raises:\\n                ValueError: description\\n            -Short description\\nRaises:\\n    ValueError: description]",
+      "outcome": "passed",
+      "duration_s": 0.000501,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose_clean[\\n            Short description\\n\\n            Args:\\n                name: description 1\\n                priority (int): description 2\\n                sender (str, optional): description 3\\n                message (str, optional): description 4, defaults to 'hello'\\n                multiline (str?):\\n                    long description 5,\\n                        defaults to 'bye'\\n            -Short description\\n\\nArgs:\\n    name: de",
+      "outcome": "passed",
+      "duration_s": 0.000527,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_compose_expanded[\\n            Short description\\n\\n            Args:\\n                name: description 1\\n                priority (int): description 2\\n                sender (str, optional): description 3\\n                message (str, optional): description 4, defaults to 'hello'\\n                multiline (str?):\\n                    long description 5,\\n                        defaults to 'bye'\\n            -Short description\\n\\nArgs:\\n    name:",
+      "outcome": "passed",
+      "duration_s": 0.000515,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_typed_parameter_delimiters[value (int)-value-int]",
+      "outcome": "passed",
+      "duration_s": 0.000482,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_typed_parameter_delimiters[value (int) trailing\\n        extra\\n        (more)-value-int]",
+      "outcome": "passed",
+      "duration_s": 0.000513,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_typed_parameter_delimiters[value (List[\\n        tuple[int,\\n        str]])-value (List[tuple[int,\\nstr]])-None]",
+      "outcome": "passed",
+      "duration_s": 0.000485,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_typed_parameter_delimiters[value (int\\n        \\n        )-value-int]",
+      "outcome": "passed",
+      "duration_s": 0.000492,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_typed_parameter_delimiters[value (int)\\n        \\n        )-value-int)]",
+      "outcome": "passed",
+      "duration_s": 0.00049,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_typed_parameter_delimiters[value (Callable[[int], tuple[str, int]])-value-Callable[[int], tuple[str, int]]]",
+      "outcome": "passed",
+      "duration_s": 0.000498,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_typed_parameter_delimiters[value (constr(regex=\"(a|b)+\"))-value-constr(regex=\"(a|b)+\")]",
+      "outcome": "passed",
+      "duration_s": 0.000515,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_typed_parameter_delimiters[value (  int  ) trailing-value-int]",
+      "outcome": "passed",
+      "duration_s": 0.000469,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_typed_parameter_delimiters[value ()-value ()-None]",
+      "outcome": "passed",
+      "duration_s": 0.000467,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_typed_parameter_delimiters[value (   )-value (   )-None]",
+      "outcome": "passed",
+      "duration_s": 0.000467,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_typed_parameter_delimiters[value (int-value (int-None]",
+      "outcome": "passed",
+      "duration_s": 0.000469,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_typed_parameter_delimiters[value) (int)-value)-int]",
+      "outcome": "passed",
+      "duration_s": 0.000501,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_typed_parameter_delimiters[value (tuple[int, str], optional)-value-tuple[int, str]]",
+      "outcome": "passed",
+      "duration_s": 0.000481,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_typed_parameter_delimiters[value (int?)-value-int]",
+      "outcome": "passed",
+      "duration_s": 0.000513,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_typed_parameter_delimiters[value (TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+      "outcome": "passed",
+      "duration_s": 0.000506,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_google.py::test_google_incomplete_type_finishes_promptly",
+      "outcome": "passed",
+      "duration_s": 0.064382,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_key_regex[arg_name-arg_name-None]",
+      "outcome": "passed",
+      "duration_s": 0.000341,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_key_regex[arg_name : type-arg_name-type]",
+      "outcome": "passed",
+      "duration_s": 0.000307,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_key_regex[arg_name : type, optional-arg_name-type, optional]",
+      "outcome": "passed",
+      "duration_s": 0.000303,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_key_regex[arg_name : type, default=10-arg_name-type, default=10]",
+      "outcome": "passed",
+      "duration_s": 0.000301,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_optional_regex[-False]",
+      "outcome": "passed",
+      "duration_s": 0.000271,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_optional_regex[type-False]",
+      "outcome": "passed",
+      "duration_s": 0.000273,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_optional_regex[type, optional-True]",
+      "outcome": "passed",
+      "duration_s": 0.000275,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_default_regex[-False-None]",
+      "outcome": "passed",
+      "duration_s": 0.000301,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_default_regex[type-False-None]",
+      "outcome": "passed",
+      "duration_s": 0.000495,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_default_regex[type, default=10-True-10]",
+      "outcome": "passed",
+      "duration_s": 0.000424,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_default_regex[type, default='hello'-True-'hello']",
+      "outcome": "passed",
+      "duration_s": 0.000304,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_default_regex[type, default=\"world\"-True-\"world\"]",
+      "outcome": "passed",
+      "duration_s": 0.000301,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_default_regex[type, default: 1.5-True-1.5]",
+      "outcome": "passed",
+      "duration_s": 0.000333,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_default_regex[type, default 1.5-True-1.5]",
+      "outcome": "passed",
+      "duration_s": 0.000367,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_default_regex_in_desc[-False-None]",
+      "outcome": "passed",
+      "duration_s": 0.000317,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_default_regex_in_desc[description without default-False-None]",
+      "outcome": "passed",
+      "duration_s": 0.000342,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_default_regex_in_desc[description with default, default=10-True-10]",
+      "outcome": "passed",
+      "duration_s": 0.000348,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_default_regex_in_desc[description with default, Default: 'hello'-True-'hello']",
+      "outcome": "passed",
+      "duration_s": 0.000325,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_default_regex_in_desc[description with default, defaults to 'world'-True-'world']",
+      "outcome": "passed",
+      "duration_s": 0.000326,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_default_regex_in_desc[description with default, defaults to 1.5-True-1.5]",
+      "outcome": "passed",
+      "duration_s": 0.00034,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_param_default_regex_in_desc[description with default, default is 1.5-True-1.5]",
+      "outcome": "passed",
+      "duration_s": 0.000331,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_short_description[No __doc__]",
+      "outcome": "passed",
+      "duration_s": 0.001474,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_short_description[-None]",
+      "outcome": "passed",
+      "duration_s": 0.000314,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_short_description[\\n-None]",
+      "outcome": "passed",
+      "duration_s": 0.000355,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_short_description[Short description-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000464,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_short_description[\\nShort description\\n-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000344,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_short_description[\\n   Short description\\n-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000318,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_long_description[Short description\\n\\nLong description-Short description-Long description-True]",
+      "outcome": "passed",
+      "duration_s": 0.000433,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_long_description[\\n            Short description\\n\\n            Long description\\n            -Short description-Long description-True]",
+      "outcome": "passed",
+      "duration_s": 0.00043,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_long_description[\\n            Short description\\n\\n            Long description\\n            Second line\\n            -Short description-Long description\\nSecond line-True]",
+      "outcome": "passed",
+      "duration_s": 0.000411,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_long_description[Short description\\nLong description-Short description-Long description-False]",
+      "outcome": "passed",
+      "duration_s": 0.000443,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_long_description[\\n            Short description\\n            Long description\\n            -Short description-Long description-False]",
+      "outcome": "passed",
+      "duration_s": 0.000469,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_long_description[\\nShort description\\nLong description\\n-Short description-Long description-False]",
+      "outcome": "passed",
+      "duration_s": 0.000378,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_long_description[\\n            Short description\\n            Long description\\n            Second line\\n            -Short description-Long description\\nSecond line-False]",
+      "outcome": "passed",
+      "duration_s": 0.00038,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_meta_newlines[\\n            Short description\\n            Parameters\\n            ----------\\n            asd\\n            -Short description-None-False-False]",
+      "outcome": "passed",
+      "duration_s": 0.000405,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_meta_newlines[\\n            Short description\\n            Long description\\n            Parameters\\n            ----------\\n            asd\\n            -Short description-Long description-False-False]",
+      "outcome": "passed",
+      "duration_s": 0.000422,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_meta_newlines[\\n            Short description\\n            First line\\n                Second line\\n            Parameters\\n            ----------\\n            asd\\n            -Short description-First line\\n    Second line-False-False]",
+      "outcome": "passed",
+      "duration_s": 0.000399,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_meta_newlines[\\n            Short description\\n\\n            First line\\n                Second line\\n            Parameters\\n            ----------\\n            asd\\n            -Short description-First line\\n    Second line-True-False]",
+      "outcome": "passed",
+      "duration_s": 0.000394,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_meta_newlines[\\n            Short description\\n\\n            First line\\n                Second line\\n\\n            Parameters\\n            ----------\\n            asd\\n            -Short description-First line\\n    Second line-True-True]",
+      "outcome": "passed",
+      "duration_s": 0.000397,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_meta_newlines[\\n            Parameters\\n            ----------\\n            asd\\n            -None-None-False-False]",
+      "outcome": "passed",
+      "duration_s": 0.000401,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_meta_with_multiline_description",
+      "outcome": "passed",
+      "duration_s": 0.000311,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_default_args[\\n                Parameters\\n                ----------\\n                arg1 : int\\n                    The first arg\\n                -False-int-None]",
+      "outcome": "passed",
+      "duration_s": 0.000379,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_default_args[\\n                Parameters\\n                ----------\\n                arg2 : str\\n                    The second arg\\n                -False-str-None]",
+      "outcome": "passed",
+      "duration_s": 0.000519,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_default_args[\\n                Parameters\\n                ----------\\n                arg3 : float, optional\\n                    The third arg. Default is 1.0.\\n                -True-float-1.0]",
+      "outcome": "passed",
+      "duration_s": 0.000427,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_default_args[\\n                Parameters\\n                ----------\\n                arg3 : float, default=1.0\\n                    The third arg.\\n                -True-float-1.0]",
+      "outcome": "passed",
+      "duration_s": 0.000441,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_default_args[\\n                Parameters\\n                ----------\\n                arg4: int, default 1\\n                    The fourth arg.\\n                -True-int-1]",
+      "outcome": "passed",
+      "duration_s": 0.000383,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_default_args[\\n                Parameters\\n                ----------\\n                arg5: str, default: 'hello'\\n                    The fifth arg.\\n                -True-str-'hello']",
+      "outcome": "passed",
+      "duration_s": 0.000384,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_default_args[\\n                Parameters\\n                ----------\\n                arg6 : Optional[Dict[str, Any]], optional\\n                    The fourth arg. Defaults to None\\n                -True-Optional[Dict[str, Any]]-None]",
+      "outcome": "passed",
+      "duration_s": 0.000499,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_default_args[\\n                Parameters\\n                ----------\\n                arg7 : str, optional\\n                    The fifth arg. Default: DEFAULT_ARGS\\n                -True-str-DEFAULT_ARGS]",
+      "outcome": "passed",
+      "duration_s": 0.000417,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_default_args[\\n                Parameters\\n                ----------\\n                parameter_without_default : int\\n                    The parameter_without_default is required.\\n                -False-int-None]",
+      "outcome": "passed",
+      "duration_s": 0.000445,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_multiple_meta",
+      "outcome": "passed",
+      "duration_s": 0.000362,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_params",
+      "outcome": "passed",
+      "duration_s": 0.000395,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_attributes",
+      "outcome": "passed",
+      "duration_s": 0.000395,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_other_params",
+      "outcome": "passed",
+      "duration_s": 0.000318,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_yields",
+      "outcome": "passed",
+      "duration_s": 0.000272,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_returns",
+      "outcome": "passed",
+      "duration_s": 0.000521,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_raises",
+      "outcome": "passed",
+      "duration_s": 0.000323,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_warns",
+      "outcome": "passed",
+      "duration_s": 0.000294,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_simple_sections",
+      "outcome": "passed",
+      "duration_s": 0.000322,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_examples[Description\\nExamples\\n--------\\nlong example\\n\\nmore here-expected_results0]",
+      "outcome": "passed",
+      "duration_s": 0.000389,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_examples[Description\\nExamples\\n--------\\n>>> test-expected_results1]",
+      "outcome": "passed",
+      "duration_s": 0.000341,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_examples[Description\\nExamples\\n--------\\n>>> testa\\n>>> testb-expected_results2]",
+      "outcome": "passed",
+      "duration_s": 0.00034,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_examples[Description\\nExamples\\n--------\\n>>> test1\\ndesc1-expected_results3]",
+      "outcome": "passed",
+      "duration_s": 0.000336,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_examples[Description\\nExamples\\n--------\\n>>> test1a\\n>>> test1b\\ndesc1a\\ndesc1b-expected_results4]",
+      "outcome": "passed",
+      "duration_s": 0.00034,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_examples[Description\\nExamples\\n--------\\n>>> test1\\ndesc1\\n>>> test2\\ndesc2-expected_results5]",
+      "outcome": "passed",
+      "duration_s": 0.000345,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_examples[Description\\nExamples\\n--------\\n>>> test1a\\n>>> test1b\\ndesc1a\\ndesc1b\\n>>> test2a\\n>>> test2b\\ndesc2a\\ndesc2b\\n-expected_results6]",
+      "outcome": "passed",
+      "duration_s": 0.000351,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_examples[Description\\nExamples\\n--------\\n    >>> test1a\\n    >>> test1b\\n    desc1a\\n    desc1b\\n    >>> test2a\\n    >>> test2b\\n    desc2a\\n    desc2b\\n-expected_results7]",
+      "outcome": "passed",
+      "duration_s": 0.000419,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_deprecation[Short description\\n\\n.. deprecated:: 1.6.0\\n    This is busted!-1.6.0-This is busted!]",
+      "outcome": "passed",
+      "duration_s": 0.00037,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_deprecation[Short description\\n\\n.. deprecated:: 1.6.0\\n    This description has\\n    multiple lines!-1.6.0-This description has\\nmultiple lines!]",
+      "outcome": "passed",
+      "duration_s": 0.000365,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_deprecation[Short description\\n\\n.. deprecated:: 1.6.0-1.6.0-None]",
+      "outcome": "passed",
+      "duration_s": 0.000358,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_deprecation[Short description\\n\\n.. deprecated::\\n    No version!-None-No version!]",
+      "outcome": "passed",
+      "duration_s": 0.000387,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[--0]",
+      "outcome": "passed",
+      "duration_s": 0.001789,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n--0]",
+      "outcome": "passed",
+      "duration_s": 0.000389,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[Short description-Short description-0]",
+      "outcome": "passed",
+      "duration_s": 0.00038,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\nShort description\\n-Short description-0]",
+      "outcome": "passed",
+      "duration_s": 0.000378,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n   Short description\\n-Short description-0]",
+      "outcome": "passed",
+      "duration_s": 0.000377,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[Short description\\n\\nLong description-Short description\\n\\nLong description-0]",
+      "outcome": "passed",
+      "duration_s": 0.000385,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n\\n            Long description\\n            -Short description\\n\\nLong description-0]",
+      "outcome": "passed",
+      "duration_s": 0.000384,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n\\n            Long description\\n            Second line\\n            -Short description\\n\\nLong description\\nSecond line-0]",
+      "outcome": "passed",
+      "duration_s": 0.000389,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[Short description\\nLong description-Short description\\nLong description-0]",
+      "outcome": "passed",
+      "duration_s": 0.000378,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n            Long description\\n            -Short description\\nLong description-0]",
+      "outcome": "passed",
+      "duration_s": 0.000377,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\nShort description\\nLong description\\n-Short description\\nLong description-0]",
+      "outcome": "passed",
+      "duration_s": 0.000405,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n            Long description\\n            Second line\\n            -Short description\\nLong description\\nSecond line-0]",
+      "outcome": "passed",
+      "duration_s": 0.00041,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n            Meta\\n            ----\\n            asd\\n            -Short description\\n\\nMeta\\n----\\nasd-1]",
+      "outcome": "passed",
+      "duration_s": 0.000424,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n            Long description\\n            Meta\\n            ----\\n            asd\\n            -Short description\\nLong description\\n\\nMeta\\n----\\nasd-1]",
+      "outcome": "passed",
+      "duration_s": 0.000415,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n            First line\\n                Second line\\n            Meta\\n            ----\\n            asd\\n            -Short description\\nFirst line\\n    Second line\\n\\nMeta\\n----\\nasd-1]",
+      "outcome": "passed",
+      "duration_s": 0.000402,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n\\n            First line\\n                Second line\\n            Meta\\n            ----\\n            asd\\n            -Short description\\n\\nFirst line\\n    Second line\\n\\nMeta\\n----\\nasd-1_0]",
+      "outcome": "passed",
+      "duration_s": 0.000402,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n\\n            First line\\n                Second line\\n            Meta\\n            ----\\n            asd\\n            -Short description\\n\\nFirst line\\n    Second line\\n\\nMeta\\n----\\nasd-1_1]",
+      "outcome": "passed",
+      "duration_s": 0.000415,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n\\n            Meta\\n            ----\\n            asd\\n                1\\n                    2\\n                3\\n            -Short description\\n\\n\\nMeta\\n----\\nasd\\n    1\\n        2\\n    3-1]",
+      "outcome": "passed",
+      "duration_s": 0.000416,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n\\n            Meta1\\n            -----\\n            asd\\n            1\\n                2\\n            3\\n            Meta2\\n            -----\\n            herp\\n            Meta3\\n            -----\\n            derp\\n            -Short description\\n\\n\\nMeta1\\n-----\\nasd\\n1\\n    2\\n3\\n\\nMeta2\\n-----\\nherp\\n\\nMeta3\\n-----\\nderp-3]",
+      "outcome": "passed",
+      "duration_s": 0.000452,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n\\n            Parameters\\n            ----------\\n            name\\n                description 1\\n            priority: int\\n                description 2\\n            sender: str, optional\\n                description 3\\n            message: str, optional\\n                description 4, defaults to 'hello'\\n            multiline: str, optional\\n                long description 5,\\n                    default",
+      "outcome": "passed",
+      "duration_s": 0.00051,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Short description\\n            Raises\\n            ------\\n            ValueError\\n                description\\n            -Short description\\n\\nRaises\\n------\\nValueError\\n    description-1]",
+      "outcome": "passed",
+      "duration_s": 0.000392,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_numpydoc.py::test_compose[\\n            Description\\n            Examples\\n            --------\\n            >>> test1a\\n            >>> test1b\\n            desc1a\\n            desc1b\\n            >>> test2a\\n            >>> test2b\\n            desc2a\\n            desc2b\\n            -Description\\n\\nExamples\\n--------\\n>>> test1a\\n>>> test1b\\ndesc1a\\ndesc1b\\n>>> test2a\\n>>> test2b\\ndesc2a\\ndesc2b-2]",
+      "outcome": "passed",
+      "duration_s": 0.000434,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parse_from_object.py::test_from_module_attribute_docstrings",
+      "outcome": "passed",
+      "duration_s": 0.001364,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parse_from_object.py::test_from_class_attribute_docstrings",
+      "outcome": "passed",
+      "duration_s": 0.000553,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parse_from_object.py::test_from_class_attribute_docstrings_without_type",
+      "outcome": "passed",
+      "duration_s": 0.000429,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parse_from_object.py::test_from_class_without_source",
+      "outcome": "passed",
+      "duration_s": 0.00076,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parse_from_object.py::test_from_function",
+      "outcome": "passed",
+      "duration_s": 0.000368,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parser.py::test_short_description[No __doc__]",
+      "outcome": "passed",
+      "duration_s": 0.000336,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parser.py::test_short_description[-None]",
+      "outcome": "passed",
+      "duration_s": 0.000324,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parser.py::test_short_description[\\n-None]",
+      "outcome": "passed",
+      "duration_s": 0.000356,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parser.py::test_short_description[Short description-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000388,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parser.py::test_short_description[\\nShort description\\n-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000465,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parser.py::test_short_description[\\n   Short description\\n-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000415,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parser.py::test_rest",
+      "outcome": "passed",
+      "duration_s": 0.000431,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parser.py::test_google",
+      "outcome": "passed",
+      "duration_s": 0.000419,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parser.py::test_numpydoc",
+      "outcome": "passed",
+      "duration_s": 0.000501,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parser.py::test_autodetection_error_detection",
+      "outcome": "passed",
+      "duration_s": 0.000342,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parser.py::test_compose_without_style",
+      "outcome": "passed",
+      "duration_s": 0.00023,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_parser.py::test_google_without_summary_is_detected",
+      "outcome": "passed",
+      "duration_s": 0.000323,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_short_description[No __doc__]",
+      "outcome": "passed",
+      "duration_s": 0.000292,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_short_description[-None]",
+      "outcome": "passed",
+      "duration_s": 0.000281,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_short_description[\\n-None]",
+      "outcome": "passed",
+      "duration_s": 0.000293,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_short_description[Short description-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000294,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_short_description[\\nShort description\\n-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000294,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_short_description[\\n   Short description\\n-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.000363,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_long_description[Short description\\n\\nLong description-Short description-Long description-True]",
+      "outcome": "passed",
+      "duration_s": 0.00037,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_long_description[\\n            Short description\\n\\n            Long description\\n            -Short description-Long description-True]",
+      "outcome": "passed",
+      "duration_s": 0.000354,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_long_description[\\n            Short description\\n\\n            Long description\\n            Second line\\n            -Short description-Long description\\nSecond line-True]",
+      "outcome": "passed",
+      "duration_s": 0.000348,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_long_description[Short description\\nLong description-Short description-Long description-False]",
+      "outcome": "passed",
+      "duration_s": 0.000345,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_long_description[\\n            Short description\\n            Long description\\n            -Short description-Long description-False]",
+      "outcome": "passed",
+      "duration_s": 0.000341,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_long_description[\\nShort description\\nLong description\\n-Short description-Long description-False]",
+      "outcome": "passed",
+      "duration_s": 0.000338,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_long_description[\\n            Short description\\n            Long description\\n            Second line\\n            -Short description-Long description\\nSecond line-False]",
+      "outcome": "passed",
+      "duration_s": 0.000373,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_meta_newlines[\\n            Short description\\n            :meta: asd\\n            -Short description-None-False-False-Short description]",
+      "outcome": "passed",
+      "duration_s": 0.00041,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_meta_newlines[\\n            Short description\\n            Long description\\n            :meta: asd\\n            -Short description-Long description-False-False-Short description\\nLong description]",
+      "outcome": "passed",
+      "duration_s": 0.000393,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_meta_newlines[\\n            Short description\\n            First line\\n                Second line\\n            :meta: asd\\n            -Short description-First line\\n    Second line-False-False-Short description\\nFirst line\\n    Second line]",
+      "outcome": "passed",
+      "duration_s": 0.000417,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_meta_newlines[\\n            Short description\\n\\n            First line\\n                Second line\\n            :meta: asd\\n            -Short description-First line\\n    Second line-True-False-Short description\\n\\nFirst line\\n    Second line]",
+      "outcome": "passed",
+      "duration_s": 0.000437,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_meta_newlines[\\n            Short description\\n\\n            First line\\n                Second line\\n\\n            :meta: asd\\n            -Short description-First line\\n    Second line-True-True-Short description\\n\\nFirst line\\n    Second line]",
+      "outcome": "passed",
+      "duration_s": 0.000392,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_meta_newlines[\\n            :meta: asd\\n            -None-None-False-False-None]",
+      "outcome": "passed",
+      "duration_s": 0.00042,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_meta_with_multiline_description",
+      "outcome": "passed",
+      "duration_s": 0.000247,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_multiple_meta",
+      "outcome": "passed",
+      "duration_s": 0.000252,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_meta_with_args",
+      "outcome": "passed",
+      "duration_s": 0.000249,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_params",
+      "outcome": "passed",
+      "duration_s": 0.000326,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_returns",
+      "outcome": "passed",
+      "duration_s": 0.000305,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_returns_does_not_absorb_trailing_block",
+      "outcome": "failed",
+      "duration_s": 0.000639,
+      "message": "assert \"dict\\nExampl...me': 'Alice'}\" == 'dict'\n  \n  - dict\n  + dict\n  ?     +\n  + Example:\n  + \n  + >>> create_user(\"Alice\", 25)\n  + {'username': 'Alice'}",
+      "traceback": "def test_returns_does_not_absorb_trailing_block() -> None:\n        \"\"\"Test that a trailing block after the field list is not absorbed.\n    \n        A blank line followed by unindented content terminates the field\n        list, so the last field's value must not swallow the rest of the\n        docstring (e.g. a trailing ``Example`` block).\n        \"\"\"\n        docstring = parse(\n            \"\"\"\n            Creates a user with the given username.\n    \n            :param username: The username of the user.\n            :type username: str\n            :return: A dictionary representing the created user.\n            :rtype: dict\n    \n            Example:\n    \n            >>> create_user(\"Alice\", 25)\n            {'username': 'Alice'}\n            \"\"\"\n        )\n        assert docstring.returns is not None\n>       assert docstring.returns.type_name == \"dict\"\nE       assert \"dict\\nExampl...me': 'Alice'}\" == 'dict'\nE         \nE         - dict\nE         + dict\nE         ?     +\nE         + Example:\nE         + \nE         + >>> create_user(\"Alice\", 25)\nE         + {'username': 'Alice'}\n\ndocstring_parser/tests/test_rest.py:405: AssertionError",
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_text_outside_fields[text between fields]",
+      "outcome": "failed",
+      "duration_s": 0.000832,
+      "message": "AssertionError: assert 'Long.' == 'Long.\\n\\nNote.'\n  \n  - Long.\n  ?      -\n  + Long.\n  - \n  - Note.",
+      "traceback": "source = 'Short.\\n\\nLong.\\n\\n:param a: A.\\n\\nNote.\\n\\n:param b: B.'\nlong_description = 'Long.\\n\\nNote.', descriptions = ['A.', 'B.']\n\n    @pytest.mark.parametrize(\n        \"source, long_description, descriptions\",\n        [\n            pytest.param(\n                \"Short.\\n\\nLong.\\n\\n:param a: A.\\n\\nNote.\\n\\n:param b: B.\",\n                \"Long.\\n\\nNote.\",\n                [\"A.\", \"B.\"],\n                id=\"text between fields\",\n            ),\n            pytest.param(\n                \"Short.\\r\\n\\r\\n:param a: A.\\r\\n\\r\\nExample:\\r\\n\\r\\n>>> f()\",\n                \"Example:\\r\\n\\r\\n>>> f()\",\n                [\"A.\"],\n                id=\"CRLF line endings\",\n            ),\n            pytest.param(\n                \"Short.\\n\\n:param a: A.\\n\\n    More about a.\\n:param b: B.\",\n                None,\n                [\"A.\\nMore about a.\", \"B.\"],\n                id=\"indented paragraph stays in the field\",\n            ),\n        ],\n    )\n    def test_text_outside_fields(\n        source: str,\n        long_description: T.Optional[str],\n        descriptions: T.List[str],\n    ) -> None:\n        \"\"\"Test that text outside the fields goes to the long description.\"\"\"\n        docstring = parse(source)\n>       assert docstring.long_description == long_description\nE       AssertionError: assert 'Long.' == 'Long.\\n\\nNote.'\nE         \nE         - Long.\nE         ?      -\nE         + Long.\nE         - \nE         - Note.\n\ndocstring_parser/tests/test_rest.py:445: AssertionError",
+      "exception_type": "AssertionError"
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_text_outside_fields[CRLF line endings]",
+      "outcome": "failed",
+      "duration_s": 0.000719,
+      "message": "AssertionError: assert None == 'Example:\\r\\n\\r\\n>>> f()'\n +  where None = <docstring_parser.common.Docstring object at 0x7ad04ea25750>.long_description",
+      "traceback": "source = 'Short.\\r\\n\\r\\n:param a: A.\\r\\n\\r\\nExample:\\r\\n\\r\\n>>> f()'\nlong_description = 'Example:\\r\\n\\r\\n>>> f()', descriptions = ['A.']\n\n    @pytest.mark.parametrize(\n        \"source, long_description, descriptions\",\n        [\n            pytest.param(\n                \"Short.\\n\\nLong.\\n\\n:param a: A.\\n\\nNote.\\n\\n:param b: B.\",\n                \"Long.\\n\\nNote.\",\n                [\"A.\", \"B.\"],\n                id=\"text between fields\",\n            ),\n            pytest.param(\n                \"Short.\\r\\n\\r\\n:param a: A.\\r\\n\\r\\nExample:\\r\\n\\r\\n>>> f()\",\n                \"Example:\\r\\n\\r\\n>>> f()\",\n                [\"A.\"],\n                id=\"CRLF line endings\",\n            ),\n            pytest.param(\n                \"Short.\\n\\n:param a: A.\\n\\n    More about a.\\n:param b: B.\",\n                None,\n                [\"A.\\nMore about a.\", \"B.\"],\n                id=\"indented paragraph stays in the field\",\n            ),\n        ],\n    )\n    def test_text_outside_fields(\n        source: str,\n        long_description: T.Optional[str],\n        descriptions: T.List[str],\n    ) -> None:\n        \"\"\"Test that text outside the fields goes to the long description.\"\"\"\n        docstring = parse(source)\n>       assert docstring.long_description == long_description\nE       AssertionError: assert None == 'Example:\\r\\n\\r\\n>>> f()'\nE        +  where None = <docstring_parser.common.Docstring object at 0x7ad04ea25750>.long_description\n\ndocstring_parser/tests/test_rest.py:445: AssertionError",
+      "exception_type": "AssertionError"
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_text_outside_fields[indented paragraph stays in the field]",
+      "outcome": "passed",
+      "duration_s": 0.000386,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_yields",
+      "outcome": "passed",
+      "duration_s": 0.000312,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_raises",
+      "outcome": "passed",
+      "duration_s": 0.00031,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_broken_meta",
+      "outcome": "passed",
+      "duration_s": 0.000356,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_deprecation",
+      "outcome": "passed",
+      "duration_s": 0.00056,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_compose[RenderingStyle.COMPACT-Short description.\\n\\nLong description.\\n\\n:param int foo: a description\\n:param int bar: another description\\n:returns float: a return]",
+      "outcome": "passed",
+      "duration_s": 0.000448,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_compose[RenderingStyle.CLEAN-Short description.\\n\\nLong description.\\n\\n:param int foo: a description\\n:param int bar: another description\\n:returns float: a return]",
+      "outcome": "passed",
+      "duration_s": 0.000413,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_compose[RenderingStyle.EXPANDED-Short description.\\n\\nLong description.\\n\\n:param foo:\\n    a description\\n:type foo: int\\n:param bar:\\n    another description\\n:type bar: int\\n:returns:\\n    a return\\n:rtype: float]",
+      "outcome": "passed",
+      "duration_s": 0.000405,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_rest.py::test_short_rtype",
+      "outcome": "passed",
+      "duration_s": 0.000285,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "docstring_parser/tests/test_util.py::test_combine_docstrings",
+      "outcome": "passed",
+      "duration_s": 0.001016,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    }
+  ],
+  "install": {
+    "status": "skipped",
+    "exit_code": 0,
+    "duration_ms": 986,
+    "output_tail": "\n",
+    "detail": "no requirements files"
+  },
+  "test_phase": {
+    "status": "failed",
+    "exit_code": 1,
+    "duration_ms": 1517,
+    "output_tail": "........................................................................ [ 25%]\n........................................................................ [ 51%]\n........................................................................ [ 77%]\n.................................................FFF..........           [100%]\n=================================== FAILURES ===================================\n_________________ test_returns_does_not_absorb_trailing_block __________________\n\n    def test_returns_does_not_absorb_trailing_block() -> None:\n        \"\"\"Test that a trailing block after the field list is not absorbed.\n    \n        A blank line followed by unindented content terminates the field\n        list, so the last field's value must not swallow the rest of the\n        docstring (e.g. a trailing ``Example`` block).\n        \"\"\"\n        docstring = parse(\n            \"\"\"\n            Creates a user with the given username.\n    \n            :param username: The username of the user.\n            :type username: str\n            :return: A dictionary representing the created user.\n            :rtype: dict\n    \n            Example:\n    \n            >>> create_user(\"Alice\", 25)\n            {'username': 'Alice'}\n            \"\"\"\n        )\n        assert docstring.returns is not None\n>       assert docstring.returns.type_name == \"dict\"\nE       assert \"dict\\nExampl...me': 'Alice'}\" == 'dict'\nE         \nE         - dict\nE         + dict\nE         ?     +\nE         + Example:\nE         + \nE         + >>> create_user(\"Alice\", 25)\nE         + {'username': 'Alice'}\n\ndocstring_parser/tests/test_rest.py:405: AssertionError\n________________ test_text_outside_fields[text between fields] _________________\n\nsource = 'Short.\\n\\nLong.\\n\\n:param a: A.\\n\\nNote.\\n\\n:param b: B.'\nlong_description = 'Long.\\n\\nNote.', descriptions = ['A.', 'B.']\n\n    @pytest.mark.parametrize(\n        \"source, long_description, descriptions\",\n        [\n            pytest.param(\n                \"Short.\\n\\nLong.\\n\\n:param a: A.\\n\\nNote.\\n\\n:param b: B.\",\n                \"Long.\\n\\nNote.\",\n                [\"A.\", \"B.\"],\n                id=\"text between fields\",\n            ),\n            pytest.param(\n                \"Short.\\r\\n\\r\\n:param a: A.\\r\\n\\r\\nExample:\\r\\n\\r\\n>>> f()\",\n                \"Example:\\r\\n\\r\\n>>> f()\",\n                [\"A.\"],\n                id=\"CRLF line endings\",\n            ),\n            pytest.param(\n                \"Short.\\n\\n:param a: A.\\n\\n    More about a.\\n:param b: B.\",\n                None,\n                [\"A.\\nMore about a.\", \"B.\"],\n                id=\"indented paragraph stays in the field\",\n            ),\n        ],\n    )\n    def test_text_outside_fields(\n        source: str,\n        long_description: T.Optional[str],\n        descriptions: T.List[str],\n    ) -> None:\n        \"\"\"Test that text outside the fields goes to the long description.\"\"\"\n        docstring = parse(source)\n>       assert docstring.long_description == long_description\nE       AssertionError: assert 'Long.' == 'Long.\\n\\nNote.'\nE         \nE         - Long.\nE         ?      -\nE         + Long.\nE         - \nE         - Note.\n\ndocstring_parser/tests/test_rest.py:445: AssertionError\n_________________ test_text_outside_fields[CRLF line endings] __________________\n\nsource = 'Short.\\r\\n\\r\\n:param a: A.\\r\\n\\r\\nExample:\\r\\n\\r\\n>>> f()'\nlong_description = 'Example:\\r\\n\\r\\n>>> f()', descriptions = ['A.']\n\n    @pytest.mark.parametrize(\n        \"source, long_description, descriptions\",\n        [\n            pytest.param(\n                \"Short.\\n\\nLong.\\n\\n:param a: A.\\n\\nNote.\\n\\n:param b: B.\",\n                \"Long.\\n\\nNote.\",\n                [\"A.\", \"B.\"],\n                id=\"text between fields\",\n            ),\n            pytest.param(\n                \"Short.\\r\\n\\r\\n:param a: A.\\r\\n\\r\\nExample:\\r\\n\\r\\n>>> f()\",\n                \"Example:\\r\\n\\r\\n>>> f()\",\n                [\"A.\"],\n                id=\"CRLF line endings\",\n            ),\n            pytest.param(\n                \"Short.\\n\\n:param a: A.\\n\\n    More about a.\\n:param b: B.\",\n                None,\n                [\"A.\\nMore about a.\", \"B.\"],\n                id=\"indented paragraph stays in the field\",\n            ),\n        ],\n    )\n    def test_text_outside_fields(\n        source: str,\n        long_description: T.Optional[str],\n        descriptions: T.List[str],\n    ) -> None:\n        \"\"\"Test that text outside the fields goes to the long description.\"\"\"\n        docstring = parse(source)\n>       assert docstring.long_description == long_description\nE       AssertionError: assert None == 'Example:\\r\\n\\r\\n>>> f()'\nE        +  where None = <docstring_parser.common.Docstring object at 0x7ad04ea25750>.long_description\n\ndocstring_parser/tests/test_rest.py:445: AssertionError\n=========================== short test summary info ============================\nFAILED docstring_parser/tests/test_rest.py::test_returns_does_not_absorb_trailing_block\nFAILED docstring_parser/tests/test_rest.py::test_text_outside_fields[text between fields]\nFAILED docstring_parser/tests/test_rest.py::test_text_outside_fields[CRLF line endings]\n3 failed, 275 passed in 0.84s\n",
+    "detail": null
+  },
+  "environment": {
+    "runner": "docker",
+    "image": "self-healing-test-runner:py3.13",
+    "image_id": "sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45",
+    "image_digest": "self-healing-test-runner@sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45",
+    "python_version": "3.13.18",
+    "pytest_version": "8.3.4",
+    "install_network": "check",
+    "dependencies": [
+      "iniconfig==2.3.1",
+      "packaging==26.3",
+      "pip==26.2.2",
+      "pluggy==1.7.0",
+      "pytest==8.3.4"
+    ],
+    "dependencies_sha256": "bc926bde3d4946f6daa903346fc0e84bb89d5237373a9edc6f0b00b0adf4fd8c",
+    "limits": {
+      "memory": "1g",
+      "cpus": 1.0,
+      "pids_limit": 256,
+      "tmpfs_size": "256m",
+      "file_size_limit_bytes": 104857600,
+      "nofile_limit": 1024,
+      "test_timeout_seconds": 120,
+      "install_timeout_seconds": 300,
+      "user": "65534:65534",
+      "test_network": "none",
+      "install_network": "none"
+    }
+  },
+  "infra_error_code": null,
+  "infra_error_detail": null,
+  "peak_memory_bytes": 33313259,
+  "max_cpu_percent": 93.31,
+  "cgroup_memory_peak_bytes": 46645248,
+  "cgroup_cpu_usage_usec": 1079671
+}

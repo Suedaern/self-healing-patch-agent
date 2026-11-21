@@ -1,0 +1,38 @@
+{
+  "patch_format": "block_replacement",
+  "target_files": [
+    "docstring_parser/rest.py"
+  ],
+  "changes": [
+    {
+      "path": "docstring_parser/rest.py",
+      "old_block": "        ret.long_description = long_desc_chunk.strip() or None\n",
+      "new_block": "        ret.long_description = long_desc_chunk.strip(\n            '\\nExample:\\n\\n>>> ') or None\n"
+    }
+  ],
+  "rationale": "Modify the parse function to ensure that the Example block is not included in the long_description.",
+  "related_error_category": "PYTEST_ASSERTION_FAILURE",
+  "analysis_record_id": "28720a3b131d4d41adcadde24af9a481",
+  "base_commit_sha": "063a0a411fd0044cf792052c5c013512b32a3303",
+  "canonical_diff": "--- a/docstring_parser/rest.py\n+++ b/docstring_parser/rest.py\n@@ -123,7 +123,8 @@\n         long_desc_chunk = parts[1] or \"\"\n         ret.blank_after_short_description = long_desc_chunk.startswith(\"\\n\")\n         ret.blank_after_long_description = long_desc_chunk.endswith(\"\\n\\n\")\n-        ret.long_description = long_desc_chunk.strip() or None\n+        ret.long_description = long_desc_chunk.strip(\n+            '\\nExample:\\n\\n>>> ') or None\n \n     types = {}\n     rtypes = {}\n",
+  "files_changed": 1,
+  "lines_added": 2,
+  "lines_removed": 1,
+  "patch_bytes": 476,
+  "patch_sha256": "f3f8279fd864222c98c2fa7bdfaf1548cd4973ece989580141066c1d2341bb4d",
+  "base_file_sha256": {
+    "docstring_parser/rest.py": "704055ab158586089d4846212ad898ba9c4dc0e85c637b2f8c3a3df3b2138ef7"
+  },
+  "new_file_sha256": {
+    "docstring_parser/rest.py": "d467a493f3001f8683ff85b7d178792db871c5e64a76077374d28cf924b45476"
+  },
+  "marker_escape": [
+    {
+      "path": "docstring_parser/rest.py",
+      "change": 1,
+      "old_block": "unchanged",
+      "new_block": "decoded",
+      "separators_removed": 1
+    }
+  ]
+}

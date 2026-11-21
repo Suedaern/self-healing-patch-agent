@@ -1,0 +1,657 @@
+{
+  "outcome": "PROVIDER_ERROR",
+  "record_id": "15a57a3bce5341a883995a41c435acf5",
+  "classification": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "primary": {
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "exception_type": "AssertionError",
+      "message": "assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]> == '20170711000102.003Z'",
+      "raw_path": null,
+      "file": null,
+      "line": null,
+      "symbol": null,
+      "frames": [],
+      "evidence": [
+        "Run python -m pytest -q",
+        "python -m pytest -q",
+        "     assert useful.GeneralizedTime.fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=UTC)) == '20170711000102.003Z'",
+        "E       AssertionError: assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]> == '20170711000102.003Z'"
+      ],
+      "job": "test",
+      "log_line": 5,
+      "occurrences": 1
+    },
+    "findings": [
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]> == '20170711000102.003Z'",
+        "raw_path": null,
+        "file": null,
+        "line": null,
+        "symbol": null,
+        "frames": [],
+        "evidence": [
+          "Run python -m pytest -q",
+          "python -m pytest -q",
+          "     assert useful.GeneralizedTime.fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=UTC)) == '20170711000102.003Z'",
+          "E       AssertionError: assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]> == '20170711000102.003Z'"
+        ],
+        "job": "test",
+        "log_line": 5,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "AssertionError: assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]> == '20170711000102.003Z' | +  where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]> = fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>)) | +    where fromDateTime = <class 'pyasn1.type.useful.GeneralizedTime'>.fromDateTime | +      where <class 'pyasn1.type.useful.GeneralizedTime'> = useful.GeneralizedTime | +    and   datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) | +      where <class 'datetime.datetime'> = datetime.datetime",
+        "raw_path": "tests/type/test_useful.py",
+        "file": "tests/type/test_useful.py",
+        "line": 44,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "tests/type/test_useful.py",
+            "repo_path": "tests/type/test_useful.py",
+            "line": 44,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "E        +  where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]> = fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>))",
+          "E        +    where fromDateTime = <class 'pyasn1.type.useful.GeneralizedTime'>.fromDateTime",
+          "E        +      where <class 'pyasn1.type.useful.GeneralizedTime'> = useful.GeneralizedTime",
+          "E        +    and   datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>)",
+          "E        +      where <class 'datetime.datetime'> = datetime.datetime",
+          "tests/type/test_useful.py:44: AssertionError"
+        ],
+        "job": "test",
+        "log_line": 12,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.123Z]> == '20170711000102.123456Z'",
+        "raw_path": null,
+        "file": null,
+        "line": null,
+        "symbol": null,
+        "frames": [],
+        "evidence": [
+          "self = <tests.type.test_useful.GeneralizedTimeTestCase testMethod=testFromDateTimeFullMicrosecond>",
+          "    def testFromDateTimeFullMicrosecond(self):",
+          ">       assert useful.GeneralizedTime.fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, 123456, tzinfo=UTC)) == '20170711000102.123456Z'",
+          "E       AssertionError: assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.123Z]> == '20170711000102.123456Z'"
+        ],
+        "job": "test",
+        "log_line": 19,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "AssertionError: assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.123Z]> == '20170711000102.123456Z' | +  where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.123Z]> = fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, 123456, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>)) | +    where fromDateTime = <class 'pyasn1.type.useful.GeneralizedTime'>.fromDateTime | +      where <class 'pyasn1.type.useful.GeneralizedTime'> = useful.GeneralizedTime | +    and   datetime.datetime(2017, 7, 11, 0, 1, 2, 123456, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 123456, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) | +      where <class 'datetime.datetime'> = datetime.datetime",
+        "raw_path": "tests/type/test_useful.py",
+        "file": "tests/type/test_useful.py",
+        "line": 50,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "tests/type/test_useful.py",
+            "repo_path": "tests/type/test_useful.py",
+            "line": 50,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "E        +  where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.123Z]> = fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, 123456, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>))",
+          "E        +    where fromDateTime = <class 'pyasn1.type.useful.GeneralizedTime'>.fromDateTime",
+          "E        +      where <class 'pyasn1.type.useful.GeneralizedTime'> = useful.GeneralizedTime",
+          "E        +    and   datetime.datetime(2017, 7, 11, 0, 1, 2, 123456, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 123456, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>)",
+          "E        +      where <class 'datetime.datetime'> = datetime.datetime",
+          "tests/type/test_useful.py:50: AssertionError"
+        ],
+        "job": "test",
+        "log_line": 26,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.0Z]> == '20170711000102Z'",
+        "raw_path": null,
+        "file": null,
+        "line": null,
+        "symbol": null,
+        "frames": [],
+        "evidence": [
+          "self = <tests.type.test_useful.GeneralizedTimeTestCase testMethod=testFromDateTimeNoMicrosecond>",
+          "    def testFromDateTimeNoMicrosecond(self):",
+          ">       assert useful.GeneralizedTime.fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, 0, tzinfo=UTC)) == '20170711000102Z'",
+          "E       AssertionError: assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.0Z]> == '20170711000102Z'"
+        ],
+        "job": "test",
+        "log_line": 33,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "AssertionError: assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.0Z]> == '20170711000102Z' | +  where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.0Z]> = fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>)) | +    where fromDateTime = <class 'pyasn1.type.useful.GeneralizedTime'>.fromDateTime | +      where <class 'pyasn1.type.useful.GeneralizedTime'> = useful.GeneralizedTime | +    and   datetime.datetime(2017, 7, 11, 0, 1, 2, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 0, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) | +      where <class 'datetime.datetime'> = datetime.datetime",
+        "raw_path": "tests/type/test_useful.py",
+        "file": "tests/type/test_useful.py",
+        "line": 47,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "tests/type/test_useful.py",
+            "repo_path": "tests/type/test_useful.py",
+            "line": 47,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "E        +  where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.0Z]> = fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>))",
+          "E        +    where fromDateTime = <class 'pyasn1.type.useful.GeneralizedTime'>.fromDateTime",
+          "E        +      where <class 'pyasn1.type.useful.GeneralizedTime'> = useful.GeneralizedTime",
+          "E        +    and   datetime.datetime(2017, 7, 11, 0, 1, 2, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 0, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>)",
+          "E        +      where <class 'datetime.datetime'> = datetime.datetime",
+          "tests/type/test_useful.py:47: AssertionError"
+        ],
+        "job": "test",
+        "log_line": 40,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>)",
+        "raw_path": null,
+        "file": null,
+        "line": null,
+        "symbol": null,
+        "frames": [],
+        "evidence": [
+          "self = <tests.type.test_useful.GeneralizedTimeTestCase testMethod=testToDateTime2>",
+          "    def testToDateTime2(self):",
+          ">       assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=UTC) == useful.GeneralizedTime('20170711000102.3Z').asDateTime",
+          "E       AssertionError: assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>)"
+        ],
+        "job": "test",
+        "log_line": 47,
+        "occurrences": 2
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "AssertionError: assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>) | +  where datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) | +    where <class 'datetime.datetime'> = datetime.datetime | +  and   datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>) = <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]>.asDateTime | +    where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]> = <class 'pyasn1.type.u",
+        "raw_path": "tests/type/test_useful.py",
+        "file": "tests/type/test_useful.py",
+        "line": 59,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "tests/type/test_useful.py",
+            "repo_path": "tests/type/test_useful.py",
+            "line": 59,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "E        +  where datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>)",
+          "E        +    where <class 'datetime.datetime'> = datetime.datetime",
+          "E        +  and   datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>) = <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]>.asDateTime",
+          "E        +    where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]> = <class 'pyasn1.type.useful.GeneralizedTime'>('20170711000102.3Z')",
+          "E        +      where <class 'pyasn1.type.useful.GeneralizedTime'> = useful.GeneralizedTime",
+          "tests/type/test_useful.py:59: AssertionError"
+        ],
+        "job": "test",
+        "log_line": 54,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "AssertionError: assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>) | +  where datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) | +    where <class 'datetime.datetime'> = datetime.datetime | +  and   datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>) = <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102,3Z]>.asDateTime | +    where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102,3Z]> = <class 'pyasn1.type.u",
+        "raw_path": "tests/type/test_useful.py",
+        "file": "tests/type/test_useful.py",
+        "line": 62,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "tests/type/test_useful.py",
+            "repo_path": "tests/type/test_useful.py",
+            "line": 62,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "E        +  where datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>)",
+          "E        +    where <class 'datetime.datetime'> = datetime.datetime",
+          "E        +  and   datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>) = <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102,3Z]>.asDateTime",
+          "E        +    where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102,3Z]> = <class 'pyasn1.type.useful.GeneralizedTime'>('20170711000102,3Z')",
+          "E        +      where <class 'pyasn1.type.useful.GeneralizedTime'> = useful.GeneralizedTime",
+          "tests/type/test_useful.py:62: AssertionError"
+        ],
+        "job": "test",
+        "log_line": 68,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d1bf7e10>)",
+        "raw_path": null,
+        "file": null,
+        "line": null,
+        "symbol": null,
+        "frames": [],
+        "evidence": [
+          "self = <tests.type.test_useful.GeneralizedTimeTestCase testMethod=testToDateTime4>",
+          "    def testToDateTime4(self):",
+          ">       assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=UTC) == useful.GeneralizedTime('20170711000102.3+0000').asDateTime",
+          "E       AssertionError: assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d1bf7e10>)"
+        ],
+        "job": "test",
+        "log_line": 75,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "AssertionError: assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d1bf7e10>) | +  where datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) | +    where <class 'datetime.datetime'> = datetime.datetime | +  and   datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d1bf7e10>) = <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3+0000]>.asDateTime | +    where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3+0000]> = <class 'pyasn",
+        "raw_path": "tests/type/test_useful.py",
+        "file": "tests/type/test_useful.py",
+        "line": 65,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "tests/type/test_useful.py",
+            "repo_path": "tests/type/test_useful.py",
+            "line": 65,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "E        +  where datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>)",
+          "E        +    where <class 'datetime.datetime'> = datetime.datetime",
+          "E        +  and   datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d1bf7e10>) = <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3+0000]>.asDateTime",
+          "E        +    where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3+0000]> = <class 'pyasn1.type.useful.GeneralizedTime'>('20170711000102.3+0000')",
+          "E        +      where <class 'pyasn1.type.useful.GeneralizedTime'> = useful.GeneralizedTime",
+          "tests/type/test_useful.py:65: AssertionError"
+        ],
+        "job": "test",
+        "log_line": 82,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d0db7110>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d1bf6650>)",
+        "raw_path": null,
+        "file": null,
+        "line": null,
+        "symbol": null,
+        "frames": [],
+        "evidence": [
+          "self = <tests.type.test_useful.GeneralizedTimeTestCase testMethod=testToDateTime5>",
+          "    def testToDateTime5(self):",
+          ">       assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=UTC2) == useful.GeneralizedTime('20170711000102.3+0200').asDateTime",
+          "E       AssertionError: assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d0db7110>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d1bf6650>)"
+        ],
+        "job": "test",
+        "log_line": 89,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "AssertionError: assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d0db7110>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d1bf6650>) | +  where datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d0db7110>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d0db7110>) | +    where <class 'datetime.datetime'> = datetime.datetime | +  and   datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d1bf6650>) = <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3+0200]>.asDateTime | +    where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3+0200]> = <class 'pyasn",
+        "raw_path": "tests/type/test_useful.py",
+        "file": "tests/type/test_useful.py",
+        "line": 68,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "tests/type/test_useful.py",
+            "repo_path": "tests/type/test_useful.py",
+            "line": 68,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "E        +  where datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d0db7110>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d0db7110>)",
+          "E        +    where <class 'datetime.datetime'> = datetime.datetime",
+          "E        +  and   datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d1bf6650>) = <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3+0200]>.asDateTime",
+          "E        +    where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3+0200]> = <class 'pyasn1.type.useful.GeneralizedTime'>('20170711000102.3+0200')",
+          "E        +      where <class 'pyasn1.type.useful.GeneralizedTime'> = useful.GeneralizedTime",
+          "tests/type/test_useful.py:68: AssertionError"
+        ],
+        "job": "test",
+        "log_line": 96,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d0db7110>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d0cfae70>)",
+        "raw_path": null,
+        "file": null,
+        "line": null,
+        "symbol": null,
+        "frames": [],
+        "evidence": [
+          "self = <tests.type.test_useful.GeneralizedTimeTestCase testMethod=testToDateTime6>",
+          "    def testToDateTime6(self):",
+          ">       assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=UTC2) == useful.GeneralizedTime('20170711000102.3+02').asDateTime",
+          "E       AssertionError: assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d0db7110>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d0cfae70>)"
+        ],
+        "job": "test",
+        "log_line": 103,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "AssertionError: assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d0db7110>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d0cfae70>) | +  where datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d0db7110>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d0db7110>) | +    where <class 'datetime.datetime'> = datetime.datetime | +  and   datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d0cfae70>) = <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3+02]>.asDateTime | +    where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3+02]> = <class 'pyasn1.ty",
+        "raw_path": "tests/type/test_useful.py",
+        "file": "tests/type/test_useful.py",
+        "line": 71,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "tests/type/test_useful.py",
+            "repo_path": "tests/type/test_useful.py",
+            "line": 71,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "E        +  where datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d0db7110>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d0db7110>)",
+          "E        +    where <class 'datetime.datetime'> = datetime.datetime",
+          "E        +  and   datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d0cfae70>) = <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3+02]>.asDateTime",
+          "E        +    where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3+02]> = <class 'pyasn1.type.useful.GeneralizedTime'>('20170711000102.3+02')",
+          "E        +      where <class 'pyasn1.type.useful.GeneralizedTime'> = useful.GeneralizedTime",
+          "tests/type/test_useful.py:71: AssertionError"
+        ],
+        "job": "test",
+        "log_line": 110,
+        "occurrences": 1
+      },
+      {
+        "category": "UNKNOWN",
+        "exception_type": "ValueError",
+        "message": "microsecond must be in 0..999999",
+        "raw_path": "pyasn1/type/useful.py",
+        "file": "pyasn1/type/useful.py",
+        "line": 124,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "tests/type/test_useful.py",
+            "repo_path": "tests/type/test_useful.py",
+            "line": 93,
+            "function": null
+          },
+          {
+            "raw_path": "pyasn1/type/useful.py",
+            "repo_path": "pyasn1/type/useful.py",
+            "line": 124,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "            except ValueError:",
+          "                raise error.PyAsn1Error('bad sub-second time specification %s' % self)",
+          "        else:",
+          "            ms = 0",
+          "        if self._optionalMinutes and len(text) - self._yearsDigits == 6:",
+          "            text += '0000'",
+          "        elif len(text) - self._yearsDigits == 8:",
+          "            text += '00'",
+          "        try:",
+          "            dt = datetime.datetime.strptime(text, self._yearsDigits == 4 and '%Y%m%d%H%M%S' or '%y%m%d%H%M%S')",
+          "        except ValueError:",
+          "            raise error.PyAsn1Error('malformed datetime format %s' % self)",
+          ">       return dt.replace(microsecond=ms, tzinfo=tzinfo)",
+          "E       ValueError: microsecond must be in 0..999999"
+        ],
+        "job": "test",
+        "log_line": 190,
+        "occurrences": 2
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "assert datetime.datetime(2016, 8, 6, 11, 59, 52, 180000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) == datetime.datetime(2016, 8, 6, 11, 59, 52, 18000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>)",
+        "raw_path": null,
+        "file": null,
+        "line": null,
+        "symbol": null,
+        "frames": [],
+        "evidence": [
+          "self = <tests.type.test_useful.GeneralizedTimeTestCase testMethod=testToDateTimeTwoDigitFraction>",
+          "    def testToDateTimeTwoDigitFraction(self):",
+          "        \"\"\"Two-digit fraction .18 means 0.18 seconds = 180000 microseconds (issue #81).\"\"\"",
+          ">       assert datetime.datetime(2016, 8, 6, 11, 59, 52, 180000, tzinfo=UTC) == useful.GeneralizedTime('20160806115952.18Z').asDateTime",
+          "E       AssertionError: assert datetime.datetime(2016, 8, 6, 11, 59, 52, 180000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) == datetime.datetime(2016, 8, 6, 11, 59, 52, 18000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>)"
+        ],
+        "job": "test",
+        "log_line": 282,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "AssertionError: assert datetime.datetime(2016, 8, 6, 11, 59, 52, 180000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) == datetime.datetime(2016, 8, 6, 11, 59, 52, 18000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>) | +  where datetime.datetime(2016, 8, 6, 11, 59, 52, 180000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2016, 8, 6, 11, 59, 52, 180000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) | +    where <class 'datetime.datetime'> = datetime.datetime | +  and   datetime.datetime(2016, 8, 6, 11, 59, 52, 18000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>) = <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20160806115952.18Z]>.asDateTime | +    where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20160806115952.18Z]> = <class ",
+        "raw_path": "tests/type/test_useful.py",
+        "file": "tests/type/test_useful.py",
+        "line": 81,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "tests/type/test_useful.py",
+            "repo_path": "tests/type/test_useful.py",
+            "line": 81,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "E        +  where datetime.datetime(2016, 8, 6, 11, 59, 52, 180000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2016, 8, 6, 11, 59, 52, 180000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>)",
+          "E        +    where <class 'datetime.datetime'> = datetime.datetime",
+          "E        +  and   datetime.datetime(2016, 8, 6, 11, 59, 52, 18000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>) = <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20160806115952.18Z]>.asDateTime",
+          "E        +    where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20160806115952.18Z]> = <class 'pyasn1.type.useful.GeneralizedTime'>('20160806115952.18Z')",
+          "E        +      where <class 'pyasn1.type.useful.GeneralizedTime'> = useful.GeneralizedTime",
+          "tests/type/test_useful.py:81: AssertionError"
+        ],
+        "job": "test",
+        "log_line": 289,
+        "occurrences": 1
+      }
+    ],
+    "ambiguous": false,
+    "reason": "highest-priority finding (PYTEST_ASSERTION_FAILURE); 17 other finding(s) kept",
+    "log_excerpt": "## Primary error evidence\nRun python -m pytest -q\npython -m pytest -q\n     assert useful.GeneralizedTime.fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=UTC)) == '20170711000102.003Z'\nE       AssertionError: assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]> == '20170711000102.003Z'\n\n## Other findings\n- [PYTEST_ASSERTION_FAILURE] AssertionError AssertionError: assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]> == '20170711000102.003Z' | +  where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]> = fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>)) | +    where fromDateTime = <class 'pyasn1.type.useful.GeneralizedTime'>.fromDateTime | +      where <class 'pyasn1.type.useful.GeneralizedTime'> = useful.GeneralizedTime | +    and   datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) | +      where <class 'datetime.datetime'> = datetime.datetime (tests/type/test_useful.py:44)\n- [PYTEST_ASSERTION_FAILURE] AssertionError assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.123Z]> == '20170711000102.123456Z' (?)\n- [PYTEST_ASSERTION_FAILURE] AssertionError AssertionError: assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.123Z]> == '20170711000102.123456Z' | +  where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.123Z]> = fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, 123456, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>)) | +    where fromDateTime = <class 'pyasn1.type.useful.GeneralizedTime'>.fromDateTime | +      where <class 'pyasn1.type.useful.GeneralizedTime'> = useful.GeneralizedTime | +    and   datetime.datetime(2017, 7, 11, 0, 1, 2, 123456, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 123456, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) | +      where <class 'datetime.datetime'> = datetime.datetime (tests/type/test_useful.py:50)\n- [PYTEST_ASSERTION_FAILURE] AssertionError assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.0Z]> == '20170711000102Z' (?)\n- [PYTEST_ASSERTION_FAILURE] AssertionError AssertionError: assert <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.0Z]> == '20170711000102Z' | +  where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.0Z]> = fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>)) | +    where fromDateTime = <class 'pyasn1.type.useful.GeneralizedTime'>.fromDateTime | +      where <class 'pyasn1.type.useful.GeneralizedTime'> = useful.GeneralizedTime | +    and   datetime.datetime(2017, 7, 11, 0, 1, 2, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 0, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) | +      where <class 'datetime.datetime'> = datetime.datetime (tests/type/test_useful.py:47)\n- [PYTEST_ASSERTION_FAILURE] AssertionError assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>) (?)\n- [PYTEST_ASSERTION_FAILURE] AssertionError AssertionError: assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>) | +  where datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) | +    where <class 'datetime.datetime'> = datetime.datetime | +  and   datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>) = <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]>.asDateTime | +    where <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102.3Z]> = <class 'pyasn1.type.u (tests/type/test_useful.py:59)\n- [PYTEST_ASSERTION_FAILURE] AssertionError AssertionError: assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) == datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>) | +  where datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) = <class 'datetime.datetime'>(2017, 7, 11, 0, 1, 2, 300000, tzinfo=<tests.type.test_useful.FixedOffset object at 0x77b5d21aea50>) | +    where <class 'datetime.datetime'> = datetime.datetime | +  and   datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=<pyasn1.type.useful.TimeMixIn.FixedOffset object at 0x77b5d2900980>) = <GeneralizedTime value object, tagSet <TagSet object, tags 0:0:24>, encoding us-ascii, payload [20170711000102,3Z]\n... [log excerpt truncated]"
+  },
+  "context": {
+    "snippets": [
+      {
+        "path": "pyasn1/type/useful.py",
+        "start_line": 59,
+        "end_line": 124,
+        "content": "    @property\n    def asDateTime(self):\n        \"\"\"Create :py:class:`datetime.datetime` object from a |ASN.1| object.\n\n        Returns\n        -------\n        :\n            new instance of :py:class:`datetime.datetime` object\n        \"\"\"\n        text = str(self)\n        if text.endswith('Z'):\n            tzinfo = TimeMixIn.UTC\n            text = text[:-1]\n\n        elif '-' in text or '+' in text:\n            if '+' in text:\n                text, plusminus, tz = text.partition('+')\n            else:\n                text, plusminus, tz = text.partition('-')\n\n            if self._shortTZ and len(tz) == 2:\n                tz += '00'\n\n            if len(tz) != 4:\n                raise error.PyAsn1Error('malformed time zone offset %s' % tz)\n\n            try:\n                minutes = int(tz[:2]) * 60 + int(tz[2:])\n                if plusminus == '-':\n                    minutes *= -1\n\n            except ValueError:\n                raise error.PyAsn1Error('unknown time specification %s' % self)\n\n            tzinfo = TimeMixIn.FixedOffset(minutes, '?')\n\n        else:\n            tzinfo = None\n\n        if '.' in text or ',' in text:\n            if '.' in text:\n                text, _, ms = text.partition('.')\n            else:\n                text, _, ms = text.partition(',')\n\n            try:\n                ms = int(ms) * 1000\n\n            except ValueError:\n                raise error.PyAsn1Error('bad sub-second time specification %s' % self)\n\n        else:\n            ms = 0\n\n        if self._optionalMinutes and len(text) - self._yearsDigits == 6:\n            text += '0000'\n        elif len(text) - self._yearsDigits == 8:\n            text += '00'\n\n        try:\n            dt = datetime.datetime.strptime(text, self._yearsDigits == 4 and '%Y%m%d%H%M%S' or '%y%m%d%H%M%S')\n\n        except ValueError:\n            raise error.PyAsn1Error('malformed datetime format %s' % self)\n\n        return dt.replace(microsecond=ms, tzinfo=tzinfo)",
+        "reason": "traceback location (ValueError) [V3-TB] (+2 more)",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/type/test_useful.py",
+        "start_line": 43,
+        "end_line": 44,
+        "content": "    def testFromDateTime(self):\n        assert useful.GeneralizedTime.fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, 3000, tzinfo=UTC)) == '20170711000102.003Z'",
+        "reason": "failing test GeneralizedTimeTestCase.testFromDateTime [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/type/test_useful.py",
+        "start_line": 7,
+        "end_line": 15,
+        "content": "import datetime\nimport pickle\nimport sys\nfrom copy import deepcopy\nimport unittest\n\nfrom tests.base import BaseTestCase\n\nfrom pyasn1.type import useful",
+        "reason": "imports of failing test module tests/type/test_useful.py [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/type/test_useful.py",
+        "start_line": 49,
+        "end_line": 50,
+        "content": "    def testFromDateTimeFullMicrosecond(self):\n        assert useful.GeneralizedTime.fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, 123456, tzinfo=UTC)) == '20170711000102.123456Z'",
+        "reason": "failing test GeneralizedTimeTestCase.testFromDateTimeFullMicrosecond [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/type/test_useful.py",
+        "start_line": 46,
+        "end_line": 47,
+        "content": "    def testFromDateTimeNoMicrosecond(self):\n        assert useful.GeneralizedTime.fromDateTime(datetime.datetime(2017, 7, 11, 0, 1, 2, 0, tzinfo=UTC)) == '20170711000102Z'",
+        "reason": "failing test GeneralizedTimeTestCase.testFromDateTimeNoMicrosecond [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/type/test_useful.py",
+        "start_line": 58,
+        "end_line": 59,
+        "content": "    def testToDateTime2(self):\n        assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=UTC) == useful.GeneralizedTime('20170711000102.3Z').asDateTime",
+        "reason": "failing test GeneralizedTimeTestCase.testToDateTime2 [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "pyasn1/type/useful.py",
+        "start_line": 32,
+        "end_line": 38,
+        "content": "class TimeMixIn(object):\n\n    _yearsDigits = 4\n    _hasSubsecond = False\n    _optionalMinutes = False\n    _shortTZ = False\n",
+        "reason": "class of traceback location (ValueError) [V3-TB] [class header] (+2 more)",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "pyasn1/type/useful.py",
+        "start_line": 126,
+        "end_line": 155,
+        "content": "    @classmethod\n    def fromDateTime(cls, dt):\n        \"\"\"Create |ASN.1| object from a :py:class:`datetime.datetime` object.\n\n        Parameters\n        ----------\n        dt: :py:class:`datetime.datetime` object\n            The `datetime.datetime` object to initialize the |ASN.1| object\n            from\n\n        Returns\n        -------\n        :\n            new instance of |ASN.1| value\n        \"\"\"\n        text = dt.strftime(cls._yearsDigits == 4 and '%Y%m%d%H%M%S' or '%y%m%d%H%M%S')\n        if cls._hasSubsecond:\n            text += '.%d' % (dt.microsecond // 1000)\n\n        if dt.utcoffset():\n            seconds = dt.utcoffset().seconds\n            if seconds < 0:\n                text += '-'\n            else:\n                text += '+'\n            text += '%.2d%.2d' % (seconds // 3600, seconds % 3600)\n        else:\n            text += 'Z'\n\n        return cls(text)",
+        "reason": "used by failing test GeneralizedTimeTestCase.testFromDateTime [V3-CALL]: TimeMixIn.fromDateTime via TimeMixIn -> fromDateTime",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "pyasn1/type/useful.py",
+        "start_line": 158,
+        "end_line": 172,
+        "content": "class GeneralizedTime(char.VisibleString, TimeMixIn):\n    __doc__ = char.VisibleString.__doc__\n\n    #: Default :py:class:`~pyasn1.type.tag.TagSet` object for |ASN.1| objects\n    tagSet = char.VisibleString.tagSet.tagImplicitly(\n        tag.Tag(tag.tagClassUniversal, tag.tagFormatSimple, 24)\n    )\n\n    # Optimization for faster codec lookup\n    typeId = char.VideotexString.getTypeId()\n\n    _yearsDigits = 4\n    _hasSubsecond = True\n    _optionalMinutes = True\n    _shortTZ = True",
+        "reason": "used by failing test GeneralizedTimeTestCase.testToDateTime2 [V3-CALL]: GeneralizedTime via useful.GeneralizedTime -> GeneralizedTime (+1 more)",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/type/test_useful.py",
+        "start_line": 33,
+        "end_line": 34,
+        "content": "UTC = FixedOffset(0, 'UTC')\nUTC2 = FixedOffset(120, 'UTC')",
+        "reason": "test helper UTC [V3-CALL] (+1 more)",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/type/test_useful.py",
+        "start_line": 18,
+        "end_line": 30,
+        "content": "class FixedOffset(datetime.tzinfo):\n    def __init__(self, offset, name):\n        self.__offset = datetime.timedelta(minutes=offset)\n        self.__name = name\n\n    def utcoffset(self, dt):\n        return self.__offset\n\n    def tzname(self, dt):\n        return self.__name\n\n    def dst(self, dt):\n        return datetime.timedelta(0)",
+        "reason": "test helper FixedOffset [V3-CALL]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "pyasn1/error.py",
+        "start_line": 9,
+        "end_line": 44,
+        "content": "class PyAsn1Error(Exception):\n    \"\"\"Base pyasn1 exception\n\n    `PyAsn1Error` is the base exception class (based on\n    :class:`Exception`) that represents all possible ASN.1 related\n    errors.\n\n    Parameters\n    ----------\n    args:\n        Opaque positional parameters\n\n    Keyword Args\n    ------------\n    kwargs:\n        Opaque keyword parameters\n\n    \"\"\"\n    def __init__(self, *args, **kwargs):\n        self._args = args\n        self._kwargs = kwargs\n\n    @property\n    def context(self):\n        \"\"\"Return exception context\n\n        When exception object is created, the caller can supply some opaque\n        context for the upper layers to better understand the cause of the\n        exception.\n\n        Returns\n        -------\n        : :py:class:`dict`\n            Dict holding context specific data\n        \"\"\"\n        return self._kwargs.get('context', {})",
+        "reason": "used by TimeMixIn.asDateTime (error.PyAsn1Error) [V3-DEP1]: PyAsn1Error",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/type/test_useful.py",
+        "start_line": 61,
+        "end_line": 62,
+        "content": "    def testToDateTime3(self):\n        assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=UTC) == useful.GeneralizedTime('20170711000102,3Z').asDateTime",
+        "reason": "failing test GeneralizedTimeTestCase.testToDateTime3 [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/type/test_useful.py",
+        "start_line": 64,
+        "end_line": 65,
+        "content": "    def testToDateTime4(self):\n        assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=UTC) == useful.GeneralizedTime('20170711000102.3+0000').asDateTime",
+        "reason": "failing test GeneralizedTimeTestCase.testToDateTime4 [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/type/test_useful.py",
+        "start_line": 67,
+        "end_line": 68,
+        "content": "    def testToDateTime5(self):\n        assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=UTC2) == useful.GeneralizedTime('20170711000102.3+0200').asDateTime",
+        "reason": "failing test GeneralizedTimeTestCase.testToDateTime5 [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/type/test_useful.py",
+        "start_line": 70,
+        "end_line": 71,
+        "content": "    def testToDateTime6(self):\n        assert datetime.datetime(2017, 7, 11, 0, 1, 2, 300000, tzinfo=UTC2) == useful.GeneralizedTime('20170711000102.3+02').asDateTime",
+        "reason": "failing test GeneralizedTimeTestCase.testToDateTime6 [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/type/test_useful.py",
+        "start_line": 91,
+        "end_line": 93,
+        "content": "    def testToDateTimeSevenDigitFractionTruncated(self):\n        \"\"\"Seven-digit fraction .1234567 is truncated to 123456 microseconds.\"\"\"\n        assert datetime.datetime(2017, 7, 11, 0, 1, 2, 123456, tzinfo=UTC) == useful.GeneralizedTime('20170711000102.1234567Z').asDateTime",
+        "reason": "failing test GeneralizedTimeTestCase.testToDateTimeSevenDigitFractionTruncated [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/type/test_useful.py",
+        "start_line": 79,
+        "end_line": 81,
+        "content": "    def testToDateTimeTwoDigitFraction(self):\n        \"\"\"Two-digit fraction .18 means 0.18 seconds = 180000 microseconds (issue #81).\"\"\"\n        assert datetime.datetime(2016, 8, 6, 11, 59, 52, 180000, tzinfo=UTC) == useful.GeneralizedTime('20160806115952.18Z').asDateTime",
+        "reason": "failing test GeneralizedTimeTestCase.testToDateTimeTwoDigitFraction [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      }
+    ],
+    "omitted": [],
+    "total_chars": 6749,
+    "estimated_tokens": 1688,
+    "budget_tokens": 3500,
+    "builder_version": "v4",
+    "budget_counter": "estimate-chars/4",
+    "budget_tokens_used": 2743,
+    "measured_tokens": null,
+    "tokenizer": null,
+    "dropped": [],
+    "unresolved": []
+  },
+  "analysis": null,
+  "invalid_reason": null
+}

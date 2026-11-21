@@ -1,0 +1,39 @@
+{
+  "patch_format": "block_replacement",
+  "target_files": [
+    "schema/__init__.py"
+  ],
+  "changes": [
+    {
+      "path": "schema/__init__.py",
+      "old_block": "        self._schema: Any = schema\n        self._error: Union[str, None] = error\n        self._ignore_extra_keys: bool = ignore_extra_keys\n        self._name: Union[str, None] = name\n        self._description: Union[str, None] = description\n        self.as_reference: bool = as_reference\n",
+      "new_block": "        self._schema: Any = schema if schema is not None else {}  # Ensure a valid schema dictionary is used\n        self._error: Union[str, None] = error\n        self._ignore_extra_keys: bool = ignore_extra_keys\n        self._name: Union[str, None] = name\n        self._description: Union[str, None] = description\n        self.as_reference: bool = as_reference\n"
+    }
+  ],
+  "rationale": "The `Schema` instance was being initialized with `None`, which is not a valid schema. The initialization should use a valid schema dictionary.",
+  "related_error_category": "PYTEST_ASSERTION_FAILURE",
+  "analysis_record_id": "aec3e1a1daf14e049dd99aa670c865fe",
+  "base_commit_sha": "00b43f34a14a48f7e01da30da2c9e693b9c9e834",
+  "canonical_diff": "--- a/schema/__init__.py\n+++ b/schema/__init__.py\n@@ -362,7 +362,7 @@\n         description: Union[str, None] = None,\n         as_reference: bool = False,\n     ) -> None:\n-        self._schema: Any = schema\n+        self._schema: Any = schema if schema is not None else {}  # Ensure a valid schema dictionary is used\n         self._error: Union[str, None] = error\n         self._ignore_extra_keys: bool = ignore_extra_keys\n         self._name: Union[str, None] = name\n",
+  "files_changed": 1,
+  "lines_added": 1,
+  "lines_removed": 1,
+  "patch_bytes": 467,
+  "patch_sha256": "fecc5cc15c1e787e38294b2a8455161312a58b4444d3ce802f69813db127b59c",
+  "base_file_sha256": {
+    "schema/__init__.py": "dcd326cdeeb42a9427d81027d0690dc497c05f8784c28f0fdaeb43616d9dfd35"
+  },
+  "new_file_sha256": {
+    "schema/__init__.py": "d68baf2a2546b5d99c53194ccb07b26a22d625fac07590c5fe5de04645ef735c"
+  },
+  "apply_policy": "safe-v2",
+  "applied_changes": [
+    {
+      "path": "schema/__init__.py",
+      "change": 1,
+      "start_line": 365,
+      "end_line": 370,
+      "match": "exact"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+--- a/docstring_parser/rest.py
++++ b/docstring_parser/rest.py
+@@ -69,6 +69,7 @@
+             description=desc,
+             type_name=type_name,
+             is_generator=key in YIELDS_KEYWORDS,
++            return_name=None,
+         )
+ 
+     if key in DEPRECATION_KEYWORDS:

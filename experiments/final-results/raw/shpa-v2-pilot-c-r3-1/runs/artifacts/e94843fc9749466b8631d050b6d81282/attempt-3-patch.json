@@ -1,0 +1,39 @@
+{
+  "patch_format": "block_replacement",
+  "target_files": [
+    "parse.py"
+  ],
+  "changes": [
+    {
+      "path": "parse.py",
+      "old_block": "        if string[number_start] == \"0\" and len(string) - number_start > 2:\n            if string[number_start + 1] in \"bB\":\n                base = 2\n            elif string[number_start + 1] in \"oO\":\n                base = 8\n            elif string[number_start + 1] in \"xX\":\n                base = 16",
+      "new_block": "        if string[number_start] == \"0\" and len(string) - number_start > 2:\n            if string[number_start + 1] in \"bB\":\n                base = 2\n            elif string[number_start + 1] in \"oO\":\n                base = 8\n            elif string[number_start + 1] in \"xX\":\n                base = 16\n            elif string[number_start + 1] in \"fF\":\n                base = 16  # Handle fractional seconds"
+    }
+  ],
+  "rationale": "The discrepancy in the microsecond value is likely due to the way fractional seconds are handled in the `parse` function. Ensuring that the fractional seconds are correctly parsed and converted to microseconds should resolve the issue.",
+  "related_error_category": "PYTEST_ASSERTION_FAILURE",
+  "analysis_record_id": "247614f2630a446f8d218ea142dd6225",
+  "base_commit_sha": "0c99d168d76688544cddeaa4301df50916ef842f",
+  "canonical_diff": "--- a/parse.py\n+++ b/parse.py\n@@ -92,6 +92,8 @@\n                     base = 8\n                 elif string[number_start + 1] in \"xX\":\n                     base = 16\n+                elif string[number_start + 1] in \"fF\":\n+                    base = 16  # Handle fractional seconds\n \n         chars = int_convert.CHARS[:base]\n         string = re.sub(\"[^%s]\" % chars, \"\", string.lower())\n",
+  "files_changed": 1,
+  "lines_added": 2,
+  "lines_removed": 0,
+  "patch_bytes": 387,
+  "patch_sha256": "6072245865fb7c014d85aade2a063b474af7271832887393f076c0f7ba78556b",
+  "base_file_sha256": {
+    "parse.py": "5ed40f26621818c2cc3b7fbbafa5ce7c606cafd7fe9c5c29a71074273f7abf63"
+  },
+  "new_file_sha256": {
+    "parse.py": "1e10b0fd184085ba0c9aefbae80ddd958d0401ba614d2200523d1317a537f6fb"
+  },
+  "apply_policy": "safe-v2",
+  "applied_changes": [
+    {
+      "path": "parse.py",
+      "change": 1,
+      "start_line": 88,
+      "end_line": 94,
+      "match": "indentation"
+    }
+  ]
+}

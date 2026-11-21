@@ -1,0 +1,1024 @@
+{
+  "result": {
+    "status": "FAILED",
+    "source_ref": "10d31342027c30dd992173304626f079477e0fb2",
+    "exit_code": 1,
+    "timed_out": false,
+    "collected": 117,
+    "total": 117,
+    "passed": 115,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "duration_ms": 1516,
+    "tests": [
+      {
+        "nodeid": "test_schema.py::test_schema",
+        "outcome": "passed",
+        "duration_s": 0.000464,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_validate_file",
+        "outcome": "passed",
+        "duration_s": 0.000396,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_and",
+        "outcome": "passed",
+        "duration_s": 0.000331,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_or",
+        "outcome": "passed",
+        "duration_s": 0.000304,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_or_only_one",
+        "outcome": "passed",
+        "duration_s": 0.000812,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_test",
+        "outcome": "passed",
+        "duration_s": 0.00028,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_regex",
+        "outcome": "passed",
+        "duration_s": 0.000635,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_validate_list",
+        "outcome": "passed",
+        "duration_s": 0.000369,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_list_tuple_set_frozenset",
+        "outcome": "passed",
+        "duration_s": 0.000329,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_strictly",
+        "outcome": "passed",
+        "duration_s": 0.000242,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_dict",
+        "outcome": "passed",
+        "duration_s": 0.000533,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_dict_keys",
+        "outcome": "passed",
+        "duration_s": 0.000304,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_ignore_extra_keys",
+        "outcome": "passed",
+        "duration_s": 0.00035,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_ignore_extra_keys_validation_and_return_keys",
+        "outcome": "passed",
+        "duration_s": 0.000283,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_dict_forbidden_keys",
+        "outcome": "passed",
+        "duration_s": 0.000355,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_dict_hook",
+        "outcome": "passed",
+        "duration_s": 0.000376,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_dict_optional_keys",
+        "outcome": "passed",
+        "duration_s": 0.00034,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_dict_optional_defaults",
+        "outcome": "passed",
+        "duration_s": 0.000296,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_dict_subtypes",
+        "outcome": "passed",
+        "duration_s": 0.000216,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_dict_key_error",
+        "outcome": "passed",
+        "duration_s": 0.000305,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_complex",
+        "outcome": "passed",
+        "duration_s": 0.000317,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_nice_errors",
+        "outcome": "passed",
+        "duration_s": 0.000299,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_use_error_handling",
+        "outcome": "passed",
+        "duration_s": 0.000234,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_or_error_handling",
+        "outcome": "passed",
+        "duration_s": 0.000282,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_and_error_handling",
+        "outcome": "passed",
+        "duration_s": 0.00026,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_schema_error_handling",
+        "outcome": "passed",
+        "duration_s": 0.000262,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_use_json",
+        "outcome": "passed",
+        "duration_s": 0.000322,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_error_reporting",
+        "outcome": "passed",
+        "duration_s": 0.000553,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_schema_repr",
+        "outcome": "passed",
+        "duration_s": 0.00021,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_validate_object",
+        "outcome": "passed",
+        "duration_s": 0.000252,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_issue_9_prioritized_key_comparison",
+        "outcome": "passed",
+        "duration_s": 0.000231,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_issue_9_prioritized_key_comparison_in_dicts",
+        "outcome": "failed",
+        "duration_s": 0.000381,
+        "message": "schema.SchemaError: FILE should be readable",
+        "traceback": "self = Schema(Or(None, Use(<built-in function open>))), data = None, kwargs = {}\nSchema = <class 'schema.Schema'>, s = Or(None, Use(<built-in function open>))\ne = None, i = False, flavor = 2\n\n    def validate(self, data: Any, **kwargs: Dict[str, Any]) -> Any:\n        Schema = self.__class__\n        s: Any = self._schema\n        e: Union[str, None] = self._error\n        i: bool = self._ignore_extra_keys\n    \n        if isinstance(s, Literal):\n            s = s.schema\n    \n        flavor = _priority(s)\n        if flavor == ITERABLE:\n            data = Schema(type(s), error=e).validate(data, **kwargs)\n            o: Or = Or(*s, error=e, schema=Schema, ignore_extra_keys=i)\n            return type(data)(o.validate(d, **kwargs) for d in data)\n        if flavor == DICT:\n            exitstack = ExitStack()\n            data = Schema(dict, error=e).validate(data, **kwargs)\n            new: Dict = type(data)()  # new - is a dict of the validated values\n            coverage: Set = set()  # matched schema keys\n            # for each key and value find a schema entry matching them, if any\n            sorted_skeys = sorted(s, key=self._dict_key_priority)\n            for skey in sorted_skeys:\n                if hasattr(skey, \"reset\"):\n                    exitstack.callback(skey.reset)\n    \n            with exitstack:\n                # Evaluate dictionaries last\n                data_items = sorted(\n                    data.items(), key=lambda value: isinstance(value[1], dict)\n                )\n                for key, value in data_items:\n                    for skey in sorted_skeys:\n                        svalue = s[skey]\n                        try:\n                            nkey = Schema(skey, error=e).validate(key, **kwargs)\n                        except SchemaError:\n                            pass\n                        else:\n                            if isinstance(skey, Hook):\n                                # As the content of the value makes little sense for\n                                # keys with a hook, we reverse its meaning:\n                                # we will only call the handler if the value does match\n                                # In the case of the forbidden key hook,\n                                # we will raise the SchemaErrorForbiddenKey exception\n                                # on match, allowing for excluding a key only if its\n                                # value has a certain type, and allowing Forbidden to\n                                # work well in combination with Optional.\n                                try:\n                                    nvalue = Schema(svalue, error=e).validate(\n                                        value, **kwargs\n                                    )\n                                except SchemaError:\n                                    continue\n                                skey.handler(nkey, data, e)\n                            else:\n                                try:\n                                    nvalue = Schema(\n                                        svalue, error=e, ignore_extra_keys=i\n                                    ).validate(value, **kwargs)\n                                except SchemaError as x:\n                                    k = \"Key '%s' error:\" % nkey\n                                    message = self._prepend_schema_name(k)\n                                    raise SchemaError(\n                                        [message] + x.autos,\n                                        [e.format(data) if e else None] + x.errors,\n                                    )\n                                else:\n                                    new[nkey] = nvalue\n                                    coverage.add(skey)\n                                    break\n            required = set(k for k in s if not self._is_optional_type(k))\n            if not required.issubset(coverage):\n                missing_keys = required - coverage\n          \n... [truncated]",
+        "exception_type": "schema.SchemaError"
+      },
+      {
+        "nodeid": "test_schema.py::test_missing_keys_exception_with_non_str_dict_keys",
+        "outcome": "passed",
+        "duration_s": 0.00038,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_issue_56_cant_rely_on_callables_to_have_name",
+        "outcome": "passed",
+        "duration_s": 0.000303,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_exception_handling_with_bad_validators",
+        "outcome": "passed",
+        "duration_s": 0.000382,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_issue_83_iterable_validation_return_type",
+        "outcome": "passed",
+        "duration_s": 0.000245,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_optional_key_convert_failed_randomly_while_with_another_optional_object",
+        "outcome": "passed",
+        "duration_s": 0.063937,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_copy",
+        "outcome": "passed",
+        "duration_s": 0.000253,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_inheritance",
+        "outcome": "passed",
+        "duration_s": 0.000338,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_inheritance_validate_kwargs",
+        "outcome": "passed",
+        "duration_s": 0.000419,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_inheritance_validate_kwargs_passed_to_nested_schema",
+        "outcome": "passed",
+        "duration_s": 0.000437,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_optional_callable_default_get_inherited_schema_validate_kwargs",
+        "outcome": "passed",
+        "duration_s": 0.000433,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_optional_callable_default_ignore_inherited_schema_validate_kwargs",
+        "outcome": "passed",
+        "duration_s": 0.000406,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_inheritance_optional",
+        "outcome": "passed",
+        "duration_s": 0.000453,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_literal_repr",
+        "outcome": "passed",
+        "duration_s": 0.000223,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema",
+        "outcome": "passed",
+        "duration_s": 0.000228,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_with_title",
+        "outcome": "passed",
+        "duration_s": 0.000261,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_types",
+        "outcome": "passed",
+        "duration_s": 0.000244,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_other_types",
+        "outcome": "passed",
+        "duration_s": 0.00022,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_nested",
+        "outcome": "passed",
+        "duration_s": 0.000221,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_nested_schema",
+        "outcome": "passed",
+        "duration_s": 0.000221,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_optional_key",
+        "outcome": "passed",
+        "duration_s": 0.000216,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_optional_key_nested",
+        "outcome": "passed",
+        "duration_s": 0.000232,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_or_key",
+        "outcome": "passed",
+        "duration_s": 0.000232,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_or_values",
+        "outcome": "passed",
+        "duration_s": 0.000219,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_or_values_nested",
+        "outcome": "passed",
+        "duration_s": 0.00026,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_or_values_with_optional",
+        "outcome": "passed",
+        "duration_s": 0.00022,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_regex",
+        "outcome": "passed",
+        "duration_s": 0.000358,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_ecma_compliant_regex",
+        "outcome": "passed",
+        "duration_s": 0.000313,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_or_types",
+        "outcome": "passed",
+        "duration_s": 0.000227,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_or_only_one",
+        "outcome": "passed",
+        "duration_s": 0.000227,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_and_types",
+        "outcome": "passed",
+        "duration_s": 0.000224,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_or_one_value",
+        "outcome": "passed",
+        "duration_s": 0.000216,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_const_is_none",
+        "outcome": "failed",
+        "duration_s": 0.000554,
+        "message": "AssertionError: assert {'$id': 'my-i...bject'}}, ...} == {'$id': 'my-i...'null'}}, ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n  {'properties': {'test': {'additionalProperties': False, 'properties': {}, 'required': [], 'type': 'object'}}} != {'properties': {'test': {'type': 'null'}}}\n  Use -v to get more diff",
+        "traceback": "def test_json_schema_const_is_none():\n        s = Schema({\"test\": None})\n>       assert s.json_schema(\"my-id\") == {\n            \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n            \"$id\": \"my-id\",\n            \"properties\": {\"test\": {\"type\": \"null\"}},\n            \"required\": [\"test\"],\n            \"additionalProperties\": False,\n            \"type\": \"object\",\n        }\nE       AssertionError: assert {'$id': 'my-i...bject'}}, ...} == {'$id': 'my-i...'null'}}, ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'properties': {'test': {'additionalProperties': False, 'properties': {}, 'required': [], 'type': 'object'}}} != {'properties': {'test': {'type': 'null'}}}\nE         Use -v to get more diff\n\ntest_schema.py:1146: AssertionError",
+        "exception_type": "AssertionError"
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_const_is_callable",
+        "outcome": "passed",
+        "duration_s": 0.000238,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_const_is_custom_type",
+        "outcome": "passed",
+        "duration_s": 0.000236,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_default_is_custom_type",
+        "outcome": "passed",
+        "duration_s": 0.000233,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_default_is_callable",
+        "outcome": "passed",
+        "duration_s": 0.000277,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_default_is_callable_with_args_passed_from_json_schema",
+        "outcome": "passed",
+        "duration_s": 0.000244,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_object_or_array_of_object",
+        "outcome": "passed",
+        "duration_s": 0.000258,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_and_simple",
+        "outcome": "passed",
+        "duration_s": 0.000224,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_and_list",
+        "outcome": "passed",
+        "duration_s": 0.00023,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_forbidden_key_ignored",
+        "outcome": "passed",
+        "duration_s": 0.00022,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_additional_properties[input_schema0-False-False]",
+        "outcome": "passed",
+        "duration_s": 0.000357,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_additional_properties[input_schema1-False-True]",
+        "outcome": "passed",
+        "duration_s": 0.000321,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_additional_properties[input_schema2-False-True]",
+        "outcome": "passed",
+        "duration_s": 0.000437,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_additional_properties[input_schema3-False-True]",
+        "outcome": "passed",
+        "duration_s": 0.000349,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_additional_properties[input_schema4-True-True]",
+        "outcome": "passed",
+        "duration_s": 0.000349,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_additional_properties_multiple",
+        "outcome": "passed",
+        "duration_s": 0.000255,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_root_not_dict[int-type-integer]",
+        "outcome": "passed",
+        "duration_s": 0.000312,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_root_not_dict[float-type-number]",
+        "outcome": "passed",
+        "duration_s": 0.000325,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_root_not_dict[list-type-array]",
+        "outcome": "passed",
+        "duration_s": 0.000322,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_root_not_dict[bool-type-boolean]",
+        "outcome": "passed",
+        "duration_s": 0.000294,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_root_not_dict[dict-type-object]",
+        "outcome": "passed",
+        "duration_s": 0.000289,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_root_not_dict[test-const-test]",
+        "outcome": "passed",
+        "duration_s": 0.000288,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_root_not_dict[input_schema6-enum-expected_value6]",
+        "outcome": "passed",
+        "duration_s": 0.000294,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_root_not_dict[input_schema7-anyOf-expected_value7]",
+        "outcome": "passed",
+        "duration_s": 0.000299,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_root_not_dict[input_schema8-allOf-expected_value8]",
+        "outcome": "passed",
+        "duration_s": 0.000299,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_array[input_schema0-enum-expected_value0]",
+        "outcome": "passed",
+        "duration_s": 0.000305,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_array[input_schema1-const-1]",
+        "outcome": "passed",
+        "duration_s": 0.000332,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_array[input_schema2-type-string]",
+        "outcome": "passed",
+        "duration_s": 0.000409,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_regex_root",
+        "outcome": "passed",
+        "duration_s": 0.000357,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_dict_type",
+        "outcome": "passed",
+        "duration_s": 0.000242,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_title_and_description",
+        "outcome": "passed",
+        "duration_s": 0.000221,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_description_nested",
+        "outcome": "passed",
+        "duration_s": 0.000251,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_description_or_nested",
+        "outcome": "passed",
+        "duration_s": 0.000257,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_literal_with_enum",
+        "outcome": "passed",
+        "duration_s": 0.000244,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_description_and_nested",
+        "outcome": "passed",
+        "duration_s": 0.000254,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_description",
+        "outcome": "passed",
+        "duration_s": 0.000253,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_description_with_default",
+        "outcome": "passed",
+        "duration_s": 0.000217,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_ref_in_list",
+        "outcome": "passed",
+        "duration_s": 0.000251,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_refs",
+        "outcome": "passed",
+        "duration_s": 0.000241,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_refs_is_smaller",
+        "outcome": "passed",
+        "duration_s": 0.000927,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_refs_no_missing",
+        "outcome": "passed",
+        "duration_s": 0.000643,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_definitions",
+        "outcome": "passed",
+        "duration_s": 0.000273,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_definitions_and_literals",
+        "outcome": "passed",
+        "duration_s": 0.000255,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_definitions_nested",
+        "outcome": "passed",
+        "duration_s": 0.000282,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_definitions_recursive",
+        "outcome": "passed",
+        "duration_s": 0.000233,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_definitions_invalid",
+        "outcome": "passed",
+        "duration_s": 0.000219,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_default_value",
+        "outcome": "passed",
+        "duration_s": 0.000215,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_default_value_with_literal",
+        "outcome": "passed",
+        "duration_s": 0.00023,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_default_is_none",
+        "outcome": "passed",
+        "duration_s": 0.000222,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_default_is_tuple",
+        "outcome": "passed",
+        "duration_s": 0.000218,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_json_schema_default_is_literal",
+        "outcome": "passed",
+        "duration_s": 0.000216,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_prepend_schema_name",
+        "outcome": "passed",
+        "duration_s": 0.000268,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_dict_literal_error_string",
+        "outcome": "passed",
+        "duration_s": 0.000242,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      },
+      {
+        "nodeid": "test_schema.py::test_callable_error",
+        "outcome": "passed",
+        "duration_s": 0.000211,
+        "message": null,
+        "traceback": null,
+        "exception_type": null
+      }
+    ],
+    "install": {
+      "status": "skipped",
+      "exit_code": 0,
+      "duration_ms": 1059,
+      "output_tail": "\n",
+      "detail": "no requirements files"
+    },
+    "test_phase": {
+      "status": "failed",
+      "exit_code": 1,
+      "duration_ms": 1516,
+      "output_tail": "                )\n                message = \"Missing key%s: %s\" % (\n                    _plural_s(missing_keys),\n                    s_missing_keys,\n                )\n                message = self._prepend_schema_name(message)\n                raise SchemaMissingKeyError(message, e.format(data) if e else None)\n            if not self._ignore_extra_keys and (len(new) != len(data)):\n                wrong_keys = set(data.keys()) - set(new.keys())\n                s_wrong_keys = \", \".join(repr(k) for k in sorted(wrong_keys, key=repr))\n                message = \"Wrong key%s %s in %r\" % (\n                    _plural_s(wrong_keys),\n                    s_wrong_keys,\n                    data,\n                )\n                message = self._prepend_schema_name(message)\n                raise SchemaWrongKeyError(message, e.format(data) if e else None)\n    \n            # Apply default-having optionals that haven't been used:\n            defaults = (\n                set(k for k in s if isinstance(k, Optional) and hasattr(k, \"default\"))\n                - coverage\n            )\n            for default in defaults:\n                new[default.key] = (\n                    _invoke_with_optional_kwargs(default.default, **kwargs)\n                    if callable(default.default)\n                    else default.default\n                )\n    \n            return new\n        if flavor == TYPE:\n            if isinstance(data, s) and not (isinstance(data, bool) and s == int):\n                return data\n            else:\n                message = \"%r should be instance of %r\" % (data, s.__name__)\n                message = self._prepend_schema_name(message)\n                raise SchemaUnexpectedTypeError(message, e.format(data) if e else None)\n        if flavor == VALIDATOR:\n            try:\n>               return s.validate(data, **kwargs)\n\nschema/__init__.py:543: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = Or(None, Use(<built-in function open>)), data = None, kwargs = {}\nautos = [\"None should be instance of 'dict'\", None, \"open(None) raised TypeError('expected str, bytes or os.PathLike object, not NoneType')\"]\nerrors = [None, None, 'FILE should be readable']\nsub_schema = Schema(Use(<built-in function open>))\n\n    def validate(self, data: Any, **kwargs: Any) -> Any:\n        \"\"\"\n        Validate data using sub defined schema/expressions ensuring at least\n        one value is valid.\n        :param data: data to be validated by provided schema.\n        :return: return validated data if not validation\n        \"\"\"\n        autos: List[str] = []\n        errors: List[Union[str, None]] = []\n        for sub_schema in self._build_schemas():\n            try:\n                validation: Any = sub_schema.validate(data, **kwargs)\n                self.match_count += 1\n                if self.match_count > 1 and self.only_one:\n                    break\n                return validation\n            except SchemaError as _x:\n                autos += _x.autos\n                errors += _x.errors\n>       raise SchemaError(\n            [\"%r did not validate %r\" % (self, data)] + autos,\n            [self._error.format(data) if self._error else None] + errors,\n        )\nE       schema.SchemaError: FILE should be readable\n\nschema/__init__.py:220: SchemaError\n\nDuring handling of the above exception, another exception occurred:\n\nself = Schema({'ID': Use(<class 'int'>), 'FILE': Or(None, Use(<built-in function open>)), Optional(<class 'str'>): <class 'object'>})\ndata = {'FILE': None, 'ID': 10, 'other': 'other', 'other2': 'other2'}\nkwargs = {}, Schema = <class 'schema.Schema'>\ns = {'ID': Use(<class 'int'>), 'FILE': Or(None, Use(<built-in function open>)), Optional(<class 'str'>): <class 'object'>}\ne = None, i = False, flavor = 4\nexitstack = <contextlib.ExitStack object at 0x71f21fa114a0>, new = {'ID': 10}\n\n    def validate(self, data: Any, **kwargs: Dict[str, Any]) -> Any:\n        Schema = self.__class__\n        s: Any = self._schema\n        e: Union[str, None] = self._error\n        i: bool = self._ignore_extra_keys\n    \n        if isinstance(s, Literal):\n            s = s.schema\n    \n        flavor = _priority(s)\n        if flavor == ITERABLE:\n            data = Schema(type(s), error=e).validate(data, **kwargs)\n            o: Or = Or(*s, error=e, schema=Schema, ignore_extra_keys=i)\n            return type(data)(o.validate(d, **kwargs) for d in data)\n        if flavor == DICT:\n            exitstack = ExitStack()\n            data = Schema(dict, error=e).validate(data, **kwargs)\n            new: Dict = type(data)()  # new - is a dict of the validated values\n            coverage: Set = set()  # matched schema keys\n            # for each key and value find a schema entry matching them, if any\n            sorted_skeys = sorted(s, key=self._dict_key_priority)\n            for skey in sorted_skeys:\n                if hasattr(skey, \"reset\"):\n                    exitstack.callback(skey.reset)\n    \n            with exitstack:\n                # Evaluate dictionaries last\n                data_items = sorted(\n                    data.items(), key=lambda value: isinstance(value[1], dict)\n                )\n                for key, value in data_items:\n                    for skey in sorted_skeys:\n                        svalue = s[skey]\n                        try:\n                            nkey = Schema(skey, error=e).validate(key, **kwargs)\n                        except SchemaError:\n                            pass\n                        else:\n                            if isinstance(skey, Hook):\n                                # As the content of the value makes little sense for\n                                # keys with a hook, we reverse its meaning:\n                                # we will only call the handler if the value does match\n                                # In the case of the forbidden key hook,\n                                # we will raise the SchemaErrorForbiddenKey exception\n                                # on match, allowing for excluding a key only if its\n                                # value has a certain type, and allowing Forbidden to\n                                # work well in combination with Optional.\n                                try:\n                                    nvalue = Schema(svalue, error=e).validate(\n                                        value, **kwargs\n                                    )\n                                except SchemaError:\n                                    continue\n                                skey.handler(nkey, data, e)\n                            else:\n                                try:\n>                                   nvalue = Schema(\n                                        svalue, error=e, ignore_extra_keys=i\n                                    ).validate(value, **kwargs)\n\nschema/__init__.py:484: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = Schema(Or(None, Use(<built-in function open>))), data = None, kwargs = {}\nSchema = <class 'schema.Schema'>, s = Or(None, Use(<built-in function open>))\ne = None, i = False, flavor = 2\n\n    def validate(self, data: Any, **kwargs: Dict[str, Any]) -> Any:\n        Schema = self.__class__\n        s: Any = self._schema\n        e: Union[str, None] = self._error\n        i: bool = self._ignore_extra_keys\n    \n        if isinstance(s, Literal):\n            s = s.schema\n    \n        flavor = _priority(s)\n        if flavor == ITERABLE:\n            data = Schema(type(s), error=e).validate(data, **kwargs)\n            o: Or = Or(*s, error=e, schema=Schema, ignore_extra_keys=i)\n            return type(data)(o.validate(d, **kwargs) for d in data)\n        if flavor == DICT:\n            exitstack = ExitStack()\n            data = Schema(dict, error=e).validate(data, **kwargs)\n            new: Dict = type(data)()  # new - is a dict of the validated values\n            coverage: Set = set()  # matched schema keys\n            # for each key and value find a schema entry matching them, if any\n            sorted_skeys = sorted(s, key=self._dict_key_priority)\n            for skey in sorted_skeys:\n                if hasattr(skey, \"reset\"):\n                    exitstack.callback(skey.reset)\n    \n            with exitstack:\n                # Evaluate dictionaries last\n                data_items = sorted(\n                    data.items(), key=lambda value: isinstance(value[1], dict)\n                )\n                for key, value in data_items:\n                    for skey in sorted_skeys:\n                        svalue = s[skey]\n                        try:\n                            nkey = Schema(skey, error=e).validate(key, **kwargs)\n                        except SchemaError:\n                            pass\n                        else:\n                            if isinstance(skey, Hook):\n                                # As the content of the value makes little sense for\n                                # keys with a hook, we reverse its meaning:\n                                # we will only call the handler if the value does match\n                                # In the case of the forbidden key hook,\n                                # we will raise the SchemaErrorForbiddenKey exception\n                                # on match, allowing for excluding a key only if its\n                                # value has a certain type, and allowing Forbidden to\n                                # work well in combination with Optional.\n                                try:\n                                    nvalue = Schema(svalue, error=e).validate(\n                                        value, **kwargs\n                                    )\n                                except SchemaError:\n                                    continue\n                                skey.handler(nkey, data, e)\n                            else:\n                                try:\n                                    nvalue = Schema(\n                                        svalue, error=e, ignore_extra_keys=i\n                                    ).validate(value, **kwargs)\n                                except SchemaError as x:\n                                    k = \"Key '%s' error:\" % nkey\n                                    message = self._prepend_schema_name(k)\n                                    raise SchemaError(\n                                        [message] + x.autos,\n                                        [e.format(data) if e else None] + x.errors,\n                                    )\n                                else:\n                                    new[nkey] = nvalue\n                                    coverage.add(skey)\n                                    break\n            required = set(k for k in s if not self._is_optional_type(k))\n            if not required.issubset(coverage):\n                missing_keys = required - coverage\n                s_missing_keys = \", \".join(\n                    repr(k) for k in sorted(missing_keys, key=repr)\n                )\n                message = \"Missing key%s: %s\" % (\n                    _plural_s(missing_keys),\n                    s_missing_keys,\n                )\n                message = self._prepend_schema_name(message)\n                raise SchemaMissingKeyError(message, e.format(data) if e else None)\n            if not self._ignore_extra_keys and (len(new) != len(data)):\n                wrong_keys = set(data.keys()) - set(new.keys())\n                s_wrong_keys = \", \".join(repr(k) for k in sorted(wrong_keys, key=repr))\n                message = \"Wrong key%s %s in %r\" % (\n                    _plural_s(wrong_keys),\n                    s_wrong_keys,\n                    data,\n                )\n                message = self._prepend_schema_name(message)\n                raise SchemaWrongKeyError(message, e.format(data) if e else None)\n    \n            # Apply default-having optionals that haven't been used:\n            defaults = (\n                set(k for k in s if isinstance(k, Optional) and hasattr(k, \"default\"))\n                - coverage\n            )\n            for default in defaults:\n                new[default.key] = (\n                    _invoke_with_optional_kwargs(default.default, **kwargs)\n                    if callable(default.default)\n                    else default.default\n                )\n    \n            return new\n        if flavor == TYPE:\n            if isinstance(data, s) and not (isinstance(data, bool) and s == int):\n                return data\n            else:\n                message = \"%r should be instance of %r\" % (data, s.__name__)\n                message = self._prepend_schema_name(message)\n                raise SchemaUnexpectedTypeError(message, e.format(data) if e else None)\n        if flavor == VALIDATOR:\n            try:\n                return s.validate(data, **kwargs)\n            except SchemaError as x:\n>               raise SchemaError(\n                    [None] + x.autos, [e.format(data) if e else None] + x.errors\n                )\nE               schema.SchemaError: FILE should be readable\n\nschema/__init__.py:545: SchemaError\n\nDuring handling of the above exception, another exception occurred:\n\n    def test_issue_9_prioritized_key_comparison_in_dicts():\n        # http://stackoverflow.com/questions/14588098/docopt-schema-validation\n        s = Schema(\n            {\n                \"ID\": Use(int, error=\"ID should be an int\"),\n                \"FILE\": Or(None, Use(open, error=\"FILE should be readable\")),\n                Optional(str): object,\n            }\n        )\n        data = {\"ID\": 10, \"FILE\": None, \"other\": \"other\", \"other2\": \"other2\"}\n>       assert s.validate(data) == data\n\ntest_schema.py:658: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = Schema({'ID': Use(<class 'int'>), 'FILE': Or(None, Use(<built-in function open>)), Optional(<class 'str'>): <class 'object'>})\ndata = {'FILE': None, 'ID': 10, 'other': 'other', 'other2': 'other2'}\nkwargs = {}, Schema = <class 'schema.Schema'>\ns = {'ID': Use(<class 'int'>), 'FILE': Or(None, Use(<built-in function open>)), Optional(<class 'str'>): <class 'object'>}\ne = None, i = False, flavor = 4\nexitstack = <contextlib.ExitStack object at 0x71f21fa114a0>, new = {'ID': 10}\n\n    def validate(self, data: Any, **kwargs: Dict[str, Any]) -> Any:\n        Schema = self.__class__\n        s: Any = self._schema\n        e: Union[str, None] = self._error\n        i: bool = self._ignore_extra_keys\n    \n        if isinstance(s, Literal):\n            s = s.schema\n    \n        flavor = _priority(s)\n        if flavor == ITERABLE:\n            data = Schema(type(s), error=e).validate(data, **kwargs)\n            o: Or = Or(*s, error=e, schema=Schema, ignore_extra_keys=i)\n            return type(data)(o.validate(d, **kwargs) for d in data)\n        if flavor == DICT:\n            exitstack = ExitStack()\n            data = Schema(dict, error=e).validate(data, **kwargs)\n            new: Dict = type(data)()  # new - is a dict of the validated values\n            coverage: Set = set()  # matched schema keys\n            # for each key and value find a schema entry matching them, if any\n            sorted_skeys = sorted(s, key=self._dict_key_priority)\n            for skey in sorted_skeys:\n                if hasattr(skey, \"reset\"):\n                    exitstack.callback(skey.reset)\n    \n            with exitstack:\n                # Evaluate dictionaries last\n                data_items = sorted(\n                    data.items(), key=lambda value: isinstance(value[1], dict)\n                )\n                for key, value in data_items:\n                    for skey in sorted_skeys:\n                        svalue = s[skey]\n                        try:\n                            nkey = Schema(skey, error=e).validate(key, **kwargs)\n                        except SchemaError:\n                            pass\n                        else:\n                            if isinstance(skey, Hook):\n                                # As the content of the value makes little sense for\n                                # keys with a hook, we reverse its meaning:\n                                # we will only call the handler if the value does match\n                                # In the case of the forbidden key hook,\n                                # we will raise the SchemaErrorForbiddenKey exception\n                                # on match, allowing for excluding a key only if its\n                                # value has a certain type, and allowing Forbidden to\n                                # work well in combination with Optional.\n                                try:\n                                    nvalue = Schema(svalue, error=e).validate(\n                                        value, **kwargs\n                                    )\n                                except SchemaError:\n                                    continue\n                                skey.handler(nkey, data, e)\n                            else:\n                                try:\n                                    nvalue = Schema(\n                                        svalue, error=e, ignore_extra_keys=i\n                                    ).validate(value, **kwargs)\n                                except SchemaError as x:\n                                    k = \"Key '%s' error:\" % nkey\n                                    message = self._prepend_schema_name(k)\n>                                   raise SchemaError(\n                                        [message] + x.autos,\n                                        [e.format(data) if e else None] + x.errors,\n                                    )\nE                                   schema.SchemaError: FILE should be readable\n\nschema/__init__.py:490: SchemaError\n________________________ test_json_schema_const_is_none ________________________\n\n    def test_json_schema_const_is_none():\n        s = Schema({\"test\": None})\n>       assert s.json_schema(\"my-id\") == {\n            \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n            \"$id\": \"my-id\",\n            \"properties\": {\"test\": {\"type\": \"null\"}},\n            \"required\": [\"test\"],\n            \"additionalProperties\": False,\n            \"type\": \"object\",\n        }\nE       AssertionError: assert {'$id': 'my-i...bject'}}, ...} == {'$id': 'my-i...'null'}}, ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'properties': {'test': {'additionalProperties': False, 'properties': {}, 'required': [], 'type': 'object'}}} != {'properties': {'test': {'type': 'null'}}}\nE         Use -v to get more diff\n\ntest_schema.py:1146: AssertionError\n=============================== warnings summary ===============================\ntest_schema.py:1087\n  /work/test_schema.py:1087: SyntaxWarning: invalid escape sequence '\\/'\n    \"username\": {\"type\": \"string\", \"pattern\": \"^([a-zA-Z_][a-zA-Z0-9_]*)\\/$\"}\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED test_schema.py::test_issue_9_prioritized_key_comparison_in_dicts - sch...\nFAILED test_schema.py::test_json_schema_const_is_none - AssertionError: asser...\n2 failed, 115 passed, 1 warning in 0.50s\n",
+      "detail": null
+    },
+    "environment": {
+      "runner": "docker",
+      "image": "self-healing-test-runner:py3.13",
+      "image_id": "sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45",
+      "image_digest": "self-healing-test-runner@sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45",
+      "python_version": "3.13.18",
+      "pytest_version": "8.3.4",
+      "install_network": "check",
+      "dependencies": [
+        "iniconfig==2.3.1",
+        "packaging==26.3",
+        "pip==26.2.2",
+        "pluggy==1.7.0",
+        "pytest==8.3.4"
+      ],
+      "dependencies_sha256": "bc926bde3d4946f6daa903346fc0e84bb89d5237373a9edc6f0b00b0adf4fd8c",
+      "limits": {
+        "memory": "1g",
+        "cpus": 1.0,
+        "pids_limit": 256,
+        "tmpfs_size": "256m",
+        "file_size_limit_bytes": 104857600,
+        "nofile_limit": 1024,
+        "test_timeout_seconds": 120,
+        "install_timeout_seconds": 300,
+        "user": "65534:65534",
+        "test_network": "none",
+        "install_network": "none"
+      }
+    },
+    "infra_error_code": null,
+    "infra_error_detail": null,
+    "peak_memory_bytes": null,
+    "max_cpu_percent": null,
+    "cgroup_memory_peak_bytes": 38031360,
+    "cgroup_cpu_usage_usec": 753198
+  },
+  "comparison": {
+    "baseline_available": true,
+    "baseline_reproduced": true,
+    "target_tests": [
+      "test_schema.py::test_json_schema_const_is_none"
+    ],
+    "fixed_targets": [],
+    "still_failing_targets": [
+      "test_schema.py::test_json_schema_const_is_none"
+    ],
+    "new_failures": [
+      "test_schema.py::test_issue_9_prioritized_key_comparison_in_dicts"
+    ],
+    "removed_tests": [],
+    "newly_skipped": [],
+    "test_count_before": 117,
+    "test_count_after": 117
+  },
+  "verdict": "REGRESSION"
+}

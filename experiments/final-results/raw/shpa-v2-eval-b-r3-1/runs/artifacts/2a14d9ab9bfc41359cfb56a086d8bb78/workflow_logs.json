@@ -1,0 +1,15 @@
+{
+  "workflow_run_id": 298927336709,
+  "jobs": [
+    {
+      "name": "test",
+      "content": "##[group]Run python -m pytest -q\npython -m pytest -q\n##[endgroup]\n......................FF................................................ [ 72%]\n............................                                             [100%]\n=================================== FAILURES ===================================\n_______________ test_unparse_rejects_comment_with_double_hyphen ________________\n\n    def test_unparse_rejects_comment_with_double_hyphen():\n        obj = {\"#comment\": \"bad--comment\", \"a\": \"1\"}\n>       with pytest.raises(ValueError, match=\"cannot contain '--'\"):\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntests/test_dicttoxml.py:183: Failed\n_______________ test_unparse_rejects_comment_ending_with_hyphen ________________\n\n    def test_unparse_rejects_comment_ending_with_hyphen():\n        obj = {\"#comment\": \"trailing-\", \"a\": \"1\"}\n>       with pytest.raises(ValueError, match=\"cannot end with '-'\"):\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntests/test_dicttoxml.py:189: Failed\n=========================== short test summary info ============================\nFAILED tests/test_dicttoxml.py::test_unparse_rejects_comment_with_double_hyphen\nFAILED tests/test_dicttoxml.py::test_unparse_rejects_comment_ending_with_hyphen\n2 failed, 98 passed in 0.71s\n##[error]Process completed with exit code 1.\n",
+      "steps": [],
+      "failed": true,
+      "conclusion": "failure"
+    }
+  ],
+  "archive_bytes": 1439,
+  "uncompressed_bytes": 1321,
+  "matched_failed_jobs": true
+}

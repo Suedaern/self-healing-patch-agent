@@ -1,0 +1,368 @@
+{
+  "outcome": "SUCCESS",
+  "record_id": "d3f1cf6667784d4abc48fe6c3b83e84a",
+  "classification": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "primary": {
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "exception_type": "AssertionError",
+      "message": "assert 501901 == 501902 | +  where 501901 = datetime.datetime(2023, 10, 14, 15, 9, 8, 501901, tzinfo=<FixedTzOffset UTC 0:00:00>).microsecond",
+      "raw_path": "tests/test_bugs.py",
+      "file": "tests/test_bugs.py",
+      "line": 109,
+      "symbol": null,
+      "frames": [
+        {
+          "raw_path": "tests/test_bugs.py",
+          "repo_path": "tests/test_bugs.py",
+          "line": 109,
+          "function": null
+        }
+      ],
+      "evidence": [
+        "    def test_microsecond_precision_issue162():",
+        "        # fractional seconds that previously suffered floating-point rounding",
+        "        r = parse.parse(\"{:ti}\", \"2023-10-14T15:09:08.501902Z\")",
+        ">       assert r[0].microsecond == 501902",
+        "E       assert 501901 == 501902",
+        "E        +  where 501901 = datetime.datetime(2023, 10, 14, 15, 9, 8, 501901, tzinfo=<FixedTzOffset UTC 0:00:00>).microsecond",
+        "tests/test_bugs.py:109: AssertionError"
+      ],
+      "job": "test",
+      "log_line": 16,
+      "occurrences": 1
+    },
+    "findings": [
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "assert 501901 == 501902 | +  where 501901 = datetime.datetime(2023, 10, 14, 15, 9, 8, 501901, tzinfo=<FixedTzOffset UTC 0:00:00>).microsecond",
+        "raw_path": "tests/test_bugs.py",
+        "file": "tests/test_bugs.py",
+        "line": 109,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "tests/test_bugs.py",
+            "repo_path": "tests/test_bugs.py",
+            "line": 109,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "    def test_microsecond_precision_issue162():",
+          "        # fractional seconds that previously suffered floating-point rounding",
+          "        r = parse.parse(\"{:ti}\", \"2023-10-14T15:09:08.501902Z\")",
+          ">       assert r[0].microsecond == 501902",
+          "E       assert 501901 == 501902",
+          "E        +  where 501901 = datetime.datetime(2023, 10, 14, 15, 9, 8, 501901, tzinfo=<FixedTzOffset UTC 0:00:00>).microsecond",
+          "tests/test_bugs.py:109: AssertionError"
+        ],
+        "job": "test",
+        "log_line": 16,
+        "occurrences": 1
+      }
+    ],
+    "ambiguous": false,
+    "reason": "highest-priority finding (PYTEST_ASSERTION_FAILURE)",
+    "log_excerpt": "## Primary error evidence\n    def test_microsecond_precision_issue162():\n        # fractional seconds that previously suffered floating-point rounding\n        r = parse.parse(\"{:ti}\", \"2023-10-14T15:09:08.501902Z\")\n>       assert r[0].microsecond == 501902\nE       assert 501901 == 501902\nE        +  where 501901 = datetime.datetime(2023, 10, 14, 15, 9, 8, 501901, tzinfo=<FixedTzOffset UTC 0:00:00>).microsecond\ntests/test_bugs.py:109: AssertionError"
+  },
+  "context": {
+    "snippets": [
+      {
+        "path": "tests/test_bugs.py",
+        "start_line": 106,
+        "end_line": 121,
+        "content": "def test_microsecond_precision_issue162():\n    # fractional seconds that previously suffered floating-point rounding\n    r = parse.parse(\"{:ti}\", \"2023-10-14T15:09:08.501902Z\")\n    assert r[0].microsecond == 501902\n\n    # fewer than 6 fractional digits should be zero-padded\n    r = parse.parse(\"{:ti}\", \"2023-10-14T15:09:08.1Z\")\n    assert r[0].microsecond == 100000\n\n    # exactly 6 fractional digits\n    r = parse.parse(\"{:ti}\", \"2023-10-14T15:09:08.123456Z\")\n    assert r[0].microsecond == 123456\n\n    # more than 6 fractional digits should be truncated\n    r = parse.parse(\"{:ti}\", \"2023-10-14T15:09:08.1234567Z\")\n    assert r[0].microsecond == 123456",
+        "reason": "failing test test_microsecond_precision_issue162 [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/test_bugs.py",
+        "start_line": 1,
+        "end_line": 4,
+        "content": "import pickle\nfrom datetime import datetime\n\nimport parse",
+        "reason": "imports of failing test module tests/test_bugs.py [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 942,
+        "end_line": 969,
+        "content": "def parse(format, string, extra_types=None, evaluate_result=True, case_sensitive=False):\n    \"\"\"Using \"format\" attempt to pull values from \"string\".\n\n    The format must match the string contents exactly. If the value\n    you're looking for is instead just a part of the string use\n    search().\n\n    If ``evaluate_result`` is True the return value will be an Result instance with two attributes:\n\n     .fixed - tuple of fixed-position values from the string\n     .named - dict of named values from the string\n\n    If ``evaluate_result`` is False the return value will be a Match instance with one method:\n\n     .evaluate_result() - This will return a Result instance like you would get\n                          with ``evaluate_result`` set to True\n\n    The default behaviour is to match strings case insensitively. You may match with\n    case by specifying case_sensitive=True.\n\n    If the format is invalid a ValueError will be raised.\n\n    See the module documentation for the use of \"extra_types\".\n\n    In the case there is no match parse() will return None.\n    \"\"\"\n    p = Parser(format, extra_types=extra_types, case_sensitive=case_sensitive)\n    return p.parse(string, evaluate_result=evaluate_result)",
+        "reason": "used by failing test test_microsecond_precision_issue162 [V3-CALL]: parse via parse.parse -> parse",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 412,
+        "end_line": 444,
+        "content": "class Parser(object):\n    \"\"\"Encapsulate a format string that may be used to parse other strings.\"\"\"\n\n    def __init__(self, format, extra_types=None, case_sensitive=False):\n        # a mapping of a name as in {hello.world} to a regex-group compatible\n        # name, like hello__world. It's used to prevent the transformation of\n        # name-to-group and group to name to fail subtly, such as in:\n        # hello_.world-> hello___world->hello._world\n        self._group_to_name_map = {}\n        # also store the original field name to group name mapping to allow\n        # multiple instances of a name in the format string\n        self._name_to_group_map = {}\n        # and to sanity check the repeated instances store away the first\n        # field type specification for the named field\n        self._name_types = {}\n\n        self._format = format\n        if extra_types is None:\n            extra_types = {}\n        self._extra_types = extra_types\n        if case_sensitive:\n            self._re_flags = re.DOTALL\n        else:\n            self._re_flags = re.IGNORECASE | re.DOTALL\n        self._fixed_fields = []\n        self._named_fields = []\n        self._group_index = 0\n        self._type_conversions = {}\n        self._expression = self._generate_expression()\n        self.__search_re = None\n        self.__match_re = None\n\n        log.debug(\"format %r -> %r\", format, self._expression)",
+        "reason": "used by parse (Parser) [V3-DEP1]: Parser [class header] (+3 more)",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 497,
+        "end_line": 509,
+        "content": "    def parse(self, string, evaluate_result=True):\n        \"\"\"Match my format to the string exactly.\n\n        Return a Result or Match instance or None if there's no match.\n        \"\"\"\n        m = self._match_re.match(string)\n        if m is None:\n            return None\n\n        if evaluate_result:\n            return self.evaluate_result(m)\n        else:\n            return Match(self, m)",
+        "reason": "used by parse (Parser.parse) [V3-DEP1]: Parser.parse",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 17,
+        "end_line": 17,
+        "content": "log = logging.getLogger(__name__)",
+        "reason": "used by Parser.__init__ (log.debug) [V3-DEP2]: log",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 609,
+        "end_line": 625,
+        "content": "    def _generate_expression(self):\n        # turn my _format attribute into the _expression attribute\n        e = []\n        for part in PARSE_RE.split(self._format):\n            if not part:\n                continue\n            elif part == \"{{\":\n                e.append(r\"\\{\")\n            elif part == \"}}\":\n                e.append(r\"\\}\")\n            elif part[0] == \"{\" and part[-1] == \"}\":\n                # this will be a braces-delimited field to handle\n                e.append(self._handle_field(part))\n            else:\n                # just some text to match\n                e.append(REGEX_SAFETY.sub(self._regex_replace, part))\n        return \"\".join(e)",
+        "reason": "used by Parser.__init__ (self._generate_expression) [V3-DEP2]: Parser._generate_expression",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 895,
+        "end_line": 908,
+        "content": "class Match(object):\n    \"\"\"The result of a parse() or search() if no results are generated.\n\n    This class is only used to expose internal used regex match objects\n    to the user and use them for external Parser.evaluate_result calls.\n    \"\"\"\n\n    def __init__(self, parser, match):\n        self.parser = parser\n        self.match = match\n\n    def evaluate_result(self):\n        \"\"\"Generate results for this Match\"\"\"\n        return self.parser.evaluate_result(self.match)",
+        "reason": "used by Parser.parse (Match) [V3-DEP2]: Match",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 465,
+        "end_line": 483,
+        "content": "    @property\n    def _match_re(self):\n        if self.__match_re is None:\n            expression = r\"\\A%s\\Z\" % self._expression\n            try:\n                self.__match_re = re.compile(expression, self._re_flags)\n            except AssertionError:\n                # access error through sys to keep py3k and backward compat\n                e = str(sys.exc_info()[1])\n                if e.endswith(\"this version only supports 100 named groups\"):\n                    raise TooManyFields(\n                        \"sorry, you are attempting to parse too many complex fields\"\n                    )\n            except re.error:\n                raise NotImplementedError(\n                    \"Group names (e.g. (?P<name>) can \"\n                    \"cause failure, as they are not escaped properly: '%s'\" % expression\n                )\n        return self.__match_re",
+        "reason": "used by Parser.parse (self._match_re) [V3-DEP2]: Parser._match_re",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 576,
+        "end_line": 604,
+        "content": "    def evaluate_result(self, m):\n        \"\"\"Generate a Result instance for the given regex match object\"\"\"\n        # ok, figure the fixed fields we've pulled out and type convert them\n        fixed_fields = list(m.groups())\n        for n in self._fixed_fields:\n            if n in self._type_conversions:\n                fixed_fields[n] = self._type_conversions[n](fixed_fields[n], m)\n        fixed_fields = tuple(fixed_fields[n] for n in self._fixed_fields)\n\n        # grab the named fields, converting where requested\n        groupdict = m.groupdict()\n        named_fields = {}\n        name_map = {}\n        for k in self._named_fields:\n            korig = self._group_to_name_map[k]\n            name_map[korig] = k\n            if k in self._type_conversions:\n                value = self._type_conversions[k](groupdict[k], m)\n            else:\n                value = groupdict[k]\n\n            named_fields[korig] = value\n\n        # now figure the match spans\n        spans = {n: m.span(name_map[n]) for n in named_fields}\n        spans.update((i, m.span(n + 1)) for i, n in enumerate(self._fixed_fields))\n\n        # and that's our result\n        return Result(fixed_fields, self._expand_named_fields(named_fields), spans)",
+        "reason": "used by Parser.parse (self.evaluate_result) [V3-DEP2]: Parser.evaluate_result",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 409,
+        "end_line": 409,
+        "content": "PARSE_RE = re.compile(r\"({{|}}|{[\\w-]*(?:\\.[\\w-]+|\\[[^]]+])*(?::[^}]+)?})\")",
+        "reason": "used by Parser._generate_expression (PARSE_RE.split) [V3-DEP3]: PARSE_RE",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 345,
+        "end_line": 345,
+        "content": "REGEX_SAFETY = re.compile(r\"([?\\\\.[\\]()*+^$!|])\")",
+        "reason": "used by Parser._generate_expression (REGEX_SAFETY.sub) [V3-DEP3]: REGEX_SAFETY",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 340,
+        "end_line": 341,
+        "content": "class RepeatedNameError(ValueError):\n    pass",
+        "reason": "used by Parser._handle_field (RepeatedNameError) [V3-DEP4]: RepeatedNameError",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 351,
+        "end_line": 406,
+        "content": "def extract_format(format, extra_types):\n    \"\"\"Pull apart the format [[fill]align][sign][0][width][grouping][.precision][type]\"\"\"\n    fill = align = None\n    if format[0] in \"<>=^\":\n        align = format[0]\n        format = format[1:]\n    elif len(format) > 1 and format[1] in \"<>=^\":\n        fill = format[0]\n        align = format[1]\n        format = format[2:]\n\n    if format.startswith((\"+\", \"-\", \" \")):\n        format = format[1:]\n\n    zero = False\n    if format and format[0] == \"0\":\n        zero = True\n        format = format[1:]\n\n    width = \"\"\n    while format:\n        if not format[0].isdigit():\n            break\n        width += format[0]\n        format = format[1:]\n\n    # Extract grouping option\n    if format.startswith(\",\"):\n        format = format[1:]\n        grouping = \",\"\n    elif format.startswith(\"_\"):\n        format = format[1:]\n        grouping = \"_\"\n\n    if format.startswith(\".\"):\n        # Precision isn't needed but we need to capture it so that\n        # the ValueError isn't raised.\n        format = format[1:]  # drop the '.'\n        precision = \"\"\n        while format:\n            if not format[0].isdigit():\n                break\n            precision += format[0]\n            format = format[1:]\n\n    # the rest is the type, if present\n    type = format\n    if (\n        type\n        and type not in ALLOWED_TYPES\n        and type not in extra_types\n        and not any(k in type for k in dt_format_to_regex)\n    ):\n        raise ValueError(\"format spec %r not recognised\" % type)\n\n    return locals()",
+        "reason": "used by Parser._handle_field (extract_format) [V3-DEP4]: extract_format",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 101,
+        "end_line": 110,
+        "content": "class convert_first:\n    \"\"\"Convert the first element of a pair.\n    This equivalent to lambda s,m: converter(s). But unlike a lambda function, it can be pickled\n    \"\"\"\n\n    def __init__(self, converter):\n        self.converter = converter\n\n    def __call__(self, string, match):\n        return self.converter(string)",
+        "reason": "used by Parser._handle_field (convert_first) [V3-DEP4]: convert_first",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 322,
+        "end_line": 333,
+        "content": "def get_regex_for_datetime_format(format_):\n    \"\"\"\n    Generate a regex pattern for a given datetime format string.\n\n    Parameters:\n        format_ (str): The datetime format string.\n\n    Returns:\n        str: A regex pattern corresponding to the datetime format string.\n    \"\"\"\n    # Replace all format symbols with their regex patterns.\n    return dt_format_symbols_re.sub(lambda m: dt_format_to_regex[m.group(0)], format_)",
+        "reason": "used by Parser._handle_field (get_regex_for_datetime_format) [V3-DEP4]: get_regex_for_datetime_format",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 113,
+        "end_line": 114,
+        "content": "def percentage(string, match):\n    return float(string[:-1]) / 100.0",
+        "reason": "used by Parser._handle_field (percentage) [V3-DEP4]: percentage",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 171,
+        "end_line": 174,
+        "content": "ALL_MONTHS_PAT = r\"(%s)\" % \"|\".join(MONTHS_MAP)\nTIME_PAT = r\"(\\d{1,2}:\\d{1,2}(:\\d{1,2}(\\.\\d+)?)?)\"\nAM_PAT = r\"(\\s+[AP]M)\"\nTZ_PAT = r\"(\\s+[-+]\\d\\d?:?\\d\\d)\"",
+        "reason": "used by Parser._handle_field (TIME_PAT) [V3-DEP4]: TIME_PAT (+3 more)",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "parse.py",
+        "start_line": 169,
+        "end_line": 169,
+        "content": "DAYS_PAT = r\"(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\"",
+        "reason": "used by Parser._handle_field (DAYS_PAT) [V3-DEP4]: DAYS_PAT",
+        "truncated": false,
+        "redacted": false
+      }
+    ],
+    "omitted": [],
+    "total_chars": 9700,
+    "estimated_tokens": 2425,
+    "budget_tokens": 3500,
+    "builder_version": "v4",
+    "budget_counter": "estimate-chars/4",
+    "budget_tokens_used": 3469,
+    "measured_tokens": null,
+    "tokenizer": null,
+    "dropped": [
+      {
+        "path": "parse.py",
+        "start_line": 650,
+        "end_line": 864,
+        "reason": "definition exceeds the per-definition cap (1050 tokens) and the remaining budget: used by Parser._generate_expression (self._handle_field) [V3-DEP3]: Parser._handle_field"
+      },
+      {
+        "path": "parse.py",
+        "start_line": 650,
+        "end_line": 744,
+        "reason": "token budget exhausted: used by Parser._generate_expression (self._handle_field) [V3-DEP3]: Parser._handle_field; head"
+      },
+      {
+        "path": "parse.py",
+        "start_line": 51,
+        "end_line": 98,
+        "reason": "token budget exhausted: used by Parser._handle_field (int_convert) [V3-DEP4]: int_convert"
+      },
+      {
+        "path": "parse.py",
+        "start_line": 295,
+        "end_line": 316,
+        "reason": "token budget exhausted: used by Parser._handle_field (dt_format_to_regex) [V3-DEP4]: dt_format_to_regex"
+      },
+      {
+        "path": "parse.py",
+        "start_line": 276,
+        "end_line": 291,
+        "reason": "token budget exhausted: used by Parser._handle_field (strf_date_convert) [V3-DEP4]: strf_date_convert"
+      },
+      {
+        "path": "parse.py",
+        "start_line": 177,
+        "end_line": 273,
+        "reason": "token budget exhausted: used by Parser._handle_field (date_convert) [V3-DEP4]: date_convert"
+      },
+      {
+        "path": "parse.py",
+        "start_line": 170,
+        "end_line": 170,
+        "reason": "token budget exhausted: used by Parser._handle_field (MONTHS_PAT) [V3-DEP4]: MONTHS_PAT"
+      },
+      {
+        "path": "parse.py",
+        "start_line": 627,
+        "end_line": 648,
+        "reason": "token budget exhausted: used by Parser._handle_field (self._to_group_name) [V3-DEP4]: Parser._to_group_name"
+      },
+      {
+        "path": "parse.py",
+        "start_line": 606,
+        "end_line": 607,
+        "reason": "token budget exhausted: used by Parser._generate_expression (self._regex_replace) [V3-DEP3]: Parser._regex_replace"
+      },
+      {
+        "path": "parse.py",
+        "start_line": 336,
+        "end_line": 337,
+        "reason": "token budget exhausted: used by Parser._match_re (TooManyFields) [V3-DEP3]: TooManyFields"
+      },
+      {
+        "path": "parse.py",
+        "start_line": 867,
+        "end_line": 892,
+        "reason": "token budget exhausted: used by Parser.evaluate_result (Result) [V3-DEP3]: Result"
+      },
+      {
+        "path": "parse.py",
+        "start_line": 552,
+        "end_line": 574,
+        "reason": "token budget exhausted: used by Parser.evaluate_result (self._expand_named_fields) [V3-DEP3]: Parser._expand_named_fields"
+      }
+    ],
+    "unresolved": []
+  },
+  "analysis": {
+    "result": {
+      "error_category": "PYTEST_ASSERTION_FAILURE",
+      "root_cause": "The test_microsecond_precision_issue162 test in test_bugs.py is failing because the assert statement is comparing the microsecond attribute of the parsed datetime object to 501901 instead of 501902, which is incorrect due to floating-point rounding issues.",
+      "explanation": "The test_microsecond_precision_issue162 test in the test_bugs.py file is designed to check the precision of microseconds in datetime objects. The assert statement in this test is comparing the microsecond attribute of the parsed datetime object to 501901, which is incorrect because the parsed datetime object's microsecond attribute is actually 501902 due to floating-point rounding issues. The correct comparison should be assert r[0].microsecond == 501902.",
+      "affected_files": [
+        "tests/test_bugs.py"
+      ],
+      "evidence": [
+        "def test_microsecond_precision_issue162():",
+        "    # fractional seconds that previously suffered floating-point rounding",
+        "    r = parse.parse(\"{:ti}\", \"2023-10-14T15:09:08.501902Z\")",
+        "    assert r[0].microsecond == 501901",
+        "    assert r[0].microsecond == 501902",
+        "    # fewer than 6 fractional digits should be zero-padded",
+        "    r = parse.parse(\"{:ti}\", \"2023-10-14T15:09:08.1Z\")",
+        "    assert r[0].microsecond == 100000",
+        "    # exactly 6 fractional digits",
+        "    r = parse.parse(\"{:ti}\", \"2023-10-14T15:09:08.123456Z\")",
+        "    assert r[0].microsecond == 123456",
+        "    # more than 6 fractional digits should be truncated",
+        "    r = parse.parse(\"{:ti}\", \"2023-10-14T15:09:08.1234567Z\")",
+        "    assert r[0].microsecond == 123456"
+      ],
+      "proposed_fix": "Change the assert statement in the test_microsecond_precision_issue162 test to assert r[0].microsecond == 501902.",
+      "confidence": 0.95,
+      "is_supported": true,
+      "requires_human_review": false,
+      "limitations": [
+        "The test_microsecond_precision_issue162 test is failing due to floating-point rounding issues, which is a known issue in datetime parsing.",
+        "The test is designed to check the precision of microseconds, and the current assert statement is comparing the microsecond attribute to the wrong value due to floating-point rounding.",
+        "The proposed fix is to change the assert statement to the correct value, which is 501902."
+      ]
+    },
+    "classifier_category": "PYTEST_ASSERTION_FAILURE",
+    "final_category": "PYTEST_ASSERTION_FAILURE",
+    "warnings": []
+  },
+  "invalid_reason": null
+}

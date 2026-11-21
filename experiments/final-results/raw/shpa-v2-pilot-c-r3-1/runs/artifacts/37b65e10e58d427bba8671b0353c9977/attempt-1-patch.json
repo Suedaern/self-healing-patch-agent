@@ -1,0 +1,39 @@
+{
+  "patch_format": "block_replacement",
+  "target_files": [
+    "boltons/iterutils.py"
+  ],
+  "changes": [
+    {
+      "path": "boltons/iterutils.py",
+      "old_block": "            if query(path, key, value):\n                ret.append((path + (key,), value))",
+      "new_block": "            if query(path, key, value) and value not in {v for _, v in ret}:\n                ret.append((path + (key,), value))"
+    }
+  ],
+  "rationale": "The `_enter` function should ensure that identical values are not duplicated in the results by checking if the value is already in the results before appending it.",
+  "related_error_category": "PYTEST_ASSERTION_FAILURE",
+  "analysis_record_id": "256ad888519c415cb223cfcd29e06f39",
+  "base_commit_sha": "bb21f36b14e1a978bf0e20061ab2a4ff77ca5b8b",
+  "canonical_diff": "--- a/boltons/iterutils.py\n+++ b/boltons/iterutils.py\n@@ -1381,7 +1381,7 @@\n \n     def _enter(path, key, value):\n         try:\n-            if query(path, key, value):\n+            if query(path, key, value) and value not in {v for _, v in ret}:\n                 ret.append((path + (key,), value))\n         except Exception:\n             if reraise:\n",
+  "files_changed": 1,
+  "lines_added": 1,
+  "lines_removed": 1,
+  "patch_bytes": 350,
+  "patch_sha256": "d1d675f8df552d3c522e589515535b5c42dff7b3d01c4ff5021fca3abb05b0b7",
+  "base_file_sha256": {
+    "boltons/iterutils.py": "229f0f767aa3ca9fbc0b057dd7191170815bffb43599d3a293a246bd5a75afb6"
+  },
+  "new_file_sha256": {
+    "boltons/iterutils.py": "b9372619ec6bd6af61f992ab7b7ea9c33028b38ad34166352960562272921171"
+  },
+  "apply_policy": "safe-v2",
+  "applied_changes": [
+    {
+      "path": "boltons/iterutils.py",
+      "change": 1,
+      "start_line": 1384,
+      "end_line": 1385,
+      "match": "exact"
+    }
+  ]
+}

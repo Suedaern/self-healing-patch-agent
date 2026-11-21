@@ -1,0 +1,15 @@
+{
+  "workflow_run_id": 1082001290050,
+  "jobs": [
+    {
+      "name": "test",
+      "content": "##[group]Run python -m pytest -q\npython -m pytest -q\n##[endgroup]\n...........F................................................s........... [ 73%]\n..........................                                               [100%]\n=================================== FAILURES ===================================\n_____________________ test_microsecond_precision_issue162 ______________________\n\n    def test_microsecond_precision_issue162():\n        # fractional seconds that previously suffered floating-point rounding\n        r = parse.parse(\"{:ti}\", \"2023-10-14T15:09:08.501902Z\")\n>       assert r[0].microsecond == 501902\nE       assert 501901 == 501902\nE        +  where 501901 = datetime.datetime(2023, 10, 14, 15, 9, 8, 501901, tzinfo=<FixedTzOffset UTC 0:00:00>).microsecond\n\ntests/test_bugs.py:109: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_bugs.py::test_microsecond_precision_issue162 - assert 50190...\n1 failed, 96 passed, 1 skipped in 0.29s\n##[error]Process completed with exit code 1.\n",
+      "steps": [],
+      "failed": true,
+      "conclusion": "failure"
+    }
+  ],
+  "archive_bytes": 1182,
+  "uncompressed_bytes": 1064,
+  "matched_failed_jobs": true
+}

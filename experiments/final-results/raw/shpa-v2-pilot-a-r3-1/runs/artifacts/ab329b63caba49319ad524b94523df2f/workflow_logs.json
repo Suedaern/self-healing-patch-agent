@@ -1,0 +1,15 @@
+{
+  "workflow_run_id": 789925022106,
+  "jobs": [
+    {
+      "name": "test",
+      "content": "##[group]Run python -m pytest -q\npython -m pytest -q\n##[endgroup]\n........................................................................ [ 16%]\n........................................................................ [ 33%]\n.......................................................................F [ 50%]\n........................................................................ [ 67%]\n........................................................................ [ 84%]\n..................................................................       [100%]\n=================================== FAILURES ===================================\n________________________________ test_research _________________________________\n\n    def test_research():\n        root = {}\n    \n        with pytest.raises(TypeError):\n            research(root, query=None)\n    \n        root = {'a': 'a'}\n        res = research(root, query=lambda p, k, v: v == 'a')\n        assert len(res) == 1\n        assert res[0] == (('a',), 'a')\n    \n        def broken_query(p, k, v):\n            raise RuntimeError()\n    \n        with pytest.raises(RuntimeError):\n            research(root, broken_query, reraise=True)\n    \n        # empty results with default, reraise=False\n        assert research(root, broken_query) == []\n    \n        # test that different branches with object identical values are\n        # still traversed and returned\n        literal_tree = {\n                \"maybe\" : (\"hello\",),\n                \"another\" : (\"hello\",),\n            }\n    \n        assert id(literal_tree[\"maybe\"]) == id(literal_tree[\"another\"])\n>       assert research(\n            root=literal_tree,\n        ) == [\n            ((None,), literal_tree),\n            ((\"maybe\",), (\"hello\",)),\n            ((\"maybe\", 0,), \"hello\"),\n            ((\"another\",), (\"hello\",)),\n            ((\"another\", 0,), \"hello\"),\n        ]\nE       AssertionError: assert [((None,), {'... 0), 'hello')] == [((None,), {'... 0), 'hello')]\nE         \nE         Right contains 2 more items, first extra item: (('another',), ('hello',))\nE         Use -v to get more diff\n\ntests/test_iterutils.py:406: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_iterutils.py::test_research - AssertionError: assert [((Non...\n1 failed, 425 passed in 2.55s\n##[error]Process completed with exit code 1.\n",
+      "steps": [],
+      "failed": true,
+      "conclusion": "failure"
+    }
+  ],
+  "archive_bytes": 2486,
+  "uncompressed_bytes": 2368,
+  "matched_failed_jobs": true
+}

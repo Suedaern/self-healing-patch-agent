@@ -1,0 +1,47 @@
+{
+  "outcome": "UNSUPPORTED_BY_CLASSIFIER",
+  "record_id": "cf184ef3e55748f595a47bddf8eae03f",
+  "classification": {
+    "category": "UNKNOWN",
+    "primary": {
+      "category": "UNKNOWN",
+      "exception_type": null,
+      "message": "FAILED tests/test_dicttoxml.py::test_unparse_rejects_comment_with_double_hyphen",
+      "raw_path": "tests/test_dicttoxml.py",
+      "file": "tests/test_dicttoxml.py",
+      "line": null,
+      "symbol": null,
+      "frames": [],
+      "evidence": [
+        "FAILED tests/test_dicttoxml.py::test_unparse_rejects_comment_with_double_hyphen"
+      ],
+      "job": "test",
+      "log_line": 24,
+      "occurrences": 1
+    },
+    "findings": [
+      {
+        "category": "UNKNOWN",
+        "exception_type": null,
+        "message": "FAILED tests/test_dicttoxml.py::test_unparse_rejects_comment_with_double_hyphen",
+        "raw_path": "tests/test_dicttoxml.py",
+        "file": "tests/test_dicttoxml.py",
+        "line": null,
+        "symbol": null,
+        "frames": [],
+        "evidence": [
+          "FAILED tests/test_dicttoxml.py::test_unparse_rejects_comment_with_double_hyphen"
+        ],
+        "job": "test",
+        "log_line": 24,
+        "occurrences": 1
+      }
+    ],
+    "ambiguous": false,
+    "reason": "only unsupported exception types were found",
+    "log_excerpt": "## Primary error evidence\nFAILED tests/test_dicttoxml.py::test_unparse_rejects_comment_with_double_hyphen"
+  },
+  "context": null,
+  "analysis": null,
+  "invalid_reason": null
+}

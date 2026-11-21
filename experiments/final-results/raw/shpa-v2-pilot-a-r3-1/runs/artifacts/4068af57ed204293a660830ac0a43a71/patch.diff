@@ -1,0 +1,10 @@
+--- a/docstring_parser/rest.py
++++ b/docstring_parser/rest.py
+@@ -152,6 +152,7 @@
+         elif len(args) in [1, 2] and args[0] == "rtype":
+             rtypes[None if len(args) == 1 else args[1]] = desc
+         else:
++            if not (args[0] in EXAMPLES_KEYWORDS):
+             ret.meta.append(_build_meta(args, desc))
+ 
+     for meta in ret.meta:

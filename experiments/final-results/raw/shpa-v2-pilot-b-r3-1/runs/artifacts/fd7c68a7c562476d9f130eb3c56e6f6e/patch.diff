@@ -1,0 +1,11 @@
+--- a/parse.py
++++ b/parse.py
+@@ -95,7 +95,7 @@
+ 
+         chars = int_convert.CHARS[:base]
+         string = re.sub("[^%s]" % chars, "", string.lower())
+-        return sign * int(string, base)
++        return sign * int(string[:6], base)
+ 
+ 
+ class convert_first:

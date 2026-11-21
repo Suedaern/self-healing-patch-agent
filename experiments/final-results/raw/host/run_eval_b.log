@@ -1,0 +1,59 @@
+{
+  "experiment": "shpa-v2-eval-b-r3",
+  "config_sha256": "ac25c1c789fba72eca3a93ec79f506563d9bb8f442e868759c3c63ba1fb3a3b7",
+  "benchmark": "shpa-validation 2.1.0 (80ae73ac402c)",
+  "system_version": {
+    "context_builder": "v4",
+    "classifier": "v1",
+    "patch_prompt": "patch-v2",
+    "retry_notice": "retry-neutral-v1",
+    "retry_notice_sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+    "patch_diagnostics": "patch-diag-v1",
+    "verification": "fail-closed-v1",
+    "analysis_prompt": "analysis-v1",
+    "analysis_validation": "analysis-validation-v1",
+    "patch_apply": "exact-v1",
+    "prompt_budget": "prompt-budget-v1",
+    "context_max_tokens": "3500",
+    "context_builder_settings": "9e7ec9b497da153c",
+    "patch_marker_escape": "reversible-v2",
+    "prompt_diagnostics": "prompt-diag-v1",
+    "memory_guard": "memory-guard-v2"
+  },
+  "cases": 4,
+  "models": [
+    "qwen2.5-3b",
+    "qwen2.5-7b"
+  ],
+  "feedback": [
+    "retry_no_feedback"
+  ],
+  "patch_formats": [
+    "block_replacement"
+  ],
+  "repetitions": 1,
+  "trials": 8,
+  "warmup": true,
+  "runner": "docker",
+  "order": "blocked",
+  "ollama_url": "http://127.0.0.1:11434",
+  "llm_connection": "per_request"
+}
+{
+  "experiment_run_id": "shpa-v2-eval-b-r3-1",
+  "directory": "data\\benchmarks\\shpa-v2-eval-b-r3-1",
+  "trial_status": {
+    "COMPLETED": 8
+  },
+  "overall_supported": {
+    "trials": 6,
+    "cases": 3,
+    "e2e_rsr": 0.0,
+    "cluster_bootstrap_ci95": [
+      0.0,
+      0.0
+    ],
+    "median_case_success": 0.0
+  },
+  "stop_reason": null
+}

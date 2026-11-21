@@ -1,0 +1,2395 @@
+{
+  "status": "FAILED",
+  "source_ref": "e3dbff240f4e95406b15c30b11c14d67e7a8b87a",
+  "exit_code": 1,
+  "timed_out": false,
+  "collected": 291,
+  "total": 291,
+  "passed": 290,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "xfailed": 0,
+  "xpassed": 0,
+  "duration_ms": 6342,
+  "tests": [
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_clear",
+      "outcome": "passed",
+      "duration_s": 0.000918,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_clear_empty",
+      "outcome": "passed",
+      "duration_s": 0.000446,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_clear_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000641,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_defaults",
+      "outcome": "passed",
+      "duration_s": 0.001489,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_delete",
+      "outcome": "passed",
+      "duration_s": 0.000961,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_getsizeof_negative",
+      "outcome": "passed",
+      "duration_s": 0.000909,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_getsizeof_param",
+      "outcome": "passed",
+      "duration_s": 0.000797,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_getsizeof_subclass",
+      "outcome": "passed",
+      "duration_s": 0.000655,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_insert",
+      "outcome": "passed",
+      "duration_s": 0.000444,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_missing",
+      "outcome": "passed",
+      "duration_s": 0.000481,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_missing_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000443,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_pickle",
+      "outcome": "passed",
+      "duration_s": 0.003547,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_pickle_maxsize",
+      "outcome": "passed",
+      "duration_s": 0.003976,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_pop",
+      "outcome": "passed",
+      "duration_s": 0.000578,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_popitem",
+      "outcome": "passed",
+      "duration_s": 0.000601,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_popitem_exception_context",
+      "outcome": "passed",
+      "duration_s": 0.000555,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cache.py::CacheTest::test_update",
+      "outcome": "passed",
+      "duration_s": 0.000473,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator",
+      "outcome": "passed",
+      "duration_s": 0.00075,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_attributes",
+      "outcome": "passed",
+      "duration_s": 0.000389,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_attributes_condition",
+      "outcome": "passed",
+      "duration_s": 0.000541,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_attributes_lock",
+      "outcome": "passed",
+      "duration_s": 0.000468,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_clear",
+      "outcome": "passed",
+      "duration_s": 0.000617,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_clear_condition",
+      "outcome": "passed",
+      "duration_s": 0.000637,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_clear_lock",
+      "outcome": "passed",
+      "duration_s": 0.000632,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_condition",
+      "outcome": "passed",
+      "duration_s": 0.00065,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_condition_info",
+      "outcome": "passed",
+      "duration_s": 0.000811,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_info",
+      "outcome": "passed",
+      "duration_s": 0.000575,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_lock",
+      "outcome": "passed",
+      "duration_s": 0.000713,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_lock_condition",
+      "outcome": "passed",
+      "duration_s": 0.000668,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_lock_condition_info",
+      "outcome": "passed",
+      "duration_s": 0.000726,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_lock_info",
+      "outcome": "passed",
+      "duration_s": 0.000943,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_typed",
+      "outcome": "passed",
+      "duration_s": 0.000714,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_decorator_wrapped",
+      "outcome": "passed",
+      "duration_s": 0.000584,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_zero_size_cache_decorator",
+      "outcome": "passed",
+      "duration_s": 0.000716,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_zero_size_cache_decorator_condition",
+      "outcome": "passed",
+      "duration_s": 0.000644,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_zero_size_cache_decorator_info",
+      "outcome": "passed",
+      "duration_s": 0.000621,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_zero_size_cache_decorator_lock",
+      "outcome": "passed",
+      "duration_s": 0.000597,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::CacheWrapperTest::test_zero_size_cache_decorator_lock_info",
+      "outcome": "passed",
+      "duration_s": 0.000668,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator",
+      "outcome": "passed",
+      "duration_s": 0.000802,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_attributes",
+      "outcome": "passed",
+      "duration_s": 0.000562,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_attributes_condition",
+      "outcome": "passed",
+      "duration_s": 0.000526,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_attributes_lock",
+      "outcome": "passed",
+      "duration_s": 0.000514,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_clear",
+      "outcome": "passed",
+      "duration_s": 0.000535,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_clear_condition",
+      "outcome": "passed",
+      "duration_s": 0.000558,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_clear_lock",
+      "outcome": "passed",
+      "duration_s": 0.000537,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_condition",
+      "outcome": "passed",
+      "duration_s": 0.000549,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_info",
+      "outcome": "passed",
+      "duration_s": 0.000614,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_lock",
+      "outcome": "passed",
+      "duration_s": 0.000559,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_lock_condition",
+      "outcome": "passed",
+      "duration_s": 0.000606,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_typed",
+      "outcome": "passed",
+      "duration_s": 0.000583,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::DictWrapperTest::test_decorator_wrapped",
+      "outcome": "passed",
+      "duration_s": 0.000609,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::NoneWrapperTest::test_decorator",
+      "outcome": "passed",
+      "duration_s": 0.00065,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::NoneWrapperTest::test_decorator_attributes",
+      "outcome": "passed",
+      "duration_s": 0.000524,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::NoneWrapperTest::test_decorator_clear",
+      "outcome": "passed",
+      "duration_s": 0.000792,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cached.py::NoneWrapperTest::test_decorator_info",
+      "outcome": "passed",
+      "duration_s": 0.000848,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_cond_nospace",
+      "outcome": "passed",
+      "duration_s": 0.000639,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator",
+      "outcome": "passed",
+      "duration_s": 0.000662,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_attributes",
+      "outcome": "passed",
+      "duration_s": 0.000677,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_clear",
+      "outcome": "passed",
+      "duration_s": 0.000524,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_cond",
+      "outcome": "passed",
+      "duration_s": 0.000711,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_cond_clear",
+      "outcome": "passed",
+      "duration_s": 0.000444,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_cond_error",
+      "outcome": "passed",
+      "duration_s": 0.000416,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_cond_info",
+      "outcome": "passed",
+      "duration_s": 0.000445,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_different_names",
+      "outcome": "passed",
+      "duration_s": 0.000988,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_immutable_dict",
+      "outcome": "passed",
+      "duration_s": 0.000858,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_info",
+      "outcome": "passed",
+      "duration_s": 0.000648,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_lock",
+      "outcome": "passed",
+      "duration_s": 0.000589,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_lock_clear",
+      "outcome": "passed",
+      "duration_s": 0.000886,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_lock_cond_info",
+      "outcome": "passed",
+      "duration_s": 0.000529,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_lock_info",
+      "outcome": "passed",
+      "duration_s": 0.000469,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_no_set_name",
+      "outcome": "passed",
+      "duration_s": 0.000446,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_slots",
+      "outcome": "passed",
+      "duration_s": 0.000623,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_typed",
+      "outcome": "passed",
+      "duration_s": 0.000421,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_unhashable",
+      "outcome": "passed",
+      "duration_s": 0.000394,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_wrapped",
+      "outcome": "passed",
+      "duration_s": 0.000383,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_lock_nospace",
+      "outcome": "passed",
+      "duration_s": 0.000456,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_nospace",
+      "outcome": "passed",
+      "duration_s": 0.000439,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_shared_cache",
+      "outcome": "passed",
+      "duration_s": 0.000414,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::CacheMethodTest::test_value_too_large",
+      "outcome": "passed",
+      "duration_s": 0.000455,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator",
+      "outcome": "passed",
+      "duration_s": 0.000463,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_attributes",
+      "outcome": "passed",
+      "duration_s": 0.000393,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_clear",
+      "outcome": "passed",
+      "duration_s": 0.000429,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_cond",
+      "outcome": "passed",
+      "duration_s": 0.000413,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_cond_clear",
+      "outcome": "passed",
+      "duration_s": 0.000366,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_cond_error",
+      "outcome": "passed",
+      "duration_s": 0.000401,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_cond_info",
+      "outcome": "passed",
+      "duration_s": 0.000474,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_different_names",
+      "outcome": "passed",
+      "duration_s": 0.000968,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_immutable_dict",
+      "outcome": "passed",
+      "duration_s": 0.000633,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_info",
+      "outcome": "passed",
+      "duration_s": 0.000455,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_lock",
+      "outcome": "passed",
+      "duration_s": 0.000498,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_lock_clear",
+      "outcome": "passed",
+      "duration_s": 0.000344,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_lock_cond_info",
+      "outcome": "passed",
+      "duration_s": 0.000456,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_lock_info",
+      "outcome": "passed",
+      "duration_s": 0.000479,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_no_set_name",
+      "outcome": "passed",
+      "duration_s": 0.000523,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_slots",
+      "outcome": "passed",
+      "duration_s": 0.000665,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_typed",
+      "outcome": "passed",
+      "duration_s": 0.0004,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_unhashable",
+      "outcome": "passed",
+      "duration_s": 0.000406,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::DictMethodTest::test_decorator_wrapped",
+      "outcome": "passed",
+      "duration_s": 0.000434,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::WeakRefMethodTest::test_weakref",
+      "outcome": "passed",
+      "duration_s": 0.016399,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::NoneMethodTest::test_none_info",
+      "outcome": "passed",
+      "duration_s": 0.000535,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_cachedmethod.py::AutospecTest::test_autospec_no_warnings",
+      "outcome": "passed",
+      "duration_s": 0.002217,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_classmethod.py::CachedClassMethodTest::test",
+      "outcome": "passed",
+      "duration_s": 0.000585,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_classmethod.py::CachedClassMethodTest::test_clear",
+      "outcome": "passed",
+      "duration_s": 0.000574,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_classmethod.py::CachedClassMethodTest::test_clear_condition",
+      "outcome": "passed",
+      "duration_s": 0.000597,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_classmethod.py::CachedClassMethodTest::test_clear_locked",
+      "outcome": "passed",
+      "duration_s": 0.000744,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_classmethod.py::CachedClassMethodTest::test_condition",
+      "outcome": "passed",
+      "duration_s": 0.000606,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_classmethod.py::CachedClassMethodTest::test_locked",
+      "outcome": "passed",
+      "duration_s": 0.000435,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_classmethod.py::CachedClassMethodTest::test_typed",
+      "outcome": "passed",
+      "duration_s": 0.00061,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_clear",
+      "outcome": "passed",
+      "duration_s": 0.000566,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_clear_empty",
+      "outcome": "passed",
+      "duration_s": 0.000527,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_clear_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000396,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_defaults",
+      "outcome": "passed",
+      "duration_s": 0.000356,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_delete",
+      "outcome": "passed",
+      "duration_s": 0.000474,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_fifo",
+      "outcome": "passed",
+      "duration_s": 0.000438,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_fifo_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000908,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_fifo_update_existing",
+      "outcome": "passed",
+      "duration_s": 0.001127,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_getsizeof_negative",
+      "outcome": "passed",
+      "duration_s": 0.001828,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_getsizeof_param",
+      "outcome": "passed",
+      "duration_s": 0.000815,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_getsizeof_subclass",
+      "outcome": "passed",
+      "duration_s": 0.000856,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_insert",
+      "outcome": "passed",
+      "duration_s": 0.00062,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_missing",
+      "outcome": "passed",
+      "duration_s": 0.00068,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_missing_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000783,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_pickle",
+      "outcome": "passed",
+      "duration_s": 0.000856,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_pickle_maxsize",
+      "outcome": "passed",
+      "duration_s": 0.006431,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_pop",
+      "outcome": "passed",
+      "duration_s": 0.000685,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_popitem",
+      "outcome": "passed",
+      "duration_s": 0.000537,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_popitem_exception_context",
+      "outcome": "passed",
+      "duration_s": 0.000549,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_fifo.py::FIFOCacheTest::test_update",
+      "outcome": "passed",
+      "duration_s": 0.000484,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::FIFODecoratorTest::test_decorator",
+      "outcome": "passed",
+      "duration_s": 0.00076,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::FIFODecoratorTest::test_decorator_clear",
+      "outcome": "passed",
+      "duration_s": 0.000498,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::FIFODecoratorTest::test_decorator_needs_rlock",
+      "outcome": "passed",
+      "duration_s": 0.000631,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::FIFODecoratorTest::test_decorator_nocache",
+      "outcome": "passed",
+      "duration_s": 0.000653,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::FIFODecoratorTest::test_decorator_typed",
+      "outcome": "passed",
+      "duration_s": 0.000668,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::FIFODecoratorTest::test_decorator_unbound",
+      "outcome": "passed",
+      "duration_s": 0.000474,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::FIFODecoratorTest::test_decorator_user_function",
+      "outcome": "passed",
+      "duration_s": 0.000642,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::LFUDecoratorTest::test_decorator",
+      "outcome": "passed",
+      "duration_s": 0.001938,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::LFUDecoratorTest::test_decorator_clear",
+      "outcome": "passed",
+      "duration_s": 0.000844,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::LFUDecoratorTest::test_decorator_needs_rlock",
+      "outcome": "passed",
+      "duration_s": 0.000509,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::LFUDecoratorTest::test_decorator_nocache",
+      "outcome": "passed",
+      "duration_s": 0.000796,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::LFUDecoratorTest::test_decorator_typed",
+      "outcome": "passed",
+      "duration_s": 0.00079,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::LFUDecoratorTest::test_decorator_unbound",
+      "outcome": "passed",
+      "duration_s": 0.000752,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::LFUDecoratorTest::test_decorator_user_function",
+      "outcome": "passed",
+      "duration_s": 0.000724,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::LRUDecoratorTest::test_decorator",
+      "outcome": "passed",
+      "duration_s": 0.000619,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::LRUDecoratorTest::test_decorator_clear",
+      "outcome": "passed",
+      "duration_s": 0.000602,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::LRUDecoratorTest::test_decorator_needs_rlock",
+      "outcome": "passed",
+      "duration_s": 0.000709,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::LRUDecoratorTest::test_decorator_nocache",
+      "outcome": "passed",
+      "duration_s": 0.000654,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::LRUDecoratorTest::test_decorator_typed",
+      "outcome": "passed",
+      "duration_s": 0.000675,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::LRUDecoratorTest::test_decorator_unbound",
+      "outcome": "passed",
+      "duration_s": 0.000486,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::LRUDecoratorTest::test_decorator_user_function",
+      "outcome": "passed",
+      "duration_s": 0.000816,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::RRDecoratorTest::test_decorator",
+      "outcome": "passed",
+      "duration_s": 0.000928,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::RRDecoratorTest::test_decorator_clear",
+      "outcome": "passed",
+      "duration_s": 0.000853,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::RRDecoratorTest::test_decorator_needs_rlock",
+      "outcome": "passed",
+      "duration_s": 0.000689,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::RRDecoratorTest::test_decorator_nocache",
+      "outcome": "passed",
+      "duration_s": 0.000822,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::RRDecoratorTest::test_decorator_typed",
+      "outcome": "passed",
+      "duration_s": 0.000772,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::RRDecoratorTest::test_decorator_unbound",
+      "outcome": "passed",
+      "duration_s": 0.000862,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::RRDecoratorTest::test_decorator_user_function",
+      "outcome": "passed",
+      "duration_s": 0.001717,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::TTLDecoratorTest::test_decorator",
+      "outcome": "passed",
+      "duration_s": 0.000852,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::TTLDecoratorTest::test_decorator_clear",
+      "outcome": "passed",
+      "duration_s": 0.000573,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::TTLDecoratorTest::test_decorator_needs_rlock",
+      "outcome": "passed",
+      "duration_s": 0.000637,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::TTLDecoratorTest::test_decorator_nocache",
+      "outcome": "passed",
+      "duration_s": 0.000672,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::TTLDecoratorTest::test_decorator_typed",
+      "outcome": "passed",
+      "duration_s": 0.000923,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::TTLDecoratorTest::test_decorator_unbound",
+      "outcome": "passed",
+      "duration_s": 0.000891,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::TTLDecoratorTest::test_decorator_user_function",
+      "outcome": "passed",
+      "duration_s": 0.000689,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_func.py::TTLDecoratorTest::test_ttl_datetime",
+      "outcome": "passed",
+      "duration_s": 0.000725,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_keys.py::CacheKeysTest::test_addkeys",
+      "outcome": "passed",
+      "duration_s": 0.002821,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_keys.py::CacheKeysTest::test_hashkey",
+      "outcome": "passed",
+      "duration_s": 0.000927,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_keys.py::CacheKeysTest::test_methodkey",
+      "outcome": "passed",
+      "duration_s": 0.000667,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_keys.py::CacheKeysTest::test_pickle",
+      "outcome": "passed",
+      "duration_s": 0.000753,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_keys.py::CacheKeysTest::test_typedkey",
+      "outcome": "passed",
+      "duration_s": 0.000731,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_keys.py::CacheKeysTest::test_typedmethodkey",
+      "outcome": "passed",
+      "duration_s": 0.000748,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_clear",
+      "outcome": "passed",
+      "duration_s": 0.00072,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_clear_empty",
+      "outcome": "passed",
+      "duration_s": 0.000603,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_clear_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.00056,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_defaults",
+      "outcome": "passed",
+      "duration_s": 0.0006,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_delete",
+      "outcome": "passed",
+      "duration_s": 0.000984,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_getsizeof_negative",
+      "outcome": "passed",
+      "duration_s": 0.000683,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_getsizeof_param",
+      "outcome": "passed",
+      "duration_s": 0.001347,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_getsizeof_subclass",
+      "outcome": "passed",
+      "duration_s": 0.000739,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_insert",
+      "outcome": "passed",
+      "duration_s": 0.001067,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_lfu",
+      "outcome": "passed",
+      "duration_s": 0.000557,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_lfu_clear",
+      "outcome": "passed",
+      "duration_s": 0.000541,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_lfu_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000678,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_lfu_update_existing",
+      "outcome": "passed",
+      "duration_s": 0.000427,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_missing",
+      "outcome": "passed",
+      "duration_s": 0.000584,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_missing_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000516,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_pickle",
+      "outcome": "passed",
+      "duration_s": 0.000863,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_pickle_maxsize",
+      "outcome": "passed",
+      "duration_s": 0.008687,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_pop",
+      "outcome": "passed",
+      "duration_s": 0.000899,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_popitem",
+      "outcome": "passed",
+      "duration_s": 0.000786,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_popitem_exception_context",
+      "outcome": "passed",
+      "duration_s": 0.000476,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lfu.py::LFUCacheTest::test_update",
+      "outcome": "passed",
+      "duration_s": 0.000782,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_clear",
+      "outcome": "passed",
+      "duration_s": 0.001666,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_clear_empty",
+      "outcome": "passed",
+      "duration_s": 0.000657,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_clear_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000489,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_defaults",
+      "outcome": "passed",
+      "duration_s": 0.000593,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_delete",
+      "outcome": "passed",
+      "duration_s": 0.000642,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_getsizeof_negative",
+      "outcome": "passed",
+      "duration_s": 0.000594,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_getsizeof_param",
+      "outcome": "passed",
+      "duration_s": 0.001094,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_getsizeof_subclass",
+      "outcome": "passed",
+      "duration_s": 0.001035,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_insert",
+      "outcome": "passed",
+      "duration_s": 0.000766,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_lru",
+      "outcome": "passed",
+      "duration_s": 0.000677,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_lru_clear",
+      "outcome": "passed",
+      "duration_s": 0.000489,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_lru_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000558,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_lru_update_existing",
+      "outcome": "passed",
+      "duration_s": 0.000521,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_missing",
+      "outcome": "passed",
+      "duration_s": 0.000763,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_missing_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.00067,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_pickle",
+      "outcome": "passed",
+      "duration_s": 0.000775,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_pickle_maxsize",
+      "outcome": "passed",
+      "duration_s": 0.014203,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_pop",
+      "outcome": "passed",
+      "duration_s": 0.000795,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_popitem",
+      "outcome": "passed",
+      "duration_s": 0.000626,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_popitem_exception_context",
+      "outcome": "passed",
+      "duration_s": 0.000524,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_lru.py::LRUCacheTest::test_update",
+      "outcome": "passed",
+      "duration_s": 0.000743,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_clear",
+      "outcome": "passed",
+      "duration_s": 0.000781,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_clear_empty",
+      "outcome": "passed",
+      "duration_s": 0.000582,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_clear_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000617,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_defaults",
+      "outcome": "passed",
+      "duration_s": 0.001146,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_delete",
+      "outcome": "passed",
+      "duration_s": 0.00118,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_getsizeof_negative",
+      "outcome": "passed",
+      "duration_s": 0.000566,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_getsizeof_param",
+      "outcome": "passed",
+      "duration_s": 0.00067,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_getsizeof_subclass",
+      "outcome": "passed",
+      "duration_s": 0.00077,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_insert",
+      "outcome": "passed",
+      "duration_s": 0.0005,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_missing",
+      "outcome": "passed",
+      "duration_s": 0.00071,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_missing_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000728,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_pickle",
+      "outcome": "passed",
+      "duration_s": 0.001304,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_pickle_maxsize",
+      "outcome": "passed",
+      "duration_s": 0.005566,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_pop",
+      "outcome": "passed",
+      "duration_s": 0.000509,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_popitem",
+      "outcome": "passed",
+      "duration_s": 0.000468,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_popitem_exception_context",
+      "outcome": "passed",
+      "duration_s": 0.000448,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_rr",
+      "outcome": "passed",
+      "duration_s": 0.000452,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_rr_bad_choice",
+      "outcome": "passed",
+      "duration_s": 0.000439,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_rr_default_choice",
+      "outcome": "passed",
+      "duration_s": 0.000407,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_rr_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000453,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_rr_update_existing",
+      "outcome": "passed",
+      "duration_s": 0.000481,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_rr.py::RRCacheTest::test_update",
+      "outcome": "passed",
+      "duration_s": 0.000794,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_threading.py::ThreadingTest::test_cached_locked",
+      "outcome": "passed",
+      "duration_s": 1.004187,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_threading.py::ThreadingTest::test_cached_stampede",
+      "outcome": "passed",
+      "duration_s": 1.002028,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_threading.py::ThreadingTest::test_cachedmethod_locked",
+      "outcome": "passed",
+      "duration_s": 1.00292,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_threading.py::ThreadingTest::test_cachedmethod_stampede",
+      "outcome": "passed",
+      "duration_s": 1.001857,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_clear",
+      "outcome": "passed",
+      "duration_s": 0.000568,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_clear_empty",
+      "outcome": "passed",
+      "duration_s": 0.000512,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_clear_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000567,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_defaults",
+      "outcome": "passed",
+      "duration_s": 0.000494,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_delete",
+      "outcome": "passed",
+      "duration_s": 0.000596,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_getsizeof_negative",
+      "outcome": "passed",
+      "duration_s": 0.000312,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_getsizeof_param",
+      "outcome": "passed",
+      "duration_s": 0.000405,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_getsizeof_subclass",
+      "outcome": "passed",
+      "duration_s": 0.000476,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_insert",
+      "outcome": "passed",
+      "duration_s": 0.000362,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_missing",
+      "outcome": "passed",
+      "duration_s": 0.000494,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_missing_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000485,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired",
+      "outcome": "failed",
+      "duration_s": 0.000457,
+      "message": "AssertionError: 1 unexpectedly found in TLRUCache({1: 5}, maxsize=2, currsize=1)",
+      "traceback": "self = <tests.test_tlru.TLRUCacheTest testMethod=test_overwrite_existing_with_expired>\n\n    def test_overwrite_existing_with_expired(self):\n        # Overwriting an existing key with an already-expired value must not\n        # silently retain the previous value: the assignment cannot store the\n        # new (dead-on-arrival) value, so the key has to be evicted instead.\n        def ttu(_k, value, t):\n            return t + value\n    \n        cache = TLRUCache[int, int, int](maxsize=2, ttu=ttu, timer=Timer())\n        cache[1] = 5\n        self.assertEqual(cache[1], 5)\n        self.assertEqual(len(cache), 1)\n        self.assertEqual(cache.currsize, 1)\n    \n        cache[1] = 0  # ttu -> t, i.e. not (t < t): immediately expired\n>       self.assertNotIn(1, cache)\nE       AssertionError: 1 unexpectedly found in TLRUCache({1: 5}, maxsize=2, currsize=1)\n\ntests/test_tlru.py:161: AssertionError",
+      "exception_type": "AssertionError"
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_pickle",
+      "outcome": "passed",
+      "duration_s": 0.000638,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_pickle_maxsize",
+      "outcome": "passed",
+      "duration_s": 0.018277,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_pop",
+      "outcome": "passed",
+      "duration_s": 0.00061,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_popitem",
+      "outcome": "passed",
+      "duration_s": 0.00054,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_popitem_exception_context",
+      "outcome": "passed",
+      "duration_s": 0.000449,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_tlru_clear",
+      "outcome": "passed",
+      "duration_s": 0.000559,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_tlru_datetime",
+      "outcome": "passed",
+      "duration_s": 0.000476,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu",
+      "outcome": "passed",
+      "duration_s": 0.000656,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu_atomic",
+      "outcome": "passed",
+      "duration_s": 0.000527,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu_expire",
+      "outcome": "passed",
+      "duration_s": 0.000544,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu_expired",
+      "outcome": "passed",
+      "duration_s": 0.000344,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu_heap_cleanup",
+      "outcome": "passed",
+      "duration_s": 0.000391,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu_lru",
+      "outcome": "passed",
+      "duration_s": 0.00038,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu_reverse_insert",
+      "outcome": "passed",
+      "duration_s": 0.000379,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_ttu_tuple_key",
+      "outcome": "passed",
+      "duration_s": 0.000338,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_tlru.py::TLRUCacheTest::test_update",
+      "outcome": "passed",
+      "duration_s": 0.00042,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_clear",
+      "outcome": "passed",
+      "duration_s": 0.001342,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_clear_empty",
+      "outcome": "passed",
+      "duration_s": 0.000418,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_clear_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000406,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_defaults",
+      "outcome": "passed",
+      "duration_s": 0.000795,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_delete",
+      "outcome": "passed",
+      "duration_s": 0.000676,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_getsizeof_negative",
+      "outcome": "passed",
+      "duration_s": 0.000547,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_getsizeof_param",
+      "outcome": "passed",
+      "duration_s": 0.000528,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_getsizeof_subclass",
+      "outcome": "passed",
+      "duration_s": 0.000767,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_insert",
+      "outcome": "passed",
+      "duration_s": 0.000537,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_missing",
+      "outcome": "passed",
+      "duration_s": 0.000706,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_missing_getsizeof",
+      "outcome": "passed",
+      "duration_s": 0.000494,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_pickle",
+      "outcome": "passed",
+      "duration_s": 0.000596,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_pickle_maxsize",
+      "outcome": "passed",
+      "duration_s": 0.012833,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_pop",
+      "outcome": "passed",
+      "duration_s": 0.000434,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_popitem",
+      "outcome": "passed",
+      "duration_s": 0.000437,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_popitem_exception_context",
+      "outcome": "passed",
+      "duration_s": 0.000358,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl",
+      "outcome": "passed",
+      "duration_s": 0.000489,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl_atomic",
+      "outcome": "passed",
+      "duration_s": 0.000388,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl_clear",
+      "outcome": "passed",
+      "duration_s": 0.000391,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl_datetime",
+      "outcome": "passed",
+      "duration_s": 0.000397,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl_expire",
+      "outcome": "passed",
+      "duration_s": 0.000415,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl_lru",
+      "outcome": "passed",
+      "duration_s": 0.00041,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl_timer",
+      "outcome": "passed",
+      "duration_s": 0.000344,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_ttl_tuple_key",
+      "outcome": "passed",
+      "duration_s": 0.00032,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "tests/test_ttl.py::TTLCacheTest::test_update",
+      "outcome": "passed",
+      "duration_s": 0.000407,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    }
+  ],
+  "install": {
+    "status": "skipped",
+    "exit_code": 0,
+    "duration_ms": 1360,
+    "output_tail": "\n",
+    "detail": "no requirements files"
+  },
+  "test_phase": {
+    "status": "failed",
+    "exit_code": 1,
+    "duration_ms": 6342,
+    "output_tail": "........................................................................ [ 24%]\n........................................................................ [ 49%]\n........................................................................ [ 74%]\n.................................F...................................... [ 98%]\n...                                                                      [100%]\n=================================== FAILURES ===================================\n______________ TLRUCacheTest.test_overwrite_existing_with_expired ______________\n\nself = <tests.test_tlru.TLRUCacheTest testMethod=test_overwrite_existing_with_expired>\n\n    def test_overwrite_existing_with_expired(self):\n        # Overwriting an existing key with an already-expired value must not\n        # silently retain the previous value: the assignment cannot store the\n        # new (dead-on-arrival) value, so the key has to be evicted instead.\n        def ttu(_k, value, t):\n            return t + value\n    \n        cache = TLRUCache[int, int, int](maxsize=2, ttu=ttu, timer=Timer())\n        cache[1] = 5\n        self.assertEqual(cache[1], 5)\n        self.assertEqual(len(cache), 1)\n        self.assertEqual(cache.currsize, 1)\n    \n        cache[1] = 0  # ttu -> t, i.e. not (t < t): immediately expired\n>       self.assertNotIn(1, cache)\nE       AssertionError: 1 unexpectedly found in TLRUCache({1: 5}, maxsize=2, currsize=1)\n\ntests/test_tlru.py:161: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired\n1 failed, 290 passed in 4.85s\n",
+    "detail": null
+  },
+  "environment": {
+    "runner": "docker",
+    "image": "self-healing-test-runner:py3.13",
+    "image_id": "sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45",
+    "image_digest": "self-healing-test-runner@sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45",
+    "python_version": "3.13.18",
+    "pytest_version": "8.3.4",
+    "install_network": "check",
+    "dependencies": [
+      "iniconfig==2.3.1",
+      "packaging==26.3",
+      "pip==26.2.2",
+      "pluggy==1.7.0",
+      "pytest==8.3.4"
+    ],
+    "dependencies_sha256": "bc926bde3d4946f6daa903346fc0e84bb89d5237373a9edc6f0b00b0adf4fd8c",
+    "limits": {
+      "memory": "1g",
+      "cpus": 1.0,
+      "pids_limit": 256,
+      "tmpfs_size": "256m",
+      "file_size_limit_bytes": 104857600,
+      "nofile_limit": 1024,
+      "test_timeout_seconds": 120,
+      "install_timeout_seconds": 300,
+      "user": "65534:65534",
+      "test_network": "none",
+      "install_network": "none"
+    }
+  },
+  "infra_error_code": null,
+  "infra_error_detail": null,
+  "peak_memory_bytes": 30198988,
+  "max_cpu_percent": 100.27,
+  "cgroup_memory_peak_bytes": 30334976,
+  "cgroup_cpu_usage_usec": 1478692
+}

@@ -1,0 +1,29 @@
+{
+  "patch_format": "block_replacement",
+  "target_files": [
+    "src/cachetools/__init__.py"
+  ],
+  "changes": [
+    {
+      "path": "src/cachetools/__init__.py",
+      "old_block": "    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link",
+      "new_block": "    def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):\n        cache_setitem(self, key, value)\n        if key in self.__links:\n            self.__touch(key)\n            return\n        root = self.__root\n        link = root.next\n        if link.count != 1:\n            link = LFUCache._Link(1)\n            link.next = root.next\n            root.next = link.next.prev = link\n            link.prev = root\n        link.keys.add(key)\n        self.__links[key] = link\n        if not (self.timer() < link.expires):\n            self.__links.pop(key)\n            link.unlink()"
+    }
+  ],
+  "rationale": "Ensure that the cache properly evicts the key when the new value is expired by overriding the __setitem__ method to handle expired items more strictly.",
+  "related_error_category": "PYTEST_ASSERTION_FAILURE",
+  "analysis_record_id": "09d94197dc6a4a20963767a73218487d",
+  "base_commit_sha": "e3dbff240f4e95406b15c30b11c14d67e7a8b87a",
+  "canonical_diff": "--- a/src/cachetools/__init__.py\n+++ b/src/cachetools/__init__.py\n@@ -237,6 +237,9 @@\n             link.prev = root\n         link.keys.add(key)\n         self.__links[key] = link\n+        if not (self.timer() < link.expires):\n+            self.__links.pop(key)\n+            link.unlink()\n \n     def __delitem__(self, key, cache_delitem=Cache.__delitem__):\n         cache_delitem(self, key)\n",
+  "files_changed": 1,
+  "lines_added": 3,
+  "lines_removed": 0,
+  "patch_bytes": 389,
+  "patch_sha256": "381b2d0db420044967e183a91d7b7cf734885d8af3888f4750d95fa26d6c3a53",
+  "base_file_sha256": {
+    "src/cachetools/__init__.py": "a4869ebbdf7be86c5b4f699dba1555d0e2783cf608cf83f7baa2e7e99c7ddc19"
+  },
+  "new_file_sha256": {
+    "src/cachetools/__init__.py": "b06c103cf92203581defb0f8086e1ad94f4f5de76ba4a5f98ed7e541998e4330"
+  }
+}

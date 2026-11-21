@@ -1,0 +1,32 @@
+[
+ {
+  "run": "shpa-v2-pilot-b-r3-1",
+  "status": {
+   "COMPLETED": 10
+  },
+  "outcome": {
+   "invalid_patch": 3,
+   "patch_apply_failed": 5,
+   "unsupported_by_classifier": 2
+  },
+  "success": 0,
+  "by_model_success": {},
+  "repair_outcomes": {
+   "FAILED_MAX_ATTEMPTS": 8
+  },
+  "patch_rejections": {
+   "test_file_forbidden": 6,
+   "block_not_found": 11,
+   "-": 3,
+   "duplicate_patch": 2,
+   "block_ambiguous": 2
+  },
+  "security_invalid_patches": 21,
+  "applied_patches": 3,
+  "infra_errors": {},
+  "llm_failed_calls": 0,
+  "pull_request_operations": 0,
+  "max_llm_memory_mib": 5158,
+  "problems": []
+ }
+]

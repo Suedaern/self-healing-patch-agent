@@ -1,0 +1,12 @@
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -237,6 +237,9 @@
+             link.prev = root
+         link.keys.add(key)
+         self.__links[key] = link
++        if not (self.timer() < link.expires):
++            self.__links.pop(key)
++            link.unlink()
+ 
+     def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+         cache_delitem(self, key)

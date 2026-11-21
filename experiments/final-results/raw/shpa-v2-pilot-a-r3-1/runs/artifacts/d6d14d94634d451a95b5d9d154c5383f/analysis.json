@@ -1,0 +1,297 @@
+{
+  "outcome": "SUCCESS",
+  "record_id": "93a4bac570154bfb830fae13e2e6a1d6",
+  "classification": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "primary": {
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "exception_type": "AssertionError",
+      "message": "assert {'$id': 'my-i...: None}}, ...} == {'$id': 'my-i...'null'}}, ...}",
+      "raw_path": null,
+      "file": null,
+      "line": null,
+      "symbol": null,
+      "frames": [],
+      "evidence": [
+        "    def test_json_schema_const_is_none():",
+        "        s = Schema({\"test\": None})",
+        ">       assert s.json_schema(\"my-id\") == {",
+        "            \"$schema\": \"http://json-schema.org/draft-07/schema#\",",
+        "            \"$id\": \"my-id\",",
+        "            \"properties\": {\"test\": {\"type\": \"null\"}},",
+        "            \"required\": [\"test\"],",
+        "            \"additionalProperties\": False,",
+        "            \"type\": \"object\",",
+        "        }",
+        "E       AssertionError: assert {'$id': 'my-i...: None}}, ...} == {'$id': 'my-i...'null'}}, ...}"
+      ],
+      "job": "test",
+      "log_line": 19,
+      "occurrences": 1
+    },
+    "findings": [
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "assert {'$id': 'my-i...: None}}, ...} == {'$id': 'my-i...'null'}}, ...}",
+        "raw_path": null,
+        "file": null,
+        "line": null,
+        "symbol": null,
+        "frames": [],
+        "evidence": [
+          "    def test_json_schema_const_is_none():",
+          "        s = Schema({\"test\": None})",
+          ">       assert s.json_schema(\"my-id\") == {",
+          "            \"$schema\": \"http://json-schema.org/draft-07/schema#\",",
+          "            \"$id\": \"my-id\",",
+          "            \"properties\": {\"test\": {\"type\": \"null\"}},",
+          "            \"required\": [\"test\"],",
+          "            \"additionalProperties\": False,",
+          "            \"type\": \"object\",",
+          "        }",
+          "E       AssertionError: assert {'$id': 'my-i...: None}}, ...} == {'$id': 'my-i...'null'}}, ...}"
+        ],
+        "job": "test",
+        "log_line": 19,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "Omitting 5 identical items, use -vv to show | Differing items: | {'properties': {'test': {'type': None}}} != {'properties': {'test': {'type': 'null'}}} | Use -v to get more diff",
+        "raw_path": "test_schema.py",
+        "file": "test_schema.py",
+        "line": 1146,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "test_schema.py",
+            "repo_path": "test_schema.py",
+            "line": 1146,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "E",
+          "E         Omitting 5 identical items, use -vv to show",
+          "E         Differing items:",
+          "E         {'properties': {'test': {'type': None}}} != {'properties': {'test': {'type': 'null'}}}",
+          "E         Use -v to get more diff",
+          "test_schema.py:1146: AssertionError"
+        ],
+        "job": "test",
+        "log_line": 26,
+        "occurrences": 1
+      }
+    ],
+    "ambiguous": false,
+    "reason": "highest-priority finding (PYTEST_ASSERTION_FAILURE); 1 other finding(s) kept",
+    "log_excerpt": "## Primary error evidence\n    def test_json_schema_const_is_none():\n        s = Schema({\"test\": None})\n>       assert s.json_schema(\"my-id\") == {\n            \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n            \"$id\": \"my-id\",\n            \"properties\": {\"test\": {\"type\": \"null\"}},\n            \"required\": [\"test\"],\n            \"additionalProperties\": False,\n            \"type\": \"object\",\n        }\nE       AssertionError: assert {'$id': 'my-i...: None}}, ...} == {'$id': 'my-i...'null'}}, ...}\n\n## Other findings\n- [PYTEST_ASSERTION_FAILURE] AssertionError Omitting 5 identical items, use -vv to show | Differing items: | {'properties': {'test': {'type': None}}} != {'properties': {'test': {'type': 'null'}}} | Use -v to get more diff (test_schema.py:1146)"
+  },
+  "context": {
+    "snippets": [
+      {
+        "path": "test_schema.py",
+        "start_line": 1,
+        "end_line": 35,
+        "content": "from __future__ import with_statement\n\nimport copy\nimport json\nimport os\nimport platform\nimport re\nimport sys\nfrom collections import defaultdict, namedtuple\nfrom functools import partial\nfrom operator import methodcaller\n\ntry:\n    from unittest.mock import Mock\nexcept ImportError:\n    from mock import Mock\nfrom pytest import mark, raises\n\nfrom schema import (\n    And,\n    Const,\n    Forbidden,\n    Hook,\n    Literal,\n    Optional,\n    Or,\n    Regex,\n    Schema,\n    SchemaError,\n    SchemaForbiddenKeyError,\n    SchemaMissingKeyError,\n    SchemaUnexpectedTypeError,\n    SchemaWrongKeyError,\n    Use,\n)",
+        "reason": "module imports",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "test_schema.py",
+        "start_line": 1144,
+        "end_line": 1153,
+        "content": "def test_json_schema_const_is_none():\n    s = Schema({\"test\": None})\n    assert s.json_schema(\"my-id\") == {\n        \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n        \"$id\": \"my-id\",\n        \"properties\": {\"test\": {\"type\": \"null\"}},\n        \"required\": [\"test\"],\n        \"additionalProperties\": False,\n        \"type\": \"object\",\n    }",
+        "reason": "located finding of primary error location (AssertionError) [R1]; enclosing definition",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "schema/__init__.py",
+        "start_line": 57,
+        "end_line": 86,
+        "content": "class SchemaError(Exception):\n    \"\"\"Error during Schema validation.\"\"\"\n\n    def __init__(\n        self,\n        autos: Union[Sequence[Union[str, None]], None],\n        errors: Union[List, str, None] = None,\n    ):\n        self.autos = autos if isinstance(autos, List) else [autos]\n        self.errors = errors if isinstance(errors, List) else [errors]\n        Exception.__init__(self, self.code)\n\n    @property\n    def code(self) -> str:\n        \"\"\"Remove duplicates in autos and errors list and combine them into a single message.\"\"\"\n\n        def uniq(seq: Iterable[Union[str, None]]) -> List[str]:\n            \"\"\"Utility function to remove duplicates while preserving the order.\"\"\"\n            seen: Set[str] = set()\n            unique_list: List[str] = []\n            for x in seq:\n                if x is not None and x not in seen:\n                    seen.add(x)\n                    unique_list.append(x)\n            return unique_list\n\n        data_set = uniq(self.autos)\n        error_list = uniq(self.errors)\n\n        return \"\\n\".join(error_list if error_list else data_set)",
+        "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaError]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "schema/__init__.py",
+        "start_line": 89,
+        "end_line": 93,
+        "content": "class SchemaWrongKeyError(SchemaError):\n    \"\"\"Error Should be raised when an unexpected key is detected within the\n    data set being.\"\"\"\n\n    pass",
+        "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaWrongKeyError]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "schema/__init__.py",
+        "start_line": 96,
+        "end_line": 100,
+        "content": "class SchemaMissingKeyError(SchemaError):\n    \"\"\"Error should be raised when a mandatory key is not found within the\n    data set being validated\"\"\"\n\n    pass",
+        "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaMissingKeyError]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "schema/__init__.py",
+        "start_line": 109,
+        "end_line": 113,
+        "content": "class SchemaForbiddenKeyError(SchemaError):\n    \"\"\"Error should be raised when a forbidden key is found within the\n    data set being validated, and its value matches the value that was specified\"\"\"\n\n    pass",
+        "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaForbiddenKeyError]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "schema/__init__.py",
+        "start_line": 116,
+        "end_line": 120,
+        "content": "class SchemaUnexpectedTypeError(SchemaError):\n    \"\"\"Error should be raised when a type mismatch is detected within the\n    data set being validated.\"\"\"\n\n    pass",
+        "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [SchemaUnexpectedTypeError]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "schema/__init__.py",
+        "start_line": 127,
+        "end_line": 171,
+        "content": "class And(Generic[TSchema]):\n    \"\"\"\n    Utility function to combine validation directives in AND Boolean fashion.\n    \"\"\"\n\n    def __init__(\n        self,\n        *args: Union[TSchema, Callable[..., Any]],\n        error: Union[str, None] = None,\n        ignore_extra_keys: bool = False,\n        schema: Union[Type[TSchema], None] = None,\n    ) -> None:\n        self._args: Tuple[Union[TSchema, Callable[..., Any]], ...] = args\n        self._error: Union[str, None] = error\n        self._ignore_extra_keys: bool = ignore_extra_keys\n        self._schema_class: Type[TSchema] = schema if schema is not None else Schema\n\n    def __repr__(self) -> str:\n        return f\"{self.__class__.__name__}({', '.join(repr(a) for a in self._args)})\"\n\n    @property\n    def args(self) -> Tuple[Union[TSchema, Callable[..., Any]], ...]:\n        \"\"\"The provided parameters\"\"\"\n        return self._args\n\n    def validate(self, data: Any, **kwargs: Any) -> Any:\n        \"\"\"\n        Validate data using defined sub schema/expressions ensuring all\n        values are valid.\n        :param data: Data to be validated with sub defined schemas.\n        :return: Returns validated data.\n        \"\"\"\n        # Annotate sub_schema with the type returned by _build_schema\n        for sub_schema in self._build_schemas():  # type: TSchema\n            data = sub_schema.validate(data, **kwargs)\n        return data\n\n    def _build_schemas(self) -> List[TSchema]:\n        return [self._build_schema(s) for s in self._args]\n\n    def _build_schema(self, arg: Any) -> TSchema:\n        # Assume self._schema_class(arg, ...) returns an instance of TSchema\n        return self._schema_class(\n            arg, error=self._error, ignore_extra_keys=self._ignore_extra_keys\n        )",
+        "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [And]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "schema/__init__.py",
+        "start_line": 174,
+        "end_line": 223,
+        "content": "class Or(And[TSchema]):\n    \"\"\"Utility function to combine validation directives in a OR Boolean\n    fashion.\n\n    If one wants to make an xor, one can provide only_one=True optional argument\n    to the constructor of this object. When a validation was performed for an\n    xor-ish Or instance and one wants to use it another time, one needs to call\n    reset() to put the match_count back to 0.\"\"\"\n\n    def __init__(\n        self,\n        *args: Union[TSchema, Callable[..., Any]],\n        only_one: bool = False,\n        **kwargs: Any,\n    ) -> None:\n        self.only_one: bool = only_one\n        self.match_count: int = 0\n        super().__init__(*args, **kwargs)\n\n    def reset(self) -> None:\n        failed: bool = self.match_count > 1 and self.only_one\n        self.match_count = 0\n        if failed:\n            raise SchemaOnlyOneAllowedError(\n                [\"There are multiple keys present from the %r condition\" % self]\n            )\n\n    def validate(self, data: Any, **kwargs: Any) -> Any:\n        \"\"\"\n        Validate data using sub defined schema/expressions ensuring at least\n        one value is valid.\n        :param data: data to be validated by provided schema.\n        :return: return validated data if not validation\n        \"\"\"\n        autos: List[str] = []\n        errors: List[Union[str, None]] = []\n        for sub_schema in self._build_schemas():\n            try:\n                validation: Any = sub_schema.validate(data, **kwargs)\n                self.match_count += 1\n                if self.match_count > 1 and self.only_one:\n                    break\n                return validation\n            except SchemaError as _x:\n                autos += _x.autos\n                errors += _x.errors\n        raise SchemaError(\n            [\"%r did not validate %r\" % (self, data)] + autos,\n            [self._error.format(data) if self._error else None] + errors,\n        )",
+        "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Or]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "schema/__init__.py",
+        "start_line": 226,
+        "end_line": 286,
+        "content": "class Regex:\n    \"\"\"\n    Enables schema.py to validate string using regular expressions.\n    \"\"\"\n\n    # Map all flags bits to a more readable description\n    NAMES = [\n        \"re.ASCII\",\n        \"re.DEBUG\",\n        \"re.VERBOSE\",\n        \"re.UNICODE\",\n        \"re.DOTALL\",\n        \"re.MULTILINE\",\n        \"re.LOCALE\",\n        \"re.IGNORECASE\",\n        \"re.TEMPLATE\",\n    ]\n\n    def __init__(\n        self, pattern_str: str, flags: int = 0, error: Union[str, None] = None\n    ) -> None:\n        self._pattern_str: str = pattern_str\n        flags_list = [\n            Regex.NAMES[i] for i, f in enumerate(f\"{flags:09b}\") if f != \"0\"\n        ]  # Name for each bit\n\n        self._flags_names: str = \", flags=\" + \"|\".join(flags_list) if flags_list else \"\"\n        self._pattern: re.Pattern = re.compile(pattern_str, flags=flags)\n        self._error: Union[str, None] = error\n\n    def __repr__(self) -> str:\n        return f\"{self.__class__.__name__}({self._pattern_str!r}{self._flags_names})\"\n\n    @property\n    def pattern_str(self) -> str:\n        \"\"\"The pattern string for the represented regular expression\"\"\"\n        return self._pattern_str\n\n    def validate(self, data: str, **kwargs: Any) -> str:\n        \"\"\"\n        Validates data using the defined regex.\n        :param data: Data to be validated.\n        :return: Returns validated data.\n        \"\"\"\n        e = self._error\n\n        try:\n            if self._pattern.search(data):\n                return data\n            else:\n                error_message = (\n                    e.format(data)\n                    if e\n                    else f\"{data!r} does not match {self._pattern_str!r}\"\n                )\n                raise SchemaError(error_message)\n        except TypeError:\n            error_message = (\n                e.format(data) if e else f\"{data!r} is not string nor buffer\"\n            )\n            raise SchemaError(error_message)",
+        "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Regex]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "schema/__init__.py",
+        "start_line": 289,
+        "end_line": 319,
+        "content": "class Use:\n    \"\"\"\n    For more general use cases, you can use the Use class to transform\n    the data while it is being validated.\n    \"\"\"\n\n    def __init__(\n        self, callable_: Callable[[Any], Any], error: Union[str, None] = None\n    ) -> None:\n        if not callable(callable_):\n            raise TypeError(f\"Expected a callable, not {callable_!r}\")\n        self._callable: Callable[[Any], Any] = callable_\n        self._error: Union[str, None] = error\n\n    def __repr__(self) -> str:\n        return f\"{self.__class__.__name__}({self._callable!r})\"\n\n    def validate(self, data: Any, **kwargs: Any) -> Any:\n        try:\n            return self._callable(data)\n        except SchemaError as x:\n            raise SchemaError(\n                [None] + x.autos,\n                [self._error.format(data) if self._error else None] + x.errors,\n            )\n        except BaseException as x:\n            f = _callable_str(self._callable)\n            raise SchemaError(\n                \"%s(%r) raised %r\" % (f, data, x),\n                self._error.format(data) if self._error else None,\n            )",
+        "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Use]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "schema/__init__.py",
+        "start_line": 350,
+        "end_line": 538,
+        "content": "class Schema(object):\n    \"\"\"\n    Entry point of the library, use this class to instantiate validation\n    schema for the data that will be validated.\n    \"\"\"\n\n    def __init__(\n        self,\n        schema: Any,\n        error: Union[str, None] = None,\n        ignore_extra_keys: bool = False,\n        name: Union[str, None] = None,\n        description: Union[str, None] = None,\n        as_reference: bool = False,\n    ) -> None:\n        self._schema: Any = schema\n        self._error: Union[str, None] = error\n        self._ignore_extra_keys: bool = ignore_extra_keys\n        self._name: Union[str, None] = name\n        self._description: Union[str, None] = description\n        self.as_reference: bool = as_reference\n\n        if as_reference and name is None:\n            raise ValueError(\"Schema used as reference should have a name\")\n\n    def __repr__(self):\n        return \"%s(%r)\" % (self.__class__.__name__, self._schema)\n\n    @property\n    def schema(self) -> Any:\n        return self._schema\n\n    @property\n    def description(self) -> Union[str, None]:\n        return self._description\n\n    @property\n    def name(self) -> Union[str, None]:\n        return self._name\n\n    @property\n    def ignore_extra_keys(self) -> bool:\n        return self._ignore_extra_keys\n\n    @staticmethod\n    def _dict_key_priority(s) -> float:\n        \"\"\"Return priority for a given key object.\"\"\"\n        if isinstance(s, Hook):\n            return _priority(s._schema) - 0.5\n        if isinstance(s, Optional):\n            return _priority(s._schema) + 0.5\n        return _priority(s)\n\n    @staticmethod\n    def _is_optional_type(s: Any) -> bool:\n        \"\"\"Return True if the given key is optional (does not have to be found)\"\"\"\n        return any(isinstance(s, optional_type) for optional_type in [Optional, Hook])\n\n    def is_valid(self, data: Any, **kwargs: Dict[str, Any]) -> bool:\n        \"\"\"Return whether the given data has passed all the validations\n        that were specified in the given schema.\n        \"\"\"\n        try:\n            self.validate(data, **kwargs)\n        except SchemaError:\n            return False\n        else:\n            return True\n\n    def _prepend_schema_name(self, message: str) -> str:\n        \"\"\"\n        If a custom schema name has been defined, prepends it to the error\n        message that gets raised when a schema error occurs.\n        \"\"\"\n        if self._name:\n            message = \"{0!r} {1!s}\".format(self._name, message)\n        return message\n\n    def validate(self, data: Any, **kwargs: Dict[str, Any]) -> Any:\n        Schema = self.__class__\n        s: Any = self._schema\n        e: Union[str, None] = self._error\n        i: bool = self._ignore_extra_keys\n\n        if isinstance(s, Literal):\n            s = s.schema\n\n        flavor = _priority(s)\n        if flavor == ITERABLE:\n            data = Schema(type(s), error=e).validate(data, **kwargs)\n            o: Or = Or(*s, error=e, schema=Schema, ignore_extra_keys=i)\n            return type(data)(o.validate(d, **kwargs) for d in data)\n        if flavor == DICT:\n            exitstack = ExitStack()\n            data = Schema(dict, error=e).validate(data, **kwargs)\n            new: Dict = type(data)()  # new - is a dict of the validated values\n            coverage: Set = set()  # matched schema keys\n            # for each key and value find a schema entry matching them, if any\n            sorted_skeys = sorted(s, key=self._dict_key_priority)\n            for skey in sorted_skeys:\n                if hasattr(skey, \"reset\"):\n                    exitstack.callback(skey.reset)\n\n            with exitstack:\n                # Evaluate dictionaries last\n                data_items = sorted(\n                    data.items(), key=lambda value: isinstance(value[1], dict)\n                )\n                for key, value in data_items:\n                    for skey in sorted_skeys:\n                        svalue = s[skey]\n                        try:\n                            nkey = Schema(skey, error=e).validate(key, **kwargs)\n                        except SchemaError:\n                            pass\n                        else:\n                            if isinstance(skey, Hook):\n                                # As the content of the value makes little sense for\n                                # keys with a hook, we reverse its meaning:\n                                # we will only call the handler if the value does match\n                                # In the case of the forbidden key hook,\n                                # we will raise the SchemaErrorForbiddenKey exception\n                                # on match, allowing for excluding a key only if its\n                                # value has a certain type, and allowing Forbidden to\n                                # work well in combination with Optional.\n                                try:\n                                    nvalue = Schema(svalue, error=e).validate(\n                                        value, **kwargs\n                                    )\n                                except SchemaError:\n                                    continue\n                                skey.handler(nkey, data, e)\n                            else:\n                                try:\n                                    nvalue = Schema(\n                                        svalue, error=e, ignore_extra_keys=i\n                                    ).validate(value, **kwargs)\n                                except SchemaError as x:\n                                    k = \"Key '%s' error:\" % nkey\n                                    message = self._prepend_schema_name(k)\n                                    raise SchemaError(\n                                        [message] + x.autos,\n                                        [e.format(data) if e else None] + x.errors,\n                                    )\n                                else:\n                                    new[nkey] = nvalue\n                                    coverage.add(skey)\n                                    break\n            required = set(k for k in s if not self._is_optional_type(k))\n            if not required.issubset(coverage):\n                missing_keys = required - coverage\n                s_missing_keys = \", \".join(\n                    repr(k) for k in sorted(missing_keys, key=repr)\n                )\n                message = \"Missing key%s: %s\" % (\n                    _plural_s(missing_keys),\n                    s_missing_keys,\n                )\n                message = self._prepend_schema_name(message)\n                raise SchemaMissingKeyError(message, e.format(data) if e else None)\n            if not self._ignore_extra_keys and (len(new) != len(data)):\n                wrong_keys = set(data.keys()) - set(new.keys())\n                s_wrong_keys = \", \".join(repr(k) for k in sorted(wrong_keys, key=repr))\n                message = \"Wrong key%s %s in %r\" % (\n                    _plural_s(wrong_keys),\n                    s_wrong_keys,\n                    data,\n                )\n                message = self._prepend_schema_name(message)\n                raise SchemaWrongKeyError(message, e.format(data) if e else None)\n\n            # Apply default-having optionals that haven't been used:\n            defaults = (\n                set(k for k in s if isinstance(k, Optional) and hasattr(k, \"default\"))\n                - coverage\n            )\n            for default in defaults:\n                new[default.key] = (\n                    _invoke_with_optional_kwargs(default.default, **kwargs)\n                    if callable(default.default)\n                    else default.default\n                )\n\n            return new\n        if flavor == TYPE:\n            if isinstance(data, s) and not (isinstance(data, bool) and s == int):\n                return data\n            else:\n                message = \"%r should be instance of %r\" % (data, s.__name__)",
+        "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Schema]",
+        "truncated": true,
+        "redacted": false
+      },
+      {
+        "path": "schema/__init__.py",
+        "start_line": 862,
+        "end_line": 893,
+        "content": "class Optional(Schema):\n    \"\"\"Marker for an optional part of the validation Schema.\"\"\"\n\n    _MARKER = object()\n\n    def __init__(self, *args: Any, **kwargs: Any) -> None:\n        default: Any = kwargs.pop(\"default\", self._MARKER)\n        super(Optional, self).__init__(*args, **kwargs)\n        if default is not self._MARKER:\n            if _priority(self._schema) != COMPARABLE:\n                raise TypeError(\n                    \"Optional keys with defaults must have simple, \"\n                    \"predictable values, like literal strings or ints. \"\n                    f'\"{self._schema!r}\" is too complex.'\n                )\n            self.default = default\n            self.key = str(self._schema)\n\n    def __hash__(self) -> int:\n        return hash(self._schema)\n\n    def __eq__(self, other: Any) -> bool:\n        return (\n            self.__class__ is other.__class__\n            and getattr(self, \"default\", self._MARKER)\n            == getattr(other, \"default\", self._MARKER)\n            and self._schema == other._schema\n        )\n\n    def reset(self) -> None:\n        if hasattr(self._schema, \"reset\"):\n            self._schema.reset()",
+        "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Optional]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "schema/__init__.py",
+        "start_line": 896,
+        "end_line": 900,
+        "content": "class Hook(Schema):\n    def __init__(self, *args: Any, **kwargs: Any) -> None:\n        self.handler: Callable[..., Any] = kwargs.pop(\"handler\", lambda *args: None)\n        super(Hook, self).__init__(*args, **kwargs)\n        self.key = self._schema",
+        "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Hook]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "schema/__init__.py",
+        "start_line": 903,
+        "end_line": 912,
+        "content": "class Forbidden(Hook):\n    def __init__(self, *args: Any, **kwargs: Any) -> None:\n        kwargs[\"handler\"] = self._default_function\n        super(Forbidden, self).__init__(*args, **kwargs)\n\n    @staticmethod\n    def _default_function(nkey: Any, data: Any, error: Any) -> NoReturn:\n        raise SchemaForbiddenKeyError(\n            f\"Forbidden key encountered: {nkey!r} in {data!r}\", error\n        )",
+        "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Forbidden]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "schema/__init__.py",
+        "start_line": 915,
+        "end_line": 942,
+        "content": "class Literal:\n    def __init__(\n        self,\n        value: Any,\n        description: Union[str, None] = None,\n        title: Union[str, None] = None,\n    ) -> None:\n        self._schema: Any = value\n        self._description: Union[str, None] = description\n        self._title: Union[str, None] = title\n\n    def __str__(self) -> str:\n        return str(self._schema)\n\n    def __repr__(self) -> str:\n        return f'Literal(\"{self._schema}\", description=\"{self._description or \"\"}\")'\n\n    @property\n    def description(self) -> Union[str, None]:\n        return self._description\n\n    @property\n    def title(self) -> Union[str, None]:\n        return self._title\n\n    @property\n    def schema(self) -> Any:\n        return self._schema",
+        "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Literal]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "schema/__init__.py",
+        "start_line": 945,
+        "end_line": 948,
+        "content": "class Const(Schema):\n    def validate(self, data: Any, **kwargs: Any) -> Any:\n        super(Const, self).validate(data, **kwargs)\n        return data",
+        "reason": "definitions imported by failing test test_schema.py: And, Const, Forbidden, Hook, Literal, Optional, Or, Regex, Schema, SchemaError, SchemaForbiddenKeyError, SchemaMissingKeyError, SchemaUnexpectedTypeError, SchemaWrongKeyError, Use [R1] [Const]",
+        "truncated": false,
+        "redacted": false
+      }
+    ],
+    "omitted": [],
+    "total_chars": 20018,
+    "estimated_tokens": 5005,
+    "budget_tokens": 6000,
+    "builder_version": null,
+    "budget_counter": null,
+    "budget_tokens_used": null,
+    "measured_tokens": null,
+    "tokenizer": null,
+    "dropped": [],
+    "unresolved": []
+  },
+  "analysis": {
+    "result": {
+      "error_category": "PYTEST_ASSERTION_FAILURE",
+      "root_cause": "The `Schema` instance created with `{",
+      "explanation": "The `Schema` instance created in `test_json_schema_const_is_none()` expects the key `test` to be present and its value to be `None`, but the generated JSON schema does not include the `type: null` specification.",
+      "affected_files": [
+        "test_schema.py"
+      ],
+      "evidence": [
+        "assert s.json_schema(\"my-id\") == {",
+        "{'$id': 'my-id',",
+        "{'properties': {'test': {'type': 'null'}},",
+        "{'required': ['test'],",
+        "{'additionalProperties': False,",
+        "{'type': 'object',",
+        "{'properties': {'test': {'type': None}}},",
+        "{'properties': {'test': {'type': 'null'}}}",
+        "{'required': ['test']}",
+        "{'additionalProperties': False}",
+        "{'type': 'object'}",
+        "{'properties': {'test': {'type': 'null'}}}",
+        "{'required': ['test']}",
+        "{'additionalProperties': False}",
+        "{'type': 'object'}",
+        "{'properties': {'test': {'type': 'null'}}}"
+      ],
+      "proposed_fix": "Ensure that the `Schema` instance created in `test_json_schema_const_is_none()` correctly reflects the expected type of the `test` key. The current implementation seems to be missing the `type: null` specification.",
+      "confidence": 0.95,
+      "is_supported": true,
+      "requires_human_review": false,
+      "limitations": []
+    },
+    "classifier_category": "PYTEST_ASSERTION_FAILURE",
+    "final_category": "PYTEST_ASSERTION_FAILURE",
+    "warnings": []
+  },
+  "invalid_reason": null
+}

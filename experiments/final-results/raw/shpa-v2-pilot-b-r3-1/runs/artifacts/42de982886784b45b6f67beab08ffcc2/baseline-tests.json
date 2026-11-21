@@ -1,0 +1,1003 @@
+{
+  "status": "FAILED",
+  "source_ref": "00b43f34a14a48f7e01da30da2c9e693b9c9e834",
+  "exit_code": 1,
+  "timed_out": false,
+  "collected": 117,
+  "total": 117,
+  "passed": 116,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "xfailed": 0,
+  "xpassed": 0,
+  "duration_ms": 1497,
+  "tests": [
+    {
+      "nodeid": "test_schema.py::test_schema",
+      "outcome": "passed",
+      "duration_s": 0.000576,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_validate_file",
+      "outcome": "passed",
+      "duration_s": 0.000435,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_and",
+      "outcome": "passed",
+      "duration_s": 0.000316,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_or",
+      "outcome": "passed",
+      "duration_s": 0.00033,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_or_only_one",
+      "outcome": "passed",
+      "duration_s": 0.000972,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_test",
+      "outcome": "passed",
+      "duration_s": 0.000298,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_regex",
+      "outcome": "passed",
+      "duration_s": 0.000744,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_validate_list",
+      "outcome": "passed",
+      "duration_s": 0.000418,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_list_tuple_set_frozenset",
+      "outcome": "passed",
+      "duration_s": 0.000415,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_strictly",
+      "outcome": "passed",
+      "duration_s": 0.000333,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_dict",
+      "outcome": "passed",
+      "duration_s": 0.000686,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_dict_keys",
+      "outcome": "passed",
+      "duration_s": 0.000377,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_ignore_extra_keys",
+      "outcome": "passed",
+      "duration_s": 0.000445,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_ignore_extra_keys_validation_and_return_keys",
+      "outcome": "passed",
+      "duration_s": 0.00037,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_dict_forbidden_keys",
+      "outcome": "passed",
+      "duration_s": 0.000444,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_dict_hook",
+      "outcome": "passed",
+      "duration_s": 0.000476,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_dict_optional_keys",
+      "outcome": "passed",
+      "duration_s": 0.0005,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_dict_optional_defaults",
+      "outcome": "passed",
+      "duration_s": 0.000392,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_dict_subtypes",
+      "outcome": "passed",
+      "duration_s": 0.000304,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_dict_key_error",
+      "outcome": "passed",
+      "duration_s": 0.000406,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_complex",
+      "outcome": "passed",
+      "duration_s": 0.000447,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_nice_errors",
+      "outcome": "passed",
+      "duration_s": 0.000381,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_use_error_handling",
+      "outcome": "passed",
+      "duration_s": 0.000289,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_or_error_handling",
+      "outcome": "passed",
+      "duration_s": 0.000346,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_and_error_handling",
+      "outcome": "passed",
+      "duration_s": 0.000323,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_schema_error_handling",
+      "outcome": "passed",
+      "duration_s": 0.000321,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_use_json",
+      "outcome": "passed",
+      "duration_s": 0.000393,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_error_reporting",
+      "outcome": "passed",
+      "duration_s": 0.000635,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_schema_repr",
+      "outcome": "passed",
+      "duration_s": 0.000269,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_validate_object",
+      "outcome": "passed",
+      "duration_s": 0.000299,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_issue_9_prioritized_key_comparison",
+      "outcome": "passed",
+      "duration_s": 0.000301,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_issue_9_prioritized_key_comparison_in_dicts",
+      "outcome": "passed",
+      "duration_s": 0.000422,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_missing_keys_exception_with_non_str_dict_keys",
+      "outcome": "passed",
+      "duration_s": 0.000573,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_issue_56_cant_rely_on_callables_to_have_name",
+      "outcome": "passed",
+      "duration_s": 0.00047,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_exception_handling_with_bad_validators",
+      "outcome": "passed",
+      "duration_s": 0.00044,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_issue_83_iterable_validation_return_type",
+      "outcome": "passed",
+      "duration_s": 0.000302,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_optional_key_convert_failed_randomly_while_with_another_optional_object",
+      "outcome": "passed",
+      "duration_s": 0.065528,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_copy",
+      "outcome": "passed",
+      "duration_s": 0.000379,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_inheritance",
+      "outcome": "passed",
+      "duration_s": 0.000466,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_inheritance_validate_kwargs",
+      "outcome": "passed",
+      "duration_s": 0.000561,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_inheritance_validate_kwargs_passed_to_nested_schema",
+      "outcome": "passed",
+      "duration_s": 0.000509,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_optional_callable_default_get_inherited_schema_validate_kwargs",
+      "outcome": "passed",
+      "duration_s": 0.000503,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_optional_callable_default_ignore_inherited_schema_validate_kwargs",
+      "outcome": "passed",
+      "duration_s": 0.000478,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_inheritance_optional",
+      "outcome": "passed",
+      "duration_s": 0.00051,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_literal_repr",
+      "outcome": "passed",
+      "duration_s": 0.000237,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema",
+      "outcome": "passed",
+      "duration_s": 0.000291,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_with_title",
+      "outcome": "passed",
+      "duration_s": 0.000252,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_types",
+      "outcome": "passed",
+      "duration_s": 0.000281,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_other_types",
+      "outcome": "passed",
+      "duration_s": 0.000278,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_nested",
+      "outcome": "passed",
+      "duration_s": 0.000258,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_nested_schema",
+      "outcome": "passed",
+      "duration_s": 0.000253,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_optional_key",
+      "outcome": "passed",
+      "duration_s": 0.000249,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_optional_key_nested",
+      "outcome": "passed",
+      "duration_s": 0.000258,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_or_key",
+      "outcome": "passed",
+      "duration_s": 0.000254,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_or_values",
+      "outcome": "passed",
+      "duration_s": 0.000254,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_or_values_nested",
+      "outcome": "passed",
+      "duration_s": 0.000301,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_or_values_with_optional",
+      "outcome": "passed",
+      "duration_s": 0.000264,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_regex",
+      "outcome": "passed",
+      "duration_s": 0.000417,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_ecma_compliant_regex",
+      "outcome": "passed",
+      "duration_s": 0.000381,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_or_types",
+      "outcome": "passed",
+      "duration_s": 0.000356,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_or_only_one",
+      "outcome": "passed",
+      "duration_s": 0.000383,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_and_types",
+      "outcome": "passed",
+      "duration_s": 0.000273,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_or_one_value",
+      "outcome": "passed",
+      "duration_s": 0.000309,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_const_is_none",
+      "outcome": "failed",
+      "duration_s": 0.000672,
+      "message": "AssertionError: assert {'$id': 'my-i...: None}}, ...} == {'$id': 'my-i...'null'}}, ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n  {'properties': {'test': {'type': None}}} != {'properties': {'test': {'type': 'null'}}}\n  Use -v to get more diff",
+      "traceback": "def test_json_schema_const_is_none():\n        s = Schema({\"test\": None})\n>       assert s.json_schema(\"my-id\") == {\n            \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n            \"$id\": \"my-id\",\n            \"properties\": {\"test\": {\"type\": \"null\"}},\n            \"required\": [\"test\"],\n            \"additionalProperties\": False,\n            \"type\": \"object\",\n        }\nE       AssertionError: assert {'$id': 'my-i...: None}}, ...} == {'$id': 'my-i...'null'}}, ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'properties': {'test': {'type': None}}} != {'properties': {'test': {'type': 'null'}}}\nE         Use -v to get more diff\n\ntest_schema.py:1146: AssertionError",
+      "exception_type": "AssertionError"
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_const_is_callable",
+      "outcome": "passed",
+      "duration_s": 0.000325,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_const_is_custom_type",
+      "outcome": "passed",
+      "duration_s": 0.000303,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_default_is_custom_type",
+      "outcome": "passed",
+      "duration_s": 0.000285,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_default_is_callable",
+      "outcome": "passed",
+      "duration_s": 0.000294,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_default_is_callable_with_args_passed_from_json_schema",
+      "outcome": "passed",
+      "duration_s": 0.000295,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_object_or_array_of_object",
+      "outcome": "passed",
+      "duration_s": 0.000314,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_and_simple",
+      "outcome": "passed",
+      "duration_s": 0.000269,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_and_list",
+      "outcome": "passed",
+      "duration_s": 0.00032,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_forbidden_key_ignored",
+      "outcome": "passed",
+      "duration_s": 0.000258,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_additional_properties[input_schema0-False-False]",
+      "outcome": "passed",
+      "duration_s": 0.000409,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_additional_properties[input_schema1-False-True]",
+      "outcome": "passed",
+      "duration_s": 0.000343,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_additional_properties[input_schema2-False-True]",
+      "outcome": "passed",
+      "duration_s": 0.000338,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_additional_properties[input_schema3-False-True]",
+      "outcome": "passed",
+      "duration_s": 0.000341,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_additional_properties[input_schema4-True-True]",
+      "outcome": "passed",
+      "duration_s": 0.000335,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_additional_properties_multiple",
+      "outcome": "passed",
+      "duration_s": 0.000286,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_root_not_dict[int-type-integer]",
+      "outcome": "passed",
+      "duration_s": 0.000378,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_root_not_dict[float-type-number]",
+      "outcome": "passed",
+      "duration_s": 0.00037,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_root_not_dict[list-type-array]",
+      "outcome": "passed",
+      "duration_s": 0.000372,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_root_not_dict[bool-type-boolean]",
+      "outcome": "passed",
+      "duration_s": 0.00037,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_root_not_dict[dict-type-object]",
+      "outcome": "passed",
+      "duration_s": 0.000608,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_root_not_dict[test-const-test]",
+      "outcome": "passed",
+      "duration_s": 0.000399,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_root_not_dict[input_schema6-enum-expected_value6]",
+      "outcome": "passed",
+      "duration_s": 0.000373,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_root_not_dict[input_schema7-anyOf-expected_value7]",
+      "outcome": "passed",
+      "duration_s": 0.000389,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_root_not_dict[input_schema8-allOf-expected_value8]",
+      "outcome": "passed",
+      "duration_s": 0.000387,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_array[input_schema0-enum-expected_value0]",
+      "outcome": "passed",
+      "duration_s": 0.000369,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_array[input_schema1-const-1]",
+      "outcome": "passed",
+      "duration_s": 0.000363,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_array[input_schema2-type-string]",
+      "outcome": "passed",
+      "duration_s": 0.000338,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_regex_root",
+      "outcome": "passed",
+      "duration_s": 0.000338,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_dict_type",
+      "outcome": "passed",
+      "duration_s": 0.000256,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_title_and_description",
+      "outcome": "passed",
+      "duration_s": 0.000257,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_description_nested",
+      "outcome": "passed",
+      "duration_s": 0.000298,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_description_or_nested",
+      "outcome": "passed",
+      "duration_s": 0.000291,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_literal_with_enum",
+      "outcome": "passed",
+      "duration_s": 0.0003,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_description_and_nested",
+      "outcome": "passed",
+      "duration_s": 0.000323,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_description",
+      "outcome": "passed",
+      "duration_s": 0.000324,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_description_with_default",
+      "outcome": "passed",
+      "duration_s": 0.000311,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_ref_in_list",
+      "outcome": "passed",
+      "duration_s": 0.000301,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_refs",
+      "outcome": "passed",
+      "duration_s": 0.000312,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_refs_is_smaller",
+      "outcome": "passed",
+      "duration_s": 0.001109,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_refs_no_missing",
+      "outcome": "passed",
+      "duration_s": 0.000713,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_definitions",
+      "outcome": "passed",
+      "duration_s": 0.000321,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_definitions_and_literals",
+      "outcome": "passed",
+      "duration_s": 0.000297,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_definitions_nested",
+      "outcome": "passed",
+      "duration_s": 0.00049,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_definitions_recursive",
+      "outcome": "passed",
+      "duration_s": 0.000359,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_definitions_invalid",
+      "outcome": "passed",
+      "duration_s": 0.000279,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_default_value",
+      "outcome": "passed",
+      "duration_s": 0.000292,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_default_value_with_literal",
+      "outcome": "passed",
+      "duration_s": 0.000315,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_default_is_none",
+      "outcome": "passed",
+      "duration_s": 0.000282,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_default_is_tuple",
+      "outcome": "passed",
+      "duration_s": 0.000278,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_json_schema_default_is_literal",
+      "outcome": "passed",
+      "duration_s": 0.000288,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_prepend_schema_name",
+      "outcome": "passed",
+      "duration_s": 0.000342,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_dict_literal_error_string",
+      "outcome": "passed",
+      "duration_s": 0.000305,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    },
+    {
+      "nodeid": "test_schema.py::test_callable_error",
+      "outcome": "passed",
+      "duration_s": 0.000248,
+      "message": null,
+      "traceback": null,
+      "exception_type": null
+    }
+  ],
+  "install": {
+    "status": "skipped",
+    "exit_code": 0,
+    "duration_ms": 972,
+    "output_tail": "\n",
+    "detail": "no requirements files"
+  },
+  "test_phase": {
+    "status": "failed",
+    "exit_code": 1,
+    "duration_ms": 1497,
+    "output_tail": "...............................................................F........ [ 61%]\n.............................................                            [100%]\n=================================== FAILURES ===================================\n________________________ test_json_schema_const_is_none ________________________\n\n    def test_json_schema_const_is_none():\n        s = Schema({\"test\": None})\n>       assert s.json_schema(\"my-id\") == {\n            \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n            \"$id\": \"my-id\",\n            \"properties\": {\"test\": {\"type\": \"null\"}},\n            \"required\": [\"test\"],\n            \"additionalProperties\": False,\n            \"type\": \"object\",\n        }\nE       AssertionError: assert {'$id': 'my-i...: None}}, ...} == {'$id': 'my-i...'null'}}, ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'properties': {'test': {'type': None}}} != {'properties': {'test': {'type': 'null'}}}\nE         Use -v to get more diff\n\ntest_schema.py:1146: AssertionError\n=============================== warnings summary ===============================\ntest_schema.py:1087\n  /work/test_schema.py:1087: SyntaxWarning: invalid escape sequence '\\/'\n    \"username\": {\"type\": \"string\", \"pattern\": \"^([a-zA-Z_][a-zA-Z0-9_]*)\\/$\"}\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED test_schema.py::test_json_schema_const_is_none - AssertionError: asser...\n1 failed, 116 passed, 1 warning in 0.54s\n",
+    "detail": null
+  },
+  "environment": {
+    "runner": "docker",
+    "image": "self-healing-test-runner:py3.13",
+    "image_id": "sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45",
+    "image_digest": "self-healing-test-runner@sha256:6473efb1a24c0babb89a3adb79168716e858fddad2cc998a39567104de976b45",
+    "python_version": "3.13.18",
+    "pytest_version": "8.3.4",
+    "install_network": "check",
+    "dependencies": [
+      "iniconfig==2.3.1",
+      "packaging==26.3",
+      "pip==26.2.2",
+      "pluggy==1.7.0",
+      "pytest==8.3.4"
+    ],
+    "dependencies_sha256": "bc926bde3d4946f6daa903346fc0e84bb89d5237373a9edc6f0b00b0adf4fd8c",
+    "limits": {
+      "memory": "1g",
+      "cpus": 1.0,
+      "pids_limit": 256,
+      "tmpfs_size": "256m",
+      "file_size_limit_bytes": 104857600,
+      "nofile_limit": 1024,
+      "test_timeout_seconds": 120,
+      "install_timeout_seconds": 300,
+      "user": "65534:65534",
+      "test_network": "none",
+      "install_network": "none"
+    }
+  },
+  "infra_error_code": null,
+  "infra_error_detail": null,
+  "peak_memory_bytes": null,
+  "max_cpu_percent": null,
+  "cgroup_memory_peak_bytes": 44253184,
+  "cgroup_cpu_usage_usec": 870436
+}

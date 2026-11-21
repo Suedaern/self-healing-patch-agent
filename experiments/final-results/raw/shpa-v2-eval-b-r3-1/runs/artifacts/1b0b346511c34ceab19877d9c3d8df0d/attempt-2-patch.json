@@ -1,0 +1,29 @@
+{
+  "patch_format": "block_replacement",
+  "target_files": [
+    "pyasn1/type/useful.py"
+  ],
+  "changes": [
+    {
+      "path": "pyasn1/type/useful.py",
+      "old_block": "        text += '.%d' % (dt.microsecond // 1000)",
+      "new_block": "        text += '.%06d' % dt.microsecond"
+    }
+  ],
+  "rationale": "The `GeneralizedTime` class is not correctly handling microsecond precision when converting from `datetime` to `GeneralizedTime` and back. The `fromDateTime` method should preserve the microsecond precision.",
+  "related_error_category": "PYTEST_ASSERTION_FAILURE",
+  "analysis_record_id": "ee58e34a93074d248654a59a1c2c3fac",
+  "base_commit_sha": "62012d350cdfaf95887afb371ca60ae6840dcb0f",
+  "canonical_diff": "--- a/pyasn1/type/useful.py\n+++ b/pyasn1/type/useful.py\n@@ -140,7 +140,7 @@\n         \"\"\"\n         text = dt.strftime(cls._yearsDigits == 4 and '%Y%m%d%H%M%S' or '%y%m%d%H%M%S')\n         if cls._hasSubsecond:\n-            text += '.%d' % (dt.microsecond // 1000)\n+            text += '.%06d' % dt.microsecond\n \n         if dt.utcoffset():\n             seconds = dt.utcoffset().seconds\n",
+  "files_changed": 1,
+  "lines_added": 1,
+  "lines_removed": 1,
+  "patch_bytes": 384,
+  "patch_sha256": "8fcca2c73123e76e3a9496cb2239cae90d00a8cf57f5bf9530db044596574297",
+  "base_file_sha256": {
+    "pyasn1/type/useful.py": "f89ede8f486a763176f61d79d1db4d98821c19c30183fcbe9caa9ca33be4fb8f"
+  },
+  "new_file_sha256": {
+    "pyasn1/type/useful.py": "b2ba75e4469d4d225431098d2fa675b590e84f401af7a66171f979804f8dd2c7"
+  }
+}

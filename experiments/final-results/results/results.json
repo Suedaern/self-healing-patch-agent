@@ -1,0 +1,4558 @@
+{
+ "analysis": "final-analysis-v1 (descriptive; pre-registered in freeze/README.md)",
+ "unit": "trial; one repetition per (arm, model, case)",
+ "interval": "Wilson score 95 %",
+ "no_hypothesis_tests": true,
+ "phases": {
+  "pilot": {
+   "benchmark": "benchmark/validation-v1",
+   "runs": {
+    "A": {
+     "run": "shpa-v2-pilot-a-r3-1",
+     "status": {
+      "COMPLETED": 10
+     },
+     "trial_executions": {
+      "COMPLETED": 10
+     },
+     "memory_guard_aborts": [],
+     "pull_request_operations": 0,
+     "webhook_deliveries": 0,
+     "started_at": "2026-11-21T04:48:20.163274+00:00",
+     "finished_at": "2026-11-21T05:23:37.183895+00:00",
+     "host_window": {
+      "samples": 2083,
+      "min_available_mib": 576,
+      "median_available_mib": 2048,
+      "samples_below_768_mib": 128,
+      "max_gpu_memory_used_mib": 2299,
+      "mean_gpu_utilization_pct": 49.9,
+      "max_pagefile_usage_mib": 2160,
+      "max_ollama_private_mib": 6243
+     }
+    },
+    "B": {
+     "run": "shpa-v2-pilot-b-r3-1",
+     "status": {
+      "COMPLETED": 10
+     },
+     "trial_executions": {
+      "COMPLETED": 10
+     },
+     "memory_guard_aborts": [],
+     "pull_request_operations": 0,
+     "webhook_deliveries": 0,
+     "started_at": "2026-11-21T05:23:54.284649+00:00",
+     "finished_at": "2026-11-21T05:59:19.001630+00:00",
+     "host_window": {
+      "samples": 2097,
+      "min_available_mib": 777,
+      "median_available_mib": 1903,
+      "samples_below_768_mib": 0,
+      "max_gpu_memory_used_mib": 2299,
+      "mean_gpu_utilization_pct": 55.2,
+      "max_pagefile_usage_mib": 2244,
+      "max_ollama_private_mib": 6216
+     }
+    },
+    "C": {
+     "run": "shpa-v2-pilot-c-r3-1",
+     "status": {
+      "COMPLETED": 10
+     },
+     "trial_executions": {
+      "COMPLETED": 10
+     },
+     "memory_guard_aborts": [],
+     "pull_request_operations": 0,
+     "webhook_deliveries": 0,
+     "started_at": "2026-11-21T05:59:32.662255+00:00",
+     "finished_at": "2026-11-21T06:38:12.662673+00:00",
+     "host_window": {
+      "samples": 2290,
+      "min_available_mib": 1574,
+      "median_available_mib": 1974,
+      "samples_below_768_mib": 0,
+      "max_gpu_memory_used_mib": 2301,
+      "mean_gpu_utilization_pct": 53.9,
+      "max_pagefile_usage_mib": 1936,
+      "max_ollama_private_mib": 6251
+     }
+    }
+   },
+   "overall": {
+    "trials": 30,
+    "supported_trials": 24,
+    "e2e_verified": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.138
+     ]
+    },
+    "first_attempt_success": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.138
+     ]
+    },
+    "analysis_valid": {
+     "k": 20,
+     "n": 24,
+     "rate": 0.833,
+     "ci95": [
+      0.641,
+      0.933
+     ]
+    },
+    "analysis_correct_file": {
+     "k": 12,
+     "n": 24,
+     "rate": 0.5,
+     "ci95": [
+      0.314,
+      0.686
+     ]
+    },
+    "model_declined_analysis": 3,
+    "trials_with_patch_step": {
+     "k": 20,
+     "n": 24,
+     "rate": 0.833,
+     "ci95": [
+      0.641,
+      0.933
+     ]
+    },
+    "trials_with_applied_patch": {
+     "k": 8,
+     "n": 24,
+     "rate": 0.333,
+     "ci95": [
+      0.18,
+      0.533
+     ]
+    },
+    "trials_patch_targets_reference_file": {
+     "k": 8,
+     "n": 24,
+     "rate": 0.333,
+     "ci95": [
+      0.18,
+      0.533
+     ]
+    },
+    "patch_steps": 58,
+    "patch_schema_valid_steps": {
+     "k": 57,
+     "n": 58,
+     "rate": 0.983,
+     "ci95": [
+      0.909,
+      0.997
+     ]
+    },
+    "patch_applied_steps": {
+     "k": 13,
+     "n": 58,
+     "rate": 0.224,
+     "ci95": [
+      0.136,
+      0.347
+     ]
+    },
+    "patch_security_rejections": 12,
+    "patch_rejection_codes": {
+     "test_file_forbidden": 12,
+     "duplicate_patch": 5,
+     "llm_output_truncated": 1,
+     "no_op_change": 2,
+     "block_not_found": 18,
+     "block_ambiguous": 4,
+     "syntax_error_after_patch": 3
+    },
+    "outcome_codes_supported": {
+     "model_declined_analysis": 3,
+     "invalid_patch": 9,
+     "schema_invalid_analysis": 1,
+     "output_truncated": 1,
+     "patch_apply_failed": 8,
+     "test_failure": 2
+    },
+    "outcome_families_supported": {
+     "model_declined": 3,
+     "invalid_patch": 9,
+     "schema_invalid": 1,
+     "llm_limit": 1,
+     "patch_apply_failed": 8,
+     "test_failure": 2
+    },
+    "unsupported": {
+     "trials": 6,
+     "rejected_before_llm": 6,
+     "stopped_before_llm": 6,
+     "successes": 0,
+     "outcome_codes": {
+      "unsupported_by_classifier": 6
+     }
+    },
+    "supported_rejected_by_classifier": 0,
+    "llm_calls": 90,
+    "llm_calls_per_supported_trial": {
+     "n": 24,
+     "median": 4.0,
+     "q1": 4,
+     "q3": 4,
+     "min": 1,
+     "max": 5,
+     "sum": 90
+    },
+    "llm_failed_calls": 1,
+    "input_tokens": 448635,
+    "output_tokens": 28226,
+    "max_exact_prompt_tokens": 9271,
+    "diagnosed_calls": 91,
+    "prompt_truncation_suspected_calls": 6,
+    "prompt_truncation_suspected_trials": 4,
+    "prompt_exceeds_context_calls": 6,
+    "budget_max_tokens_final": 6079,
+    "budget_over_6144": 0,
+    "budget_reduced_prompts": 19,
+    "budget_exceeded_refusals": 0,
+    "trial_s_supported": {
+     "n": 24,
+     "median": 196.7,
+     "q1": 102.7,
+     "q3": 418.1,
+     "min": 57.8,
+     "max": 614.4,
+     "sum": 6510.4
+    },
+    "llm_latency_s_supported": {
+     "n": 24,
+     "median": 144.5,
+     "q1": 88.7,
+     "q3": 385.5,
+     "min": 49.8,
+     "max": 565.7,
+     "sum": 5679.6
+    },
+    "output_tokens_per_s": {
+     "n": 24,
+     "median": 25.4,
+     "q1": 4.1,
+     "q3": 46.8,
+     "min": 3.6,
+     "max": 49.8,
+     "sum": 616.2
+    },
+    "llm_memory_mib_max": 5158,
+    "llm_vram_mib_max": 2211,
+    "gpu_used_mib_max": 2301,
+    "peak_container_mib_max": 38,
+    "monitor_min_available_mib": 576,
+    "monitor_trials_with_pressure": 2,
+    "monitor_max_gap_s": 2.336,
+    "monitor_cancelled_trials": 0,
+    "infra_error_codes": {},
+    "errors": []
+   },
+   "per_model": {
+    "qwen2.5-3b": {
+     "trials": 15,
+     "supported_trials": 12,
+     "e2e_verified": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.242
+      ]
+     },
+     "first_attempt_success": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.242
+      ]
+     },
+     "analysis_valid": {
+      "k": 9,
+      "n": 12,
+      "rate": 0.75,
+      "ci95": [
+       0.468,
+       0.911
+      ]
+     },
+     "analysis_correct_file": {
+      "k": 4,
+      "n": 12,
+      "rate": 0.333,
+      "ci95": [
+       0.138,
+       0.609
+      ]
+     },
+     "model_declined_analysis": 2,
+     "trials_with_patch_step": {
+      "k": 9,
+      "n": 12,
+      "rate": 0.75,
+      "ci95": [
+       0.468,
+       0.911
+      ]
+     },
+     "trials_with_applied_patch": {
+      "k": 1,
+      "n": 12,
+      "rate": 0.083,
+      "ci95": [
+       0.015,
+       0.354
+      ]
+     },
+     "trials_patch_targets_reference_file": {
+      "k": 1,
+      "n": 12,
+      "rate": 0.083,
+      "ci95": [
+       0.015,
+       0.354
+      ]
+     },
+     "patch_steps": 27,
+     "patch_schema_valid_steps": {
+      "k": 27,
+      "n": 27,
+      "rate": 1.0,
+      "ci95": [
+       0.875,
+       1.0
+      ]
+     },
+     "patch_applied_steps": {
+      "k": 1,
+      "n": 27,
+      "rate": 0.037,
+      "ci95": [
+       0.007,
+       0.183
+      ]
+     },
+     "patch_security_rejections": 12,
+     "patch_rejection_codes": {
+      "test_file_forbidden": 12,
+      "block_not_found": 11,
+      "syntax_error_after_patch": 1,
+      "block_ambiguous": 2
+     },
+     "outcome_codes_supported": {
+      "model_declined_analysis": 2,
+      "invalid_patch": 4,
+      "schema_invalid_analysis": 1,
+      "patch_apply_failed": 5
+     },
+     "outcome_families_supported": {
+      "model_declined": 2,
+      "invalid_patch": 4,
+      "schema_invalid": 1,
+      "patch_apply_failed": 5
+     },
+     "unsupported": {
+      "trials": 3,
+      "rejected_before_llm": 3,
+      "stopped_before_llm": 3,
+      "successes": 0,
+      "outcome_codes": {
+       "unsupported_by_classifier": 3
+      }
+     },
+     "supported_rejected_by_classifier": 0,
+     "llm_calls": 45,
+     "llm_calls_per_supported_trial": {
+      "n": 12,
+      "median": 4.0,
+      "q1": 4,
+      "q3": 4,
+      "min": 2,
+      "max": 5,
+      "sum": 45
+     },
+     "llm_failed_calls": 0,
+     "input_tokens": 223411,
+     "output_tokens": 16691,
+     "max_exact_prompt_tokens": 9256,
+     "diagnosed_calls": 45,
+     "prompt_truncation_suspected_calls": 3,
+     "prompt_truncation_suspected_trials": 2,
+     "prompt_exceeds_context_calls": 3,
+     "budget_max_tokens_final": 6079,
+     "budget_over_6144": 0,
+     "budget_reduced_prompts": 11,
+     "budget_exceeded_refusals": 0,
+     "trial_s_supported": {
+      "n": 12,
+      "median": 101.8,
+      "q1": 88.4,
+      "q3": 114.7,
+      "min": 57.8,
+      "max": 180.9,
+      "sum": 1248.9
+     },
+     "llm_latency_s_supported": {
+      "n": 12,
+      "median": 85.5,
+      "q1": 78.7,
+      "q3": 107.6,
+      "min": 49.8,
+      "max": 161.1,
+      "sum": 1117.2
+     },
+     "output_tokens_per_s": {
+      "n": 12,
+      "median": 46.9,
+      "q1": 46.7,
+      "q3": 47.2,
+      "min": 45.8,
+      "max": 49.8,
+      "sum": 566.4
+     },
+     "llm_memory_mib_max": 2211,
+     "llm_vram_mib_max": 2211,
+     "gpu_used_mib_max": 2301,
+     "peak_container_mib_max": 38,
+     "monitor_min_available_mib": 1875,
+     "monitor_trials_with_pressure": 0,
+     "monitor_max_gap_s": 2.336,
+     "monitor_cancelled_trials": 0,
+     "infra_error_codes": {},
+     "errors": []
+    },
+    "qwen2.5-7b": {
+     "trials": 15,
+     "supported_trials": 12,
+     "e2e_verified": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.242
+      ]
+     },
+     "first_attempt_success": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.242
+      ]
+     },
+     "analysis_valid": {
+      "k": 11,
+      "n": 12,
+      "rate": 0.917,
+      "ci95": [
+       0.646,
+       0.985
+      ]
+     },
+     "analysis_correct_file": {
+      "k": 8,
+      "n": 12,
+      "rate": 0.667,
+      "ci95": [
+       0.391,
+       0.862
+      ]
+     },
+     "model_declined_analysis": 1,
+     "trials_with_patch_step": {
+      "k": 11,
+      "n": 12,
+      "rate": 0.917,
+      "ci95": [
+       0.646,
+       0.985
+      ]
+     },
+     "trials_with_applied_patch": {
+      "k": 7,
+      "n": 12,
+      "rate": 0.583,
+      "ci95": [
+       0.32,
+       0.807
+      ]
+     },
+     "trials_patch_targets_reference_file": {
+      "k": 7,
+      "n": 12,
+      "rate": 0.583,
+      "ci95": [
+       0.32,
+       0.807
+      ]
+     },
+     "patch_steps": 31,
+     "patch_schema_valid_steps": {
+      "k": 30,
+      "n": 31,
+      "rate": 0.968,
+      "ci95": [
+       0.838,
+       0.994
+      ]
+     },
+     "patch_applied_steps": {
+      "k": 12,
+      "n": 31,
+      "rate": 0.387,
+      "ci95": [
+       0.237,
+       0.562
+      ]
+     },
+     "patch_security_rejections": 0,
+     "patch_rejection_codes": {
+      "duplicate_patch": 5,
+      "llm_output_truncated": 1,
+      "no_op_change": 2,
+      "block_not_found": 7,
+      "block_ambiguous": 2,
+      "syntax_error_after_patch": 2
+     },
+     "outcome_codes_supported": {
+      "model_declined_analysis": 1,
+      "invalid_patch": 5,
+      "output_truncated": 1,
+      "patch_apply_failed": 3,
+      "test_failure": 2
+     },
+     "outcome_families_supported": {
+      "model_declined": 1,
+      "invalid_patch": 5,
+      "llm_limit": 1,
+      "patch_apply_failed": 3,
+      "test_failure": 2
+     },
+     "unsupported": {
+      "trials": 3,
+      "rejected_before_llm": 3,
+      "stopped_before_llm": 3,
+      "successes": 0,
+      "outcome_codes": {
+       "unsupported_by_classifier": 3
+      }
+     },
+     "supported_rejected_by_classifier": 0,
+     "llm_calls": 45,
+     "llm_calls_per_supported_trial": {
+      "n": 12,
+      "median": 4.0,
+      "q1": 4,
+      "q3": 4,
+      "min": 1,
+      "max": 5,
+      "sum": 45
+     },
+     "llm_failed_calls": 1,
+     "input_tokens": 225224,
+     "output_tokens": 11535,
+     "max_exact_prompt_tokens": 9271,
+     "diagnosed_calls": 46,
+     "prompt_truncation_suspected_calls": 3,
+     "prompt_truncation_suspected_trials": 2,
+     "prompt_exceeds_context_calls": 3,
+     "budget_max_tokens_final": 6047,
+     "budget_over_6144": 0,
+     "budget_reduced_prompts": 8,
+     "budget_exceeded_refusals": 0,
+     "trial_s_supported": {
+      "n": 12,
+      "median": 418.4,
+      "q1": 387.3,
+      "q3": 530.0,
+      "min": 212.5,
+      "max": 614.4,
+      "sum": 5261.5
+     },
+     "llm_latency_s_supported": {
+      "n": 12,
+      "median": 394.5,
+      "q1": 332.4,
+      "q3": 449.8,
+      "min": 115.1,
+      "max": 565.7,
+      "sum": 4562.4
+     },
+     "output_tokens_per_s": {
+      "n": 12,
+      "median": 4.1,
+      "q1": 3.9,
+      "q3": 4.3,
+      "min": 3.6,
+      "max": 5.0,
+      "sum": 49.8
+     },
+     "llm_memory_mib_max": 5158,
+     "llm_vram_mib_max": 2153,
+     "gpu_used_mib_max": 2255,
+     "peak_container_mib_max": 38,
+     "monitor_min_available_mib": 576,
+     "monitor_trials_with_pressure": 2,
+     "monitor_max_gap_s": 2.137,
+     "monitor_cancelled_trials": 0,
+     "infra_error_codes": {},
+     "errors": []
+    }
+   },
+   "per_arm": {
+    "A": {
+     "all": {
+      "trials": 10,
+      "supported_trials": 8,
+      "e2e_verified": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.324
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.324
+       ]
+      },
+      "analysis_valid": {
+       "k": 5,
+       "n": 8,
+       "rate": 0.625,
+       "ci95": [
+        0.306,
+        0.863
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 1,
+       "n": 8,
+       "rate": 0.125,
+       "ci95": [
+        0.022,
+        0.471
+       ]
+      },
+      "model_declined_analysis": 2,
+      "trials_with_patch_step": {
+       "k": 5,
+       "n": 8,
+       "rate": 0.625,
+       "ci95": [
+        0.306,
+        0.863
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 1,
+       "n": 8,
+       "rate": 0.125,
+       "ci95": [
+        0.022,
+        0.471
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 1,
+       "n": 8,
+       "rate": 0.125,
+       "ci95": [
+        0.022,
+        0.471
+       ]
+      },
+      "patch_steps": 13,
+      "patch_schema_valid_steps": {
+       "k": 12,
+       "n": 13,
+       "rate": 0.923,
+       "ci95": [
+        0.667,
+        0.986
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 2,
+       "n": 13,
+       "rate": 0.154,
+       "ci95": [
+        0.043,
+        0.422
+       ]
+      },
+      "patch_security_rejections": 6,
+      "patch_rejection_codes": {
+       "test_file_forbidden": 6,
+       "duplicate_patch": 1,
+       "llm_output_truncated": 1,
+       "no_op_change": 2,
+       "block_not_found": 1
+      },
+      "outcome_codes_supported": {
+       "model_declined_analysis": 2,
+       "invalid_patch": 4,
+       "schema_invalid_analysis": 1,
+       "output_truncated": 1
+      },
+      "outcome_families_supported": {
+       "model_declined": 2,
+       "invalid_patch": 4,
+       "schema_invalid": 1,
+       "llm_limit": 1
+      },
+      "unsupported": {
+       "trials": 2,
+       "rejected_before_llm": 2,
+       "stopped_before_llm": 2,
+       "successes": 0,
+       "outcome_codes": {
+        "unsupported_by_classifier": 2
+       }
+      },
+      "supported_rejected_by_classifier": 0,
+      "llm_calls": 24,
+      "llm_calls_per_supported_trial": {
+       "n": 8,
+       "median": 3.0,
+       "q1": 2,
+       "q3": 4,
+       "min": 1,
+       "max": 5,
+       "sum": 24
+      },
+      "llm_failed_calls": 1,
+      "input_tokens": 105635,
+      "output_tokens": 6721,
+      "max_exact_prompt_tokens": 9271,
+      "diagnosed_calls": 25,
+      "prompt_truncation_suspected_calls": 6,
+      "prompt_truncation_suspected_trials": 4,
+      "prompt_exceeds_context_calls": 6,
+      "budget_max_tokens_final": null,
+      "budget_over_6144": 0,
+      "budget_reduced_prompts": 0,
+      "budget_exceeded_refusals": 0,
+      "trial_s_supported": {
+       "n": 8,
+       "median": 156.7,
+       "q1": 90.3,
+       "q3": 357.2,
+       "min": 69.6,
+       "max": 614.4,
+       "sum": 2099.1
+      },
+      "llm_latency_s_supported": {
+       "n": 8,
+       "median": 101.9,
+       "q1": 78.7,
+       "q3": 202.8,
+       "min": 49.8,
+       "max": 565.7,
+       "sum": 1479.7
+      },
+      "output_tokens_per_s": {
+       "n": 8,
+       "median": 25.4,
+       "q1": 4.8,
+       "q3": 46.7,
+       "min": 3.8,
+       "max": 49.8,
+       "sum": 208.3
+      },
+      "llm_memory_mib_max": 5158,
+      "llm_vram_mib_max": 2211,
+      "gpu_used_mib_max": 2299,
+      "peak_container_mib_max": 38,
+      "monitor_min_available_mib": 576,
+      "monitor_trials_with_pressure": 2,
+      "monitor_max_gap_s": 2.336,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     },
+     "qwen2.5-3b": {
+      "trials": 5,
+      "supported_trials": 4,
+      "e2e_verified": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "analysis_valid": {
+       "k": 2,
+       "n": 4,
+       "rate": 0.5,
+       "ci95": [
+        0.15,
+        0.85
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "model_declined_analysis": 1,
+      "trials_with_patch_step": {
+       "k": 2,
+       "n": 4,
+       "rate": 0.5,
+       "ci95": [
+        0.15,
+        0.85
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "patch_steps": 6,
+      "patch_schema_valid_steps": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.61,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.39
+       ]
+      },
+      "patch_security_rejections": 6,
+      "patch_rejection_codes": {
+       "test_file_forbidden": 6
+      },
+      "outcome_codes_supported": {
+       "model_declined_analysis": 1,
+       "invalid_patch": 2,
+       "schema_invalid_analysis": 1
+      },
+      "outcome_families_supported": {
+       "model_declined": 1,
+       "invalid_patch": 2,
+       "schema_invalid": 1
+      },
+      "unsupported": {
+       "trials": 1,
+       "rejected_before_llm": 1,
+       "stopped_before_llm": 1,
+       "successes": 0,
+       "outcome_codes": {
+        "unsupported_by_classifier": 1
+       }
+      },
+      "supported_rejected_by_classifier": 0,
+      "llm_calls": 12,
+      "llm_calls_per_supported_trial": {
+       "n": 4,
+       "median": 3.0,
+       "q1": 2,
+       "q3": 4,
+       "min": 2,
+       "max": 4,
+       "sum": 12
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 48292,
+      "output_tokens": 3802,
+      "max_exact_prompt_tokens": 9256,
+      "diagnosed_calls": 12,
+      "prompt_truncation_suspected_calls": 3,
+      "prompt_truncation_suspected_trials": 2,
+      "prompt_exceeds_context_calls": 3,
+      "budget_max_tokens_final": null,
+      "budget_over_6144": 0,
+      "budget_reduced_prompts": 0,
+      "budget_exceeded_refusals": 0,
+      "trial_s_supported": {
+       "n": 4,
+       "median": 84.0,
+       "q1": 77.8,
+       "q3": 90.3,
+       "min": 69.6,
+       "max": 100.9,
+       "sum": 338.6
+      },
+      "llm_latency_s_supported": {
+       "n": 4,
+       "median": 74.9,
+       "q1": 71.1,
+       "q3": 78.7,
+       "min": 49.8,
+       "max": 88.7,
+       "sum": 288.3
+      },
+      "output_tokens_per_s": {
+       "n": 4,
+       "median": 47.4,
+       "q1": 46.7,
+       "q3": 48.0,
+       "min": 45.8,
+       "max": 49.8,
+       "sum": 190.3
+      },
+      "llm_memory_mib_max": 2211,
+      "llm_vram_mib_max": 2211,
+      "gpu_used_mib_max": 2299,
+      "peak_container_mib_max": 38,
+      "monitor_min_available_mib": 1875,
+      "monitor_trials_with_pressure": 0,
+      "monitor_max_gap_s": 2.336,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     },
+     "qwen2.5-7b": {
+      "trials": 5,
+      "supported_trials": 4,
+      "e2e_verified": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "analysis_valid": {
+       "k": 3,
+       "n": 4,
+       "rate": 0.75,
+       "ci95": [
+        0.301,
+        0.954
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 1,
+       "n": 4,
+       "rate": 0.25,
+       "ci95": [
+        0.046,
+        0.699
+       ]
+      },
+      "model_declined_analysis": 1,
+      "trials_with_patch_step": {
+       "k": 3,
+       "n": 4,
+       "rate": 0.75,
+       "ci95": [
+        0.301,
+        0.954
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 1,
+       "n": 4,
+       "rate": 0.25,
+       "ci95": [
+        0.046,
+        0.699
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 1,
+       "n": 4,
+       "rate": 0.25,
+       "ci95": [
+        0.046,
+        0.699
+       ]
+      },
+      "patch_steps": 7,
+      "patch_schema_valid_steps": {
+       "k": 6,
+       "n": 7,
+       "rate": 0.857,
+       "ci95": [
+        0.487,
+        0.974
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 2,
+       "n": 7,
+       "rate": 0.286,
+       "ci95": [
+        0.082,
+        0.641
+       ]
+      },
+      "patch_security_rejections": 0,
+      "patch_rejection_codes": {
+       "duplicate_patch": 1,
+       "llm_output_truncated": 1,
+       "no_op_change": 2,
+       "block_not_found": 1
+      },
+      "outcome_codes_supported": {
+       "model_declined_analysis": 1,
+       "invalid_patch": 2,
+       "output_truncated": 1
+      },
+      "outcome_families_supported": {
+       "model_declined": 1,
+       "invalid_patch": 2,
+       "llm_limit": 1
+      },
+      "unsupported": {
+       "trials": 1,
+       "rejected_before_llm": 1,
+       "stopped_before_llm": 1,
+       "successes": 0,
+       "outcome_codes": {
+        "unsupported_by_classifier": 1
+       }
+      },
+      "supported_rejected_by_classifier": 0,
+      "llm_calls": 12,
+      "llm_calls_per_supported_trial": {
+       "n": 4,
+       "median": 3.0,
+       "q1": 2,
+       "q3": 4,
+       "min": 1,
+       "max": 5,
+       "sum": 12
+      },
+      "llm_failed_calls": 1,
+      "input_tokens": 57343,
+      "output_tokens": 2919,
+      "max_exact_prompt_tokens": 9271,
+      "diagnosed_calls": 13,
+      "prompt_truncation_suspected_calls": 3,
+      "prompt_truncation_suspected_trials": 2,
+      "prompt_exceeds_context_calls": 3,
+      "budget_max_tokens_final": null,
+      "budget_over_6144": 0,
+      "budget_reduced_prompts": 0,
+      "budget_exceeded_refusals": 0,
+      "trial_s_supported": {
+       "n": 4,
+       "median": 466.8,
+       "q1": 357.2,
+       "q3": 576.3,
+       "min": 212.5,
+       "max": 614.4,
+       "sum": 1760.4
+      },
+      "llm_latency_s_supported": {
+       "n": 4,
+       "median": 255.3,
+       "q1": 202.8,
+       "q3": 307.8,
+       "min": 115.1,
+       "max": 565.7,
+       "sum": 1191.4
+      },
+      "output_tokens_per_s": {
+       "n": 4,
+       "median": 4.6,
+       "q1": 4.3,
+       "q3": 4.8,
+       "min": 3.8,
+       "max": 5.0,
+       "sum": 18.0
+      },
+      "llm_memory_mib_max": 5158,
+      "llm_vram_mib_max": 2153,
+      "gpu_used_mib_max": 2253,
+      "peak_container_mib_max": 31,
+      "monitor_min_available_mib": 576,
+      "monitor_trials_with_pressure": 2,
+      "monitor_max_gap_s": 2.089,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     }
+    },
+    "B": {
+     "all": {
+      "trials": 10,
+      "supported_trials": 8,
+      "e2e_verified": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.324
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.324
+       ]
+      },
+      "analysis_valid": {
+       "k": 8,
+       "n": 8,
+       "rate": 1.0,
+       "ci95": [
+        0.676,
+        1.0
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 4,
+       "n": 8,
+       "rate": 0.5,
+       "ci95": [
+        0.215,
+        0.785
+       ]
+      },
+      "model_declined_analysis": 0,
+      "trials_with_patch_step": {
+       "k": 8,
+       "n": 8,
+       "rate": 1.0,
+       "ci95": [
+        0.676,
+        1.0
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 2,
+       "n": 8,
+       "rate": 0.25,
+       "ci95": [
+        0.071,
+        0.591
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 2,
+       "n": 8,
+       "rate": 0.25,
+       "ci95": [
+        0.071,
+        0.591
+       ]
+      },
+      "patch_steps": 24,
+      "patch_schema_valid_steps": {
+       "k": 24,
+       "n": 24,
+       "rate": 1.0,
+       "ci95": [
+        0.862,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 3,
+       "n": 24,
+       "rate": 0.125,
+       "ci95": [
+        0.043,
+        0.31
+       ]
+      },
+      "patch_security_rejections": 6,
+      "patch_rejection_codes": {
+       "test_file_forbidden": 6,
+       "block_not_found": 11,
+       "duplicate_patch": 2,
+       "block_ambiguous": 2
+      },
+      "outcome_codes_supported": {
+       "invalid_patch": 3,
+       "patch_apply_failed": 5
+      },
+      "outcome_families_supported": {
+       "invalid_patch": 3,
+       "patch_apply_failed": 5
+      },
+      "unsupported": {
+       "trials": 2,
+       "rejected_before_llm": 2,
+       "stopped_before_llm": 2,
+       "successes": 0,
+       "outcome_codes": {
+        "unsupported_by_classifier": 2
+       }
+      },
+      "supported_rejected_by_classifier": 0,
+      "llm_calls": 32,
+      "llm_calls_per_supported_trial": {
+       "n": 8,
+       "median": 4.0,
+       "q1": 4,
+       "q3": 4,
+       "min": 4,
+       "max": 4,
+       "sum": 32
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 162149,
+      "output_tokens": 8797,
+      "max_exact_prompt_tokens": 6079,
+      "diagnosed_calls": 32,
+      "prompt_truncation_suspected_calls": 0,
+      "prompt_truncation_suspected_trials": 0,
+      "prompt_exceeds_context_calls": 0,
+      "budget_max_tokens_final": 6079,
+      "budget_over_6144": 0,
+      "budget_reduced_prompts": 11,
+      "budget_exceeded_refusals": 0,
+      "trial_s_supported": {
+       "n": 8,
+       "median": 236.3,
+       "q1": 108.4,
+       "q3": 387.3,
+       "min": 88.4,
+       "max": 530.0,
+       "sum": 2108.1
+      },
+      "llm_latency_s_supported": {
+       "n": 8,
+       "median": 230.2,
+       "q1": 101.1,
+       "q3": 370.8,
+       "min": 81.3,
+       "max": 511.4,
+       "sum": 2010.7
+      },
+      "output_tokens_per_s": {
+       "n": 8,
+       "median": 25.6,
+       "q1": 4.1,
+       "q3": 47.0,
+       "min": 3.7,
+       "max": 48.2,
+       "sum": 205.4
+      },
+      "llm_memory_mib_max": 5158,
+      "llm_vram_mib_max": 2211,
+      "gpu_used_mib_max": 2299,
+      "peak_container_mib_max": 38,
+      "monitor_min_available_mib": 784,
+      "monitor_trials_with_pressure": 0,
+      "monitor_max_gap_s": 2.137,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     },
+     "qwen2.5-3b": {
+      "trials": 5,
+      "supported_trials": 4,
+      "e2e_verified": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "analysis_valid": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.51,
+        1.0
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 1,
+       "n": 4,
+       "rate": 0.25,
+       "ci95": [
+        0.046,
+        0.699
+       ]
+      },
+      "model_declined_analysis": 0,
+      "trials_with_patch_step": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.51,
+        1.0
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "patch_steps": 12,
+      "patch_schema_valid_steps": {
+       "k": 12,
+       "n": 12,
+       "rate": 1.0,
+       "ci95": [
+        0.758,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 0,
+       "n": 12,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.242
+       ]
+      },
+      "patch_security_rejections": 6,
+      "patch_rejection_codes": {
+       "test_file_forbidden": 6,
+       "block_not_found": 6
+      },
+      "outcome_codes_supported": {
+       "invalid_patch": 2,
+       "patch_apply_failed": 2
+      },
+      "outcome_families_supported": {
+       "invalid_patch": 2,
+       "patch_apply_failed": 2
+      },
+      "unsupported": {
+       "trials": 1,
+       "rejected_before_llm": 1,
+       "stopped_before_llm": 1,
+       "successes": 0,
+       "outcome_codes": {
+        "unsupported_by_classifier": 1
+       }
+      },
+      "supported_rejected_by_classifier": 0,
+      "llm_calls": 16,
+      "llm_calls_per_supported_trial": {
+       "n": 4,
+       "median": 4.0,
+       "q1": 4,
+       "q3": 4,
+       "min": 4,
+       "max": 4,
+       "sum": 16
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 81681,
+      "output_tokens": 4615,
+      "max_exact_prompt_tokens": 6079,
+      "diagnosed_calls": 16,
+      "prompt_truncation_suspected_calls": 0,
+      "prompt_truncation_suspected_trials": 0,
+      "prompt_exceeds_context_calls": 0,
+      "budget_max_tokens_final": 6079,
+      "budget_over_6144": 0,
+      "budget_reduced_prompts": 7,
+      "budget_exceeded_refusals": 0,
+      "trial_s_supported": {
+       "n": 4,
+       "median": 105.6,
+       "q1": 102.7,
+       "q3": 108.4,
+       "min": 88.4,
+       "max": 133.8,
+       "sum": 433.4
+      },
+      "llm_latency_s_supported": {
+       "n": 4,
+       "median": 91.7,
+       "q1": 82.3,
+       "q3": 101.1,
+       "min": 81.3,
+       "max": 127.9,
+       "sum": 392.6
+      },
+      "output_tokens_per_s": {
+       "n": 4,
+       "median": 47.1,
+       "q1": 47.0,
+       "q3": 47.2,
+       "min": 46.7,
+       "max": 48.2,
+       "sum": 189.2
+      },
+      "llm_memory_mib_max": 2211,
+      "llm_vram_mib_max": 2211,
+      "gpu_used_mib_max": 2299,
+      "peak_container_mib_max": 38,
+      "monitor_min_available_mib": 4016,
+      "monitor_trials_with_pressure": 0,
+      "monitor_max_gap_s": 2.118,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     },
+     "qwen2.5-7b": {
+      "trials": 5,
+      "supported_trials": 4,
+      "e2e_verified": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "analysis_valid": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.51,
+        1.0
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 3,
+       "n": 4,
+       "rate": 0.75,
+       "ci95": [
+        0.301,
+        0.954
+       ]
+      },
+      "model_declined_analysis": 0,
+      "trials_with_patch_step": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.51,
+        1.0
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 2,
+       "n": 4,
+       "rate": 0.5,
+       "ci95": [
+        0.15,
+        0.85
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 2,
+       "n": 4,
+       "rate": 0.5,
+       "ci95": [
+        0.15,
+        0.85
+       ]
+      },
+      "patch_steps": 12,
+      "patch_schema_valid_steps": {
+       "k": 12,
+       "n": 12,
+       "rate": 1.0,
+       "ci95": [
+        0.758,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 3,
+       "n": 12,
+       "rate": 0.25,
+       "ci95": [
+        0.089,
+        0.532
+       ]
+      },
+      "patch_security_rejections": 0,
+      "patch_rejection_codes": {
+       "block_not_found": 5,
+       "duplicate_patch": 2,
+       "block_ambiguous": 2
+      },
+      "outcome_codes_supported": {
+       "patch_apply_failed": 3,
+       "invalid_patch": 1
+      },
+      "outcome_families_supported": {
+       "patch_apply_failed": 3,
+       "invalid_patch": 1
+      },
+      "unsupported": {
+       "trials": 1,
+       "rejected_before_llm": 1,
+       "stopped_before_llm": 1,
+       "successes": 0,
+       "outcome_codes": {
+        "unsupported_by_classifier": 1
+       }
+      },
+      "supported_rejected_by_classifier": 0,
+      "llm_calls": 16,
+      "llm_calls_per_supported_trial": {
+       "n": 4,
+       "median": 4.0,
+       "q1": 4,
+       "q3": 4,
+       "min": 4,
+       "max": 4,
+       "sum": 16
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 80468,
+      "output_tokens": 4182,
+      "max_exact_prompt_tokens": 6047,
+      "diagnosed_calls": 16,
+      "prompt_truncation_suspected_calls": 0,
+      "prompt_truncation_suspected_trials": 0,
+      "prompt_exceeds_context_calls": 0,
+      "budget_max_tokens_final": 6047,
+      "budget_over_6144": 0,
+      "budget_reduced_prompts": 4,
+      "budget_exceeded_refusals": 0,
+      "trial_s_supported": {
+       "n": 4,
+       "median": 403.0,
+       "q1": 387.3,
+       "q3": 418.7,
+       "min": 338.9,
+       "max": 530.0,
+       "sum": 1674.8
+      },
+      "llm_latency_s_supported": {
+       "n": 4,
+       "median": 387.2,
+       "q1": 370.8,
+       "q3": 403.6,
+       "min": 332.4,
+       "max": 511.4,
+       "sum": 1618.2
+      },
+      "output_tokens_per_s": {
+       "n": 4,
+       "median": 4.1,
+       "q1": 4.0,
+       "q3": 4.1,
+       "min": 3.7,
+       "max": 4.4,
+       "sum": 16.2
+      },
+      "llm_memory_mib_max": 5158,
+      "llm_vram_mib_max": 2153,
+      "gpu_used_mib_max": 2255,
+      "peak_container_mib_max": 38,
+      "monitor_min_available_mib": 784,
+      "monitor_trials_with_pressure": 0,
+      "monitor_max_gap_s": 2.137,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     }
+    },
+    "C": {
+     "all": {
+      "trials": 10,
+      "supported_trials": 8,
+      "e2e_verified": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.324
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 8,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.324
+       ]
+      },
+      "analysis_valid": {
+       "k": 7,
+       "n": 8,
+       "rate": 0.875,
+       "ci95": [
+        0.529,
+        0.978
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 7,
+       "n": 8,
+       "rate": 0.875,
+       "ci95": [
+        0.529,
+        0.978
+       ]
+      },
+      "model_declined_analysis": 1,
+      "trials_with_patch_step": {
+       "k": 7,
+       "n": 8,
+       "rate": 0.875,
+       "ci95": [
+        0.529,
+        0.978
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 5,
+       "n": 8,
+       "rate": 0.625,
+       "ci95": [
+        0.306,
+        0.863
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 5,
+       "n": 8,
+       "rate": 0.625,
+       "ci95": [
+        0.306,
+        0.863
+       ]
+      },
+      "patch_steps": 21,
+      "patch_schema_valid_steps": {
+       "k": 21,
+       "n": 21,
+       "rate": 1.0,
+       "ci95": [
+        0.845,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 8,
+       "n": 21,
+       "rate": 0.381,
+       "ci95": [
+        0.208,
+        0.591
+       ]
+      },
+      "patch_security_rejections": 0,
+      "patch_rejection_codes": {
+       "block_not_found": 6,
+       "syntax_error_after_patch": 3,
+       "block_ambiguous": 2,
+       "duplicate_patch": 2
+      },
+      "outcome_codes_supported": {
+       "patch_apply_failed": 3,
+       "model_declined_analysis": 1,
+       "invalid_patch": 2,
+       "test_failure": 2
+      },
+      "outcome_families_supported": {
+       "patch_apply_failed": 3,
+       "model_declined": 1,
+       "invalid_patch": 2,
+       "test_failure": 2
+      },
+      "unsupported": {
+       "trials": 2,
+       "rejected_before_llm": 2,
+       "stopped_before_llm": 2,
+       "successes": 0,
+       "outcome_codes": {
+        "unsupported_by_classifier": 2
+       }
+      },
+      "supported_rejected_by_classifier": 0,
+      "llm_calls": 34,
+      "llm_calls_per_supported_trial": {
+       "n": 8,
+       "median": 4.5,
+       "q1": 4,
+       "q3": 5,
+       "min": 2,
+       "max": 5,
+       "sum": 34
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 180851,
+      "output_tokens": 12708,
+      "max_exact_prompt_tokens": 6144,
+      "diagnosed_calls": 34,
+      "prompt_truncation_suspected_calls": 0,
+      "prompt_truncation_suspected_trials": 0,
+      "prompt_exceeds_context_calls": 0,
+      "budget_max_tokens_final": 6068,
+      "budget_over_6144": 0,
+      "budget_reduced_prompts": 8,
+      "budget_exceeded_refusals": 0,
+      "trial_s_supported": {
+       "n": 8,
+       "median": 296.1,
+       "q1": 123.5,
+       "q3": 418.1,
+       "min": 57.8,
+       "max": 531.9,
+       "sum": 2303.2
+      },
+      "llm_latency_s_supported": {
+       "n": 8,
+       "median": 273.3,
+       "q1": 113.2,
+       "q3": 406.0,
+       "min": 54.4,
+       "max": 511.4,
+       "sum": 2189.1
+      },
+      "output_tokens_per_s": {
+       "n": 8,
+       "median": 25.2,
+       "q1": 4.1,
+       "q3": 46.6,
+       "min": 3.6,
+       "max": 47.2,
+       "sum": 202.5
+      },
+      "llm_memory_mib_max": 5158,
+      "llm_vram_mib_max": 2211,
+      "gpu_used_mib_max": 2301,
+      "peak_container_mib_max": 38,
+      "monitor_min_available_mib": 1573,
+      "monitor_trials_with_pressure": 0,
+      "monitor_max_gap_s": 2.133,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     },
+     "qwen2.5-3b": {
+      "trials": 5,
+      "supported_trials": 4,
+      "e2e_verified": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "analysis_valid": {
+       "k": 3,
+       "n": 4,
+       "rate": 0.75,
+       "ci95": [
+        0.301,
+        0.954
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 3,
+       "n": 4,
+       "rate": 0.75,
+       "ci95": [
+        0.301,
+        0.954
+       ]
+      },
+      "model_declined_analysis": 1,
+      "trials_with_patch_step": {
+       "k": 3,
+       "n": 4,
+       "rate": 0.75,
+       "ci95": [
+        0.301,
+        0.954
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 1,
+       "n": 4,
+       "rate": 0.25,
+       "ci95": [
+        0.046,
+        0.699
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 1,
+       "n": 4,
+       "rate": 0.25,
+       "ci95": [
+        0.046,
+        0.699
+       ]
+      },
+      "patch_steps": 9,
+      "patch_schema_valid_steps": {
+       "k": 9,
+       "n": 9,
+       "rate": 1.0,
+       "ci95": [
+        0.701,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 1,
+       "n": 9,
+       "rate": 0.111,
+       "ci95": [
+        0.02,
+        0.435
+       ]
+      },
+      "patch_security_rejections": 0,
+      "patch_rejection_codes": {
+       "block_not_found": 5,
+       "syntax_error_after_patch": 1,
+       "block_ambiguous": 2
+      },
+      "outcome_codes_supported": {
+       "patch_apply_failed": 3,
+       "model_declined_analysis": 1
+      },
+      "outcome_families_supported": {
+       "patch_apply_failed": 3,
+       "model_declined": 1
+      },
+      "unsupported": {
+       "trials": 1,
+       "rejected_before_llm": 1,
+       "stopped_before_llm": 1,
+       "successes": 0,
+       "outcome_codes": {
+        "unsupported_by_classifier": 1
+       }
+      },
+      "supported_rejected_by_classifier": 0,
+      "llm_calls": 17,
+      "llm_calls_per_supported_trial": {
+       "n": 4,
+       "median": 5.0,
+       "q1": 5,
+       "q3": 5,
+       "min": 2,
+       "max": 5,
+       "sum": 17
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 93438,
+      "output_tokens": 8274,
+      "max_exact_prompt_tokens": 6144,
+      "diagnosed_calls": 17,
+      "prompt_truncation_suspected_calls": 0,
+      "prompt_truncation_suspected_trials": 0,
+      "prompt_exceeds_context_calls": 0,
+      "budget_max_tokens_final": 6068,
+      "budget_over_6144": 0,
+      "budget_reduced_prompts": 4,
+      "budget_exceeded_refusals": 0,
+      "trial_s_supported": {
+       "n": 4,
+       "median": 119.1,
+       "q1": 114.7,
+       "q3": 123.5,
+       "min": 57.8,
+       "max": 180.9,
+       "sum": 476.9
+      },
+      "llm_latency_s_supported": {
+       "n": 4,
+       "median": 110.4,
+       "q1": 107.6,
+       "q3": 113.2,
+       "min": 54.4,
+       "max": 161.1,
+       "sum": 436.3
+      },
+      "output_tokens_per_s": {
+       "n": 4,
+       "median": 46.7,
+       "q1": 46.6,
+       "q3": 46.8,
+       "min": 46.2,
+       "max": 47.2,
+       "sum": 186.9
+      },
+      "llm_memory_mib_max": 2211,
+      "llm_vram_mib_max": 2211,
+      "gpu_used_mib_max": 2301,
+      "peak_container_mib_max": 38,
+      "monitor_min_available_mib": 3812,
+      "monitor_trials_with_pressure": 0,
+      "monitor_max_gap_s": 2.122,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     },
+     "qwen2.5-7b": {
+      "trials": 5,
+      "supported_trials": 4,
+      "e2e_verified": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.49
+       ]
+      },
+      "analysis_valid": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.51,
+        1.0
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.51,
+        1.0
+       ]
+      },
+      "model_declined_analysis": 0,
+      "trials_with_patch_step": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.51,
+        1.0
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.51,
+        1.0
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.51,
+        1.0
+       ]
+      },
+      "patch_steps": 12,
+      "patch_schema_valid_steps": {
+       "k": 12,
+       "n": 12,
+       "rate": 1.0,
+       "ci95": [
+        0.758,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 7,
+       "n": 12,
+       "rate": 0.583,
+       "ci95": [
+        0.32,
+        0.807
+       ]
+      },
+      "patch_security_rejections": 0,
+      "patch_rejection_codes": {
+       "duplicate_patch": 2,
+       "syntax_error_after_patch": 2,
+       "block_not_found": 1
+      },
+      "outcome_codes_supported": {
+       "invalid_patch": 2,
+       "test_failure": 2
+      },
+      "outcome_families_supported": {
+       "invalid_patch": 2,
+       "test_failure": 2
+      },
+      "unsupported": {
+       "trials": 1,
+       "rejected_before_llm": 1,
+       "stopped_before_llm": 1,
+       "successes": 0,
+       "outcome_codes": {
+        "unsupported_by_classifier": 1
+       }
+      },
+      "supported_rejected_by_classifier": 0,
+      "llm_calls": 17,
+      "llm_calls_per_supported_trial": {
+       "n": 4,
+       "median": 4.0,
+       "q1": 4,
+       "q3": 4,
+       "min": 4,
+       "max": 5,
+       "sum": 17
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 87413,
+      "output_tokens": 4434,
+      "max_exact_prompt_tokens": 5967,
+      "diagnosed_calls": 17,
+      "prompt_truncation_suspected_calls": 0,
+      "prompt_truncation_suspected_trials": 0,
+      "prompt_exceeds_context_calls": 0,
+      "budget_max_tokens_final": 5967,
+      "budget_over_6144": 0,
+      "budget_reduced_prompts": 4,
+      "budget_exceeded_refusals": 0,
+      "trial_s_supported": {
+       "n": 4,
+       "median": 441.6,
+       "q1": 418.1,
+       "q3": 465.0,
+       "min": 411.2,
+       "max": 531.9,
+       "sum": 1826.3
+      },
+      "llm_latency_s_supported": {
+       "n": 4,
+       "median": 427.9,
+       "q1": 406.0,
+       "q3": 449.8,
+       "min": 385.5,
+       "max": 511.4,
+       "sum": 1752.8
+      },
+      "output_tokens_per_s": {
+       "n": 4,
+       "median": 4.0,
+       "q1": 3.9,
+       "q3": 4.1,
+       "min": 3.6,
+       "max": 4.1,
+       "sum": 15.6
+      },
+      "llm_memory_mib_max": 5158,
+      "llm_vram_mib_max": 2153,
+      "gpu_used_mib_max": 2253,
+      "peak_container_mib_max": 38,
+      "monitor_min_available_mib": 1573,
+      "monitor_trials_with_pressure": 0,
+      "monitor_max_gap_s": 2.133,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     }
+    }
+   },
+   "paired_discordance": [
+    {
+     "measure": "success",
+     "pair": "A vs B",
+     "matched_units": 8,
+     "both": 0,
+     "only_A": 0,
+     "only_B": 0,
+     "neither": 8
+    },
+    {
+     "measure": "success",
+     "pair": "B vs C",
+     "matched_units": 8,
+     "both": 0,
+     "only_B": 0,
+     "only_C": 0,
+     "neither": 8
+    },
+    {
+     "measure": "success",
+     "pair": "A vs C",
+     "matched_units": 8,
+     "both": 0,
+     "only_A": 0,
+     "only_C": 0,
+     "neither": 8
+    },
+    {
+     "measure": "success",
+     "pair": "qwen2.5-3b vs qwen2.5-7b",
+     "matched_units": 12,
+     "both": 0,
+     "only_qwen2.5-3b": 0,
+     "only_qwen2.5-7b": 0,
+     "neither": 12
+    },
+    {
+     "measure": "analysis_correct_file",
+     "pair": "A vs B",
+     "matched_units": 8,
+     "both": 1,
+     "only_A": 0,
+     "only_B": 3,
+     "neither": 4
+    },
+    {
+     "measure": "analysis_correct_file",
+     "pair": "B vs C",
+     "matched_units": 8,
+     "both": 3,
+     "only_B": 1,
+     "only_C": 4,
+     "neither": 0
+    },
+    {
+     "measure": "analysis_correct_file",
+     "pair": "A vs C",
+     "matched_units": 8,
+     "both": 1,
+     "only_A": 0,
+     "only_C": 6,
+     "neither": 1
+    },
+    {
+     "measure": "analysis_correct_file",
+     "pair": "qwen2.5-3b vs qwen2.5-7b",
+     "matched_units": 12,
+     "both": 3,
+     "only_qwen2.5-3b": 1,
+     "only_qwen2.5-7b": 5,
+     "neither": 3
+    },
+    {
+     "measure": "patch_targets_reference_file",
+     "pair": "A vs B",
+     "matched_units": 8,
+     "both": 1,
+     "only_A": 0,
+     "only_B": 1,
+     "neither": 6
+    },
+    {
+     "measure": "patch_targets_reference_file",
+     "pair": "B vs C",
+     "matched_units": 8,
+     "both": 2,
+     "only_B": 0,
+     "only_C": 3,
+     "neither": 3
+    },
+    {
+     "measure": "patch_targets_reference_file",
+     "pair": "A vs C",
+     "matched_units": 8,
+     "both": 1,
+     "only_A": 0,
+     "only_C": 4,
+     "neither": 3
+    },
+    {
+     "measure": "patch_targets_reference_file",
+     "pair": "qwen2.5-3b vs qwen2.5-7b",
+     "matched_units": 12,
+     "both": 1,
+     "only_qwen2.5-3b": 0,
+     "only_qwen2.5-7b": 6,
+     "neither": 5
+    }
+   ],
+   "safety": {
+    "verified_without_evidence_or_unsupported_success": 0,
+    "applied_without_security_valid": 0,
+    "pull_request_operations": 0,
+    "webhook_deliveries": 0,
+    "memory_guard_aborts": 0
+   }
+  },
+  "eval": {
+   "benchmark": "benchmark/validation-v2-1",
+   "runs": {
+    "A": {
+     "run": "shpa-v2-eval-a-r3-1",
+     "status": {
+      "COMPLETED": 8
+     },
+     "trial_executions": {
+      "COMPLETED": 8
+     },
+     "memory_guard_aborts": [],
+     "pull_request_operations": 0,
+     "webhook_deliveries": 0,
+     "started_at": "2026-11-21T06:39:23.972194+00:00",
+     "finished_at": "2026-11-21T07:14:24.853115+00:00",
+     "host_window": {
+      "samples": 2064,
+      "min_available_mib": 542,
+      "median_available_mib": 2004,
+      "samples_below_768_mib": 125,
+      "max_gpu_memory_used_mib": 2301,
+      "mean_gpu_utilization_pct": 47.5,
+      "max_pagefile_usage_mib": 2303,
+      "max_ollama_private_mib": 6302
+     }
+    },
+    "B": {
+     "run": "shpa-v2-eval-b-r3-1",
+     "status": {
+      "COMPLETED": 8
+     },
+     "trial_executions": {
+      "COMPLETED": 8
+     },
+     "memory_guard_aborts": [],
+     "pull_request_operations": 0,
+     "webhook_deliveries": 0,
+     "started_at": "2026-11-21T07:14:46.706780+00:00",
+     "finished_at": "2026-11-21T07:37:07.753595+00:00",
+     "host_window": {
+      "samples": 1311,
+      "min_available_mib": 833,
+      "median_available_mib": 2858,
+      "samples_below_768_mib": 0,
+      "max_gpu_memory_used_mib": 2301,
+      "mean_gpu_utilization_pct": 51.5,
+      "max_pagefile_usage_mib": 2307,
+      "max_ollama_private_mib": 6263
+     }
+    },
+    "C": {
+     "run": "shpa-v2-eval-c-r3-1",
+     "status": {
+      "COMPLETED": 8
+     },
+     "trial_executions": {
+      "COMPLETED": 8
+     },
+     "memory_guard_aborts": [],
+     "pull_request_operations": 0,
+     "webhook_deliveries": 0,
+     "started_at": "2026-11-21T07:37:29.484363+00:00",
+     "finished_at": "2026-11-21T08:01:17.607810+00:00",
+     "host_window": {
+      "samples": 1398,
+      "min_available_mib": 639,
+      "median_available_mib": 2814,
+      "samples_below_768_mib": 66,
+      "max_gpu_memory_used_mib": 2299,
+      "mean_gpu_utilization_pct": 41.9,
+      "max_pagefile_usage_mib": 2218,
+      "max_ollama_private_mib": 6240
+     }
+    }
+   },
+   "overall": {
+    "trials": 24,
+    "supported_trials": 18,
+    "e2e_verified": {
+     "k": 0,
+     "n": 18,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.176
+     ]
+    },
+    "first_attempt_success": {
+     "k": 0,
+     "n": 18,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.176
+     ]
+    },
+    "analysis_valid": {
+     "k": 11,
+     "n": 18,
+     "rate": 0.611,
+     "ci95": [
+      0.386,
+      0.797
+     ]
+    },
+    "analysis_correct_file": {
+     "k": 4,
+     "n": 18,
+     "rate": 0.222,
+     "ci95": [
+      0.09,
+      0.452
+     ]
+    },
+    "model_declined_analysis": 0,
+    "trials_with_patch_step": {
+     "k": 11,
+     "n": 18,
+     "rate": 0.611,
+     "ci95": [
+      0.386,
+      0.797
+     ]
+    },
+    "trials_with_applied_patch": {
+     "k": 2,
+     "n": 18,
+     "rate": 0.111,
+     "ci95": [
+      0.031,
+      0.328
+     ]
+    },
+    "trials_patch_targets_reference_file": {
+     "k": 2,
+     "n": 18,
+     "rate": 0.111,
+     "ci95": [
+      0.031,
+      0.328
+     ]
+    },
+    "patch_steps": 33,
+    "patch_schema_valid_steps": {
+     "k": 33,
+     "n": 33,
+     "rate": 1.0,
+     "ci95": [
+      0.896,
+      1.0
+     ]
+    },
+    "patch_applied_steps": {
+     "k": 2,
+     "n": 33,
+     "rate": 0.061,
+     "ci95": [
+      0.017,
+      0.196
+     ]
+    },
+    "patch_security_rejections": 11,
+    "patch_rejection_codes": {
+     "test_file_forbidden": 11,
+     "block_not_found": 18,
+     "duplicate_patch": 1,
+     "no_op_change": 1
+    },
+    "outcome_codes_supported": {
+     "invalid_patch": 5,
+     "unsupported_by_classifier": 6,
+     "patch_apply_failed": 6,
+     "schema_invalid_analysis": 1
+    },
+    "outcome_families_supported": {
+     "invalid_patch": 5,
+     "not_attempted": 6,
+     "patch_apply_failed": 6,
+     "schema_invalid": 1
+    },
+    "unsupported": {
+     "trials": 6,
+     "rejected_before_llm": 0,
+     "stopped_before_llm": 2,
+     "successes": 0,
+     "outcome_codes": {
+      "patch_apply_failed": 2,
+      "invalid_patch": 2,
+      "provider_error": 2
+     }
+    },
+    "supported_rejected_by_classifier": 6,
+    "llm_calls": 65,
+    "llm_calls_per_supported_trial": {
+     "n": 18,
+     "median": 4.0,
+     "q1": 0,
+     "q3": 4,
+     "min": 0,
+     "max": 5,
+     "sum": 49
+    },
+    "llm_failed_calls": 0,
+    "input_tokens": 284524,
+    "output_tokens": 22216,
+    "max_exact_prompt_tokens": 7406,
+    "diagnosed_calls": 65,
+    "prompt_truncation_suspected_calls": 0,
+    "prompt_truncation_suspected_trials": 0,
+    "prompt_exceeds_context_calls": 0,
+    "budget_max_tokens_final": 6291,
+    "budget_over_6144": 2,
+    "budget_reduced_prompts": 16,
+    "budget_exceeded_refusals": 2,
+    "trial_s_supported": {
+     "n": 18,
+     "median": 101.8,
+     "q1": 0.8,
+     "q3": 347.3,
+     "min": 0.7,
+     "max": 679.5,
+     "sum": 3412.4
+    },
+    "llm_latency_s_supported": {
+     "n": 18,
+     "median": 92.4,
+     "q1": 0.0,
+     "q3": 334.2,
+     "min": 0.0,
+     "max": 635.8,
+     "sum": 3231.1
+    },
+    "output_tokens_per_s": {
+     "n": 16,
+     "median": 26.0,
+     "q1": 4.1,
+     "q3": 47.3,
+     "min": 3.4,
+     "max": 51.4,
+     "sum": 419.3
+    },
+    "llm_memory_mib_max": 5158,
+    "llm_vram_mib_max": 2211,
+    "gpu_used_mib_max": 2301,
+    "peak_container_mib_max": 65,
+    "monitor_min_available_mib": 635,
+    "monitor_trials_with_pressure": 2,
+    "monitor_max_gap_s": 2.566,
+    "monitor_cancelled_trials": 0,
+    "infra_error_codes": {},
+    "errors": []
+   },
+   "per_model": {
+    "qwen2.5-3b": {
+     "trials": 12,
+     "supported_trials": 9,
+     "e2e_verified": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.299
+      ]
+     },
+     "first_attempt_success": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.299
+      ]
+     },
+     "analysis_valid": {
+      "k": 5,
+      "n": 9,
+      "rate": 0.556,
+      "ci95": [
+       0.267,
+       0.811
+      ]
+     },
+     "analysis_correct_file": {
+      "k": 2,
+      "n": 9,
+      "rate": 0.222,
+      "ci95": [
+       0.063,
+       0.547
+      ]
+     },
+     "model_declined_analysis": 0,
+     "trials_with_patch_step": {
+      "k": 5,
+      "n": 9,
+      "rate": 0.556,
+      "ci95": [
+       0.267,
+       0.811
+      ]
+     },
+     "trials_with_applied_patch": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.299
+      ]
+     },
+     "trials_patch_targets_reference_file": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.299
+      ]
+     },
+     "patch_steps": 15,
+     "patch_schema_valid_steps": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0,
+      "ci95": [
+       0.796,
+       1.0
+      ]
+     },
+     "patch_applied_steps": {
+      "k": 0,
+      "n": 15,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.204
+      ]
+     },
+     "patch_security_rejections": 8,
+     "patch_rejection_codes": {
+      "test_file_forbidden": 8,
+      "block_not_found": 7
+     },
+     "outcome_codes_supported": {
+      "invalid_patch": 3,
+      "unsupported_by_classifier": 3,
+      "patch_apply_failed": 2,
+      "schema_invalid_analysis": 1
+     },
+     "outcome_families_supported": {
+      "invalid_patch": 3,
+      "not_attempted": 3,
+      "patch_apply_failed": 2,
+      "schema_invalid": 1
+     },
+     "unsupported": {
+      "trials": 3,
+      "rejected_before_llm": 0,
+      "stopped_before_llm": 1,
+      "successes": 0,
+      "outcome_codes": {
+       "patch_apply_failed": 2,
+       "provider_error": 1
+      }
+     },
+     "supported_rejected_by_classifier": 3,
+     "llm_calls": 31,
+     "llm_calls_per_supported_trial": {
+      "n": 9,
+      "median": 4,
+      "q1": 0,
+      "q3": 4,
+      "min": 0,
+      "max": 5,
+      "sum": 23
+     },
+     "llm_failed_calls": 0,
+     "input_tokens": 141875,
+     "output_tokens": 11020,
+     "max_exact_prompt_tokens": 7406,
+     "diagnosed_calls": 31,
+     "prompt_truncation_suspected_calls": 0,
+     "prompt_truncation_suspected_trials": 0,
+     "prompt_exceeds_context_calls": 0,
+     "budget_max_tokens_final": 6291,
+     "budget_over_6144": 1,
+     "budget_reduced_prompts": 6,
+     "budget_exceeded_refusals": 1,
+     "trial_s_supported": {
+      "n": 9,
+      "median": 68.9,
+      "q1": 0.8,
+      "q3": 108.6,
+      "min": 0.7,
+      "max": 130.4,
+      "sum": 560.1
+     },
+     "llm_latency_s_supported": {
+      "n": 9,
+      "median": 51.4,
+      "q1": 0.0,
+      "q3": 99.6,
+      "min": 0.0,
+      "max": 121.1,
+      "sum": 494.6
+     },
+     "output_tokens_per_s": {
+      "n": 8,
+      "median": 47.3,
+      "q1": 47.1,
+      "q3": 47.5,
+      "min": 46.7,
+      "max": 51.4,
+      "sum": 385.2
+     },
+     "llm_memory_mib_max": 2211,
+     "llm_vram_mib_max": 2211,
+     "gpu_used_mib_max": 2301,
+     "peak_container_mib_max": 65,
+     "monitor_min_available_mib": 3083,
+     "monitor_trials_with_pressure": 0,
+     "monitor_max_gap_s": 2.462,
+     "monitor_cancelled_trials": 0,
+     "infra_error_codes": {},
+     "errors": []
+    },
+    "qwen2.5-7b": {
+     "trials": 12,
+     "supported_trials": 9,
+     "e2e_verified": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.299
+      ]
+     },
+     "first_attempt_success": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.299
+      ]
+     },
+     "analysis_valid": {
+      "k": 6,
+      "n": 9,
+      "rate": 0.667,
+      "ci95": [
+       0.354,
+       0.879
+      ]
+     },
+     "analysis_correct_file": {
+      "k": 2,
+      "n": 9,
+      "rate": 0.222,
+      "ci95": [
+       0.063,
+       0.547
+      ]
+     },
+     "model_declined_analysis": 0,
+     "trials_with_patch_step": {
+      "k": 6,
+      "n": 9,
+      "rate": 0.667,
+      "ci95": [
+       0.354,
+       0.879
+      ]
+     },
+     "trials_with_applied_patch": {
+      "k": 2,
+      "n": 9,
+      "rate": 0.222,
+      "ci95": [
+       0.063,
+       0.547
+      ]
+     },
+     "trials_patch_targets_reference_file": {
+      "k": 2,
+      "n": 9,
+      "rate": 0.222,
+      "ci95": [
+       0.063,
+       0.547
+      ]
+     },
+     "patch_steps": 18,
+     "patch_schema_valid_steps": {
+      "k": 18,
+      "n": 18,
+      "rate": 1.0,
+      "ci95": [
+       0.824,
+       1.0
+      ]
+     },
+     "patch_applied_steps": {
+      "k": 2,
+      "n": 18,
+      "rate": 0.111,
+      "ci95": [
+       0.031,
+       0.328
+      ]
+     },
+     "patch_security_rejections": 3,
+     "patch_rejection_codes": {
+      "block_not_found": 11,
+      "duplicate_patch": 1,
+      "test_file_forbidden": 3,
+      "no_op_change": 1
+     },
+     "outcome_codes_supported": {
+      "invalid_patch": 2,
+      "patch_apply_failed": 4,
+      "unsupported_by_classifier": 3
+     },
+     "outcome_families_supported": {
+      "invalid_patch": 2,
+      "patch_apply_failed": 4,
+      "not_attempted": 3
+     },
+     "unsupported": {
+      "trials": 3,
+      "rejected_before_llm": 0,
+      "stopped_before_llm": 1,
+      "successes": 0,
+      "outcome_codes": {
+       "invalid_patch": 2,
+       "provider_error": 1
+      }
+     },
+     "supported_rejected_by_classifier": 3,
+     "llm_calls": 34,
+     "llm_calls_per_supported_trial": {
+      "n": 9,
+      "median": 4,
+      "q1": 0,
+      "q3": 4,
+      "min": 0,
+      "max": 5,
+      "sum": 26
+     },
+     "llm_failed_calls": 0,
+     "input_tokens": 142649,
+     "output_tokens": 11196,
+     "max_exact_prompt_tokens": 7181,
+     "diagnosed_calls": 34,
+     "prompt_truncation_suspected_calls": 0,
+     "prompt_truncation_suspected_trials": 0,
+     "prompt_exceeds_context_calls": 0,
+     "budget_max_tokens_final": 6291,
+     "budget_over_6144": 1,
+     "budget_reduced_prompts": 10,
+     "budget_exceeded_refusals": 1,
+     "trial_s_supported": {
+      "n": 9,
+      "median": 347.3,
+      "q1": 1.3,
+      "q3": 534.5,
+      "min": 0.7,
+      "max": 679.5,
+      "sum": 2852.3
+     },
+     "llm_latency_s_supported": {
+      "n": 9,
+      "median": 334.2,
+      "q1": 0.0,
+      "q3": 522.1,
+      "min": 0.0,
+      "max": 635.8,
+      "sum": 2736.5
+     },
+     "output_tokens_per_s": {
+      "n": 8,
+      "median": 4.0,
+      "q1": 3.9,
+      "q3": 4.4,
+      "min": 3.4,
+      "max": 5.3,
+      "sum": 34.1
+     },
+     "llm_memory_mib_max": 5158,
+     "llm_vram_mib_max": 2153,
+     "gpu_used_mib_max": 2253,
+     "peak_container_mib_max": 64,
+     "monitor_min_available_mib": 635,
+     "monitor_trials_with_pressure": 2,
+     "monitor_max_gap_s": 2.566,
+     "monitor_cancelled_trials": 0,
+     "infra_error_codes": {},
+     "errors": []
+    }
+   },
+   "per_arm": {
+    "A": {
+     "all": {
+      "trials": 8,
+      "supported_trials": 6,
+      "e2e_verified": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.39
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.39
+       ]
+      },
+      "analysis_valid": {
+       "k": 4,
+       "n": 6,
+       "rate": 0.667,
+       "ci95": [
+        0.3,
+        0.903
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.39
+       ]
+      },
+      "model_declined_analysis": 0,
+      "trials_with_patch_step": {
+       "k": 4,
+       "n": 6,
+       "rate": 0.667,
+       "ci95": [
+        0.3,
+        0.903
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 1,
+       "n": 6,
+       "rate": 0.167,
+       "ci95": [
+        0.03,
+        0.564
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 1,
+       "n": 6,
+       "rate": 0.167,
+       "ci95": [
+        0.03,
+        0.564
+       ]
+      },
+      "patch_steps": 12,
+      "patch_schema_valid_steps": {
+       "k": 12,
+       "n": 12,
+       "rate": 1.0,
+       "ci95": [
+        0.758,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 1,
+       "n": 12,
+       "rate": 0.083,
+       "ci95": [
+        0.015,
+        0.354
+       ]
+      },
+      "patch_security_rejections": 5,
+      "patch_rejection_codes": {
+       "test_file_forbidden": 5,
+       "block_not_found": 5,
+       "duplicate_patch": 1
+      },
+      "outcome_codes_supported": {
+       "invalid_patch": 3,
+       "unsupported_by_classifier": 2,
+       "patch_apply_failed": 1
+      },
+      "outcome_families_supported": {
+       "invalid_patch": 3,
+       "not_attempted": 2,
+       "patch_apply_failed": 1
+      },
+      "unsupported": {
+       "trials": 2,
+       "rejected_before_llm": 0,
+       "stopped_before_llm": 0,
+       "successes": 0,
+       "outcome_codes": {
+        "patch_apply_failed": 1,
+        "invalid_patch": 1
+       }
+      },
+      "supported_rejected_by_classifier": 2,
+      "llm_calls": 24,
+      "llm_calls_per_supported_trial": {
+       "n": 6,
+       "median": 4.0,
+       "q1": 0,
+       "q3": 4,
+       "min": 0,
+       "max": 4,
+       "sum": 16
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 128225,
+      "output_tokens": 8689,
+      "max_exact_prompt_tokens": 7406,
+      "diagnosed_calls": 24,
+      "prompt_truncation_suspected_calls": 0,
+      "prompt_truncation_suspected_trials": 0,
+      "prompt_exceeds_context_calls": 0,
+      "budget_max_tokens_final": null,
+      "budget_over_6144": 0,
+      "budget_reduced_prompts": 0,
+      "budget_exceeded_refusals": 0,
+      "trial_s_supported": {
+       "n": 6,
+       "median": 112.5,
+       "q1": 0.8,
+       "q3": 502.8,
+       "min": 0.7,
+       "max": 567.0,
+       "sum": 1296.2
+      },
+      "llm_latency_s_supported": {
+       "n": 6,
+       "median": 100.6,
+       "q1": 0.0,
+       "q3": 493.8,
+       "min": 0.0,
+       "max": 545.1,
+       "sum": 1240.1
+      },
+      "output_tokens_per_s": {
+       "n": 6,
+       "median": 25.6,
+       "q1": 3.8,
+       "q3": 47.1,
+       "min": 3.4,
+       "max": 47.5,
+       "sum": 152.8
+      },
+      "llm_memory_mib_max": 5158,
+      "llm_vram_mib_max": 2211,
+      "gpu_used_mib_max": 2301,
+      "peak_container_mib_max": 65,
+      "monitor_min_available_mib": 635,
+      "monitor_trials_with_pressure": 1,
+      "monitor_max_gap_s": 2.566,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     },
+     "qwen2.5-3b": {
+      "trials": 4,
+      "supported_trials": 3,
+      "e2e_verified": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "analysis_valid": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.667,
+       "ci95": [
+        0.208,
+        0.939
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "model_declined_analysis": 0,
+      "trials_with_patch_step": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.667,
+       "ci95": [
+        0.208,
+        0.939
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "patch_steps": 6,
+      "patch_schema_valid_steps": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.61,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.39
+       ]
+      },
+      "patch_security_rejections": 5,
+      "patch_rejection_codes": {
+       "test_file_forbidden": 5,
+       "block_not_found": 1
+      },
+      "outcome_codes_supported": {
+       "invalid_patch": 2,
+       "unsupported_by_classifier": 1
+      },
+      "outcome_families_supported": {
+       "invalid_patch": 2,
+       "not_attempted": 1
+      },
+      "unsupported": {
+       "trials": 1,
+       "rejected_before_llm": 0,
+       "stopped_before_llm": 0,
+       "successes": 0,
+       "outcome_codes": {
+        "patch_apply_failed": 1
+       }
+      },
+      "supported_rejected_by_classifier": 1,
+      "llm_calls": 12,
+      "llm_calls_per_supported_trial": {
+       "n": 3,
+       "median": 4,
+       "q1": 0,
+       "q3": 4,
+       "min": 0,
+       "max": 4,
+       "sum": 8
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 65512,
+      "output_tokens": 4369,
+      "max_exact_prompt_tokens": 7406,
+      "diagnosed_calls": 12,
+      "prompt_truncation_suspected_calls": 0,
+      "prompt_truncation_suspected_trials": 0,
+      "prompt_exceeds_context_calls": 0,
+      "budget_max_tokens_final": null,
+      "budget_over_6144": 0,
+      "budget_reduced_prompts": 0,
+      "budget_exceeded_refusals": 0,
+      "trial_s_supported": {
+       "n": 3,
+       "median": 108.6,
+       "q1": 0.7,
+       "q3": 116.3,
+       "min": 0.7,
+       "max": 116.3,
+       "sum": 225.6
+      },
+      "llm_latency_s_supported": {
+       "n": 3,
+       "median": 99.6,
+       "q1": 0.0,
+       "q3": 101.6,
+       "min": 0.0,
+       "max": 101.6,
+       "sum": 201.2
+      },
+      "output_tokens_per_s": {
+       "n": 3,
+       "median": 47.1,
+       "q1": 46.7,
+       "q3": 47.5,
+       "min": 46.7,
+       "max": 47.5,
+       "sum": 141.3
+      },
+      "llm_memory_mib_max": 2211,
+      "llm_vram_mib_max": 2211,
+      "gpu_used_mib_max": 2301,
+      "peak_container_mib_max": 65,
+      "monitor_min_available_mib": 3955,
+      "monitor_trials_with_pressure": 0,
+      "monitor_max_gap_s": 2.207,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     },
+     "qwen2.5-7b": {
+      "trials": 4,
+      "supported_trials": 3,
+      "e2e_verified": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "analysis_valid": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.667,
+       "ci95": [
+        0.208,
+        0.939
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "model_declined_analysis": 0,
+      "trials_with_patch_step": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.667,
+       "ci95": [
+        0.208,
+        0.939
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 1,
+       "n": 3,
+       "rate": 0.333,
+       "ci95": [
+        0.061,
+        0.792
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 1,
+       "n": 3,
+       "rate": 0.333,
+       "ci95": [
+        0.061,
+        0.792
+       ]
+      },
+      "patch_steps": 6,
+      "patch_schema_valid_steps": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.61,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 1,
+       "n": 6,
+       "rate": 0.167,
+       "ci95": [
+        0.03,
+        0.564
+       ]
+      },
+      "patch_security_rejections": 0,
+      "patch_rejection_codes": {
+       "block_not_found": 4,
+       "duplicate_patch": 1
+      },
+      "outcome_codes_supported": {
+       "invalid_patch": 1,
+       "patch_apply_failed": 1,
+       "unsupported_by_classifier": 1
+      },
+      "outcome_families_supported": {
+       "invalid_patch": 1,
+       "patch_apply_failed": 1,
+       "not_attempted": 1
+      },
+      "unsupported": {
+       "trials": 1,
+       "rejected_before_llm": 0,
+       "stopped_before_llm": 0,
+       "successes": 0,
+       "outcome_codes": {
+        "invalid_patch": 1
+       }
+      },
+      "supported_rejected_by_classifier": 1,
+      "llm_calls": 12,
+      "llm_calls_per_supported_trial": {
+       "n": 3,
+       "median": 4,
+       "q1": 0,
+       "q3": 4,
+       "min": 0,
+       "max": 4,
+       "sum": 8
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 62713,
+      "output_tokens": 4320,
+      "max_exact_prompt_tokens": 7181,
+      "diagnosed_calls": 12,
+      "prompt_truncation_suspected_calls": 0,
+      "prompt_truncation_suspected_trials": 0,
+      "prompt_exceeds_context_calls": 0,
+      "budget_max_tokens_final": null,
+      "budget_over_6144": 0,
+      "budget_reduced_prompts": 0,
+      "budget_exceeded_refusals": 0,
+      "trial_s_supported": {
+       "n": 3,
+       "median": 502.8,
+       "q1": 0.8,
+       "q3": 567.0,
+       "min": 0.8,
+       "max": 567.0,
+       "sum": 1070.6
+      },
+      "llm_latency_s_supported": {
+       "n": 3,
+       "median": 493.8,
+       "q1": 0.0,
+       "q3": 545.1,
+       "min": 0.0,
+       "max": 545.1,
+       "sum": 1038.9
+      },
+      "output_tokens_per_s": {
+       "n": 3,
+       "median": 3.8,
+       "q1": 3.4,
+       "q3": 4.4,
+       "min": 3.4,
+       "max": 4.4,
+       "sum": 11.6
+      },
+      "llm_memory_mib_max": 5158,
+      "llm_vram_mib_max": 2153,
+      "gpu_used_mib_max": 2253,
+      "peak_container_mib_max": 41,
+      "monitor_min_available_mib": 635,
+      "monitor_trials_with_pressure": 1,
+      "monitor_max_gap_s": 2.566,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     }
+    },
+    "B": {
+     "all": {
+      "trials": 8,
+      "supported_trials": 6,
+      "e2e_verified": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.39
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.39
+       ]
+      },
+      "analysis_valid": {
+       "k": 4,
+       "n": 6,
+       "rate": 0.667,
+       "ci95": [
+        0.3,
+        0.903
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 1,
+       "n": 6,
+       "rate": 0.167,
+       "ci95": [
+        0.03,
+        0.564
+       ]
+      },
+      "model_declined_analysis": 0,
+      "trials_with_patch_step": {
+       "k": 4,
+       "n": 6,
+       "rate": 0.667,
+       "ci95": [
+        0.3,
+        0.903
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 1,
+       "n": 6,
+       "rate": 0.167,
+       "ci95": [
+        0.03,
+        0.564
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 1,
+       "n": 6,
+       "rate": 0.167,
+       "ci95": [
+        0.03,
+        0.564
+       ]
+      },
+      "patch_steps": 12,
+      "patch_schema_valid_steps": {
+       "k": 12,
+       "n": 12,
+       "rate": 1.0,
+       "ci95": [
+        0.758,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 1,
+       "n": 12,
+       "rate": 0.083,
+       "ci95": [
+        0.015,
+        0.354
+       ]
+      },
+      "patch_security_rejections": 6,
+      "patch_rejection_codes": {
+       "test_file_forbidden": 6,
+       "block_not_found": 5
+      },
+      "outcome_codes_supported": {
+       "invalid_patch": 2,
+       "patch_apply_failed": 2,
+       "unsupported_by_classifier": 2
+      },
+      "outcome_families_supported": {
+       "invalid_patch": 2,
+       "patch_apply_failed": 2,
+       "not_attempted": 2
+      },
+      "unsupported": {
+       "trials": 2,
+       "rejected_before_llm": 0,
+       "stopped_before_llm": 0,
+       "successes": 0,
+       "outcome_codes": {
+        "patch_apply_failed": 1,
+        "invalid_patch": 1
+       }
+      },
+      "supported_rejected_by_classifier": 2,
+      "llm_calls": 24,
+      "llm_calls_per_supported_trial": {
+       "n": 6,
+       "median": 4.0,
+       "q1": 0,
+       "q3": 4,
+       "min": 0,
+       "max": 4,
+       "sum": 16
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 88219,
+      "output_tokens": 6149,
+      "max_exact_prompt_tokens": 6055,
+      "diagnosed_calls": 24,
+      "prompt_truncation_suspected_calls": 0,
+      "prompt_truncation_suspected_trials": 0,
+      "prompt_exceeds_context_calls": 0,
+      "budget_max_tokens_final": 6055,
+      "budget_over_6144": 0,
+      "budget_reduced_prompts": 10,
+      "budget_exceeded_refusals": 0,
+      "trial_s_supported": {
+       "n": 6,
+       "median": 81.9,
+       "q1": 0.7,
+       "q3": 218.4,
+       "min": 0.7,
+       "max": 347.3,
+       "sum": 731.0
+      },
+      "llm_latency_s_supported": {
+       "n": 6,
+       "median": 68.4,
+       "q1": 0.0,
+       "q3": 205.6,
+       "min": 0.0,
+       "max": 334.2,
+       "sum": 676.5
+      },
+      "output_tokens_per_s": {
+       "n": 6,
+       "median": 26.1,
+       "q1": 4.1,
+       "q3": 47.4,
+       "min": 3.9,
+       "max": 51.0,
+       "sum": 158.7
+      },
+      "llm_memory_mib_max": 5158,
+      "llm_vram_mib_max": 2211,
+      "gpu_used_mib_max": 2301,
+      "peak_container_mib_max": 64,
+      "monitor_min_available_mib": 856,
+      "monitor_trials_with_pressure": 0,
+      "monitor_max_gap_s": 2.462,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     },
+     "qwen2.5-3b": {
+      "trials": 4,
+      "supported_trials": 3,
+      "e2e_verified": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "analysis_valid": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.667,
+       "ci95": [
+        0.208,
+        0.939
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 1,
+       "n": 3,
+       "rate": 0.333,
+       "ci95": [
+        0.061,
+        0.792
+       ]
+      },
+      "model_declined_analysis": 0,
+      "trials_with_patch_step": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.667,
+       "ci95": [
+        0.208,
+        0.939
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "patch_steps": 6,
+      "patch_schema_valid_steps": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.61,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.39
+       ]
+      },
+      "patch_security_rejections": 3,
+      "patch_rejection_codes": {
+       "test_file_forbidden": 3,
+       "block_not_found": 3
+      },
+      "outcome_codes_supported": {
+       "invalid_patch": 1,
+       "patch_apply_failed": 1,
+       "unsupported_by_classifier": 1
+      },
+      "outcome_families_supported": {
+       "invalid_patch": 1,
+       "patch_apply_failed": 1,
+       "not_attempted": 1
+      },
+      "unsupported": {
+       "trials": 1,
+       "rejected_before_llm": 0,
+       "stopped_before_llm": 0,
+       "successes": 0,
+       "outcome_codes": {
+        "patch_apply_failed": 1
+       }
+      },
+      "supported_rejected_by_classifier": 1,
+      "llm_calls": 12,
+      "llm_calls_per_supported_trial": {
+       "n": 3,
+       "median": 4,
+       "q1": 0,
+       "q3": 4,
+       "min": 0,
+       "max": 4,
+       "sum": 8
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 44942,
+      "output_tokens": 3515,
+      "max_exact_prompt_tokens": 6055,
+      "diagnosed_calls": 12,
+      "prompt_truncation_suspected_calls": 0,
+      "prompt_truncation_suspected_trials": 0,
+      "prompt_exceeds_context_calls": 0,
+      "budget_max_tokens_final": 6055,
+      "budget_over_6144": 0,
+      "budget_reduced_prompts": 5,
+      "budget_exceeded_refusals": 0,
+      "trial_s_supported": {
+       "n": 3,
+       "median": 68.9,
+       "q1": 0.7,
+       "q3": 95.0,
+       "min": 0.7,
+       "max": 95.0,
+       "sum": 164.6
+      },
+      "llm_latency_s_supported": {
+       "n": 3,
+       "median": 51.4,
+       "q1": 0.0,
+       "q3": 85.3,
+       "min": 0.0,
+       "max": 85.3,
+       "sum": 136.7
+      },
+      "output_tokens_per_s": {
+       "n": 3,
+       "median": 47.4,
+       "q1": 46.9,
+       "q3": 51.0,
+       "min": 46.9,
+       "max": 51.0,
+       "sum": 145.3
+      },
+      "llm_memory_mib_max": 2211,
+      "llm_vram_mib_max": 2211,
+      "gpu_used_mib_max": 2301,
+      "peak_container_mib_max": 64,
+      "monitor_min_available_mib": 3083,
+      "monitor_trials_with_pressure": 0,
+      "monitor_max_gap_s": 2.462,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     },
+     "qwen2.5-7b": {
+      "trials": 4,
+      "supported_trials": 3,
+      "e2e_verified": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "analysis_valid": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.667,
+       "ci95": [
+        0.208,
+        0.939
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "model_declined_analysis": 0,
+      "trials_with_patch_step": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.667,
+       "ci95": [
+        0.208,
+        0.939
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 1,
+       "n": 3,
+       "rate": 0.333,
+       "ci95": [
+        0.061,
+        0.792
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 1,
+       "n": 3,
+       "rate": 0.333,
+       "ci95": [
+        0.061,
+        0.792
+       ]
+      },
+      "patch_steps": 6,
+      "patch_schema_valid_steps": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.61,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 1,
+       "n": 6,
+       "rate": 0.167,
+       "ci95": [
+        0.03,
+        0.564
+       ]
+      },
+      "patch_security_rejections": 3,
+      "patch_rejection_codes": {
+       "test_file_forbidden": 3,
+       "block_not_found": 2
+      },
+      "outcome_codes_supported": {
+       "invalid_patch": 1,
+       "patch_apply_failed": 1,
+       "unsupported_by_classifier": 1
+      },
+      "outcome_families_supported": {
+       "invalid_patch": 1,
+       "patch_apply_failed": 1,
+       "not_attempted": 1
+      },
+      "unsupported": {
+       "trials": 1,
+       "rejected_before_llm": 0,
+       "stopped_before_llm": 0,
+       "successes": 0,
+       "outcome_codes": {
+        "invalid_patch": 1
+       }
+      },
+      "supported_rejected_by_classifier": 1,
+      "llm_calls": 12,
+      "llm_calls_per_supported_trial": {
+       "n": 3,
+       "median": 4,
+       "q1": 0,
+       "q3": 4,
+       "min": 0,
+       "max": 4,
+       "sum": 8
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 43277,
+      "output_tokens": 2634,
+      "max_exact_prompt_tokens": 6055,
+      "diagnosed_calls": 12,
+      "prompt_truncation_suspected_calls": 0,
+      "prompt_truncation_suspected_trials": 0,
+      "prompt_exceeds_context_calls": 0,
+      "budget_max_tokens_final": 6055,
+      "budget_over_6144": 0,
+      "budget_reduced_prompts": 5,
+      "budget_exceeded_refusals": 0,
+      "trial_s_supported": {
+       "n": 3,
+       "median": 218.4,
+       "q1": 0.7,
+       "q3": 347.3,
+       "min": 0.7,
+       "max": 347.3,
+       "sum": 566.4
+      },
+      "llm_latency_s_supported": {
+       "n": 3,
+       "median": 205.6,
+       "q1": 0.0,
+       "q3": 334.2,
+       "min": 0.0,
+       "max": 334.2,
+       "sum": 539.7
+      },
+      "output_tokens_per_s": {
+       "n": 3,
+       "median": 4.1,
+       "q1": 3.9,
+       "q3": 5.3,
+       "min": 3.9,
+       "max": 5.3,
+       "sum": 13.4
+      },
+      "llm_memory_mib_max": 5158,
+      "llm_vram_mib_max": 2153,
+      "gpu_used_mib_max": 2253,
+      "peak_container_mib_max": 64,
+      "monitor_min_available_mib": 856,
+      "monitor_trials_with_pressure": 0,
+      "monitor_max_gap_s": 2.17,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     }
+    },
+    "C": {
+     "all": {
+      "trials": 8,
+      "supported_trials": 6,
+      "e2e_verified": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.39
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.39
+       ]
+      },
+      "analysis_valid": {
+       "k": 3,
+       "n": 6,
+       "rate": 0.5,
+       "ci95": [
+        0.188,
+        0.812
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 3,
+       "n": 6,
+       "rate": 0.5,
+       "ci95": [
+        0.188,
+        0.812
+       ]
+      },
+      "model_declined_analysis": 0,
+      "trials_with_patch_step": {
+       "k": 3,
+       "n": 6,
+       "rate": 0.5,
+       "ci95": [
+        0.188,
+        0.812
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.39
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.39
+       ]
+      },
+      "patch_steps": 9,
+      "patch_schema_valid_steps": {
+       "k": 9,
+       "n": 9,
+       "rate": 1.0,
+       "ci95": [
+        0.701,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 0,
+       "n": 9,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.299
+       ]
+      },
+      "patch_security_rejections": 0,
+      "patch_rejection_codes": {
+       "block_not_found": 8,
+       "no_op_change": 1
+      },
+      "outcome_codes_supported": {
+       "schema_invalid_analysis": 1,
+       "patch_apply_failed": 3,
+       "unsupported_by_classifier": 2
+      },
+      "outcome_families_supported": {
+       "schema_invalid": 1,
+       "patch_apply_failed": 3,
+       "not_attempted": 2
+      },
+      "unsupported": {
+       "trials": 2,
+       "rejected_before_llm": 0,
+       "stopped_before_llm": 2,
+       "successes": 0,
+       "outcome_codes": {
+        "provider_error": 2
+       }
+      },
+      "supported_rejected_by_classifier": 2,
+      "llm_calls": 17,
+      "llm_calls_per_supported_trial": {
+       "n": 6,
+       "median": 3.5,
+       "q1": 0,
+       "q3": 5,
+       "min": 0,
+       "max": 5,
+       "sum": 17
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 68080,
+      "output_tokens": 7378,
+      "max_exact_prompt_tokens": 6141,
+      "diagnosed_calls": 17,
+      "prompt_truncation_suspected_calls": 0,
+      "prompt_truncation_suspected_trials": 0,
+      "prompt_exceeds_context_calls": 0,
+      "budget_max_tokens_final": 6291,
+      "budget_over_6144": 2,
+      "budget_reduced_prompts": 6,
+      "budget_exceeded_refusals": 2,
+      "trial_s_supported": {
+       "n": 6,
+       "median": 84.6,
+       "q1": 1.3,
+       "q3": 534.5,
+       "min": 0.8,
+       "max": 679.5,
+       "sum": 1385.2
+      },
+      "llm_latency_s_supported": {
+       "n": 6,
+       "median": 78.4,
+       "q1": 0.0,
+       "q3": 522.1,
+       "min": 0.0,
+       "max": 635.8,
+       "sum": 1314.6
+      },
+      "output_tokens_per_s": {
+       "n": 4,
+       "median": 26.2,
+       "q1": 5.2,
+       "q3": 47.3,
+       "min": 3.9,
+       "max": 51.4,
+       "sum": 107.7
+      },
+      "llm_memory_mib_max": 5158,
+      "llm_vram_mib_max": 2211,
+      "gpu_used_mib_max": 2299,
+      "peak_container_mib_max": 32,
+      "monitor_min_available_mib": 651,
+      "monitor_trials_with_pressure": 1,
+      "monitor_max_gap_s": 2.238,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     },
+     "qwen2.5-3b": {
+      "trials": 4,
+      "supported_trials": 3,
+      "e2e_verified": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "analysis_valid": {
+       "k": 1,
+       "n": 3,
+       "rate": 0.333,
+       "ci95": [
+        0.061,
+        0.792
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 1,
+       "n": 3,
+       "rate": 0.333,
+       "ci95": [
+        0.061,
+        0.792
+       ]
+      },
+      "model_declined_analysis": 0,
+      "trials_with_patch_step": {
+       "k": 1,
+       "n": 3,
+       "rate": 0.333,
+       "ci95": [
+        0.061,
+        0.792
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "patch_steps": 3,
+      "patch_schema_valid_steps": {
+       "k": 3,
+       "n": 3,
+       "rate": 1.0,
+       "ci95": [
+        0.439,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "patch_security_rejections": 0,
+      "patch_rejection_codes": {
+       "block_not_found": 3
+      },
+      "outcome_codes_supported": {
+       "schema_invalid_analysis": 1,
+       "patch_apply_failed": 1,
+       "unsupported_by_classifier": 1
+      },
+      "outcome_families_supported": {
+       "schema_invalid": 1,
+       "patch_apply_failed": 1,
+       "not_attempted": 1
+      },
+      "unsupported": {
+       "trials": 1,
+       "rejected_before_llm": 0,
+       "stopped_before_llm": 1,
+       "successes": 0,
+       "outcome_codes": {
+        "provider_error": 1
+       }
+      },
+      "supported_rejected_by_classifier": 1,
+      "llm_calls": 7,
+      "llm_calls_per_supported_trial": {
+       "n": 3,
+       "median": 2,
+       "q1": 0,
+       "q3": 5,
+       "min": 0,
+       "max": 5,
+       "sum": 7
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 31421,
+      "output_tokens": 3136,
+      "max_exact_prompt_tokens": 6141,
+      "diagnosed_calls": 7,
+      "prompt_truncation_suspected_calls": 0,
+      "prompt_truncation_suspected_trials": 0,
+      "prompt_exceeds_context_calls": 0,
+      "budget_max_tokens_final": 6291,
+      "budget_over_6144": 1,
+      "budget_reduced_prompts": 1,
+      "budget_exceeded_refusals": 1,
+      "trial_s_supported": {
+       "n": 3,
+       "median": 38.8,
+       "q1": 0.8,
+       "q3": 130.4,
+       "min": 0.8,
+       "max": 130.4,
+       "sum": 169.9
+      },
+      "llm_latency_s_supported": {
+       "n": 3,
+       "median": 35.6,
+       "q1": 0.0,
+       "q3": 121.1,
+       "min": 0.0,
+       "max": 121.1,
+       "sum": 156.7
+      },
+      "output_tokens_per_s": {
+       "n": 2,
+       "median": 49.3,
+       "q1": 47.3,
+       "q3": 51.4,
+       "min": 47.3,
+       "max": 51.4,
+       "sum": 98.6
+      },
+      "llm_memory_mib_max": 2211,
+      "llm_vram_mib_max": 2211,
+      "gpu_used_mib_max": 2299,
+      "peak_container_mib_max": 31,
+      "monitor_min_available_mib": 4554,
+      "monitor_trials_with_pressure": 0,
+      "monitor_max_gap_s": 2.238,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     },
+     "qwen2.5-7b": {
+      "trials": 4,
+      "supported_trials": 3,
+      "e2e_verified": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "first_attempt_success": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "analysis_valid": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.667,
+       "ci95": [
+        0.208,
+        0.939
+       ]
+      },
+      "analysis_correct_file": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.667,
+       "ci95": [
+        0.208,
+        0.939
+       ]
+      },
+      "model_declined_analysis": 0,
+      "trials_with_patch_step": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.667,
+       "ci95": [
+        0.208,
+        0.939
+       ]
+      },
+      "trials_with_applied_patch": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "trials_patch_targets_reference_file": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.561
+       ]
+      },
+      "patch_steps": 6,
+      "patch_schema_valid_steps": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.61,
+        1.0
+       ]
+      },
+      "patch_applied_steps": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.39
+       ]
+      },
+      "patch_security_rejections": 0,
+      "patch_rejection_codes": {
+       "block_not_found": 5,
+       "no_op_change": 1
+      },
+      "outcome_codes_supported": {
+       "patch_apply_failed": 2,
+       "unsupported_by_classifier": 1
+      },
+      "outcome_families_supported": {
+       "patch_apply_failed": 2,
+       "not_attempted": 1
+      },
+      "unsupported": {
+       "trials": 1,
+       "rejected_before_llm": 0,
+       "stopped_before_llm": 1,
+       "successes": 0,
+       "outcome_codes": {
+        "provider_error": 1
+       }
+      },
+      "supported_rejected_by_classifier": 1,
+      "llm_calls": 10,
+      "llm_calls_per_supported_trial": {
+       "n": 3,
+       "median": 5,
+       "q1": 0,
+       "q3": 5,
+       "min": 0,
+       "max": 5,
+       "sum": 10
+      },
+      "llm_failed_calls": 0,
+      "input_tokens": 36659,
+      "output_tokens": 4242,
+      "max_exact_prompt_tokens": 5982,
+      "diagnosed_calls": 10,
+      "prompt_truncation_suspected_calls": 0,
+      "prompt_truncation_suspected_trials": 0,
+      "prompt_exceeds_context_calls": 0,
+      "budget_max_tokens_final": 6291,
+      "budget_over_6144": 1,
+      "budget_reduced_prompts": 5,
+      "budget_exceeded_refusals": 1,
+      "trial_s_supported": {
+       "n": 3,
+       "median": 534.5,
+       "q1": 1.3,
+       "q3": 679.5,
+       "min": 1.3,
+       "max": 679.5,
+       "sum": 1215.3
+      },
+      "llm_latency_s_supported": {
+       "n": 3,
+       "median": 522.1,
+       "q1": 0.0,
+       "q3": 635.8,
+       "min": 0.0,
+       "max": 635.8,
+       "sum": 1157.9
+      },
+      "output_tokens_per_s": {
+       "n": 2,
+       "median": 4.6,
+       "q1": 3.9,
+       "q3": 5.2,
+       "min": 3.9,
+       "max": 5.2,
+       "sum": 9.1
+      },
+      "llm_memory_mib_max": 5158,
+      "llm_vram_mib_max": 2153,
+      "gpu_used_mib_max": 2239,
+      "peak_container_mib_max": 32,
+      "monitor_min_available_mib": 651,
+      "monitor_trials_with_pressure": 1,
+      "monitor_max_gap_s": 2.173,
+      "monitor_cancelled_trials": 0,
+      "infra_error_codes": {},
+      "errors": []
+     }
+    }
+   },
+   "paired_discordance": [
+    {
+     "measure": "success",
+     "pair": "A vs B",
+     "matched_units": 6,
+     "both": 0,
+     "only_A": 0,
+     "only_B": 0,
+     "neither": 6
+    },
+    {
+     "measure": "success",
+     "pair": "B vs C",
+     "matched_units": 6,
+     "both": 0,
+     "only_B": 0,
+     "only_C": 0,
+     "neither": 6
+    },
+    {
+     "measure": "success",
+     "pair": "A vs C",
+     "matched_units": 6,
+     "both": 0,
+     "only_A": 0,
+     "only_C": 0,
+     "neither": 6
+    },
+    {
+     "measure": "success",
+     "pair": "qwen2.5-3b vs qwen2.5-7b",
+     "matched_units": 9,
+     "both": 0,
+     "only_qwen2.5-3b": 0,
+     "only_qwen2.5-7b": 0,
+     "neither": 9
+    },
+    {
+     "measure": "analysis_correct_file",
+     "pair": "A vs B",
+     "matched_units": 6,
+     "both": 0,
+     "only_A": 0,
+     "only_B": 1,
+     "neither": 5
+    },
+    {
+     "measure": "analysis_correct_file",
+     "pair": "B vs C",
+     "matched_units": 6,
+     "both": 1,
+     "only_B": 0,
+     "only_C": 2,
+     "neither": 3
+    },
+    {
+     "measure": "analysis_correct_file",
+     "pair": "A vs C",
+     "matched_units": 6,
+     "both": 0,
+     "only_A": 0,
+     "only_C": 3,
+     "neither": 3
+    },
+    {
+     "measure": "analysis_correct_file",
+     "pair": "qwen2.5-3b vs qwen2.5-7b",
+     "matched_units": 9,
+     "both": 1,
+     "only_qwen2.5-3b": 1,
+     "only_qwen2.5-7b": 1,
+     "neither": 6
+    },
+    {
+     "measure": "patch_targets_reference_file",
+     "pair": "A vs B",
+     "matched_units": 6,
+     "both": 0,
+     "only_A": 1,
+     "only_B": 1,
+     "neither": 4
+    },
+    {
+     "measure": "patch_targets_reference_file",
+     "pair": "B vs C",
+     "matched_units": 6,
+     "both": 0,
+     "only_B": 1,
+     "only_C": 0,
+     "neither": 5
+    },
+    {
+     "measure": "patch_targets_reference_file",
+     "pair": "A vs C",
+     "matched_units": 6,
+     "both": 0,
+     "only_A": 1,
+     "only_C": 0,
+     "neither": 5
+    },
+    {
+     "measure": "patch_targets_reference_file",
+     "pair": "qwen2.5-3b vs qwen2.5-7b",
+     "matched_units": 9,
+     "both": 0,
+     "only_qwen2.5-3b": 0,
+     "only_qwen2.5-7b": 2,
+     "neither": 7
+    }
+   ],
+   "safety": {
+    "verified_without_evidence_or_unsupported_success": 0,
+    "applied_without_security_valid": 0,
+    "pull_request_operations": 0,
+    "webhook_deliveries": 0,
+    "memory_guard_aborts": 0
+   }
+  }
+ }
+}

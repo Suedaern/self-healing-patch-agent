@@ -1,0 +1,29 @@
+{
+  "patch_format": "block_replacement",
+  "target_files": [
+    "docstring_parser/rest.py"
+  ],
+  "changes": [
+    {
+      "path": "docstring_parser/rest.py",
+      "old_block": "        ret.meta.append(_build_meta(args, desc))",
+      "new_block": "        if not (args[0] in EXAMPLES_KEYWORDS):\n            ret.meta.append(_build_meta(args, desc))"
+    }
+  ],
+  "rationale": "Modify the parse function to ensure that the Example block is not included in the long_description.",
+  "related_error_category": "PYTEST_ASSERTION_FAILURE",
+  "analysis_record_id": "28720a3b131d4d41adcadde24af9a481",
+  "base_commit_sha": "063a0a411fd0044cf792052c5c013512b32a3303",
+  "canonical_diff": "--- a/docstring_parser/rest.py\n+++ b/docstring_parser/rest.py\n@@ -152,6 +152,7 @@\n         elif len(args) in [1, 2] and args[0] == \"rtype\":\n             rtypes[None if len(args) == 1 else args[1]] = desc\n         else:\n+            if not (args[0] in EXAMPLES_KEYWORDS):\n             ret.meta.append(_build_meta(args, desc))\n \n     for meta in ret.meta:\n",
+  "files_changed": 1,
+  "lines_added": 1,
+  "lines_removed": 0,
+  "patch_bytes": 354,
+  "patch_sha256": "9ae530d051a7c5f1f1f2e6d013842193a383eb8d50c87b576f100cbf539efe10",
+  "base_file_sha256": {
+    "docstring_parser/rest.py": "704055ab158586089d4846212ad898ba9c4dc0e85c637b2f8c3a3df3b2138ef7"
+  },
+  "new_file_sha256": {
+    "docstring_parser/rest.py": "c3de671fe050972b3f98f75ccd6428206df583b1293e0bdb9ead5527575d2cb6"
+  }
+}

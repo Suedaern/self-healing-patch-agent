@@ -1,0 +1,15 @@
+{
+  "workflow_run_id": 754114008941,
+  "jobs": [
+    {
+      "name": "test",
+      "content": "##[group]Run python -m pytest -q\npython -m pytest -q\n##[endgroup]\n...............................................................F........ [ 61%]\n.............................................                            [100%]\n=================================== FAILURES ===================================\n________________________ test_json_schema_const_is_none ________________________\n\n    def test_json_schema_const_is_none():\n        s = Schema({\"test\": None})\n>       assert s.json_schema(\"my-id\") == {\n            \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n            \"$id\": \"my-id\",\n            \"properties\": {\"test\": {\"type\": \"null\"}},\n            \"required\": [\"test\"],\n            \"additionalProperties\": False,\n            \"type\": \"object\",\n        }\nE       AssertionError: assert {'$id': 'my-i...: None}}, ...} == {'$id': 'my-i...'null'}}, ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'properties': {'test': {'type': None}}} != {'properties': {'test': {'type': 'null'}}}\nE         Use -v to get more diff\n\ntest_schema.py:1146: AssertionError\n=============================== warnings summary ===============================\ntest_schema.py:1087\n  /home/runner/work/schema/schema/test_schema.py:1087: SyntaxWarning: invalid escape sequence '\\/'\n    \"username\": {\"type\": \"string\", \"pattern\": \"^([a-zA-Z_][a-zA-Z0-9_]*)\\/$\"}\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED test_schema.py::test_json_schema_const_is_none - AssertionError: asser...\n1 failed, 116 passed, 1 warning in 0.43s\n##[error]Process completed with exit code 1.\n",
+      "steps": [],
+      "failed": true,
+      "conclusion": "failure"
+    }
+  ],
+  "archive_bytes": 1847,
+  "uncompressed_bytes": 1729,
+  "matched_failed_jobs": true
+}

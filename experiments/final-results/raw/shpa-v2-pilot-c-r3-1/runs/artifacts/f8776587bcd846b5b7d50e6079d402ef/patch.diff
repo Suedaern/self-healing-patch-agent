@@ -1,0 +1,11 @@
+--- a/schema/__init__.py
++++ b/schema/__init__.py
+@@ -362,7 +362,7 @@
+         description: Union[str, None] = None,
+         as_reference: bool = False,
+     ) -> None:
+-        self._schema: Any = schema
++        self._schema: Any = schema if schema is not None else {}  # Ensure a valid schema dictionary is used
+         self._error: Union[str, None] = error
+         self._ignore_extra_keys: bool = ignore_extra_keys
+         self._name: Union[str, None] = name

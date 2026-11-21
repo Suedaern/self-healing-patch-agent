@@ -29,9 +29,11 @@ experiments/results/
 *.db
 # Frozen experiment databases are part of the checksummed archives
 !experiments/archive/**/experiment.db
+!experiments/final-results/raw/**/experiment.db
 *.log
 # Run logs inside frozen archives are listed in their SHA256SUMS
 !experiments/archive/**/*.log
+!experiments/final-results/raw/**/*.log
 # CI log samples used by the test suite
 !tests/fixtures/**/*.log
 # Benchmark CI logs are part of the (hash-locked) dataset

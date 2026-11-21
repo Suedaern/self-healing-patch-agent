@@ -1,0 +1,29 @@
+{
+  "patch_format": "block_replacement",
+  "target_files": [
+    "pyasn1/type/useful.py"
+  ],
+  "changes": [
+    {
+      "path": "pyasn1/type/useful.py",
+      "old_block": "@classmethod\n    def fromDateTime(cls, dt):\n        \"\"\"Create |ASN.1| object from a :py:class:`datetime.datetime` object.\n\n        Parameters\n        ----------\n        dt: :py:class:`datetime.datetime` object\n            The `datetime.datetime` object to initialize the |ASN.1| object\n            from\n\n        Returns\n        -------\n        :\n            new instance of |ASN.1| value\n        \"\"\"\n        text = dt.strftime(cls._yearsDigits == 4 and '%Y%m%d%H%M%S' or '%y%m%d%H%M%S')\n        if cls._hasSubsecond:\n            text += '.%d' % (dt.microsecond // 1000)\n\n        if dt.utcoffset():\n            seconds = dt.utcoffset().seconds\n            if seconds < 0:\n                text += '-'\n            else:\n                text += '+'\n            text += '%.2d%.2d' % (seconds // 3600, seconds % 3600)\n        else:\n            text += 'Z'\n\n        return cls(text)",
+      "new_block": "@classmethod\n    def fromDateTime(cls, dt):\n        \"\"\"Create |ASN.1| object from a :py:class:`datetime.datetime` object.\n\n        Parameters\n        ----------\n        dt: :py:class:`datetime.datetime` object\n            The `datetime.datetime` object to initialize the |ASN.1| object\n            from\n\n        Returns\n        -------\n        :\n            new instance of |ASN.1| value\n        \"\"\"\n        text = dt.strftime(cls._yearsDigits == 4 and '%Y%m%d%H%M%S' or '%y%m%d%H%M%S')\n        if cls._hasSubsecond:\n            text += '.%03d' % dt.microsecond\n\n        if dt.utcoffset():\n            seconds = dt.utcoffset().seconds\n            if seconds < 0:\n                text += '-'\n            else:\n                text += '+'\n            text += '%.2d%.2d' % (seconds // 3600, seconds % 3600)\n        else:\n            text += 'Z'\n\n        return cls(text)"
+    }
+  ],
+  "rationale": "The `GeneralizedTime.fromDateTime` method was not correctly handling the microsecond part of the datetime object, leading to assertion failures. The patch ensures that the microsecond part is correctly converted and appended to the string representation.",
+  "related_error_category": "PYTEST_ASSERTION_FAILURE",
+  "analysis_record_id": "b507d19b0a5d44888dcf7158bce9d35d",
+  "base_commit_sha": "62012d350cdfaf95887afb371ca60ae6840dcb0f",
+  "canonical_diff": "--- a/pyasn1/type/useful.py\n+++ b/pyasn1/type/useful.py\n@@ -140,7 +140,7 @@\n         \"\"\"\n         text = dt.strftime(cls._yearsDigits == 4 and '%Y%m%d%H%M%S' or '%y%m%d%H%M%S')\n         if cls._hasSubsecond:\n-            text += '.%d' % (dt.microsecond // 1000)\n+            text += '.%03d' % dt.microsecond\n \n         if dt.utcoffset():\n             seconds = dt.utcoffset().seconds\n",
+  "files_changed": 1,
+  "lines_added": 1,
+  "lines_removed": 1,
+  "patch_bytes": 384,
+  "patch_sha256": "7740b064cf4466d0013a48b1359c5778ee6c8b6c8bdc07b029b6d93632641569",
+  "base_file_sha256": {
+    "pyasn1/type/useful.py": "f89ede8f486a763176f61d79d1db4d98821c19c30183fcbe9caa9ca33be4fb8f"
+  },
+  "new_file_sha256": {
+    "pyasn1/type/useful.py": "e2cbe5a0063ab34b73faab4892a235b8e85174c01e2ac746a4da525be24155ad"
+  }
+}

@@ -1,0 +1,62 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='720' height='262' viewBox='0 0 720 262' role='img' font-family='Helvetica, Arial, sans-serif'>
+<title>Tam istem boyutları</title>
+<rect width='720' height='262' fill='#fcfcfb'/>
+<text x='20.0' y='28.0' font-size='15' fill='#0b0b0b' text-anchor='start' font-weight='bold'>Denemedeki en büyük tam istem (yerel tokenizer, token)</text>
+<text x='20.0' y='48.0' font-size='12' fill='#52514e' text-anchor='start' font-weight='normal'>Nokta = bir deneme (daire 3B, kare 7B). Kesik çizgiler: B/C bütçesi 6144 ve num_ctx 8192.</text>
+<line x1='488.2' x2='488.2' y1='64' y2='226' stroke='#0b0b0b' stroke-dasharray='4 3'/>
+<text x='488.2' y='242.0' font-size='10' fill='#0b0b0b' text-anchor='middle' font-weight='normal'>6144</text>
+<line x1='597.6' x2='597.6' y1='64' y2='226' stroke='#0b0b0b' stroke-dasharray='4 3'/>
+<text x='597.6' y='242.0' font-size='10' fill='#0b0b0b' text-anchor='middle' font-weight='normal'>num_ctx 8192</text>
+<text x='150.0' y='87.0' font-size='11' fill='#0b0b0b' text-anchor='end' font-weight='normal'>Geliştirme · Kol A</text>
+<line x1='160' x2='680' y1='83.0' y2='83.0' stroke='#e4e3df'/>
+<circle cx='654.4' cy='79.0' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 3B boltons-research-shared-subtrees: 9256</title></circle>
+<circle cx='432.6' cy='79.0' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 3B docstring-rest-trailing-block: 5103</title></circle>
+<circle cx='346.2' cy='79.0' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 3B parse-microsecond-precision: 3486</title></circle>
+<circle cx='619.0' cy='79.0' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 3B schema-json-null-type: 8593</title></circle>
+<rect x='650.2' y='83.0' width='10' height='10' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 7B boltons-research-shared-subtrees: 9271</title></rect>
+<rect x='425.0' y='83.0' width='10' height='10' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 7B docstring-rest-trailing-block: 5055</title></rect>
+<rect x='337.2' y='83.0' width='10' height='10' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 7B parse-microsecond-precision: 3410</title></rect>
+<rect x='606.5' y='83.0' width='10' height='10' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 7B schema-json-null-type: 8452</title></rect>
+<text x='150.0' y='113.0' font-size='11' fill='#0b0b0b' text-anchor='end' font-weight='normal'>Geliştirme · Kol B</text>
+<line x1='160' x2='680' y1='109.0' y2='109.0' stroke='#e4e3df'/>
+<circle cx='429.2' cy='105.0' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 3B boltons-research-shared-subtrees: 5039</title></circle>
+<circle cx='447.2' cy='105.0' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 3B docstring-rest-trailing-block: 5376</title></circle>
+<circle cx='484.7' cy='105.0' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 3B parse-microsecond-precision: 6079</title></circle>
+<circle cx='432.5' cy='105.0' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 3B schema-json-null-type: 5102</title></circle>
+<rect x='424.2' y='109.0' width='10' height='10' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 7B boltons-research-shared-subtrees: 5039</title></rect>
+<rect x='442.2' y='109.0' width='10' height='10' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 7B docstring-rest-trailing-block: 5376</title></rect>
+<rect x='478.0' y='109.0' width='10' height='10' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 7B parse-microsecond-precision: 6047</title></rect>
+<rect x='422.9' y='109.0' width='10' height='10' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 7B schema-json-null-type: 5015</title></rect>
+<text x='150.0' y='139.0' font-size='11' fill='#0b0b0b' text-anchor='end' font-weight='normal'>Geliştirme · Kol C</text>
+<line x1='160' x2='680' y1='135.0' y2='135.0' stroke='#e4e3df'/>
+<circle cx='488.2' cy='131.0' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 3B boltons-research-shared-subtrees: 6144</title></circle>
+<circle cx='486.6' cy='131.0' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 3B docstring-rest-trailing-block: 6114</title></circle>
+<circle cx='488.2' cy='131.0' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 3B parse-microsecond-precision: 6144</title></circle>
+<circle cx='464.5' cy='131.0' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 3B schema-json-null-type: 5701</title></circle>
+<rect x='437.8' y='135.0' width='10' height='10' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 7B boltons-research-shared-subtrees: 5295</title></rect>
+<rect x='472.6' y='135.0' width='10' height='10' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 7B docstring-rest-trailing-block: 5945</title></rect>
+<rect x='473.7' y='135.0' width='10' height='10' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 7B parse-microsecond-precision: 5967</title></rect>
+<rect x='419.8' y='135.0' width='10' height='10' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 7B schema-json-null-type: 4957</title></rect>
+<text x='150.0' y='165.0' font-size='11' fill='#0b0b0b' text-anchor='end' font-weight='normal'>Bağımsız · Kol A</text>
+<line x1='160' x2='680' y1='161.0' y2='161.0' stroke='#e4e3df'/>
+<circle cx='555.6' cy='157.0' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 3B cachetools-merge-branch-gaoflow-fix-tlru: 7406</title></circle>
+<circle cx='542.7' cy='157.0' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 3B pyasn1-asdatetime-incorrect-fractional-seconds-parsing: 7164</title></circle>
+<circle cx='470.9' cy='157.0' r='5' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 3B webvtt-py-hls-segment-boundaries-and-empty: 5820</title></circle>
+<rect x='538.6' y='161.0' width='10' height='10' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 7B cachetools-merge-branch-gaoflow-fix-tlru: 7181</title></rect>
+<rect x='537.7' y='161.0' width='10' height='10' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 7B pyasn1-asdatetime-incorrect-fractional-seconds-parsing: 7164</title></rect>
+<rect x='465.9' y='161.0' width='10' height='10' fill='#2a78d6' stroke='#fcfcfb' stroke-width='2'><title>A 7B webvtt-py-hls-segment-boundaries-and-empty: 5820</title></rect>
+<text x='150.0' y='191.0' font-size='11' fill='#0b0b0b' text-anchor='end' font-weight='normal'>Bağımsız · Kol B</text>
+<line x1='160' x2='680' y1='187.0' y2='187.0' stroke='#e4e3df'/>
+<circle cx='282.7' cy='183.0' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 3B cachetools-merge-branch-gaoflow-fix-tlru: 2297</title></circle>
+<circle cx='483.4' cy='183.0' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 3B pyasn1-asdatetime-incorrect-fractional-seconds-parsing: 6055</title></circle>
+<circle cx='441.8' cy='183.0' r='5' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 3B webvtt-py-hls-segment-boundaries-and-empty: 5276</title></circle>
+<rect x='277.7' y='187.0' width='10' height='10' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 7B cachetools-merge-branch-gaoflow-fix-tlru: 2297</title></rect>
+<rect x='478.4' y='187.0' width='10' height='10' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 7B pyasn1-asdatetime-incorrect-fractional-seconds-parsing: 6055</title></rect>
+<rect x='436.8' y='187.0' width='10' height='10' fill='#eb6834' stroke='#fcfcfb' stroke-width='2'><title>B 7B webvtt-py-hls-segment-boundaries-and-empty: 5276</title></rect>
+<text x='150.0' y='217.0' font-size='11' fill='#0b0b0b' text-anchor='end' font-weight='normal'>Bağımsız · Kol C</text>
+<line x1='160' x2='680' y1='213.0' y2='213.0' stroke='#e4e3df'/>
+<circle cx='320.6' cy='209.0' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 3B cachetools-merge-branch-gaoflow-fix-tlru: 3006</title></circle>
+<circle cx='488.0' cy='209.0' r='5' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 3B webvtt-py-hls-segment-boundaries-and-empty: 6141</title></circle>
+<rect x='312.2' y='213.0' width='10' height='10' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 7B cachetools-merge-branch-gaoflow-fix-tlru: 2942</title></rect>
+<rect x='474.5' y='213.0' width='10' height='10' fill='#1baf7a' stroke='#fcfcfb' stroke-width='2'><title>C 7B webvtt-py-hls-segment-boundaries-and-empty: 5982</title></rect>
+</svg>

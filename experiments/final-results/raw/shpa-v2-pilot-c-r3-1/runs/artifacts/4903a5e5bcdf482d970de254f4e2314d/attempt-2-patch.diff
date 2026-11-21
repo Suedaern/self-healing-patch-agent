@@ -1,0 +1,11 @@
+--- a/schema/__init__.py
++++ b/schema/__init__.py
+@@ -565,7 +565,7 @@
+             message = "%s(%r) should evaluate to True" % (f, data)
+             message = self._prepend_schema_name(message)
+             raise SchemaError(message, e.format(data) if e else None)
+-        if s == data:
++        if s is None or s == data:
+             return data
+         else:
+             message = "%r does not match %r" % (s, data)

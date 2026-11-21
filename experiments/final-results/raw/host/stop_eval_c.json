@@ -1,0 +1,30 @@
+[
+ {
+  "run": "shpa-v2-eval-c-r3-1",
+  "status": {
+   "COMPLETED": 8
+  },
+  "outcome": {
+   "schema_invalid_analysis": 1,
+   "provider_error": 2,
+   "patch_apply_failed": 3,
+   "unsupported_by_classifier": 2
+  },
+  "success": 0,
+  "by_model_success": {},
+  "repair_outcomes": {
+   "FAILED_MAX_ATTEMPTS": 3
+  },
+  "patch_rejections": {
+   "block_not_found": 8,
+   "no_op_change": 1
+  },
+  "security_invalid_patches": 9,
+  "applied_patches": 0,
+  "infra_errors": {},
+  "llm_failed_calls": 0,
+  "pull_request_operations": 0,
+  "max_llm_memory_mib": 5158,
+  "problems": []
+ }
+]

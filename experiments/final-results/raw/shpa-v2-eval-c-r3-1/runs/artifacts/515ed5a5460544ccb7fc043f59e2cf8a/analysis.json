@@ -1,0 +1,697 @@
+{
+  "outcome": "SUCCESS",
+  "record_id": "b5dd09f063aa4d0aa0e66b1fac92dc1e",
+  "classification": {
+    "category": "PYTEST_ASSERTION_FAILURE",
+    "primary": {
+      "category": "PYTEST_ASSERTION_FAILURE",
+      "exception_type": "AssertionError",
+      "message": "1 != 2",
+      "raw_path": "tests/test_segmenter.py",
+      "file": "tests/test_segmenter.py",
+      "line": 557,
+      "symbol": null,
+      "frames": [
+        {
+          "raw_path": "tests/test_segmenter.py",
+          "repo_path": "tests/test_segmenter.py",
+          "line": 557,
+          "function": null
+        }
+      ],
+      "evidence": [
+        "self = <tests.test_segmenter.TestSegmenter testMethod=test_segment_with_no_captions>",
+        "    def test_segment_with_no_captions(self):",
+        "        segmenter.segment(",
+        "            webvtt_path=PATH_TO_SAMPLES / 'no_captions.vtt',",
+        "            output=self.temp_dir.name",
+        "            )",
+        "        _, dirs, files = next(os.walk(self.temp_dir.name))",
+        "        self.assertEqual(len(dirs), 0)",
+        ">       self.assertEqual(len(files), 2)",
+        "E       AssertionError: 1 != 2"
+      ],
+      "job": "test",
+      "log_line": 27,
+      "occurrences": 1
+    },
+    "findings": [
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "1 != 2",
+        "raw_path": "tests/test_segmenter.py",
+        "file": "tests/test_segmenter.py",
+        "line": 557,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "tests/test_segmenter.py",
+            "repo_path": "tests/test_segmenter.py",
+            "line": 557,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "self = <tests.test_segmenter.TestSegmenter testMethod=test_segment_with_no_captions>",
+          "    def test_segment_with_no_captions(self):",
+          "        segmenter.segment(",
+          "            webvtt_path=PATH_TO_SAMPLES / 'no_captions.vtt',",
+          "            output=self.temp_dir.name",
+          "            )",
+          "        _, dirs, files = next(os.walk(self.temp_dir.name))",
+          "        self.assertEqual(len(dirs), 0)",
+          ">       self.assertEqual(len(files), 2)",
+          "E       AssertionError: 1 != 2"
+        ],
+        "job": "test",
+        "log_line": 27,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "Lists differ: [['first'], ['first', 'second']] != [['first'], ['second']]",
+        "raw_path": null,
+        "file": null,
+        "line": null,
+        "symbol": null,
+        "frames": [],
+        "evidence": [
+          "self = <tests.test_segmenter.TestSegmenter testMethod=test_slice_segments_caption_ends_on_internal_boundary>",
+          "    def test_slice_segments_caption_ends_on_internal_boundary(self):",
+          "        captions = [",
+          "            Caption('00:01.000', '00:10.000', 'first'),",
+          "            Caption('00:10.000', '00:10.001', 'second'),",
+          "            ]",
+          "        segments = segmenter.slice_segments(captions, 10)",
+          ">       self.assertEqual(",
+          "            [[c.text for c in segment] for segment in segments],",
+          "            [['first'], ['second']]",
+          "            )",
+          "E       AssertionError: Lists differ: [['first'], ['first', 'second']] != [['first'], ['second']]"
+        ],
+        "job": "test",
+        "log_line": 46,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "+ [['first'], ['second']]",
+        "raw_path": "tests/test_segmenter.py",
+        "file": "tests/test_segmenter.py",
+        "line": 359,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "tests/test_segmenter.py",
+            "repo_path": "tests/test_segmenter.py",
+            "line": 359,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "E",
+          "E       First differing element 1:",
+          "E       ['first', 'second']",
+          "E       ['second']",
+          "E",
+          "E       - [['first'], ['first', 'second']]",
+          "E       ?              ---------",
+          "E",
+          "E       + [['first'], ['second']]",
+          "tests/test_segmenter.py:359: AssertionError"
+        ],
+        "job": "test",
+        "log_line": 57,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "Lists differ: [['first', 'second'], ['second']] != [['first', 'second']]",
+        "raw_path": null,
+        "file": null,
+        "line": null,
+        "symbol": null,
+        "frames": [],
+        "evidence": [
+          "self = <tests.test_segmenter.TestSegmenter testMethod=test_slice_segments_last_caption_ends_on_segment_boundary>",
+          "    def test_slice_segments_last_caption_ends_on_segment_boundary(self):",
+          "        captions = [",
+          "            Caption('00:00.000', '00:09.000', 'first'),",
+          "            Caption('00:09.000', '00:10.000', 'second'),",
+          "            ]",
+          "        segments = segmenter.slice_segments(captions, 10)",
+          ">       self.assertEqual(",
+          "            [[c.text for c in segment] for segment in segments],",
+          "            [['first', 'second']]",
+          "            )",
+          "E       AssertionError: Lists differ: [['first', 'second'], ['second']] != [['first', 'second']]"
+        ],
+        "job": "test",
+        "log_line": 74,
+        "occurrences": 1
+      },
+      {
+        "category": "PYTEST_ASSERTION_FAILURE",
+        "exception_type": "AssertionError",
+        "message": "+ [['first', 'second']]",
+        "raw_path": "tests/test_segmenter.py",
+        "file": "tests/test_segmenter.py",
+        "line": 346,
+        "symbol": null,
+        "frames": [
+          {
+            "raw_path": "tests/test_segmenter.py",
+            "repo_path": "tests/test_segmenter.py",
+            "line": 346,
+            "function": null
+          }
+        ],
+        "evidence": [
+          "E",
+          "E       First list contains 1 additional elements.",
+          "E       First extra element 1:",
+          "E       ['second']",
+          "E",
+          "E       - [['first', 'second'], ['second']]",
+          "E       ?            ------------",
+          "E",
+          "E       + [['first', 'second']]",
+          "tests/test_segmenter.py:346: AssertionError"
+        ],
+        "job": "test",
+        "log_line": 85,
+        "occurrences": 1
+      }
+    ],
+    "ambiguous": false,
+    "reason": "highest-priority finding (PYTEST_ASSERTION_FAILURE); 4 other finding(s) kept",
+    "log_excerpt": "## Primary error evidence\nself = <tests.test_segmenter.TestSegmenter testMethod=test_segment_with_no_captions>\n    def test_segment_with_no_captions(self):\n        segmenter.segment(\n            webvtt_path=PATH_TO_SAMPLES / 'no_captions.vtt',\n            output=self.temp_dir.name\n            )\n        _, dirs, files = next(os.walk(self.temp_dir.name))\n        self.assertEqual(len(dirs), 0)\n>       self.assertEqual(len(files), 2)\nE       AssertionError: 1 != 2\n\n## Other findings\n- [PYTEST_ASSERTION_FAILURE] AssertionError Lists differ: [['first'], ['first', 'second']] != [['first'], ['second']] (?)\n- [PYTEST_ASSERTION_FAILURE] AssertionError + [['first'], ['second']] (tests/test_segmenter.py:359)\n- [PYTEST_ASSERTION_FAILURE] AssertionError Lists differ: [['first', 'second'], ['second']] != [['first', 'second']] (?)\n- [PYTEST_ASSERTION_FAILURE] AssertionError + [['first', 'second']] (tests/test_segmenter.py:346)"
+  },
+  "context": {
+    "snippets": [
+      {
+        "path": "tests/test_segmenter.py",
+        "start_line": 548,
+        "end_line": 580,
+        "content": "    def test_segment_with_no_captions(self):\n        segmenter.segment(\n            webvtt_path=PATH_TO_SAMPLES / 'no_captions.vtt',\n            output=self.temp_dir.name\n            )\n\n        _, dirs, files = next(os.walk(self.temp_dir.name))\n\n        self.assertEqual(len(dirs), 0)\n        self.assertEqual(len(files), 2)\n        self.assertIn('prog_index.m3u8', files)\n        self.assertIn('fileSequence0.webvtt', files)\n\n        self.assertEqual(\n            (pathlib.Path(self.temp_dir.name) / 'fileSequence0.webvtt').read_text(),\n            'WEBVTT\\n'\n            'X-TIMESTAMP-MAP=MPEGTS:900000,LOCAL:00:00:00.000\\n'\n            )\n\n        self.assertEqual(\n            (pathlib.Path(self.temp_dir.name) / 'prog_index.m3u8').read_text(),\n            textwrap.dedent(\n                '''\n                #EXTM3U\n                #EXT-X-TARGETDURATION:10\n                #EXT-X-VERSION:3\n                #EXT-X-PLAYLIST-TYPE:VOD\n                #EXTINF:10.00000,\n                fileSequence0.webvtt\n                #EXT-X-ENDLIST\n                '''\n                ).lstrip()\n            )",
+        "reason": "failing test TestSegmenter.test_segment_with_no_captions [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/test_segmenter.py",
+        "start_line": 1,
+        "end_line": 8,
+        "content": "import os\nimport unittest\nimport tempfile\nimport pathlib\nimport textwrap\n\nfrom webvtt import segmenter\nfrom webvtt.models import Caption",
+        "reason": "imports of failing test module tests/test_segmenter.py [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/test_segmenter.py",
+        "start_line": 13,
+        "end_line": 16,
+        "content": "class TestSegmenter(unittest.TestCase):\n\n    def setUp(self):\n        self.temp_dir = tempfile.TemporaryDirectory()",
+        "reason": "failing test TestSegmenter.test_segment_with_no_captions [V3-TEST]; setUp (+1 more)",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/test_segmenter.py",
+        "start_line": 351,
+        "end_line": 362,
+        "content": "    def test_slice_segments_caption_ends_on_internal_boundary(self):\n        captions = [\n            Caption('00:01.000', '00:10.000', 'first'),\n            Caption('00:10.000', '00:10.001', 'second'),\n            ]\n\n        segments = segmenter.slice_segments(captions, 10)\n\n        self.assertEqual(\n            [[c.text for c in segment] for segment in segments],\n            [['first'], ['second']]\n            )",
+        "reason": "failing test TestSegmenter.test_slice_segments_caption_ends_on_internal_boundary [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "tests/test_segmenter.py",
+        "start_line": 338,
+        "end_line": 349,
+        "content": "    def test_slice_segments_last_caption_ends_on_segment_boundary(self):\n        captions = [\n            Caption('00:00.000', '00:09.000', 'first'),\n            Caption('00:09.000', '00:10.000', 'second'),\n            ]\n\n        segments = segmenter.slice_segments(captions, 10)\n\n        self.assertEqual(\n            [[c.text for c in segment] for segment in segments],\n            [['first', 'second']]\n            )",
+        "reason": "failing test TestSegmenter.test_slice_segments_last_caption_ends_on_segment_boundary [V3-TEST]",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "webvtt/segmenter.py",
+        "start_line": 19,
+        "end_line": 55,
+        "content": "def segment(\n        webvtt_path: str,\n        output: str,\n        seconds: int = DEFAULT_SECONDS,\n        mpegts: int = DEFAULT_MPEGTS\n        ):\n    \"\"\"\n    Segment a WebVTT captions file.\n\n    Each segment has the styles and regions of the file and the captions\n    shown during the segment, with their identifiers and cue settings.\n    Comments are not written to the segments.\n\n    :param webvtt_path: the path to the file\n    :param output: the path to the destination folder\n    :param seconds: the number of seconds for each segment, a whole number\n        above zero\n    :param mpegts: value for the MPEG-TS, from 0 to 2**33 - 1\n\n    :raises TypeError: if seconds or mpegts is not an integer\n    :raises ValueError: if seconds is not above zero or mpegts is out of\n        range\n    \"\"\"\n    _check_seconds(seconds)\n    _check_mpegts(mpegts)\n\n    captions_file = WebVTT.read(webvtt_path)\n\n    output_folder = pathlib.Path(output)\n    os.makedirs(output_folder, exist_ok=True)\n\n    segments = slice_segments(captions_file.captions, seconds)\n    write_segments(output_folder, segments, mpegts,\n                   styles=captions_file.styles,\n                   regions=captions_file.regions\n                   )\n    write_manifest(output_folder, segments, seconds)",
+        "reason": "used by failing test TestSegmenter.test_segment_with_no_captions [V3-CALL]: segment via segmenter.segment -> segment",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "webvtt/models.py",
+        "start_line": 776,
+        "end_line": 816,
+        "content": "class Caption:\n    \"\"\"Representation of a caption.\"\"\"\n\n    CUE_TEXT_TAGS = re.compile('<.*?>')\n    VOICE_SPAN_PATTERN = re.compile(r'<v(?:\\.\\w+)*\\s+([^>\\s][^>]*)>')\n\n    def __init__(self,\n                 start: typing.Optional[str] = None,\n                 end: typing.Optional[str] = None,\n                 text: typing.Optional[typing.Union[str,\n                                                    typing.Sequence[str]\n                                                    ]] = None,\n                 identifier: typing.Optional[str] = None,\n                 settings: typing.Optional[typing.Union[str,\n                                                        CueSettings\n                                                        ]] = None\n                 ):\n        \"\"\"\n        Initialize.\n\n        :param start: start time of the caption\n        :param end: end time of the caption\n        :param text: the text of the caption\n        :param identifier: optional identifier\n        :param settings: optional cue settings, as a string such as\n            ``line:0 align:start`` or a `CueSettings` instance\n\n        :raises MalformedCaptionError: if start or end are not valid, or\n            settings is not a string, a `CueSettings` instance or None\n        \"\"\"\n        text = text or []\n        self.start = start or '00:00:00.000'\n        self.end = end or '00:00:00.000'\n        self.identifier = identifier\n        self._settings = _to_cue_settings(settings)\n        self.lines = (_split_lines(text)\n                      if isinstance(text, str)\n                      else\n                      list(text)\n                      )\n        self.comments: typing.List[str] = []",
+        "reason": "used by failing test TestSegmenter.test_slice_segments_caption_ends_on_internal_boundary [V3-CALL]: Caption [class header] (+7 more)",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "webvtt/segmenter.py",
+        "start_line": 86,
+        "end_line": 122,
+        "content": "def slice_segments(\n        captions: typing.Sequence[Caption],\n        seconds: int\n        ) -> typing.List[typing.List[Caption]]:\n    \"\"\"\n    Slice segments of captions based on seconds per segment.\n\n    :param captions: the captions\n    :param seconds: seconds per segment, a whole number above zero\n    :returns: list of lists of `Caption` objects\n\n    :raises TypeError: if seconds is not an integer\n    :raises ValueError: if seconds is not above zero\n    \"\"\"\n    _check_seconds(seconds)\n\n    total_segments = (\n        0\n        if not captions else\n        floor(max(c.end_in_seconds for c in captions) / seconds) + 1\n    )\n\n    segments: typing.List[typing.List[Caption]] = [\n        [] for _ in range(total_segments)\n        ]\n\n    for c in captions:\n        segment_index_start = floor(c.start_in_seconds / seconds)\n        segments[segment_index_start].append(c)\n\n        # Also include a caption in other segments based on the end time.\n        segment_index_end = floor(c.end_in_seconds / seconds)\n        if segment_index_end > segment_index_start:\n            for i in range(segment_index_start + 1, segment_index_end + 1):\n                segments[i].append(c)\n\n    return segments",
+        "reason": "used by failing test TestSegmenter.test_slice_segments_caption_ends_on_internal_boundary [V3-CALL]: slice_segments via segmenter.slice_segments -> slice_segm... (+1 more)",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "webvtt/segmenter.py",
+        "start_line": 58,
+        "end_line": 69,
+        "content": "def _check_seconds(seconds: int):\n    \"\"\"\n    Validate the number of seconds of each segment.\n\n    :raises TypeError: if it is not an integer\n    :raises ValueError: if it is not above zero\n    \"\"\"\n    if type(seconds) is bool or not isinstance(seconds, int):\n        raise TypeError(f'Invalid segment duration {seconds!r}')\n\n    if seconds <= 0:\n        raise ValueError(f'Invalid segment duration {seconds!r}')",
+        "reason": "used by segment (_check_seconds) [V3-DEP1]: _check_seconds",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "webvtt/segmenter.py",
+        "start_line": 72,
+        "end_line": 83,
+        "content": "def _check_mpegts(mpegts: int):\n    \"\"\"\n    Validate the MPEG-TS value of the segments.\n\n    :raises TypeError: if it is not an integer\n    :raises ValueError: if it is not from 0 to 2**33 - 1\n    \"\"\"\n    if type(mpegts) is bool or not isinstance(mpegts, int):\n        raise TypeError(f'Invalid MPEG-TS value {mpegts!r}')\n\n    if not 0 <= mpegts <= _MAX_MPEGTS:\n        raise ValueError(f'Invalid MPEG-TS value {mpegts!r}')",
+        "reason": "used by segment (_check_mpegts) [V3-DEP1]: _check_mpegts",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "webvtt/webvtt.py",
+        "start_line": 126,
+        "end_line": 151,
+        "content": "    @classmethod\n    def read(\n            cls,\n            file: str,\n            encoding: typing.Optional[str] = None,\n            strict: bool = False\n            ) -> 'WebVTT':\n        \"\"\"\n        Read a WebVTT captions file.\n\n        :param file: the file path\n        :param encoding: encoding of the file\n        :param strict: raise an error on blocks that are not valid WebVTT\n            instead of ignoring them\n        :returns: a `WebVTT` instance\n\n        :raises MalformedFileError: if the file is not in the right format\n        :raises MalformedCaptionError: if a caption has an invalid timestamp,\n            or if strict and a block is not valid WebVTT\n        \"\"\"\n        with utils.FileWrapper.open(file, encoding=encoding) as fw:\n            instance = cls.from_buffer(fw.file, strict=strict)\n            if fw.bom_encoding:\n                instance.encoding = fw.bom_encoding\n                instance._has_bom = True\n            return instance",
+        "reason": "used by segment (WebVTT.read) [V3-DEP1]: WebVTT.read",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "webvtt/segmenter.py",
+        "start_line": 125,
+        "end_line": 165,
+        "content": "def write_segments(\n        output_folder: pathlib.Path,\n        segments: typing.Iterable[typing.Iterable[Caption]],\n        mpegts: int,\n        styles: typing.Iterable[Style] = (),\n        regions: typing.Iterable[Region] = ()\n        ):\n    \"\"\"\n    Write the segments to the output folder.\n\n    Every segment is built before any is written, so a caption or style\n    that cannot be written leaves the files of the folder unchanged.\n\n    :param output_folder: folder where the segment files will be stored\n    :param segments: the segments of `Caption` objects\n    :param mpegts: value for the MPEG-TS, from 0 to 2**33 - 1\n    :param styles: the styles written to every segment\n    :param regions: the regions written to every segment, which the\n        ``region`` cue setting of the captions refers to\n\n    :raises TypeError: if mpegts is not an integer\n    :raises ValueError: if mpegts is out of range, or the text of a caption\n        or style could not be read back\n    \"\"\"\n    _check_mpegts(mpegts)\n    styles = list(styles)\n    regions = list(regions)\n    metadata = [f'X-TIMESTAMP-MAP=MPEGTS:{mpegts},LOCAL:00:00:00.000']\n\n    contents = [\n        vtt._to_str(segment, styles, [], [],\n                    metadata=metadata,\n                    regions=regions,\n                    item_comments=False\n                    )\n        for segment in segments\n        ]\n\n    for index, content in enumerate(contents):\n        segment_file = output_folder / f'fileSequence{index}.webvtt'\n        utils._write_text_file(str(segment_file), content, 'utf-8')",
+        "reason": "used by segment (write_segments) [V3-DEP1]: write_segments",
+        "truncated": false,
+        "redacted": false
+      },
+      {
+        "path": "webvtt/segmenter.py",
+        "start_line": 168,
+        "end_line": 196,
+        "content": "def write_manifest(\n        output_folder: pathlib.Path,\n        segments: typing.Iterable[typing.Iterable[Caption]],\n        seconds: int\n        ):\n    \"\"\"\n    Write the manifest in the output folder.\n\n    :param output_folder: folder where the manifest will be stored\n    :param segments: the segments of `Caption` objects\n    :param seconds: the seconds per segment, a whole number above zero\n\n    :raises TypeError: if seconds is not an integer\n    :raises ValueError: if seconds is not above zero\n    \"\"\"\n    _check_seconds(seconds)\n\n    manifest_file = output_folder / 'prog_index.m3u8'\n    with open(manifest_file, 'w', encoding='utf-8') as f:\n        f.write('#EXTM3U\\n')\n        f.write(f'#EXT-X-TARGETDURATION:{seconds}\\n')\n        f.write('#EXT-X-VERSION:3\\n')\n        f.write('#EXT-X-PLAYLIST-TYPE:VOD\\n')\n\n        for index, _ in enumerate(segments):\n            f.write(f'#EXTINF:{seconds:.5f},\\n')\n            f.write(f'fileSequence{index}.webvtt\\n')\n\n        f.write('#EXT-X-ENDLIST\\n')",
+        "reason": "used by segment (write_manifest) [V3-DEP1]: write_manifest",
+        "truncated": false,
+        "redacted": false
+      }
+    ],
+    "omitted": [],
+    "total_chars": 10701,
+    "estimated_tokens": 2676,
+    "budget_tokens": 3500,
+    "builder_version": "v4",
+    "budget_counter": "estimate-chars/4",
+    "budget_tokens_used": 3469,
+    "measured_tokens": null,
+    "tokenizer": null,
+    "dropped": [
+      {
+        "path": "webvtt/segmenter.py",
+        "start_line": 13,
+        "end_line": 13,
+        "reason": "token budget exhausted: used by segment (DEFAULT_SECONDS) [V3-DEP1]: DEFAULT_SECONDS"
+      },
+      {
+        "path": "webvtt/segmenter.py",
+        "start_line": 12,
+        "end_line": 12,
+        "reason": "token budget exhausted: used by segment (DEFAULT_MPEGTS) [V3-DEP1]: DEFAULT_MPEGTS"
+      },
+      {
+        "path": "tests/test_segmenter.py",
+        "start_line": 10,
+        "end_line": 10,
+        "reason": "token budget exhausted: test helper PATH_TO_SAMPLES [V3-CALL]"
+      },
+      {
+        "path": "webvtt/models.py",
+        "start_line": 664,
+        "end_line": 686,
+        "reason": "token budget exhausted: used by Caption.__init__ (CueSettings) [V3-DEP1]: CueSettings [class header]"
+      },
+      {
+        "path": "webvtt/models.py",
+        "start_line": 687,
+        "end_line": 717,
+        "reason": "token budget exhausted: used by Caption.__init__ (CueSettings) [V3-DEP1]: CueSettings.__init__"
+      },
+      {
+        "path": "webvtt/segmenter.py",
+        "start_line": 16,
+        "end_line": 16,
+        "reason": "token budget exhausted: used by _check_mpegts (_MAX_MPEGTS) [V3-DEP2]: _MAX_MPEGTS"
+      },
+      {
+        "path": "webvtt/webvtt.py",
+        "start_line": 29,
+        "end_line": 42,
+        "reason": "token budget exhausted: class of used by segment (WebVTT.read) [V3-DEP1]: WebVTT.read [class header]"
+      },
+      {
+        "path": "webvtt/utils.py",
+        "start_line": 62,
+        "end_line": 76,
+        "reason": "token budget exhausted: used by WebVTT.read (utils.FileWrapper.open) [V3-DEP2]: FileWrapper.open"
+      },
+      {
+        "path": "webvtt/webvtt.py",
+        "start_line": 175,
+        "end_line": 223,
+        "reason": "token budget exhausted: used by WebVTT.read (self.from_buffer) [V3-DEP2]: WebVTT.from_buffer"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 819,
+        "end_line": 869,
+        "reason": "token budget exhausted: used by write_segments (vtt._to_str) [V3-DEP2]: _to_str"
+      },
+      {
+        "path": "webvtt/utils.py",
+        "start_line": 109,
+        "end_line": 133,
+        "reason": "token budget exhausted: used by write_segments (utils._write_text_file) [V3-DEP2]: _write_text_file"
+      },
+      {
+        "path": "webvtt/models.py",
+        "start_line": 1058,
+        "end_line": 1082,
+        "reason": "token budget exhausted: used by write_segments (Region) [V3-DEP2]: Region [class header]"
+      },
+      {
+        "path": "webvtt/models.py",
+        "start_line": 1083,
+        "end_line": 1113,
+        "reason": "token budget exhausted: used by write_segments (Region) [V3-DEP2]: Region.__init__"
+      },
+      {
+        "path": "webvtt/models.py",
+        "start_line": 664,
+        "end_line": 686,
+        "reason": "token budget exhausted: class of used by Caption.__init__ (CueSettings) [V3-DEP1]: CueSettings.__init__ [class header]"
+      },
+      {
+        "path": "webvtt/utils.py",
+        "start_line": 38,
+        "end_line": 40,
+        "reason": "token budget exhausted: class of used by WebVTT.read (utils.FileWrapper.open) [V3-DEP2]: FileWrapper.open [class header]"
+      },
+      {
+        "path": "webvtt/webvtt.py",
+        "start_line": 29,
+        "end_line": 42,
+        "reason": "token budget exhausted: class of used by WebVTT.read (self.from_buffer) [V3-DEP2]: WebVTT.from_buffer [class header]"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 339,
+        "end_line": 362,
+        "reason": "token budget exhausted: used by WebVTT.from_buffer (vtt.parse) [V3-DEP3]: parse"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 365,
+        "end_line": 372,
+        "reason": "token budget exhausted: used by parse (is_valid_content) [V3-DEP4]: is_valid_content"
+      },
+      {
+        "path": "webvtt/errors.py",
+        "start_line": 4,
+        "end_line": 11,
+        "reason": "token budget exhausted: used by parse (MalformedFileError) [V3-DEP4]: MalformedFileError"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 454,
+        "end_line": 499,
+        "reason": "token budget exhausted: used by parse (parse_items) [V3-DEP4]: parse_items"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 537,
+        "end_line": 554,
+        "reason": "token budget exhausted: used by parse (_parse_header) [V3-DEP4]: _parse_header"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 375,
+        "end_line": 411,
+        "reason": "token budget exhausted: used by parse (_iter_blocks_of_lines) [V3-DEP4]: _iter_blocks_of_lines"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 15,
+        "end_line": 45,
+        "reason": "token budget exhausted: used by parse (ParserOutput) [V3-DEP4]: ParserOutput"
+      },
+      {
+        "path": "webvtt/srt.py",
+        "start_line": 85,
+        "end_line": 97,
+        "reason": "token budget exhausted: used by WebVTT.from_buffer (srt.parse) [V3-DEP3]: parse"
+      },
+      {
+        "path": "webvtt/srt.py",
+        "start_line": 100,
+        "end_line": 111,
+        "reason": "token budget exhausted: used by parse (is_valid_content) [V3-DEP4]: is_valid_content"
+      },
+      {
+        "path": "webvtt/srt.py",
+        "start_line": 189,
+        "end_line": 217,
+        "reason": "token budget exhausted: used by parse (parse_captions) [V3-DEP4]: parse_captions"
+      },
+      {
+        "path": "webvtt/sbv.py",
+        "start_line": 72,
+        "end_line": 84,
+        "reason": "token budget exhausted: used by WebVTT.from_buffer (sbv.parse) [V3-DEP3]: parse"
+      },
+      {
+        "path": "webvtt/sbv.py",
+        "start_line": 87,
+        "end_line": 98,
+        "reason": "token budget exhausted: used by parse (_is_valid_content) [V3-DEP4]: _is_valid_content"
+      },
+      {
+        "path": "webvtt/sbv.py",
+        "start_line": 101,
+        "end_line": 125,
+        "reason": "token budget exhausted: used by parse (_parse_captions) [V3-DEP4]: _parse_captions"
+      },
+      {
+        "path": "webvtt/webvtt.py",
+        "start_line": 288,
+        "end_line": 306,
+        "reason": "token budget exhausted: used by WebVTT.from_buffer (self._get_lines) [V3-DEP3]: WebVTT._get_lines"
+      },
+      {
+        "path": "webvtt/utils.py",
+        "start_line": 21,
+        "end_line": 35,
+        "reason": "token budget exhausted: used by WebVTT._get_lines (utils._split_lines) [V3-DEP4]: _split_lines"
+      },
+      {
+        "path": "webvtt/models.py",
+        "start_line": 756,
+        "end_line": 773,
+        "reason": "token budget exhausted: used by Caption.__init__ (_to_cue_settings) [V3-DEP3]: _to_cue_settings"
+      },
+      {
+        "path": "webvtt/models.py",
+        "start_line": 664,
+        "end_line": 686,
+        "reason": "token budget exhausted: used by _to_cue_settings (CueSettings) [V3-DEP4]: CueSettings [class header]"
+      },
+      {
+        "path": "webvtt/models.py",
+        "start_line": 687,
+        "end_line": 717,
+        "reason": "token budget exhausted: used by _to_cue_settings (CueSettings) [V3-DEP4]: CueSettings.__init__"
+      },
+      {
+        "path": "webvtt/models.py",
+        "start_line": 719,
+        "end_line": 732,
+        "reason": "token budget exhausted: used by _to_cue_settings (CueSettings.from_string) [V3-DEP4]: CueSettings.from_string"
+      },
+      {
+        "path": "webvtt/models.py",
+        "start_line": 846,
+        "end_line": 849,
+        "reason": "token budget exhausted: used by Caption.__init__ (self.start) [V3-DEP3]: Caption.start"
+      },
+      {
+        "path": "webvtt/models.py",
+        "start_line": 856,
+        "end_line": 859,
+        "reason": "token budget exhausted: used by Caption.__init__ (self.end) [V3-DEP3]: Caption.end"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 557,
+        "end_line": 578,
+        "reason": "token budget exhausted: used by _to_str (_validate_header) [V3-DEP3]: _validate_header"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 581,
+        "end_line": 588,
+        "reason": "token budget exhausted: used by _validate_header (_has_line_break) [V3-DEP4]: _has_line_break"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 872,
+        "end_line": 885,
+        "reason": "token budget exhausted: used by _to_str (_format_comments) [V3-DEP3]: _format_comments"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 660,
+        "end_line": 675,
+        "reason": "token budget exhausted: used by _format_comments (_validate_comment) [V3-DEP4]: _validate_comment"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 187,
+        "end_line": 191,
+        "reason": "token budget exhausted: class of used by _format_comments (WebVTTCommentBlock.format_lines) [V3-DEP4]: WebVTTCommentBlock.format_lines [class header]"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 235,
+        "end_line": 248,
+        "reason": "token budget exhausted: used by _format_comments (WebVTTCommentBlock.format_lines) [V3-DEP4]: WebVTTCommentBlock.format_lines"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 308,
+        "end_line": 310,
+        "reason": "token budget exhausted: class of used by _to_str (WebVTTRegionBlock.format_lines) [V3-DEP3]: WebVTTRegionBlock.format_lines [class header]"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 328,
+        "end_line": 336,
+        "reason": "token budget exhausted: used by _to_str (WebVTTRegionBlock.format_lines) [V3-DEP3]: WebVTTRegionBlock.format_lines"
+      },
+      {
+        "path": "webvtt/models.py",
+        "start_line": 1058,
+        "end_line": 1082,
+        "reason": "token budget exhausted: used by WebVTTRegionBlock.format_lines (Region) [V3-DEP4]: Region [class header]"
+      },
+      {
+        "path": "webvtt/models.py",
+        "start_line": 1083,
+        "end_line": 1113,
+        "reason": "token budget exhausted: used by WebVTTRegionBlock.format_lines (Region) [V3-DEP4]: Region.__init__"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 643,
+        "end_line": 657,
+        "reason": "token budget exhausted: used by _to_str (_validate_style) [V3-DEP3]: _validate_style"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 607,
+        "end_line": 614,
+        "reason": "token budget exhausted: used by _validate_style (_ends_block_early) [V3-DEP4]: _ends_block_early"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 591,
+        "end_line": 604,
+        "reason": "token budget exhausted: used by _validate_style (_lines_with_content) [V3-DEP4]: _lines_with_content"
+      },
+      {
+        "path": "webvtt/models.py",
+        "start_line": 1041,
+        "end_line": 1055,
+        "reason": "token budget exhausted: used by _validate_style (Style) [V3-DEP4]: Style"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 251,
+        "end_line": 255,
+        "reason": "token budget exhausted: class of used by _to_str (WebVTTStyleBlock.format_lines) [V3-DEP3]: WebVTTStyleBlock.format_lines [class header]"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 297,
+        "end_line": 305,
+        "reason": "token budget exhausted: used by _to_str (WebVTTStyleBlock.format_lines) [V3-DEP3]: WebVTTStyleBlock.format_lines"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 617,
+        "end_line": 640,
+        "reason": "token budget exhausted: used by _to_str (_validate_caption) [V3-DEP3]: _validate_caption"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 48,
+        "end_line": 57,
+        "reason": "token budget exhausted: class of used by _to_str (WebVTTCueBlock.format_lines) [V3-DEP3]: WebVTTCueBlock.format_lines [class header]"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 160,
+        "end_line": 173,
+        "reason": "token budget exhausted: used by _to_str (WebVTTCueBlock.format_lines) [V3-DEP3]: WebVTTCueBlock.format_lines"
+      },
+      {
+        "path": "webvtt/vtt.py",
+        "start_line": 176,
+        "end_line": 184,
+        "reason": "token budget exhausted: used by WebVTTCueBlock.format_lines (_format_timings) [V3-DEP4]: _format_timings"
+      }
+    ],
+    "unresolved": []
+  },
+  "analysis": {
+    "result": {
+      "error_category": "PYTEST_ASSERTION_FAILURE",
+      "root_cause": "The test 'test_segment_with_no_captions' in 'test_segmenter.py' is asserting that there are 2 files in the output directory, but only 1 file is found.",
+      "explanation": "The test 'test_segment_with_no_captions' in 'test_segmenter.py' is checking that there are 2 files in the output directory, but the segmenter function is only creating 1 file. This is because the segmenter function is only writing the first segment to the output directory, and not the second segment. The segmenter function is only writing the first segment to the output directory because the segmenter function is only slicing the captions based on the end time of the captions, and not the start time. The start time of the captions is not being considered in the slicing process, which is why only the first segment is being written to the output directory.",
+      "affected_files": [
+        "webvtt/segmenter.py"
+      ],
+      "evidence": [
+        "self.assertEqual(len(files), 2)",
+        "self.assertIn('prog_index.m3u8', files)",
+        "self.assertIn('fileSequence0.webvtt', files)",
+        "self.assertEqual((pathlib.Path(self.temp_dir.name) / 'fileSequence0.webvtt').read_text(), 'WEBVTT\\nX-TIMESTAMP-MAP=MPEGTS:900000,LOCAL:00:00:00.000\\n')",
+        "self.assertEqual((pathlib.Path(self.temp_dir.name) / 'prog_index.m3u8').read_text(), textwrap.dedent('...').lstrip())"
+      ],
+      "proposed_fix": "Modify the segmenter function in 'webvtt/segmenter.py' to consider the start time of the captions when slicing the segments. This can be done by modifying the slicing logic to include the start time of the captions in the slicing process.",
+      "confidence": 0.9,
+      "is_supported": true,
+      "requires_human_review": true,
+      "limitations": []
+    },
+    "classifier_category": "PYTEST_ASSERTION_FAILURE",
+    "final_category": "PYTEST_ASSERTION_FAILURE",
+    "warnings": [
+      "dropped_test_file:tests/test_segmenter.py"
+    ]
+  },
+  "invalid_reason": null
+}

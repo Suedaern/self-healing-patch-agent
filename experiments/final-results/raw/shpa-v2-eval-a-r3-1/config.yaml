@@ -1,0 +1,58 @@
+# Final independent evaluation of SHPA-v2 arm A r3 (project closing, 2026-11-21).
+# shpa-v2-pilot-a-r3.yaml with benchmark shpa-validation 2.1.0 and the 4 cases selected
+# outcome-blind (experiments/final-results/freeze/eval_selection.json). Components unchanged.
+name: shpa-v2-eval-a-r3
+description: >-
+  SHPA-v2-A (r3): v2-A components unchanged (context builder v2, analysis-v1, exact-v1, no prompt budget) + system fixes: patch marker escape reversible-v2, prompt-diag-v1, memory-guard-v2.
+benchmark: benchmark/validation-v2-1
+cases:
+  ids:
+  - cachetools-merge-branch-gaoflow-fix-tlru
+  - pyasn1-asdatetime-incorrect-fractional-seconds-parsing
+  - webvtt-py-hls-segment-boundaries-and-empty
+  - xmltodict-validate-xml-comments
+models:
+  - key: qwen2.5-3b
+    provider: ollama
+    model: qwen2.5:3b-instruct-q4_K_M
+    digest: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 600
+  - key: qwen2.5-7b
+    provider: ollama
+    model: qwen2.5:7b-instruct-q4_K_M
+    digest: 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    max_output_tokens: 2048
+    timeout_seconds: 600
+feedback: [retry_no_feedback]
+patch_formats: [block_replacement]
+repetitions: 1
+seed_strategy: per_repetition
+runner: docker
+docker_image: self-healing-test-runner:py3.13
+test_timeout_seconds: 120
+ollama_url: http://127.0.0.1:11434
+warmup: true
+order: blocked
+llm_reset: unload_before_trial
+retry_notice: retry-neutral-v1
+llm_connection: per_request
+connection_probe: true
+model_isolation: true
+memory_guard:
+  min_available_mib: 768
+  recheck_seconds: 15
+  rechecks: 4
+  version: memory-guard-v2
+  monitor_seconds: 2
+  cancel_after_seconds: 15
+patch_marker_escape: reversible-v2
+prompt_diagnostics: true
+context_builder: v2
+output_dir: data/benchmarks

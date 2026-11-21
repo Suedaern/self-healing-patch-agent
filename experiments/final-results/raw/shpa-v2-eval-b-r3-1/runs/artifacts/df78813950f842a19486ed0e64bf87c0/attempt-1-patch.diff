@@ -1,0 +1,11 @@
+--- a/pyasn1/type/useful.py
++++ b/pyasn1/type/useful.py
+@@ -140,7 +140,7 @@
+         """
+         text = dt.strftime(cls._yearsDigits == 4 and '%Y%m%d%H%M%S' or '%y%m%d%H%M%S')
+         if cls._hasSubsecond:
+-            text += '.%d' % (dt.microsecond // 1000)
++            text += '.%d' % (dt.microsecond // 1000 // 1000 * 1000)
+ 
+         if dt.utcoffset():
+             seconds = dt.utcoffset().seconds
