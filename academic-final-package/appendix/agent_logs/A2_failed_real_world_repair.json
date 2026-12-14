@@ -1,0 +1,458 @@
+{
+ "example_id": "A2_failed_real_world_repair",
+ "title": "Başarısız gerçek dünya onarımı (yamalar uygulandı, testler başarısız)",
+ "experiment_id": "shpa-v2-pilot-c-r3-1 (final geliştirme pilotu, kol C)",
+ "benchmark": "shpa-validation 1.0.0 (gerçek OSS; geliştirme vakası)",
+ "source_database": "experiments/final-results/raw/shpa-v2-pilot-c-r3-1/experiment.db",
+ "source_database_sha256": "0aa8b12a69bb39b64129989704903270e15e7d957f1c4aced3d07a9f17d58ec2",
+ "run_id": "e94843fc9749466b8631d050b6d81282",
+ "trial": {
+  "case_id": "parse-microsecond-precision",
+  "category": "PYTEST_ASSERTION_FAILURE",
+  "supported": 1,
+  "model_key": "qwen2.5-7b",
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "feedback": "retry_no_feedback",
+  "max_attempts": 3,
+  "patch_format": "block_replacement",
+  "repetition": 0,
+  "seed": 42,
+  "temperature": 0.0,
+  "status": "COMPLETED",
+  "outcome": "FAILED_MAX_ATTEMPTS",
+  "failure_reason": "repair_failed: max_attempts_exceeded (3); last: tests FAILED (TESTS_FAILED)",
+  "attempts_used": 3,
+  "duration_ms": 531929,
+  "run_status": "FAILED"
+ },
+ "system_version": {
+  "context_builder": "v4",
+  "context_max_tokens": 3500,
+  "analysis_prompt_version": "analysis-v2",
+  "analysis_validation": "analysis-validation-v3",
+  "patch_prompt_version": "patch-v2",
+  "patch_apply_policy": "safe-v2",
+  "patch_marker_escape": "reversible-v2",
+  "prompt_budget": {
+   "num_ctx": 8192,
+   "reserve_output": 2048,
+   "tokenizer": "ollama-model-gguf"
+  },
+  "retry_notice": "retry-neutral-v1",
+  "feedback": [
+   "retry_no_feedback"
+  ],
+  "memory_guard": {
+   "min_available_mib": 768,
+   "recheck_seconds": 15.0,
+   "rechecks": 4,
+   "version": "memory-guard-v2"
+  },
+  "model_isolation": true,
+  "experiment_name": "shpa-v2-pilot-c-r3",
+  "config_sha256": "13a440147c1da955eb58f244fe8b2b06d4e94914ff722da11b8418cf3407c096",
+  "benchmark": "shpa-validation 1.0.0",
+  "git_commit": "3f6e760c0000cee7936fe6ce1995146d0db36a57"
+ },
+ "analysis_records": [
+  {
+   "outcome": "SUCCESS",
+   "error_code": null,
+   "error_detail": null,
+   "prompt_version": "analysis-v2",
+   "classifier_category": "PYTEST_ASSERTION_FAILURE",
+   "final_category": "PYTEST_ASSERTION_FAILURE",
+   "is_supported": 1,
+   "schema_valid": 1,
+   "json_attempts": 1,
+   "llm_calls": 1,
+   "input_tokens": 5777,
+   "output_tokens": 258,
+   "context_files": 2,
+   "context_snippets": 19,
+   "result": {
+    "result": {
+     "error_category": "PYTEST_ASSERTION_FAILURE",
+     "root_cause": "The microsecond value returned by the parse function does not match the expected value.",
+     "explanation": "The test `test_microsecond_precision_issue162` asserts that the microsecond value of the parsed datetime should be 501902, but the actual value is 501901. This discrepancy suggests that the `parse` function is not correctly handling the fractional seconds part of the input string.",
+     "affected_files": [
+      "parse.py"
+     ],
+     "evidence": [
+      "tests/test_bugs.py:109: AssertionError",
+      "parse.py:942: parse function definition",
+      "parse.py:609: _match_re property",
+      "parse.py:576: evaluate_result method"
+     ],
+     "proposed_fix": "Review the implementation of the `_match_re` property and the `evaluate_result` method to ensure that the fractional seconds part of the input string is correctly parsed and converted to the expected microsecond value.",
+     "confidence": 0.9,
+     "is_supported": true,
+     "requires_human_review": false,
+     "limitations": []
+    },
+    "classifier_category": "PYTEST_ASSERTION_FAILURE",
+    "final_category": "PYTEST_ASSERTION_FAILURE",
+    "warnings": []
+   }
+  }
+ ],
+ "patch_attempts": [
+  {
+   "attempt_number": 1,
+   "outcome": "APPLIED",
+   "rejection_code": null,
+   "rejection_detail": null,
+   "prompt_version": "patch-v2",
+   "schema_valid": 1,
+   "security_valid": 1,
+   "applied": 1,
+   "declined": 0,
+   "json_attempts": 1,
+   "files_changed": 1,
+   "lines_added": 3,
+   "lines_removed": 0,
+   "feedback_chars": 0,
+   "proposal": {
+    "patch_format": "block_replacement",
+    "target_files": [
+     "parse.py"
+    ],
+    "changes": [
+     {
+      "path": "parse.py",
+      "old_block": "        if string[number_start + 1] in \"bB\":\n            base = 2\n        elif string[number_start + 1] in \"oO\":\n            base = 8\n        elif string[number_start + 1] in \"xX\":\n            base = 16\n",
+      "new_block": "        if string[number_start + 1] in \"bB\":\n            base = 2\n        elif string[number_start + 1] in \"oO\":\n            base = 8\n        elif string[number_start + 1] in \"xX\":\n            base = 16\n        elif string[number_start + 1] in \"fF\":\n            base = 10\n            string = string[number_start + 2:] + '.' + string[number_start + 2:]\n"
+     }
+    ],
+    "rationale": "The discrepancy in the microsecond value is likely due to the way the fractional seconds part is handled. Ensuring the fractional seconds are correctly parsed and converted to microseconds should resolve the issue.",
+    "related_error_category": "PYTEST_ASSERTION_FAILURE",
+    "analysis_record_id": "247614f2630a446f8d218ea142dd6225",
+    "base_commit_sha": "0c99d168d76688544cddeaa4301df50916ef842f",
+    "canonical_diff": "--- a/parse.py\n+++ b/parse.py\n@@ -92,6 +92,9 @@\n                     base = 8\n                 elif string[number_start + 1] in \"xX\":\n                     base = 16\n+                elif string[number_start + 1] in \"fF\":\n+                    base = 10\n+                    string = string[number_start + 2:] + '.' + string[number_start + 2:]\n \n         chars = int_convert.CHARS[:base]\n         string = re.sub(\"[^%s]\" % chars, \"\", string.lower())\n",
+    "files_changed": 1,
+    "lines_added": 3,
+    "lines_removed": 0,
+    "patch_bytes": 448,
+    "patch_sha256": "fd95c839f331d4259202111d85b79724c33e860495e96d384415bd0a95bd358d",
+    "base_file_sha256": {
+     "parse.py": "5ed40f26621818c2cc3b7fbbafa5ce7c606cafd7fe9c5c29a71074273f7abf63"
+    },
+    "new_file_sha256": {
+     "parse.py": "f555dabbada4aedcf6f0e7def08a4b9e4ea5d6e1ff836e3189a465397832b3f0"
+    },
+    "apply_policy": "safe-v2",
+    "applied_changes": [
+     {
+      "path": "parse.py",
+      "change": 1,
+      "start_line": 89,
+      "end_line": 94,
+      "match": "indentation"
+     }
+    ]
+   }
+  },
+  {
+   "attempt_number": 2,
+   "outcome": "APPLIED",
+   "rejection_code": null,
+   "rejection_detail": null,
+   "prompt_version": "patch-v2",
+   "schema_valid": 1,
+   "security_valid": 1,
+   "applied": 1,
+   "declined": 0,
+   "json_attempts": 1,
+   "files_changed": 1,
+   "lines_added": 3,
+   "lines_removed": 0,
+   "feedback_chars": 0,
+   "proposal": {
+    "patch_format": "block_replacement",
+    "target_files": [
+     "parse.py"
+    ],
+    "changes": [
+     {
+      "path": "parse.py",
+      "old_block": "        if string[number_start] == \"0\" and len(string) - number_start > 2:\n            if string[number_start + 1] in \"bB\":\n                base = 2\n            elif string[number_start + 1] in \"oO\":\n                base = 8\n            elif string[number_start + 1] in \"xX\":\n                base = 16\n",
+      "new_block": "        if string[number_start] == \"0\" and len(string) - number_start > 2:\n            if string[number_start + 1] in \"bB\":\n                base = 2\n            elif string[number_start + 1] in \"oO\":\n                base = 8\n            elif string[number_start + 1] in \"xX\":\n                base = 16\n            elif string[number_start + 1] in \"fF\":\n                base = 16\n                number_start += 1\n"
+     }
+    ],
+    "rationale": "The discrepancy in the microsecond value is likely due to the way fractional seconds are handled in the `parse` function. Ensuring that the fractional seconds are correctly parsed and converted to microseconds should resolve the issue.",
+    "related_error_category": "PYTEST_ASSERTION_FAILURE",
+    "analysis_record_id": "247614f2630a446f8d218ea142dd6225",
+    "base_commit_sha": "0c99d168d76688544cddeaa4301df50916ef842f",
+    "canonical_diff": "--- a/parse.py\n+++ b/parse.py\n@@ -92,6 +92,9 @@\n                     base = 8\n                 elif string[number_start + 1] in \"xX\":\n                     base = 16\n+                elif string[number_start + 1] in \"fF\":\n+                    base = 16\n+                    number_start += 1\n \n         chars = int_convert.CHARS[:base]\n         string = re.sub(\"[^%s]\" % chars, \"\", string.lower())\n",
+    "files_changed": 1,
+    "lines_added": 3,
+    "lines_removed": 0,
+    "patch_bytes": 397,
+    "patch_sha256": "0a35f1044899bc601641570ee560333bcfbfab0eb73fd8a287e189ac2d1d886b",
+    "base_file_sha256": {
+     "parse.py": "5ed40f26621818c2cc3b7fbbafa5ce7c606cafd7fe9c5c29a71074273f7abf63"
+    },
+    "new_file_sha256": {
+     "parse.py": "a381f0e42f121fe73b455ba5af62da4a9fbbf6cc41c2fd8605534c5a13c1b3bd"
+    },
+    "apply_policy": "safe-v2",
+    "applied_changes": [
+     {
+      "path": "parse.py",
+      "change": 1,
+      "start_line": 88,
+      "end_line": 94,
+      "match": "indentation"
+     }
+    ]
+   }
+  },
+  {
+   "attempt_number": 3,
+   "outcome": "APPLIED",
+   "rejection_code": null,
+   "rejection_detail": null,
+   "prompt_version": "patch-v2",
+   "schema_valid": 1,
+   "security_valid": 1,
+   "applied": 1,
+   "declined": 0,
+   "json_attempts": 1,
+   "files_changed": 1,
+   "lines_added": 2,
+   "lines_removed": 0,
+   "feedback_chars": 0,
+   "proposal": {
+    "patch_format": "block_replacement",
+    "target_files": [
+     "parse.py"
+    ],
+    "changes": [
+     {
+      "path": "parse.py",
+      "old_block": "        if string[number_start] == \"0\" and len(string) - number_start > 2:\n            if string[number_start + 1] in \"bB\":\n                base = 2\n            elif string[number_start + 1] in \"oO\":\n                base = 8\n            elif string[number_start + 1] in \"xX\":\n                base = 16",
+      "new_block": "        if string[number_start] == \"0\" and len(string) - number_start > 2:\n            if string[number_start + 1] in \"bB\":\n                base = 2\n            elif string[number_start + 1] in \"oO\":\n                base = 8\n            elif string[number_start + 1] in \"xX\":\n                base = 16\n            elif string[number_start + 1] in \"fF\":\n                base = 16  # Handle fractional seconds"
+     }
+    ],
+    "rationale": "The discrepancy in the microsecond value is likely due to the way fractional seconds are handled in the `parse` function. Ensuring that the fractional seconds are correctly parsed and converted to microseconds should resolve the issue.",
+    "related_error_category": "PYTEST_ASSERTION_FAILURE",
+    "analysis_record_id": "247614f2630a446f8d218ea142dd6225",
+    "base_commit_sha": "0c99d168d76688544cddeaa4301df50916ef842f",
+    "canonical_diff": "--- a/parse.py\n+++ b/parse.py\n@@ -92,6 +92,8 @@\n                     base = 8\n                 elif string[number_start + 1] in \"xX\":\n                     base = 16\n+                elif string[number_start + 1] in \"fF\":\n+                    base = 16  # Handle fractional seconds\n \n         chars = int_convert.CHARS[:base]\n         string = re.sub(\"[^%s]\" % chars, \"\", string.lower())\n",
+    "files_changed": 1,
+    "lines_added": 2,
+    "lines_removed": 0,
+    "patch_bytes": 387,
+    "patch_sha256": "6072245865fb7c014d85aade2a063b474af7271832887393f076c0f7ba78556b",
+    "base_file_sha256": {
+     "parse.py": "5ed40f26621818c2cc3b7fbbafa5ce7c606cafd7fe9c5c29a71074273f7abf63"
+    },
+    "new_file_sha256": {
+     "parse.py": "1e10b0fd184085ba0c9aefbae80ddd958d0401ba614d2200523d1317a537f6fb"
+    },
+    "apply_policy": "safe-v2",
+    "applied_changes": [
+     {
+      "path": "parse.py",
+      "change": 1,
+      "start_line": 88,
+      "end_line": 94,
+      "match": "indentation"
+     }
+    ]
+   }
+  }
+ ],
+ "test_records": [
+  {
+   "attempt_number": null,
+   "kind": "BASELINE",
+   "status": "FAILED",
+   "verdict": null,
+   "collected": 98,
+   "total": 98,
+   "passed": 96,
+   "failed": 1,
+   "errors": 0,
+   "skipped": 1,
+   "duration_ms": 1427,
+   "infra_error_code": null,
+   "failed_tests": [
+    {
+     "nodeid": "tests/test_bugs.py::test_microsecond_precision_issue162",
+     "outcome": "failed",
+     "exception_type": "AssertionError",
+     "message": "assert 501901 == 501902\n +  where 501901 = datetime.datetime(2023, 10, 14, 15, 9, 8, 501901, tzinfo=<FixedTzOffset UTC 0:00:00>).microsecond"
+    }
+   ],
+   "comparison": "null"
+  },
+  {
+   "attempt_number": 1,
+   "kind": "PATCHED",
+   "status": "FAILED",
+   "verdict": "TESTS_FAILED",
+   "collected": 98,
+   "total": 98,
+   "passed": 96,
+   "failed": 1,
+   "errors": 0,
+   "skipped": 1,
+   "duration_ms": 1429,
+   "infra_error_code": null,
+   "failed_tests": [
+    {
+     "nodeid": "tests/test_bugs.py::test_microsecond_precision_issue162",
+     "outcome": "failed",
+     "exception_type": "AssertionError",
+     "message": "assert 501901 == 501902\n +  where 501901 = datetime.datetime(2023, 10, 14, 15, 9, 8, 501901, tzinfo=<FixedTzOffset UTC 0:00:00>).microsecond"
+    }
+   ],
+   "comparison": {
+    "baseline_available": true,
+    "baseline_reproduced": true,
+    "target_tests": [
+     "tests/test_bugs.py::test_microsecond_precision_issue162"
+    ],
+    "fixed_targets": [],
+    "still_failing_targets": [
+     "tests/test_bugs.py::test_microsecond_precision_issue162"
+    ],
+    "new_failures": [],
+    "removed_tests": [],
+    "newly_skipped": [],
+    "test_count_before": 98,
+    "test_count_after": 98
+   }
+  },
+  {
+   "attempt_number": 2,
+   "kind": "PATCHED",
+   "status": "FAILED",
+   "verdict": "TESTS_FAILED",
+   "collected": 98,
+   "total": 98,
+   "passed": 96,
+   "failed": 1,
+   "errors": 0,
+   "skipped": 1,
+   "duration_ms": 1431,
+   "infra_error_code": null,
+   "failed_tests": [
+    {
+     "nodeid": "tests/test_bugs.py::test_microsecond_precision_issue162",
+     "outcome": "failed",
+     "exception_type": "AssertionError",
+     "message": "assert 501901 == 501902\n +  where 501901 = datetime.datetime(2023, 10, 14, 15, 9, 8, 501901, tzinfo=<FixedTzOffset UTC 0:00:00>).microsecond"
+    }
+   ],
+   "comparison": {
+    "baseline_available": true,
+    "baseline_reproduced": true,
+    "target_tests": [
+     "tests/test_bugs.py::test_microsecond_precision_issue162"
+    ],
+    "fixed_targets": [],
+    "still_failing_targets": [
+     "tests/test_bugs.py::test_microsecond_precision_issue162"
+    ],
+    "new_failures": [],
+    "removed_tests": [],
+    "newly_skipped": [],
+    "test_count_before": 98,
+    "test_count_after": 98
+   }
+  },
+  {
+   "attempt_number": 3,
+   "kind": "PATCHED",
+   "status": "FAILED",
+   "verdict": "TESTS_FAILED",
+   "collected": 98,
+   "total": 98,
+   "passed": 96,
+   "failed": 1,
+   "errors": 0,
+   "skipped": 1,
+   "duration_ms": 1644,
+   "infra_error_code": null,
+   "failed_tests": [
+    {
+     "nodeid": "tests/test_bugs.py::test_microsecond_precision_issue162",
+     "outcome": "failed",
+     "exception_type": "AssertionError",
+     "message": "assert 501901 == 501902\n +  where 501901 = datetime.datetime(2023, 10, 14, 15, 9, 8, 501901, tzinfo=<FixedTzOffset UTC 0:00:00>).microsecond"
+    }
+   ],
+   "comparison": {
+    "baseline_available": true,
+    "baseline_reproduced": true,
+    "target_tests": [
+     "tests/test_bugs.py::test_microsecond_precision_issue162"
+    ],
+    "fixed_targets": [],
+    "still_failing_targets": [
+     "tests/test_bugs.py::test_microsecond_precision_issue162"
+    ],
+    "new_failures": [],
+    "removed_tests": [],
+    "newly_skipped": [],
+    "test_count_before": 98,
+    "test_count_after": 98
+   }
+  }
+ ],
+ "repair_outcome": {
+  "outcome": "FAILED_MAX_ATTEMPTS",
+  "error_category": "PYTEST_ASSERTION_FAILURE",
+  "analysis_prompt_version": "analysis-v2",
+  "patch_prompt_version": "patch-v2",
+  "attempts_used": 3,
+  "attempts_to_success": null,
+  "baseline_status": "FAILED",
+  "baseline_reproduced": 1,
+  "failure_reason": "repair_failed: max_attempts_exceeded (3); last: tests FAILED (TESTS_FAILED)",
+  "attempt_summaries": [
+   {
+    "attempt": 1,
+    "patch_outcome": "APPLIED",
+    "code": null,
+    "patch_sha256": "fd95c839f331d4259202111d85b79724c33e860495e96d384415bd0a95bd358d",
+    "patch_record_id": "fd536d74eb184688a219265560bfd67c",
+    "test_status": "FAILED",
+    "verdict": "TESTS_FAILED"
+   },
+   {
+    "attempt": 2,
+    "patch_outcome": "APPLIED",
+    "code": null,
+    "patch_sha256": "0a35f1044899bc601641570ee560333bcfbfab0eb73fd8a287e189ac2d1d886b",
+    "patch_record_id": "9aa79e03d73b45439e3099b8b9078dcb",
+    "test_status": "FAILED",
+    "verdict": "TESTS_FAILED"
+   },
+   {
+    "attempt": 3,
+    "patch_outcome": "APPLIED",
+    "code": null,
+    "patch_sha256": "6072245865fb7c014d85aade2a063b474af7271832887393f076c0f7ba78556b",
+    "patch_record_id": "ae52df27689341a38f1bde3cf50f9a9f",
+    "test_status": "FAILED",
+    "verdict": "TESTS_FAILED"
+   }
+  ]
+ },
+ "run": {
+  "status": "FAILED",
+  "failure_reason": "repair_failed: max_attempts_exceeded (3); last: tests FAILED (TESTS_FAILED)",
+  "attempts_count": 3,
+  "max_attempts": 3,
+  "llm_model": null
+ },
+ "note": "Kayıtlı yapılandırılmış çıktılar ve gözlenebilir kararlar; gizli model akıl yürütmesi yoktur ve üretilmemiştir.",
+ "anonymisation": {
+  "replacements": {},
+  "truncated_fields": 0,
+  "max_field_chars": 4000
+ }
+}

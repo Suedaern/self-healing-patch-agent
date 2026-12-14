@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='516.0pt' height='321.56pt' viewBox='0 0 516.0 321.56' font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" role='img'><title>Şekil 5. Güvenlik katmanları</title><defs><marker id='ah' viewBox='0 0 8 8' refX='7.2' refY='4' markerWidth='5.5' markerHeight='5.5' orient='auto-start-reverse'><path d='M0,0.6 L7.6,4 L0,7.4 z' fill='#1a1a1a'/></marker></defs><rect width='516.0' height='321.56' fill='white'/><text x='8.00' y='12.00' font-size='6.8' fill='#1a1a1a' text-anchor='start' font-weight='bold'>Güvenilmeyen girdi (CI logu, depo içeriği, LLM çıktısı) → katmanlar sırayla uygulanır; her katman ret durumunda fail-closed</text>
+<text x='10.00' y='25.00' font-size='6.6' fill='#4d4d4d' text-anchor='start' font-weight='bold'>Katman</text>
+<text x='114.00' y='25.00' font-size='6.6' fill='#4d4d4d' text-anchor='start' font-weight='bold'>Denetim (kodda doğrulandı)</text>
+<text x='334.00' y='25.00' font-size='6.6' fill='#4d4d4d' text-anchor='start' font-weight='bold'>Kaynak dosya</text>
+<text x='452.00' y='25.00' font-size='6.6' fill='#4d4d4d' text-anchor='start' font-weight='bold'>OWASP LLM*</text>
+<rect x='8.00' y='30.00' width='500.00' height='39.26' rx='2' fill='white' stroke='#4d4d4d' stroke-width='0.5'></rect>
+<rect x='8.00' y='30.00' width='100.00' height='39.26' rx='2' fill='#eaf1fa' stroke='#2a78d6' stroke-width='0.8'></rect>
+<text x='13.00' y='52.03' font-size='6.9' fill='#1a1a1a' text-anchor='start' font-weight='bold'>1  Giriş kimlik doğrulama</text>
+<text x='112.00' y='39.50' font-size='6.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'><tspan x='112.00' dy='0.00'>Webhook: gizli anahtar yoksa 503 (fail-closed), içerik türü, boyut</tspan><tspan x='112.00' dy='7.32'>sınırı, HMAC-SHA256 (sabit zamanlı karşılaştırma); yineleme reddi</tspan><tspan x='112.00' dy='7.32'>(X-GitHub-Delivery kimliği; zaman penceresi yok); depo ve workflow</tspan><tspan x='112.00' dy='7.32'>allowlist; self-healing/* döngü koruması. Yönetim API: X-API-Key.</tspan></text>
+<text x='332.00' y='39.50' font-size='5.9' fill='#4d4d4d' text-anchor='start' font-weight='normal'><tspan x='332.00' dy='0.00'>app/api/routes/webhooks.py</tspan><tspan x='332.00' dy='6.96'>app/services/webhook_service.py</tspan><tspan x='332.00' dy='6.96'>app/core/security.py</tspan></text>
+<text x='450.00' y='39.50' font-size='6.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'><tspan x='450.00' dy='0.00'>LLM dışı</tspan><tspan x='450.00' dy='7.32'>(web/API)</tspan></text>
+<text x='504.00' y='65.26' font-size='5.6' fill='#eb6834' text-anchor='end' font-weight='normal' font-style='italic'>GitHub tarafı canlı çalıştırılmadı</text>
+<path d='M58.00,69.26 L58.00,73.26' stroke='#1a1a1a' stroke-width='0.6' fill='none' marker-end='url(#ah)'/>
+<rect x='8.00' y='73.26' width='500.00' height='31.95' rx='2' fill='white' stroke='#4d4d4d' stroke-width='0.5'></rect>
+<rect x='8.00' y='73.26' width='100.00' height='31.95' rx='2' fill='#e2ecf8' stroke='#2a78d6' stroke-width='0.8'></rect>
+<text x='13.00' y='91.64' font-size='6.9' fill='#1a1a1a' text-anchor='start' font-weight='bold'>2  Veri hijyeni (LLM girdisi)</text>
+<text x='112.00' y='82.76' font-size='6.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'><tspan x='112.00' dy='0.00'>Loglar ve bağlam parçaları maskelenir (anahtar, token, özel anahtar</tspan><tspan x='112.00' dy='7.32'>kalıpları); hassas yollar (.env*, *.pem, kimlik bilgileri, .git) bağlama</tspan><tspan x='112.00' dy='7.32'>okunmaz.</tspan></text>
+<text x='332.00' y='82.76' font-size='5.9' fill='#4d4d4d' text-anchor='start' font-weight='normal'><tspan x='332.00' dy='0.00'>app/core/security.py</tspan><tspan x='332.00' dy='6.96'>app/core/file_policy.py</tspan></text>
+<text x='450.00' y='82.76' font-size='6.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>LLM02</text>
+<path d='M58.00,105.21 L58.00,109.21' stroke='#1a1a1a' stroke-width='0.6' fill='none' marker-end='url(#ah)'/>
+<rect x='8.00' y='109.21' width='500.00' height='31.24' rx='2' fill='white' stroke='#4d4d4d' stroke-width='0.5'></rect>
+<rect x='8.00' y='109.21' width='100.00' height='31.24' rx='2' fill='#d9e6f6' stroke='#2a78d6' stroke-width='0.8'></rect>
+<text x='13.00' y='127.23' font-size='6.9' fill='#1a1a1a' text-anchor='start' font-weight='bold'>3  LLM çıktı sınırı</text>
+<text x='112.00' y='118.71' font-size='6.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'><tspan x='112.00' dy='0.00'>Ollama format alanına JSON şeması; Pydantic doğrulama ve sınırlı</tspan><tspan x='112.00' dy='7.32'>onarım turu; tam istem bütçesi fail-closed (sığmazsa çağrı yok).</tspan></text>
+<text x='332.00' y='118.71' font-size='5.9' fill='#4d4d4d' text-anchor='start' font-weight='normal'><tspan x='332.00' dy='0.00'>app/agents/structured.py</tspan><tspan x='332.00' dy='6.96'>app/agents/output_models.py</tspan><tspan x='332.00' dy='6.96'>app/services/prompt_budget.py</tspan></text>
+<text x='450.00' y='118.71' font-size='6.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>LLM05, LLM10</text>
+<path d='M58.00,140.45 L58.00,144.45' stroke='#1a1a1a' stroke-width='0.6' fill='none' marker-end='url(#ah)'/>
+<rect x='8.00' y='144.45' width='500.00' height='53.90' rx='2' fill='white' stroke='#4d4d4d' stroke-width='0.5'></rect>
+<rect x='8.00' y='144.45' width='100.00' height='53.90' rx='2' fill='#d0e0f3' stroke='#2a78d6' stroke-width='0.8'></rect>
+<text x='13.00' y='173.80' font-size='6.9' fill='#1a1a1a' text-anchor='start' font-weight='bold'>4  Yama politikası</text>
+<text x='112.00' y='153.95' font-size='6.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'><tspan x='112.00' dy='0.00'>3 aşama: beyan edilen dosyalar + yol politikası; içerik ve sınırlar (en</tspan><tspan x='112.00' dy='7.32'>fazla 3 dosya); uygulama sonrası gerçek git diff. Kaynak blok tam</tspan><tspan x='112.00' dy='7.32'>eşleşmesi (bulunamadı / belirsiz → ret). Test dosyası</tspan><tspan x='112.00' dy='7.32'>(test_file_forbidden), workflow, .git, binary, silme/yeniden</tspan><tspan x='112.00' dy='7.32'>adlandırma reddi. Yalnızca safe-v2 (kol C): gösterilen bağlam dışı ret</tspan><tspan x='112.00' dy='7.32'>+ ast sözdizimi kontrolü.</tspan></text>
+<text x='332.00' y='153.95' font-size='5.9' fill='#4d4d4d' text-anchor='start' font-weight='normal'><tspan x='332.00' dy='0.00'>app/services/patching/:</tspan><tspan x='332.00' dy='6.96'>  validator.py, safe_apply.py,</tspan><tspan x='332.00' dy='6.96'>  block_replacement.py</tspan><tspan x='332.00' dy='6.96'>app/core/file_policy.py</tspan></text>
+<text x='450.00' y='153.95' font-size='6.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'><tspan x='450.00' dy='0.00'>LLM05, LLM06</tspan><tspan x='450.00' dy='7.32'>(LLM01 kısmi)</tspan></text>
+<path d='M58.00,198.35 L58.00,202.35' stroke='#1a1a1a' stroke-width='0.6' fill='none' marker-end='url(#ah)'/>
+<rect x='8.00' y='202.35' width='500.00' height='31.95' rx='2' fill='white' stroke='#4d4d4d' stroke-width='0.5'></rect>
+<rect x='8.00' y='202.35' width='100.00' height='31.95' rx='2' fill='#c7daf1' stroke='#2a78d6' stroke-width='0.8'></rect>
+<text x='13.00' y='220.72' font-size='6.9' fill='#1a1a1a' text-anchor='start' font-weight='bold'>5  Yürütme izolasyonu</text>
+<text x='112.00' y='211.85' font-size='6.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'><tspan x='112.00' dy='0.00'>Docker: --network none, --cap-drop ALL, no-new-privileges, root</tspan><tspan x='112.00' dy='7.32'>olmayan kullanıcı, salt okunur kök FS, bellek/CPU/PID/dosya sınırları,</tspan><tspan x='112.00' dy='7.32'>zaman aşımı + temizlik; bellek koruması memory-guard-v2.</tspan></text>
+<text x='332.00' y='211.85' font-size='5.9' fill='#4d4d4d' text-anchor='start' font-weight='normal'><tspan x='332.00' dy='0.00'>app/infrastructure/docker/test_runner.py</tspan><tspan x='332.00' dy='6.96'>app/benchmark/memory_guard.py</tspan></text>
+<text x='450.00' y='211.85' font-size='6.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>LLM05, LLM10</text>
+<path d='M58.00,234.30 L58.00,238.30' stroke='#1a1a1a' stroke-width='0.6' fill='none' marker-end='url(#ah)'/>
+<rect x='8.00' y='238.30' width='500.00' height='39.26' rx='2' fill='white' stroke='#4d4d4d' stroke-width='0.5'></rect>
+<rect x='8.00' y='238.30' width='100.00' height='39.26' rx='2' fill='#bed4ef' stroke='#2a78d6' stroke-width='0.8'></rect>
+<text x='13.00' y='260.33' font-size='6.9' fill='#1a1a1a' text-anchor='start' font-weight='bold'>6  Doğrulama ve yayın</text>
+<text x='112.00' y='247.80' font-size='6.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'><tspan x='112.00' dy='0.00'>fail-closed-v1: baseline + yamalı test + yama kimliği kanıtı yoksa</tspan><tspan x='112.00' dy='7.32'>FAILED. Push yalnızca self-healing/&lt;run&gt; dalına; force, silme,</tspan><tspan x='112.00' dy='7.32'>varsayılan dal yok. Yalnızca taslak PR; kodda merge çağrısı yok, merge</tspan><tspan x='112.00' dy='7.32'>kararı insan gözetimindedir.</tspan></text>
+<text x='332.00' y='247.80' font-size='5.9' fill='#4d4d4d' text-anchor='start' font-weight='normal'><tspan x='332.00' dy='0.00'>app/services/verification.py</tspan><tspan x='332.00' dy='6.96'>app/infrastructure/git/publisher.py</tspan></text>
+<text x='450.00' y='247.80' font-size='6.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'><tspan x='450.00' dy='0.00'>LLM06, LLM09</tspan><tspan x='450.00' dy='7.32'>(kısmi)</tspan></text>
+<text x='504.00' y='273.56' font-size='5.6' fill='#eb6834' text-anchor='end' font-weight='normal' font-style='italic'>GitHub tarafı canlı çalıştırılmadı</text>
+<text x='8.00' y='289.56' font-size='6.0' fill='#4d4d4d' text-anchor='start' font-weight='normal' font-style='italic'><tspan x='8.00' dy='0.00'>* OWASP Top 10 for LLM Applications 2025; eşleme belge düzeyindedir; OWASP maddelerine karşı ayrı bir saldırı testi kampanyası yürütülmedi.</tspan><tspan x='8.00' dy='7.08'>OPA/Rego kullanılmadı (politikalar Python kodudur).</tspan></text>
+<text x='8.00' y='306.56' font-size='6.0' fill='#4d4d4d' text-anchor='start' font-weight='normal' font-style='italic'>Docker güçlü bir izolasyon sınırı değildir (paylaşılan çekirdek). Katman 1 ve 6'nın GitHub tarafı (webhook alımı, push/PR) yalnızca FakeGitHub / yerel bare depo ile test edildi.</text></svg>

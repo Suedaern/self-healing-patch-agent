@@ -1,0 +1,12 @@
+Tehdit,Mevcut kontrol,Kod kanıtı,Test kanıtı,Kalan risk,Durum
+LLM01 İstem enjeksiyonu,CI logu ve depo içeriği istemde veri olarak; yama politikası çıktının etkisini sınırlar,"app/agents/prompts/*, app/services/patching/validator.py",test_analysis_agent.py::test_prompt_injection_in_log_and_source_is_contained; test_pr_content.py (sahte LLM),Gerçek modelle enjeksiyon kampanyası yok,PARTIALLY_SUPPORTED
+LLM02 Hassas bilgi ifşası,Log/bağlam maskeleme; hassas yollar okunmaz,"app/core/security.py, app/core/file_policy.py","test_security.py, test_file_policy.py, test_log_analyzer.py",Desen tabanlı maskeleme bilinmeyen sır biçimlerini kaçırabilir,VERIFIED (birim test)
+LLM03 Tedarik zinciri,Model digest'leri sabitlendi; indirme yapılmadı,experiments/final-results/freeze/freeze_manifest.json,Çalıştırma öncesi digest eşleşmesi,Bağımlılık taraması (SCA) yapılmadı,PARTIALLY_SUPPORTED
+LLM04 Veri/model zehirleme,Eğitim/ince ayar yok; hazır model,—,—,Model sağlayıcı riskine bağlı,NOT_APPLICABLE
+LLM05 Uygunsuz çıktı işleme,JSON şeması + Pydantic; 3 aşamalı yama politikası; Docker izolasyonu,"app/agents/structured.py, output_models.py, validator.py, test_runner.py","test_patch_validator.py, test_patch_post_apply.py, test_safe_apply.py, test_docker_runner.py",Docker paylaşılan çekirdek; güçlü sınır değil,VERIFIED (birim/entegrasyon + deneyler)
+LLM06 Aşırı yetki,Merge yok; push yalnızca self-healing/*; test dosyası değiştirilemez,"app/infrastructure/git/publisher.py, validator.py","test_git_publisher.py, test_verification_safety.py, test_patch_validator.py",Canlı GitHub'da çalıştırılmadı,PARTIALLY_SUPPORTED
+LLM07 Sistem istemi sızıntısı,İstemlerde sır yok; istemler depoda açık,app/agents/prompts/*,—,İstem gizliliği hedeflenmedi,NOT_APPLICABLE
+LLM08 Vektör/gömme zafiyetleri,RAG / vektör deposu yok,—,—,—,NOT_APPLICABLE
+LLM09 Yanlış bilgi,fail-closed-v1: test kanıtı olmadan VERIFIED yok,app/services/verification.py,test_verification_safety.py,Testler zayıfsa yanlış onarım geçebilir; bu risk ayrıca ölçülmedi,PARTIALLY_SUPPORTED
+LLM10 Sınırsız tüketim,Tam istem bütçesi; deneme bütçesi; konteyner kaynak sınırları; bellek koruması,"prompt_budget.py, test_runner.py, memory_guard.py","test_prompt_budget.py, test_docker_runner.py, test_memory_guard_v2.py",Sunucu düzeyinde hız sınırı yok,VERIFIED (birim test + final r3)
+# Eşleme kavramsaldır; bağımsız bir güvenlik denetimi veya sızma testi yapılmadı. OPA/Rego kullanılmadı; politikalar deterministik Python kodudur.

@@ -1,0 +1,16 @@
+# Lint settings for the FAZ 9 evidence-package scripts (not production code).
+# Inherits the project configuration and relaxes only rules that conflict with the package's
+# purpose:
+#   E501  long Turkish captions/notes kept on one line for readability of the data tables;
+#   RUF001 Turkish dotless "ı" in user-facing Turkish strings is intentional;
+#   S603/S607 subprocess calls run fixed local tools (git, Microsoft Edge) with constant arguments;
+#   B023  plotting lambdas are called immediately inside the same loop iteration;
+#   RUF005/RUF007 stylistic only.
+extend = "../../pyproject.toml"
+
+[lint]
+extend-ignore = ["E501", "RUF001", "S603", "S607", "B023", "RUF005", "RUF007"]
+
+[lint.per-file-ignores]
+# SQL text is built only from constant column-name lists; every value is a bound parameter.
+"build_appendix.py" = ["S608"]

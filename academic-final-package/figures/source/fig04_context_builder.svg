@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='252.0pt' height='403.0pt' viewBox='0 0 252.0 403.0' font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" role='img'><title>Şekil 4. Bağlam oluşturucu v4</title><defs><marker id='ah' viewBox='0 0 8 8' refX='7.2' refY='4' markerWidth='5.5' markerHeight='5.5' orient='auto-start-reverse'><path d='M0,0.6 L7.6,4 L0,7.4 z' fill='#1a1a1a'/></marker></defs><rect width='252.0' height='403.0' fill='white'/><rect x='8.00' y='6.00' width='114.00' height='34.00' rx='2.5' fill='white' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='65.00' y='17.83' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='65.00' dy='0.00'>CI log sınıflandırması</tspan><tspan x='65.00' dy='7.43'>(bulgular: dosya:satır,</tspan><tspan x='65.00' dy='7.43'>başarısız testler)</tspan></text>
+<rect x='130.00' y='6.00' width='114.00' height='34.00' rx='2.5' fill='white' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='187.00' y='17.83' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='187.00' dy='0.00'>Depo dosyaları (SourceProvider)</tspan><tspan x='187.00' dy='7.43'>yalnızca ast; kod içe aktarılmaz</tspan><tspan x='187.00' dy='7.43'>veya çalıştırılmaz</tspan></text>
+<path d='M65.00,40.00 L65.00,52.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M187.00,40.00 L187.00,52.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<text x='8.00' y='62.00' font-size='7' fill='#1a1a1a' text-anchor='start' font-weight='bold'>Aday seçimi: kural etiketleri ve öncelik grupları</text>
+<rect x='8.00' y='68.00' width='34.00' height='30.00' rx='2' fill='#c6dcf3' stroke='#1a1a1a' stroke-width='0.6'></rect>
+<text x='25.00' y='85.60' font-size='7' fill='#1a1a1a' text-anchor='middle' font-weight='bold'>P0</text>
+<rect x='44.00' y='68.00' width='200.00' height='30.00' rx='2' fill='white' stroke='#1a1a1a' stroke-width='0.6'></rect>
+<text x='48.00' y='78.00' font-size='6.6' fill='#1a1a1a' text-anchor='start' font-weight='bold'>V3-TB</text>
+<text x='48.00' y='87.00' font-size='6.1' fill='#4d4d4d' text-anchor='start' font-weight='normal'>traceback konumundaki üretim fonksiyonu / metodu</text>
+<rect x='8.00' y='101.00' width='34.00' height='30.00' rx='2' fill='#d6e5f6' stroke='#1a1a1a' stroke-width='0.6'></rect>
+<text x='25.00' y='118.60' font-size='7' fill='#1a1a1a' text-anchor='middle' font-weight='bold'>P1</text>
+<rect x='44.00' y='101.00' width='200.00' height='30.00' rx='2' fill='white' stroke='#1a1a1a' stroke-width='0.6'></rect>
+<text x='48.00' y='111.00' font-size='6.6' fill='#1a1a1a' text-anchor='start' font-weight='bold'>V3-TEST, V3-MANIFEST</text>
+<text x='48.00' y='120.00' font-size='6.1' fill='#4d4d4d' text-anchor='start' font-weight='normal'><tspan x='48.00' dy='0.00'>başarısız test fonksiyonu + import bloğu; bağımlılık/import</tspan><tspan x='48.00' dy='7.01'>hatasında manifestler</tspan></text>
+<rect x='8.00' y='134.00' width='34.00' height='30.00' rx='2' fill='#e4eef9' stroke='#1a1a1a' stroke-width='0.6'></rect>
+<text x='25.00' y='151.60' font-size='7' fill='#1a1a1a' text-anchor='middle' font-weight='bold'>P2</text>
+<rect x='44.00' y='134.00' width='200.00' height='30.00' rx='2' fill='white' stroke='#1a1a1a' stroke-width='0.6'></rect>
+<text x='48.00' y='144.00' font-size='6.6' fill='#1a1a1a' text-anchor='start' font-weight='bold'>V3-CALL</text>
+<text x='48.00' y='153.00' font-size='6.1' fill='#4d4d4d' text-anchor='start' font-weight='normal'><tspan x='48.00' dy='0.00'>testin çağırdığı tanımlar (import, takma ad, operatörler);</tspan><tspan x='48.00' dy='7.01'>belirsiz alıcı tahmin edilmez</tspan></text>
+<rect x='8.00' y='167.00' width='34.00' height='30.00' rx='2' fill='#eff5fb' stroke='#1a1a1a' stroke-width='0.6'></rect>
+<text x='25.00' y='184.60' font-size='7' fill='#1a1a1a' text-anchor='middle' font-weight='bold'>P3–P5</text>
+<rect x='44.00' y='167.00' width='200.00' height='30.00' rx='2' fill='white' stroke='#1a1a1a' stroke-width='0.6'></rect>
+<text x='48.00' y='177.00' font-size='6.6' fill='#1a1a1a' text-anchor='start' font-weight='bold'>V3-DEP(1–3)</text>
+<text x='48.00' y='186.00' font-size='6.1' fill='#4d4d4d' text-anchor='start' font-weight='normal'>seçili tanımların bağımlılıkları, derinlik ≤ 3 (genişlik öncelikli)</text>
+<rect x='8.00' y='200.00' width='34.00' height='30.00' rx='2' fill='#f7fafd' stroke='#1a1a1a' stroke-width='0.6'></rect>
+<text x='25.00' y='217.60' font-size='7' fill='#1a1a1a' text-anchor='middle' font-weight='bold'>P5</text>
+<rect x='44.00' y='200.00' width='200.00' height='30.00' rx='2' fill='white' stroke='#1a1a1a' stroke-width='0.6'></rect>
+<text x='48.00' y='210.00' font-size='6.6' fill='#1a1a1a' text-anchor='start' font-weight='bold'>V3-FALLBACK</text>
+<text x='48.00' y='219.00' font-size='6.1' fill='#4d4d4d' text-anchor='start' font-weight='normal'><tspan x='48.00' dy='0.00'>hiçbir şey çözümlenemezse: import edilen tanımlar / modül</tspan><tspan x='48.00' dy='7.01'>başları</tspan></text>
+<path d='M126.00,233.00 L126.00,243.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<rect x='8.00' y='243.00' width='236.00' height='40.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='126.00' y='258.00' font-size='6.1' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='126.00' dy='0.00'>İki geçişli paketleme (bağlam bütçesi 3500 token, ceil(karakter/4)):</tspan><tspan x='126.00' dy='7.20'>geçiş 1: grup payı ve tanım başına sınır; geçiş 2: ertelenenler</tspan><tspan x='126.00' dy='7.20'>öncelik sırasıyla; büyük tanım → başlık + odak penceresi / özet görünüm</tspan></text>
+<path d='M126.00,283.00 L126.00,293.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<rect x='8.00' y='293.00' width='236.00' height='34.00' rx='2.5' fill='white' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='126.00' y='305.00' font-size='6.1' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='126.00' dy='0.00'>RepositoryContext: parçalar (gerekçe etiketli)</tspan><tspan x='126.00' dy='7.20'>+ dropped (çıkarılan her satır aralığı, nedeniyle)</tspan><tspan x='126.00' dy='7.20'>+ unresolved (çözümlenemeyen alıcılar)</tspan></text>
+<path d='M126.00,327.00 L126.00,337.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<rect x='8.00' y='337.00' width='236.00' height='40.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='126.00' y='352.00' font-size='6.1' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='126.00' dy='0.00'>Tam istem bütçesi prompt-budget-v1: kesin token sayımı ≤ 8192 − 2048</tspan><tspan x='126.00' dy='7.20'>sığmazsa en düşük öncelikli parça çıkarılır; hata konumu içeren</tspan><tspan x='126.00' dy='7.20'>kritik bağlam asla çıkarılmaz → sığmıyorsa LLM çağrısı yapılmaz</tspan></text>
+<text x='8.00' y='388.00' font-size='6.0' fill='#4d4d4d' text-anchor='start' font-weight='normal' font-style='italic'>Gizli bilgi maskeleme ve hassas yol politikası tüm parçalara uygulanır.</text>
+<text x='8.00' y='397.00' font-size='6.0' fill='#4d4d4d' text-anchor='start' font-weight='normal' font-style='italic'>v4 = v3 kuralları + özet görünüm (condensed-v1). 7C-2/7D-2 ve kol A: v2.</text></svg>

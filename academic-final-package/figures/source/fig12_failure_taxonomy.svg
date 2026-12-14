@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='516.0pt' height='283.2pt' viewBox='0 0 516.0 283.2' font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" role='img'><title>Son durum ailelerinin dağılımı</title><rect width='516.0' height='283.2' fill='white'/><text x='108.00' y='14.00' font-size='7.6' fill='#1a1a1a' text-anchor='start' font-weight='bold'>FAZ 7D-2 · Qwen2.5-3B (n = 147)</text>
+<line x1='108.00' y1='20.00' x2='108.00' y2='114.60' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='108.00' y='122.60' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,00</text>
+<line x1='141.11' y1='20.00' x2='141.11' y2='114.60' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='141.11' y='122.60' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,25</text>
+<line x1='174.22' y1='20.00' x2='174.22' y2='114.60' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='174.22' y='122.60' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,50</text>
+<line x1='207.33' y1='20.00' x2='207.33' y2='114.60' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='207.33' y='122.60' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,75</text>
+<line x1='108.00' y1='20.00' x2='108.00' y2='114.60' stroke='#7a7a7a' stroke-width='0.7'/>
+<text x='104.00' y='26.19' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Doğrulanmış onarım</text>
+<rect x='108.00' y='21.20' width='52.26' height='6.20' rx='0' fill='#1baf7a' stroke='none' stroke-width='0.6'><title>FAZ 7D-2 Qwen2.5-3B Doğrulanmış onarım: 58/147</title></rect>
+<text x='162.26' y='26.19' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>58</text>
+<text x='104.00' y='34.79' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Test başarısız</text>
+<rect x='108.00' y='29.80' width='4.50' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 7D-2 Qwen2.5-3B Test başarısız: 5/147</title></rect>
+<text x='114.50' y='34.79' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>5</text>
+<text x='104.00' y='43.39' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Yama uygulanamadı</text>
+<rect x='108.00' y='38.40' width='32.44' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 7D-2 Qwen2.5-3B Yama uygulanamadı: 36/147</title></rect>
+<text x='142.44' y='43.39' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>36</text>
+<text x='104.00' y='51.99' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Geçersiz/reddedilen yama</text>
+<rect x='108.00' y='47.00' width='37.84' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 7D-2 Qwen2.5-3B Geçersiz/reddedilen yama: 42/147</title></rect>
+<text x='147.84' y='51.99' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>42</text>
+<text x='104.00' y='60.59' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Analiz şeması geçersiz</text>
+<text x='110.00' y='60.59' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='104.00' y='69.19' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Model reddetti</text>
+<text x='110.00' y='69.19' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='104.00' y='77.79' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Çıktı sınırı</text>
+<rect x='108.00' y='72.80' width='1.80' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 7D-2 Qwen2.5-3B Çıktı sınırı: 2/147</title></rect>
+<text x='111.80' y='77.79' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>2</text>
+<text x='104.00' y='86.39' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>LLM zaman aşımı</text>
+<text x='110.00' y='86.39' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='104.00' y='94.99' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Sağlayıcı / bütçe reddi</text>
+<rect x='108.00' y='90.00' width='3.60' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 7D-2 Qwen2.5-3B Sağlayıcı / bütçe reddi: 4/147</title></rect>
+<text x='113.60' y='94.99' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>4</text>
+<text x='104.00' y='103.59' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Altyapı hatası</text>
+<text x='110.00' y='103.59' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='104.00' y='112.19' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Sınıflandırıcı reddi</text>
+<text x='110.00' y='112.19' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='247.33' y='14.00' font-size='7.6' fill='#1a1a1a' text-anchor='start' font-weight='bold'>FAZ 7D-2 · Qwen2.5-7B (n = 147)</text>
+<line x1='247.33' y1='20.00' x2='247.33' y2='114.60' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='247.33' y='122.60' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,00</text>
+<line x1='280.44' y1='20.00' x2='280.44' y2='114.60' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='280.44' y='122.60' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,25</text>
+<line x1='313.56' y1='20.00' x2='313.56' y2='114.60' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='313.56' y='122.60' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,50</text>
+<line x1='346.67' y1='20.00' x2='346.67' y2='114.60' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='346.67' y='122.60' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,75</text>
+<line x1='247.33' y1='20.00' x2='247.33' y2='114.60' stroke='#7a7a7a' stroke-width='0.7'/>
+<rect x='247.33' y='21.20' width='80.19' height='6.20' rx='0' fill='#1baf7a' stroke='none' stroke-width='0.6'><title>FAZ 7D-2 Qwen2.5-7B Doğrulanmış onarım: 89/147</title></rect>
+<text x='329.52' y='26.19' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>89</text>
+<rect x='247.33' y='29.80' width='4.50' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 7D-2 Qwen2.5-7B Test başarısız: 5/147</title></rect>
+<text x='253.84' y='34.79' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>5</text>
+<rect x='247.33' y='38.40' width='5.41' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 7D-2 Qwen2.5-7B Yama uygulanamadı: 6/147</title></rect>
+<text x='254.74' y='43.39' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>6</text>
+<rect x='247.33' y='47.00' width='42.35' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 7D-2 Qwen2.5-7B Geçersiz/reddedilen yama: 47/147</title></rect>
+<text x='291.68' y='51.99' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>47</text>
+<text x='249.33' y='60.59' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='249.33' y='69.19' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='249.33' y='77.79' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='249.33' y='86.39' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='249.33' y='94.99' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='249.33' y='103.59' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='249.33' y='112.19' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='386.67' y='14.00' font-size='7.6' fill='#1a1a1a' text-anchor='start' font-weight='bold'>FAZ 8B · Qwen2.5-3B (n = 36)</text>
+<line x1='386.67' y1='20.00' x2='386.67' y2='114.60' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='386.67' y='122.60' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,00</text>
+<line x1='419.78' y1='20.00' x2='419.78' y2='114.60' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='419.78' y='122.60' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,25</text>
+<line x1='452.89' y1='20.00' x2='452.89' y2='114.60' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='452.89' y='122.60' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,50</text>
+<line x1='486.00' y1='20.00' x2='486.00' y2='114.60' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='486.00' y='122.60' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,75</text>
+<line x1='386.67' y1='20.00' x2='386.67' y2='114.60' stroke='#7a7a7a' stroke-width='0.7'/>
+<text x='388.67' y='26.19' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<rect x='386.67' y='29.80' width='3.68' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 8B Qwen2.5-3B Test başarısız: 1/36</title></rect>
+<text x='392.35' y='34.79' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>1</text>
+<rect x='386.67' y='38.40' width='14.72' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 8B Qwen2.5-3B Yama uygulanamadı: 4/36</title></rect>
+<text x='403.38' y='43.39' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>4</text>
+<rect x='386.67' y='47.00' width='47.83' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 8B Qwen2.5-3B Geçersiz/reddedilen yama: 13/36</title></rect>
+<text x='436.49' y='51.99' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>13</text>
+<rect x='386.67' y='55.60' width='22.07' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 8B Qwen2.5-3B Analiz şeması geçersiz: 6/36</title></rect>
+<text x='410.74' y='60.59' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>6</text>
+<rect x='386.67' y='64.20' width='14.72' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 8B Qwen2.5-3B Model reddetti: 4/36</title></rect>
+<text x='403.38' y='69.19' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>4</text>
+<rect x='386.67' y='72.80' width='18.40' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 8B Qwen2.5-3B Çıktı sınırı: 5/36</title></rect>
+<text x='407.06' y='77.79' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>5</text>
+<text x='388.67' y='86.39' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='388.67' y='94.99' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='388.67' y='103.59' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<rect x='386.67' y='107.20' width='11.04' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 8B Qwen2.5-3B Sınıflandırıcı reddi: 3/36</title></rect>
+<text x='399.70' y='112.19' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>3</text>
+<text x='108.00' y='148.60' font-size='7.6' fill='#1a1a1a' text-anchor='start' font-weight='bold'>FAZ 8B · Qwen2.5-7B (n = 36)</text>
+<line x1='108.00' y1='154.60' x2='108.00' y2='249.20' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='108.00' y='257.20' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,00</text>
+<line x1='141.11' y1='154.60' x2='141.11' y2='249.20' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='141.11' y='257.20' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,25</text>
+<line x1='174.22' y1='154.60' x2='174.22' y2='249.20' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='174.22' y='257.20' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,50</text>
+<line x1='207.33' y1='154.60' x2='207.33' y2='249.20' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='207.33' y='257.20' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,75</text>
+<line x1='108.00' y1='154.60' x2='108.00' y2='249.20' stroke='#7a7a7a' stroke-width='0.7'/>
+<text x='104.00' y='160.79' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Doğrulanmış onarım</text>
+<text x='110.00' y='160.79' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='104.00' y='169.39' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Test başarısız</text>
+<rect x='108.00' y='164.40' width='3.68' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 8B Qwen2.5-7B Test başarısız: 1/36</title></rect>
+<text x='113.68' y='169.39' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>1</text>
+<text x='104.00' y='177.99' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Yama uygulanamadı</text>
+<rect x='108.00' y='173.00' width='36.79' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 8B Qwen2.5-7B Yama uygulanamadı: 10/36</title></rect>
+<text x='146.79' y='177.99' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>10</text>
+<text x='104.00' y='186.59' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Geçersiz/reddedilen yama</text>
+<rect x='108.00' y='181.60' width='40.47' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 8B Qwen2.5-7B Geçersiz/reddedilen yama: 11/36</title></rect>
+<text x='150.47' y='186.59' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>11</text>
+<text x='104.00' y='195.19' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Analiz şeması geçersiz</text>
+<text x='110.00' y='195.19' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='104.00' y='203.79' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Model reddetti</text>
+<rect x='108.00' y='198.80' width='11.04' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 8B Qwen2.5-7B Model reddetti: 3/36</title></rect>
+<text x='121.04' y='203.79' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>3</text>
+<text x='104.00' y='212.39' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Çıktı sınırı</text>
+<rect x='108.00' y='207.40' width='18.40' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 8B Qwen2.5-7B Çıktı sınırı: 5/36</title></rect>
+<text x='128.40' y='212.39' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>5</text>
+<text x='104.00' y='220.99' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>LLM zaman aşımı</text>
+<rect x='108.00' y='216.00' width='7.36' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 8B Qwen2.5-7B LLM zaman aşımı: 2/36</title></rect>
+<text x='117.36' y='220.99' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>2</text>
+<text x='104.00' y='229.59' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Sağlayıcı / bütçe reddi</text>
+<text x='110.00' y='229.59' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='104.00' y='238.19' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Altyapı hatası</text>
+<rect x='108.00' y='233.20' width='3.68' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 8B Qwen2.5-7B Altyapı hatası: 1/36</title></rect>
+<text x='113.68' y='238.19' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>1</text>
+<text x='104.00' y='246.79' font-size='7' fill='#1a1a1a' text-anchor='end' font-weight='normal'>Sınıflandırıcı reddi</text>
+<rect x='108.00' y='241.80' width='11.04' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>FAZ 8B Qwen2.5-7B Sınıflandırıcı reddi: 3/36</title></rect>
+<text x='121.04' y='246.79' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>3</text>
+<text x='157.67' y='266.20' font-size='7' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>Oran (deneme)</text>
+<text x='247.33' y='148.60' font-size='7.6' fill='#1a1a1a' text-anchor='start' font-weight='bold'>Pilot r3 · birleşik (n = 24)</text>
+<line x1='247.33' y1='154.60' x2='247.33' y2='249.20' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='247.33' y='257.20' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,00</text>
+<line x1='280.44' y1='154.60' x2='280.44' y2='249.20' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='280.44' y='257.20' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,25</text>
+<line x1='313.56' y1='154.60' x2='313.56' y2='249.20' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='313.56' y='257.20' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,50</text>
+<line x1='346.67' y1='154.60' x2='346.67' y2='249.20' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='346.67' y='257.20' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,75</text>
+<line x1='247.33' y1='154.60' x2='247.33' y2='249.20' stroke='#7a7a7a' stroke-width='0.7'/>
+<text x='249.33' y='160.79' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<rect x='247.33' y='164.40' width='11.04' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>Pilot r3 birleşik Test başarısız: 2/24</title></rect>
+<text x='260.37' y='169.39' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>2</text>
+<rect x='247.33' y='173.00' width='44.15' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>Pilot r3 birleşik Yama uygulanamadı: 8/24</title></rect>
+<text x='293.48' y='177.99' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>8</text>
+<rect x='247.33' y='181.60' width='49.67' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>Pilot r3 birleşik Geçersiz/reddedilen yama: 9/24</title></rect>
+<text x='299.00' y='186.59' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>9</text>
+<rect x='247.33' y='190.20' width='5.52' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>Pilot r3 birleşik Analiz şeması geçersiz: 1/24</title></rect>
+<text x='254.85' y='195.19' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>1</text>
+<rect x='247.33' y='198.80' width='16.56' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>Pilot r3 birleşik Model reddetti: 3/24</title></rect>
+<text x='265.89' y='203.79' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>3</text>
+<rect x='247.33' y='207.40' width='5.52' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>Pilot r3 birleşik Çıktı sınırı: 1/24</title></rect>
+<text x='254.85' y='212.39' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>1</text>
+<text x='249.33' y='220.99' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='249.33' y='229.59' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='249.33' y='238.19' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='249.33' y='246.79' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='297.00' y='266.20' font-size='7' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>Oran (deneme)</text>
+<text x='386.67' y='148.60' font-size='7.6' fill='#1a1a1a' text-anchor='start' font-weight='bold'>Değerlendirme r3 · birleşik (n = 18)</text>
+<line x1='386.67' y1='154.60' x2='386.67' y2='249.20' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='386.67' y='257.20' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,00</text>
+<line x1='419.78' y1='154.60' x2='419.78' y2='249.20' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='419.78' y='257.20' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,25</text>
+<line x1='452.89' y1='154.60' x2='452.89' y2='249.20' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='452.89' y='257.20' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,50</text>
+<line x1='486.00' y1='154.60' x2='486.00' y2='249.20' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='486.00' y='257.20' font-size='6.6' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,75</text>
+<line x1='386.67' y1='154.60' x2='386.67' y2='249.20' stroke='#7a7a7a' stroke-width='0.7'/>
+<text x='388.67' y='160.79' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='388.67' y='169.39' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<rect x='386.67' y='173.00' width='44.15' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>Değerlendirme r3 birleşik Yama uygulanamadı: 6/18</title></rect>
+<text x='432.81' y='177.99' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>6</text>
+<rect x='386.67' y='181.60' width='36.79' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>Değerlendirme r3 birleşik Geçersiz/reddedilen yama: 5/18</title></rect>
+<text x='425.46' y='186.59' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>5</text>
+<rect x='386.67' y='190.20' width='7.36' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>Değerlendirme r3 birleşik Analiz şeması geçersiz: 1/18</title></rect>
+<text x='396.02' y='195.19' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>1</text>
+<text x='388.67' y='203.79' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='388.67' y='212.39' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='388.67' y='220.99' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='388.67' y='229.59' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<text x='388.67' y='238.19' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>0</text>
+<rect x='386.67' y='241.80' width='44.15' height='6.20' rx='0' fill='#2a78d6' stroke='none' stroke-width='0.6'><title>Değerlendirme r3 birleşik Sınıflandırıcı reddi: 6/18</title></rect>
+<text x='432.81' y='246.79' font-size='6.4' fill='#1a1a1a' text-anchor='start' font-weight='normal'>6</text>
+<text x='436.33' y='266.20' font-size='7' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>Oran (deneme)</text></svg>

@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='252.0pt' height='229.5pt' viewBox='0 0 252.0 229.5' font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" role='img'><title>Sentetik ve gerçek benchmark sonuçları</title><rect width='252.0' height='229.5' fill='white'/><text x='6.00' y='30.00' font-size='7.5' fill='#1a1a1a' text-anchor='start' font-weight='bold'>Sentetik: shpa-bench 1.0.0 (49 vaka)</text>
+<text x='6.00' y='92.50' font-size='7.5' fill='#1a1a1a' text-anchor='start' font-weight='bold'>Gerçek OSS: shpa-validation</text>
+<line x1='110.00' y1='30.00' x2='110.00' y2='193.50' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='110.00' y='202.50' font-size='7' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,0</text>
+<line x1='130.40' y1='30.00' x2='130.40' y2='193.50' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='130.40' y='202.50' font-size='7' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,2</text>
+<line x1='150.80' y1='30.00' x2='150.80' y2='193.50' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='150.80' y='202.50' font-size='7' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,4</text>
+<line x1='171.20' y1='30.00' x2='171.20' y2='193.50' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='171.20' y='202.50' font-size='7' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,6</text>
+<line x1='191.60' y1='30.00' x2='191.60' y2='193.50' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='191.60' y='202.50' font-size='7' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,8</text>
+<line x1='212.00' y1='30.00' x2='212.00' y2='193.50' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='212.00' y='202.50' font-size='7' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>1,0</text>
+<line x1='110.00' y1='30.00' x2='110.00' y2='193.50' stroke='#7a7a7a' stroke-width='0.7'/>
+<text x='161.00' y='212.50' font-size='7.5' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>Doğrulanmış E2E onarım oranı</text>
+<text x='10.00' y='44.35' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>FAZ 7C-2 · 3B</text>
+<line x1='135.67' y1='41.75' x2='160.65' y2='41.75' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='160.65' y1='39.75' x2='160.65' y2='43.75' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='135.67' y1='39.75' x2='135.67' y2='43.75' stroke='#1a1a1a' stroke-width='0.9'/>
+<circle cx='148.16' cy='41.75' r='2.90' fill='#2a78d6' stroke='#1a1a1a' stroke-width='0.6'><title>FAZ 7C-2 · 3B: 55/147 [0.2517; 0.4966] vaka kümeli bootstrap, 10000 örnek, seed 20261214</title></circle>
+<text x='216.00' y='44.35' font-size='7' fill='#1a1a1a' text-anchor='start' font-weight='normal'>55/147</text>
+<text x='10.00' y='59.85' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>FAZ 7D-2 · 3B</text>
+<line x1='137.75' y1='57.25' x2='162.73' y2='57.25' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='162.73' y1='55.25' x2='162.73' y2='59.25' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='137.75' y1='55.25' x2='137.75' y2='59.25' stroke='#1a1a1a' stroke-width='0.9'/>
+<circle cx='150.25' cy='57.25' r='2.90' fill='#2a78d6' stroke='#1a1a1a' stroke-width='0.6'><title>FAZ 7D-2 · 3B: 58/147 [0.2721; 0.517] vaka kümeli bootstrap, 10000 örnek, seed 20261214</title></circle>
+<text x='216.00' y='59.85' font-size='7' fill='#1a1a1a' text-anchor='start' font-weight='normal'>58/147</text>
+<text x='10.00' y='75.35' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>FAZ 7D-2 · 7B</text>
+<line x1='157.88' y1='72.75' x2='185.63' y2='72.75' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='185.63' y1='70.75' x2='185.63' y2='74.75' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='157.88' y1='70.75' x2='157.88' y2='74.75' stroke='#1a1a1a' stroke-width='0.9'/>
+<rect x='169.14' y='70.14' width='5.22' height='5.22' fill='#eb6834' stroke='#1a1a1a' stroke-width='0.6'><title>FAZ 7D-2 · 7B: 89/147 [0.4694; 0.7415] vaka kümeli bootstrap, 10000 örnek, seed 20261214</title></rect>
+<text x='216.00' y='75.35' font-size='7' fill='#1a1a1a' text-anchor='start' font-weight='normal'>89/147</text>
+<text x='10.00' y='106.85' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>FAZ 8B† · 3B</text>
+<line x1='110.00' y1='104.25' x2='134.74' y2='104.25' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='134.74' y1='102.25' x2='134.74' y2='106.25' stroke='#1a1a1a' stroke-width='0.9'/>
+<circle cx='110.00' cy='104.25' r='2.90' fill='#2a78d6' stroke='#1a1a1a' stroke-width='0.6'><title>FAZ 8B† · 3B: 0/36 [0.0; 0.2425] sıfır başarı: vaka düzeyinde Wilson (0/12 vaka)</title></circle>
+<text x='216.00' y='106.85' font-size='7' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0/36</text>
+<text x='10.00' y='122.35' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>FAZ 8B† · 7B</text>
+<line x1='110.00' y1='119.75' x2='134.74' y2='119.75' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='134.74' y1='117.75' x2='134.74' y2='121.75' stroke='#1a1a1a' stroke-width='0.9'/>
+<rect x='107.39' y='117.14' width='5.22' height='5.22' fill='#eb6834' stroke='#1a1a1a' stroke-width='0.6'><title>FAZ 8B† · 7B: 0/36 [0.0; 0.2425] sıfır başarı: vaka düzeyinde Wilson (0/12 vaka)</title></rect>
+<text x='216.00' y='122.35' font-size='7' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0/36</text>
+<text x='10.00' y='137.85' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>Pilot r3† · 3B</text>
+<line x1='110.00' y1='135.25' x2='159.97' y2='135.25' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='159.97' y1='133.25' x2='159.97' y2='137.25' stroke='#1a1a1a' stroke-width='0.9'/>
+<circle cx='110.00' cy='135.25' r='2.90' fill='#2a78d6' stroke='#1a1a1a' stroke-width='0.6'><title>Pilot r3† · 3B: 0/12 [0.0; 0.4899] sıfır başarı: vaka düzeyinde Wilson (0/4 vaka)</title></circle>
+<text x='216.00' y='137.85' font-size='7' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0/12</text>
+<text x='10.00' y='153.35' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>Pilot r3† · 7B</text>
+<line x1='110.00' y1='150.75' x2='159.97' y2='150.75' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='159.97' y1='148.75' x2='159.97' y2='152.75' stroke='#1a1a1a' stroke-width='0.9'/>
+<rect x='107.39' y='148.14' width='5.22' height='5.22' fill='#eb6834' stroke='#1a1a1a' stroke-width='0.6'><title>Pilot r3† · 7B: 0/12 [0.0; 0.4899] sıfır başarı: vaka düzeyinde Wilson (0/4 vaka)</title></rect>
+<text x='216.00' y='153.35' font-size='7' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0/12</text>
+<text x='10.00' y='168.85' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>Değerlendirme r3 · 3B</text>
+<line x1='110.00' y1='166.25' x2='167.27' y2='166.25' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='167.27' y1='164.25' x2='167.27' y2='168.25' stroke='#1a1a1a' stroke-width='0.9'/>
+<circle cx='110.00' cy='166.25' r='2.90' fill='#2a78d6' stroke='#1a1a1a' stroke-width='0.6'><title>Değerlendirme r3 · 3B: 0/9 [0.0; 0.5615] sıfır başarı: vaka düzeyinde Wilson (0/3 vaka)</title></circle>
+<text x='216.00' y='168.85' font-size='7' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0/9</text>
+<text x='10.00' y='184.35' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>Değerlendirme r3 · 7B</text>
+<line x1='110.00' y1='181.75' x2='167.27' y2='181.75' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='167.27' y1='179.75' x2='167.27' y2='183.75' stroke='#1a1a1a' stroke-width='0.9'/>
+<rect x='107.39' y='179.14' width='5.22' height='5.22' fill='#eb6834' stroke='#1a1a1a' stroke-width='0.6'><title>Değerlendirme r3 · 7B: 0/9 [0.0; 0.5615] sıfır başarı: vaka düzeyinde Wilson (0/3 vaka)</title></rect>
+<text x='216.00' y='184.35' font-size='7' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0/9</text>
+<text x='216.00' y='27.00' font-size='6.8' fill='#4d4d4d' text-anchor='start' font-weight='normal'>k/n</text>
+<circle cx='10.00' cy='221.00' r='2.60' fill='#2a78d6' stroke='#1a1a1a' stroke-width='0.6'></circle>
+<text x='16.00' y='223.50' font-size='7' fill='#1a1a1a' text-anchor='start' font-weight='normal'>3B</text>
+<rect x='31.66' y='218.66' width='4.68' height='4.68' fill='#eb6834' stroke='#1a1a1a' stroke-width='0.6'></rect>
+<text x='40.00' y='223.50' font-size='7' fill='#1a1a1a' text-anchor='start' font-weight='normal'>7B</text>
+<text x='58.00' y='223.50' font-size='6.8' fill='#4d4d4d' text-anchor='start' font-weight='normal'>† geliştirmede incelendi (bağımsız holdout değil)</text></svg>

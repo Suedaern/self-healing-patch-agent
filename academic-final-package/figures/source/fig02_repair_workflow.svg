@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='516.0pt' height='270.0pt' viewBox='0 0 516.0 270.0' font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" role='img'><title>Şekil 2. Onarım iş akışı</title><defs><marker id='ah' viewBox='0 0 8 8' refX='7.2' refY='4' markerWidth='5.5' markerHeight='5.5' orient='auto-start-reverse'><path d='M0,0.6 L7.6,4 L0,7.4 z' fill='#1a1a1a'/></marker></defs><rect width='516.0' height='270.0' fill='white'/><rect x='8.00' y='52.00' width='92.00' height='38.00' rx='2.5' fill='white' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='54.00' y='65.67' font-size='6.5' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='54.00' dy='0.00'>1. CI hata logu</tspan><tspan x='54.00' dy='7.67'>(webhook veya</tspan><tspan x='54.00' dy='7.67'>benchmark)</tspan></text>
+<rect x='110.00' y='52.00' width='92.00' height='38.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='156.00' y='65.67' font-size='6.5' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='156.00' dy='0.00'>2. Log analizi</tspan><tspan x='156.00' dy='7.67'>deterministik</tspan><tspan x='156.00' dy='7.67'>sınıflandırma</tspan></text>
+<rect x='212.00' y='52.00' width='92.00' height='38.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='258.00' y='65.67' font-size='6.5' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='258.00' dy='0.00'>3. Bağlam seçimi</tspan><tspan x='258.00' dy='7.67'>+ tam istem</tspan><tspan x='258.00' dy='7.67'>bütçesi</tspan></text>
+<rect x='314.00' y='52.00' width='92.00' height='38.00' rx='2.5' fill='#dbe8f8' stroke='#2a78d6' stroke-width='1.1'></rect>
+<text x='360.00' y='65.67' font-size='6.5' fill='#1a1a1a' text-anchor='middle' font-weight='bold'><tspan x='360.00' dy='0.00'>4. Analiz ajanı</tspan><tspan x='360.00' dy='7.67'>kök neden, hedef</tspan><tspan x='360.00' dy='7.67'>dosyalar, is_supported</tspan></text>
+<rect x='416.00' y='52.00' width='92.00' height='38.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='462.00' y='65.67' font-size='6.5' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='462.00' dy='0.00'>5. Baseline testi</tspan><tspan x='462.00' dy='7.67'>(yamasız commit,</tspan><tspan x='462.00' dy='7.67'>Docker)</tspan></text>
+<path d='M100.00,71.00 L110.00,71.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M202.00,71.00 L212.00,71.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M304.00,71.00 L314.00,71.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M406.00,71.00 L416.00,71.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<rect x='8.00' y='6.00' width='92.00' height='30.00' rx='6' fill='#fbe3d9' stroke='#eb6834' stroke-width='0.8'></rect>
+<text x='54.00' y='19.55' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='54.00' dy='0.00'>webhook reddi 4xx/503</tspan><tspan x='54.00' dy='7.43'>veya yok sayıldı (run yok)</tspan></text>
+<path d='M54.00,52.00 L54.00,36.00' stroke='#1a1a1a' stroke-width='0.6' fill='none' marker-end='url(#ah)'/>
+<rect x='110.00' y='6.00' width='92.00' height='30.00' rx='6' fill='#fbe3d9' stroke='#eb6834' stroke-width='0.8'></rect>
+<text x='156.00' y='19.55' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='156.00' dy='0.00'>UNSUPPORTED</tspan><tspan x='156.00' dy='7.43'>sınıflandırıcı: desteklenmiyor</tspan></text>
+<path d='M156.00,52.00 L156.00,36.00' stroke='#1a1a1a' stroke-width='0.6' fill='none' marker-end='url(#ah)'/>
+<rect x='212.00' y='6.00' width='92.00' height='30.00' rx='6' fill='#fbe3d9' stroke='#eb6834' stroke-width='0.8'></rect>
+<text x='258.00' y='19.55' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='258.00' dy='0.00'>FAILED, LLM çağrısı yok</tspan><tspan x='258.00' dy='7.43'>prompt_budget_exceeded</tspan></text>
+<path d='M258.00,52.00 L258.00,36.00' stroke='#1a1a1a' stroke-width='0.6' fill='none' marker-end='url(#ah)'/>
+<rect x='314.00' y='6.00' width='92.00' height='30.00' rx='6' fill='#fbe3d9' stroke='#eb6834' stroke-width='0.8'></rect>
+<text x='360.00' y='15.83' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='360.00' dy='0.00'>UNSUPPORTED: model</tspan><tspan x='360.00' dy='7.43'>reddetti (is_supported</tspan><tspan x='360.00' dy='7.43'>= false)</tspan></text>
+<path d='M360.00,52.00 L360.00,36.00' stroke='#1a1a1a' stroke-width='0.6' fill='none' marker-end='url(#ah)'/>
+<rect x='408.00' y='6.00' width='100.00' height='30.00' rx='6' fill='#fbe3d9' stroke='#eb6834' stroke-width='0.8'></rect>
+<text x='458.00' y='15.83' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='458.00' dy='0.00'>UNSUPPORTED:</tspan><tspan x='458.00' dy='7.43'>failure_not_reproduced</tspan><tspan x='458.00' dy='7.43'>FAILED: baseline_*</tspan></text>
+<path d='M462.00,52.00 L462.00,36.00' stroke='#1a1a1a' stroke-width='0.6' fill='none' marker-end='url(#ah)'/>
+<path d='M462.00,90.00 L462.00,104.00 L40.00,104.00 L40.00,122.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<text x='212.00' y='100.00' font-size='6.4' fill='#4d4d4d' text-anchor='start' font-weight='normal'>hata yeniden üretildi → deneme döngüsü (her deneme temiz çalışma alanında başlar)</text>
+<rect x='8.00' y='122.00' width='64.00' height='40.00' rx='2.5' fill='#dbe8f8' stroke='#2a78d6' stroke-width='1.1'></rect>
+<text x='40.00' y='136.83' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='bold'><tspan x='40.00' dy='0.00'>6. Yama ajanı</tspan><tspan x='40.00' dy='7.43'>edits (eski/yeni</tspan><tspan x='40.00' dy='7.43'>blok)</tspan></text>
+<rect x='80.67' y='122.00' width='64.00' height='40.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='112.67' y='136.83' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='112.67' dy='0.00'>7. Yama</tspan><tspan x='112.67' dy='7.43'>doğrulayıcı</tspan><tspan x='112.67' dy='7.43'>(3 aşama)</tspan></text>
+<rect x='153.33' y='122.00' width='64.00' height='40.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='185.33' y='136.83' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='185.33' dy='0.00'>8. Güvenli</tspan><tspan x='185.33' dy='7.43'>uygulama +</tspan><tspan x='185.33' dy='7.43'>commit</tspan></text>
+<rect x='226.00' y='122.00' width='64.00' height='40.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='258.00' y='136.83' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='258.00' dy='0.00'>9. Docker testi</tspan><tspan x='258.00' dy='7.43'>baseline ile</tspan><tspan x='258.00' dy='7.43'>karşılaştırma</tspan></text>
+<rect x='298.67' y='122.00' width='64.00' height='40.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='330.67' y='136.83' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='330.67' dy='0.00'>10. Kanıt</tspan><tspan x='330.67' dy='7.43'>kontrolü</tspan><tspan x='330.67' dy='7.43'>fail-closed-v1</tspan></text>
+<rect x='371.33' y='122.00' width='64.00' height='40.00' rx='2.5' fill='white' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='403.33' y='144.27' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='bold'>11. VERIFIED</text>
+<rect x='444.00' y='122.00' width='64.00' height='40.00' rx='2.5' fill='white' stroke='#1a1a1a' stroke-width='0.7' stroke-dasharray='3,2'></rect>
+<text x='476.00' y='136.83' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='476.00' dy='0.00'>12. Dal push +</tspan><tspan x='476.00' dy='7.43'>taslak PR →</tspan><tspan x='476.00' dy='7.43'>insan incelemesi</tspan></text>
+<path d='M72.00,142.00 L80.67,142.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M144.67,142.00 L153.33,142.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M217.33,142.00 L226.00,142.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M290.00,142.00 L298.67,142.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M362.67,142.00 L371.33,142.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M435.33,142.00 L444.00,142.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)' stroke-dasharray='3,2'/>
+<line x1='112.67' y1='162.00' x2='112.67' y2='182.00' stroke='#1a1a1a' stroke-width='0.7'/>
+<line x1='185.33' y1='162.00' x2='185.33' y2='182.00' stroke='#1a1a1a' stroke-width='0.7'/>
+<line x1='258.00' y1='162.00' x2='258.00' y2='182.00' stroke='#1a1a1a' stroke-width='0.7'/>
+<path d='M258.00,182.00 L40.00,182.00 L40.00,162.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<text x='115.67' y='172.00' font-size='6.0' fill='#4d4d4d' text-anchor='start' font-weight='normal'>reddedildi</text>
+<text x='188.33' y='172.00' font-size='6.0' fill='#4d4d4d' text-anchor='start' font-weight='normal'>uygulanamadı</text>
+<text x='261.00' y='172.00' font-size='6.0' fill='#4d4d4d' text-anchor='start' font-weight='normal'>testler başarısız</text>
+<text x='46.00' y='191.00' font-size='6.2' fill='#4d4d4d' text-anchor='start' font-weight='normal'><tspan x='46.00' dy='0.00'>deneme &lt; 3 → yeni deneme. YD+GB: önceki denemeler yapılandırılmış</tspan><tspan x='46.00' dy='7.44'>geri bildirim olarak verilir; YD: yalnızca nötr bildirim (retry-neutral-v1)</tspan></text>
+<rect x='8.00' y='208.00' width='150.00' height='26.00' rx='6' fill='#fbe3d9' stroke='#eb6834' stroke-width='0.8'></rect>
+<text x='83.00' y='219.55' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='83.00' dy='0.00'>FAILED (repair_failed)</tspan><tspan x='83.00' dy='7.43'>3 deneme bütçesi tükendi</tspan></text>
+<path d='M20.00,182.00 L20.00,208.00' stroke='#1a1a1a' stroke-width='0.6' fill='none' marker-end='url(#ah)'/>
+<line x1='20.00' y1='182.00' x2='40.00' y2='182.00' stroke='#1a1a1a' stroke-width='0.7'/>
+<rect x='290.67' y='208.00' width='124.00' height='26.00' rx='6' fill='#fbe3d9' stroke='#eb6834' stroke-width='0.8'></rect>
+<text x='352.67' y='219.55' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='352.67' dy='0.00'>FAILED (kanıt eksik / tutarsız)</tspan><tspan x='352.67' dy='7.43'>yayın yok</tspan></text>
+<path d='M352.67,162.00 L352.67,208.00' stroke='#1a1a1a' stroke-width='0.6' fill='none' marker-end='url(#ah)'/>
+<text x='355.67' y='172.00' font-size='6.0' fill='#4d4d4d' text-anchor='start' font-weight='normal'>kanıt eksik</text>
+<rect x='8.00' y='242.00' width='14.00' height='8.00' rx='1.5' fill='#dbe8f8' stroke='#2a78d6' stroke-width='0.9'></rect>
+<text x='26.00' y='248.00' font-size='6.5' fill='#4d4d4d' text-anchor='start' font-weight='normal'>LLM adımı</text>
+<rect x='69.25' y='242.00' width='14.00' height='8.00' rx='1.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.9'></rect>
+<text x='87.25' y='248.00' font-size='6.5' fill='#4d4d4d' text-anchor='start' font-weight='normal'>deterministik adım</text>
+<rect x='159.75' y='242.00' width='14.00' height='8.00' rx='1.5' fill='#fbe3d9' stroke='#eb6834' stroke-width='0.9'></rect>
+<text x='177.75' y='248.00' font-size='6.5' fill='#4d4d4d' text-anchor='start' font-weight='normal'>terminal başarısızlık</text>
+<rect x='260.00' y='242.00' width='14.00' height='8.00' rx='1.5' fill='white' stroke='#1a1a1a' stroke-width='0.9' stroke-dasharray='3,2'></rect>
+<text x='278.00' y='248.00' font-size='6.5' fill='#4d4d4d' text-anchor='start' font-weight='normal'>canlı çalıştırılmadı (FakeGitHub / yerel bare depo)</text>
+<text x='8.00' y='258.00' font-size='6.0' fill='#4d4d4d' text-anchor='start' font-weight='normal' font-style='italic'><tspan x='8.00' dy='0.00'>Tek stratejisinde döngü yoktur (en fazla 1 deneme). Kesik çizgili adımlar deneylerde hiç çalışmadı: benchmark yürütücüsü PR aşamasına geçmez; merge çağrısı yoktur.</tspan><tspan x='8.00' dy='7.80'>Yalnızca benchmark yürütücüsünde: memory-guard-v2 her LLM çağrısı / test öncesi belleği denetler; baskıda deneme durdurulur (ABORTED_MEMORY).</tspan></text></svg>

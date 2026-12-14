@@ -1,0 +1,17 @@
+Kategori,Değer,Kanıt,Durum
+Toplanan testler (tüm işaretler),1947,"pytest --collect-only -m """" (2026-12-14)",VERIFIED
+Birim testleri (tests/unit),1045,data/test_collection_by_file.csv,VERIFIED (toplama)
+Entegrasyon testleri (tests/integration),902,data/test_collection_by_file.csv,VERIFIED (toplama)
+Güvenlik odaklı test dosyaları (12 dosya)†,333,dosya adına göre sınıflama,VERIFIED (toplama)
+API testleri (3 dosya),91,"test_webhook_api, test_runs_api, test_api_health",VERIFIED (toplama)
+Docker işaretli testler,11,-m docker; varsayılan seçimde dışarıda,NOT_EXECUTED (son tam koşuda seçilmedi)
+Canlı GitHub/LLM testi (live),1,-m live,NOT_EXECUTED
+Benchmark işaretli testler,2,-m benchmark,NOT_EXECUTED (son tam koşuda seçilmedi)
+Son tam koşu (varsayılan seçim 1935),"1930 geçti, 5 atlandı",2026-11-21 oturum çıktısı; depoda arşivli rapor yok,REQUIRES_USER_CONFIRMATION
+Satır / dal kapsamı,"%98,17 / %93,18 (5089 satır)","coverage.xml, 2026-11-15 (eski)",PARTIALLY_SUPPORTED (güncel değil)
+Ruff 0.17.5 / mypy 2.4.1,ruff: hata yok; mypy: 259 dosyada sorun yok,data/static_checks.txt (2026-12-14),VERIFIED
+Mutasyon testi,—,"mutmut vb. kurulu değil, çalıştırılmadı",NOT_EXECUTED
+LLM-as-a-Judge,—,Değerlendirme deterministik test tabanlıdır,NOT_IMPLEMENTED
+Deneysel LLM değerlendirmesi,"7C-2, 7D-2, 8B, final r3","experiments/archive, experiments/final-results",VERIFIED
+# † Güvenlik dosyaları kümesi build_tables.py içinde SECURITY_FILES olarak listelenmiştir; kategoriler örtüşebilir (ör. test_webhook_api hem API hem güvenlik).
+# Test sayısı tek başına kalite göstergesi değildir. Toplama sayıları test çalıştırma sonucu değildir.

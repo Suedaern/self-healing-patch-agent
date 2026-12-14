@@ -1,0 +1,363 @@
+{
+ "package": "academic-final-package",
+ "phase": "FAZ 9",
+ "date": "2026-12-14",
+ "repository": {
+  "branch": "main",
+  "head": "a806ac37d29500dd1d4be57da882b81f24eeaba1",
+  "freeze_source_commit": "8dd84998ad6dd21683411a14fadba8e149e52798",
+  "diff_since_freeze_app_scripts_tests_configs": ""
+ },
+ "archive_integrity": {
+  "sha256sums_files": 37,
+  "sha256sums_entries_ok": 1029,
+  "freeze_manifest_match": "22/22"
+ },
+ "constraints": {
+  "llm_calls_made": 0,
+  "new_experiments": 0,
+  "repository_tracked_changes": "none (app, scripts, tests, experiments)",
+  "archive_databases_opened": "read-only (mode=ro&immutable=1)"
+ },
+ "generators": {
+  "data/verified_metrics.csv": "scripts/build_data.py",
+  "data/verification_checks.json": "scripts/build_data.py",
+  "data/figure_data/": "scripts/build_data.py",
+  "data/integrity_report.json": "scripts/verify_integrity.py",
+  "data/figure_qc.json": "scripts/check_figures.py",
+  "data/test_collection_by_file.csv": "pytest --collect-only -m '' (FAZ 9, tests not executed)",
+  "data/static_checks.txt": "ruff check / ruff format --check / mypy (FAZ 9)",
+  "figures/source/fig0[1-5]*.svg": "scripts/make_diagrams.py",
+  "figures/source/fig0[6-9]*.svg, fig1*.svg": "scripts/make_charts.py",
+  "figures/selected/*.svg|pdf|png": "scripts/render_figures.py (headless Microsoft Edge)",
+  "tables/": "scripts/build_tables.py",
+  "appendix/": "scripts/build_appendix.py (agent_logs/README.md written by hand)",
+  "*.md (package root), data/data_dictionary.md": "written by hand from the files above",
+  "manifests/": "scripts/build_manifests.py"
+ },
+ "sources": [
+  {
+   "path": "app/agents/output_models.py",
+   "sha256": "a6c3f3d036a47d2b19aed08e12c8502bfa21ec9af31d638347fde0b7b9323865",
+   "bytes": 19205
+  },
+  {
+   "path": "app/agents/prompts/analysis-v1/repair.md",
+   "sha256": "5c0718b8f1f2fefe6ceec4a3356cd6288c0f9e783d142a0ac927cf12064d6c4c",
+   "bytes": 206
+  },
+  {
+   "path": "app/agents/prompts/analysis-v1/system.md",
+   "sha256": "b7f4aa901c2ae647bf4fb637c1856952552ea97d2f7026b09371aeb7a9d73ed7",
+   "bytes": 3008
+  },
+  {
+   "path": "app/agents/prompts/analysis-v1/user.md",
+   "sha256": "6a95de47a7ad6430ebcd3108480533add57ae25ea73ce821e285059521852ef4",
+   "bytes": 537
+  },
+  {
+   "path": "app/agents/prompts/analysis-v2/repair.md",
+   "sha256": "5c0718b8f1f2fefe6ceec4a3356cd6288c0f9e783d142a0ac927cf12064d6c4c",
+   "bytes": 206
+  },
+  {
+   "path": "app/agents/prompts/analysis-v2/system.md",
+   "sha256": "26b9170600c4ae581f9cf1ef472c872fce61753f1eeb33077e91ae5c320db109",
+   "bytes": 4094
+  },
+  {
+   "path": "app/agents/prompts/analysis-v2/user.md",
+   "sha256": "6a95de47a7ad6430ebcd3108480533add57ae25ea73ce821e285059521852ef4",
+   "bytes": 537
+  },
+  {
+   "path": "app/agents/prompts/patch-v1/format_block_replacement.md",
+   "sha256": "e125c12e919fbf2e8a20cd1b821eb2ca6590cbea7eb8b8d10a7fd2942aa9d637",
+   "bytes": 547
+  },
+  {
+   "path": "app/agents/prompts/patch-v1/format_unified_diff.md",
+   "sha256": "a50d30d4f6abf3704cbad16cd57aeaa49edb6cc5c6f9ffd8b9acbcaafa181cdf",
+   "bytes": 750
+  },
+  {
+   "path": "app/agents/prompts/patch-v1/repair.md",
+   "sha256": "5c0718b8f1f2fefe6ceec4a3356cd6288c0f9e783d142a0ac927cf12064d6c4c",
+   "bytes": 206
+  },
+  {
+   "path": "app/agents/prompts/patch-v1/system.md",
+   "sha256": "d16e2ac71da5008683ce1bbfd6e069a4f52ea2304d9c3ae00ed039913a8503f0",
+   "bytes": 1980
+  },
+  {
+   "path": "app/agents/prompts/patch-v1/user.md",
+   "sha256": "a170b27da7402c8a7108ebf1ab5ada8a2bb2083aa21073109d7af7d542197bcd",
+   "bytes": 469
+  },
+  {
+   "path": "app/agents/prompts/patch-v2/feedback.md",
+   "sha256": "3c58221475559fe3f048691c9b74a047bb8d5d4642d460260bc7ca0677c90d0d",
+   "bytes": 832
+  },
+  {
+   "path": "app/agents/prompts/patch-v2/format_block_replacement.md",
+   "sha256": "e125c12e919fbf2e8a20cd1b821eb2ca6590cbea7eb8b8d10a7fd2942aa9d637",
+   "bytes": 547
+  },
+  {
+   "path": "app/agents/prompts/patch-v2/format_unified_diff.md",
+   "sha256": "a50d30d4f6abf3704cbad16cd57aeaa49edb6cc5c6f9ffd8b9acbcaafa181cdf",
+   "bytes": 750
+  },
+  {
+   "path": "app/agents/prompts/patch-v2/repair.md",
+   "sha256": "5c0718b8f1f2fefe6ceec4a3356cd6288c0f9e783d142a0ac927cf12064d6c4c",
+   "bytes": 206
+  },
+  {
+   "path": "app/agents/prompts/patch-v2/system.md",
+   "sha256": "d16e2ac71da5008683ce1bbfd6e069a4f52ea2304d9c3ae00ed039913a8503f0",
+   "bytes": 1980
+  },
+  {
+   "path": "app/agents/prompts/patch-v2/user.md",
+   "sha256": "29dba85b674209dc9d5d55b3c81e2bb70cf5de045bbe659a00b21dd54a861474",
+   "bytes": 486
+  },
+  {
+   "path": "app/agents/retry_notice.py",
+   "sha256": "bd01e843f10f4d83207f03bc265043e9be38f3a31e8003de1adaa37560cd34f4",
+   "bytes": 2171
+  },
+  {
+   "path": "app/agents/retry_notices/retry-neutral-v1.md",
+   "sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+   "bytes": 635
+  },
+  {
+   "path": "app/agents/structured.py",
+   "sha256": "1d3111b44459a0dbf2e712e1b5cecb2b1256ec8cf1feb981562f26dc8e9b89ec",
+   "bytes": 5485
+  },
+  {
+   "path": "app/api/routes/webhooks.py",
+   "sha256": "1c4ffbfa42f42ff9aaad77e233b936d1ef6334ebfc051ec40ccefb9b86d0c26e",
+   "bytes": 4417
+  },
+  {
+   "path": "app/benchmark/memory_guard.py",
+   "sha256": "6d9287263af7f119be7ddb57ef6355f35982bec4d74d0ff03a4f4833ffb12149",
+   "bytes": 9108
+  },
+  {
+   "path": "app/core/file_policy.py",
+   "sha256": "eb7d006a986c7a71a24d51c63f812946868134c8d1475813d4e419d0289e04f6",
+   "bytes": 3091
+  },
+  {
+   "path": "app/core/security.py",
+   "sha256": "2059e82d249c621481d7aa32ea5a9cd1303c31bceed455ad809cc9a82c3d7b65",
+   "bytes": 3899
+  },
+  {
+   "path": "app/infrastructure/docker/test_runner.py",
+   "sha256": "669cd89b0020303d616b1dbb42f26cb5b57664a60ec8a04832cb386a20eb95a8",
+   "bytes": 23784
+  },
+  {
+   "path": "app/infrastructure/git/publisher.py",
+   "sha256": "516fcb78b8edc1182666ac23284e6bd92a573d9fb2cde0036befdb344b6acbfd",
+   "bytes": 5460
+  },
+  {
+   "path": "app/services/patching/block_replacement.py",
+   "sha256": "297e41ff47cf250114ccdf44865dd6e2a3d2124d1f336a96c417315aa93df484",
+   "bytes": 3429
+  },
+  {
+   "path": "app/services/patching/models.py",
+   "sha256": "6751bdefdb135d781dd24d9c64d5da6da30e2f917789973d10933884c55b7ab8",
+   "bytes": 5979
+  },
+  {
+   "path": "app/services/patching/safe_apply.py",
+   "sha256": "b117ac38b966bf6bcfe0d5a71f9492cffc5788b96e8f0e04cc12256118e97c81",
+   "bytes": 11222
+  },
+  {
+   "path": "app/services/patching/validator.py",
+   "sha256": "e24364f087401935d8d884dc36d1fbeaaf6997ae25ca3df5809040e12874ba23",
+   "bytes": 8704
+  },
+  {
+   "path": "app/services/prompt_budget.py",
+   "sha256": "0005bd3491e10ee99f7b320c2b6d23d6ccb8f2bead916a142361eea0794944a7",
+   "bytes": 6929
+  },
+  {
+   "path": "app/services/repair_feedback.py",
+   "sha256": "b73a9298450bb24cbb8f554343489bf53de73b4fbc4447cb4a3230b268f45893",
+   "bytes": 4595
+  },
+  {
+   "path": "app/services/verification.py",
+   "sha256": "3e61dbdb64ad94c44a8ff6592262308b2bb6d0e0af425e768705545c6b8cd3b6",
+   "bytes": 11121
+  },
+  {
+   "path": "app/services/webhook_service.py",
+   "sha256": "aba39ffeb21bf65969970600c15faf2ec8e7d077010ff131234345dfc7be8e56",
+   "bytes": 9404
+  },
+  {
+   "path": "docs/architecture.md",
+   "sha256": "85fc664be4e7fff29919abb98818ed37f2bf2e2bf628d8c4470e5bc8c9d4528f",
+   "bytes": 75949
+  },
+  {
+   "path": "docs/benchmark-dataset.md",
+   "sha256": "88ff5f5a31a801a2fa010df95e1420f2a09b5d2b593d48c647d882320976c5b1",
+   "bytes": 14662
+  },
+  {
+   "path": "experiments/archive/",
+   "sha256": null,
+   "note": "directory"
+  },
+  {
+   "path": "experiments/archive/model-comparison-v1-1/experiment.db",
+   "sha256": "a8a487ae121d8ac920baea334a724bfc35f6a06e0ca0ca3c0ce97a67abda4794",
+   "bytes": 8708096
+  },
+  {
+   "path": "experiments/archive/model-comparison-v1-1/model_analysis.json",
+   "sha256": "0955a91c6b116932856e29d8fc64b64e1595485ff65c69a89c0aebaf6e865b70",
+   "bytes": 18073
+  },
+  {
+   "path": "experiments/archive/model-comparison-v1-1/test.csv",
+   "sha256": "a4d520449478b158a67a36f65261f32e58973017a574d91a97432647df1ce31d",
+   "bytes": 694867
+  },
+  {
+   "path": "experiments/archive/model-comparison-v1-1/trials.csv",
+   "sha256": "2a7c9e177510fba30cf5fb248128a57e4c076ac6f5c8d1c613891e74988f74f3",
+   "bytes": 280206
+  },
+  {
+   "path": "experiments/archive/strategy-ablation-v1-1/strategy_analysis.json",
+   "sha256": "50673f22b7c723cb2baa257e18ca8cbd4563c4abb70307fc2735c330c557e0ec",
+   "bytes": 83654
+  },
+  {
+   "path": "experiments/archive/strategy-ablation-v1-1/supplementary_analysis.json",
+   "sha256": "26d40d0de46ac42fbe678b050a74cc8c1ed4a94c6ba35ceebe6cdac5cd6c0b43",
+   "bytes": 11835
+  },
+  {
+   "path": "experiments/archive/strategy-ablation-v1-1/trials.csv",
+   "sha256": "4b9ed6aba36ac496329e39c60b51a4da024607acef688195e60cb3c879fdcfde",
+   "bytes": 422062
+  },
+  {
+   "path": "experiments/archive/validation-v1-1/trials.csv",
+   "sha256": "f376b127697bfaf80dcecba925d1a61a7e11cae0e0c1b023bb5543b80def2a19",
+   "bytes": 72792
+  },
+  {
+   "path": "experiments/configs/",
+   "sha256": null,
+   "note": "directory"
+  },
+  {
+   "path": "experiments/configs/strategy-ablation-v1.yaml",
+   "sha256": "2f8edc376a6aaa42c96329b4df13a85f9568d849ce00de903da8ffb733cbb428",
+   "bytes": 1754
+  },
+  {
+   "path": "experiments/final-results/01_metodoloji.md",
+   "sha256": "18ce2057db4fcfd69e35d95ac343340e4435f0632b4d762eaea5a5fd3ac82f5c",
+   "bytes": 8092
+  },
+  {
+   "path": "experiments/final-results/06_gecikme_ve_kaynaklar.md",
+   "sha256": "8f4b0884452a6bd93b55d005d1cb5d5efc8de66555938735242b892e23b096d8",
+   "bytes": 3860
+  },
+  {
+   "path": "experiments/final-results/08_guvenlik_ve_hata_analizi.md",
+   "sha256": "16273ac74b90799c786bf896fa2e475fab59f4a4168ad8c3f9ab3ca3f446e955",
+   "bytes": 4982
+  },
+  {
+   "path": "experiments/final-results/freeze/freeze_manifest.json",
+   "sha256": "2cb8aae10426982f531803a8b2ab7309fb70821bb27fe55511e6b8a1705f9637",
+   "bytes": 12892
+  },
+  {
+   "path": "experiments/final-results/raw/shpa-v2-eval-a-r3-1/trials.csv",
+   "sha256": "8a181755f7c24defe2558f853d4923d7bed95fa71312add88940f29e14eec8dd",
+   "bytes": 9159
+  },
+  {
+   "path": "experiments/final-results/raw/shpa-v2-eval-b-r3-1/trials.csv",
+   "sha256": "094b6b8749fc8dfa12eb9ac1b5d8b4b098f3c5d849ffaf61a3c6382a7691ad93",
+   "bytes": 9155
+  },
+  {
+   "path": "experiments/final-results/raw/shpa-v2-eval-c-r3-1/experiment.db",
+   "sha256": "de3da705593d2e231317bb971838e6acf26941b30515873ab8f1fcb17476f31a",
+   "bytes": 417792
+  },
+  {
+   "path": "experiments/final-results/raw/shpa-v2-eval-c-r3-1/trials.csv",
+   "sha256": "576ec933f728bf5ef01bd0f8e082cd044d2093f7c9e182462f2ee4b3cee4d209",
+   "bytes": 8185
+  },
+  {
+   "path": "experiments/final-results/raw/shpa-v2-pilot-a-r3-1/experiment.db",
+   "sha256": "bc8a23d2e2cf0a79d38d554d43c2338b2d2fec5555318cb5767cfea43b1e608d",
+   "bytes": 544768
+  },
+  {
+   "path": "experiments/final-results/raw/shpa-v2-pilot-a-r3-1/trials.csv",
+   "sha256": "38b6875db1f02a810b9728f2c6aa15dbe8ce259a6902ade758e2cd6ed003efa8",
+   "bytes": 10657
+  },
+  {
+   "path": "experiments/final-results/raw/shpa-v2-pilot-b-r3-1/trials.csv",
+   "sha256": "cd4d26cf0c8dba114d33f464d032992de1a89e601ac8bd61f37d0dbf9799885d",
+   "bytes": 11232
+  },
+  {
+   "path": "experiments/final-results/raw/shpa-v2-pilot-c-r3-1/experiment.db",
+   "sha256": "0aa8b12a69bb39b64129989704903270e15e7d957f1c4aced3d07a9f17d58ec2",
+   "bytes": 655360
+  },
+  {
+   "path": "experiments/final-results/raw/shpa-v2-pilot-c-r3-1/trials.csv",
+   "sha256": "7b31679dff867bcb3d27f9d8e9289697589a851ffbb36c3c2855b17b388f356f",
+   "bytes": 10871
+  },
+  {
+   "path": "experiments/final-results/results/results.json",
+   "sha256": "47cdfc112a0426c89bc973f69ef096372f2faef863c50de6f928d95f9e883ede",
+   "bytes": 95973
+  },
+  {
+   "path": "experiments/final-results/results/trials_long.csv",
+   "sha256": "6a895eac54a190cbff9e1cfc905ac7522c0b2e9a0e0049c671e8c0004e7f754e",
+   "bytes": 19141
+  }
+ ],
+ "excluded_from_package": [
+  "raw experiment archives",
+  "model weights",
+  "Docker images",
+  "virtual environments",
+  "caches (__pycache__, .ruff_cache)",
+  "secrets / local configuration"
+ ]
+}

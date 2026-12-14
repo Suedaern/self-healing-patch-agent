@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='516.0pt' height='256.0pt' viewBox='0 0 516.0 256.0' font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" role='img'><title>Şekil 1. SHPA sistem mimarisi</title><defs><marker id='ah' viewBox='0 0 8 8' refX='7.2' refY='4' markerWidth='5.5' markerHeight='5.5' orient='auto-start-reverse'><path d='M0,0.6 L7.6,4 L0,7.4 z' fill='#1a1a1a'/></marker></defs><rect width='516.0' height='256.0' fill='white'/><rect x='124.00' y='14.00' width='388.00' height='208.00' rx='4' fill='none' stroke='#4d4d4d' stroke-width='0.6' stroke-dasharray='1.5,1.5'></rect>
+<text x='130.00' y='23.00' font-size='6.6' fill='#4d4d4d' text-anchor='start' font-weight='normal' font-style='italic'>Onarım denetleyicisi: durum makinesi + süreç içi iş kuyruğu (tüm aşamaları yönetir)</text>
+<text x='8.00' y='23.00' font-size='7' fill='#1a1a1a' text-anchor='start' font-weight='bold'>Girdiler</text>
+<rect x='8.00' y='30.00' width='104.00' height='46.00' rx='2.5' fill='white' stroke='#1a1a1a' stroke-width='0.7' stroke-dasharray='3,2'></rect>
+<text x='60.00' y='44.26' font-size='6.2' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='60.00' dy='0.00'>GitHub Actions: başarısız</tspan><tspan x='60.00' dy='7.32'>workflow_run → FastAPI</tspan><tspan x='60.00' dy='7.32'>webhook: HMAC-SHA256,</tspan><tspan x='60.00' dy='7.32'>filtre, idempotency</tspan></text>
+<rect x='8.00' y='84.00' width='104.00' height='36.00' rx='2.5' fill='white' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='60.00' y='96.75' font-size='6.4' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='60.00' dy='0.00'>Benchmark yürütücü</tspan><tspan x='60.00' dy='7.55'>yerel depo görüntüsü</tspan><tspan x='60.00' dy='7.55'>+ kayıtlı CI logu</tspan></text>
+<rect x='8.00' y='130.00' width='104.00' height='50.00' rx='2.5' fill='#dbe8f8' stroke='#2a78d6' stroke-width='1.1'></rect>
+<text x='60.00' y='146.26' font-size='6.2' fill='#1a1a1a' text-anchor='middle' font-weight='bold'><tspan x='60.00' dy='0.00'>LLM sağlayıcı</tspan><tspan x='60.00' dy='7.32'>Ollama (yerel)</tspan><tspan x='60.00' dy='7.32'>qwen2.5 3B / 7B q4_K_M</tspan><tspan x='60.00' dy='7.32'>(analiz + yama ajanları)</tspan></text>
+<rect x='8.00' y='190.00' width='104.00' height='32.00' rx='2.5' fill='white' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='60.00' y='204.57' font-size='6.2' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='60.00' dy='0.00'>SQLite (WAL) + artefaktlar</tspan><tspan x='60.00' dy='7.32'>her aşamanın kaydı</tspan></text>
+<path d='M112.00,50.00 L132.00,50.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M112.00,102.00 L121.00,102.00 L121.00,62.00 L132.00,62.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<rect x='132.00' y='30.00' width='68.00' height='40.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='166.00' y='44.92' font-size='6.2' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='166.00' dy='0.00'>Log + depo</tspan><tspan x='166.00' dy='7.32'>erişimi (GitHub</tspan><tspan x='166.00' dy='7.32'>API / yerel)</tspan></text>
+<rect x='209.00' y='30.00' width='68.00' height='40.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='243.00' y='44.92' font-size='6.2' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='243.00' dy='0.00'>Hata</tspan><tspan x='243.00' dy='7.32'>sınıflandırıcı</tspan><tspan x='243.00' dy='7.32'>+ maskeleme</tspan></text>
+<rect x='286.00' y='30.00' width='68.00' height='40.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='320.00' y='44.92' font-size='6.2' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='320.00' dy='0.00'>Bağlam</tspan><tspan x='320.00' dy='7.32'>oluşturucu v2/v4</tspan><tspan x='320.00' dy='7.32'>(ast, bütçe)</tspan></text>
+<rect x='363.00' y='30.00' width='68.00' height='40.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='397.00' y='44.92' font-size='6.2' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='397.00' dy='0.00'>Tam istem</tspan><tspan x='397.00' dy='7.32'>bütçesi</tspan><tspan x='397.00' dy='7.32'>prompt-budget-v1</tspan></text>
+<rect x='440.00' y='30.00' width='68.00' height='40.00' rx='2.5' fill='#dbe8f8' stroke='#2a78d6' stroke-width='1.1'></rect>
+<text x='474.00' y='44.92' font-size='6.2' fill='#1a1a1a' text-anchor='middle' font-weight='bold'><tspan x='474.00' dy='0.00'>Analiz ajanı</tspan><tspan x='474.00' dy='7.32'>JSON → Pydantic</tspan><tspan x='474.00' dy='7.32'>DTO doğrulama</tspan></text>
+<path d='M200.00,50.00 L209.00,50.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M277.00,50.00 L286.00,50.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M354.00,50.00 L363.00,50.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M431.00,50.00 L440.00,50.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M474.00,70.00 L474.00,86.00 L176.00,86.00 L176.00,102.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<text x='220.00' y='83.00' font-size='6.2' fill='#4d4d4d' text-anchor='start' font-weight='normal'>analiz sonucu + bağlam; baseline testi hatayı yeniden üretmeli</text>
+<rect x='132.00' y='102.00' width='88.00' height='40.00' rx='2.5' fill='#dbe8f8' stroke='#2a78d6' stroke-width='1.1'></rect>
+<text x='176.00' y='116.75' font-size='6.4' fill='#1a1a1a' text-anchor='middle' font-weight='bold'><tspan x='176.00' dy='0.00'>Yama ajanı</tspan><tspan x='176.00' dy='7.55'>edits → Pydantic</tspan><tspan x='176.00' dy='7.55'>DTO doğrulama</tspan></text>
+<rect x='228.00' y='102.00' width='88.00' height='40.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='272.00' y='116.59' font-size='6.6' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='272.00' dy='0.00'>Yama doğrulayıcı</tspan><tspan x='272.00' dy='7.79'>3 aşama + kanonik</tspan><tspan x='272.00' dy='7.79'>unified diff</tspan></text>
+<rect x='324.00' y='102.00' width='88.00' height='40.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='368.00' y='116.59' font-size='6.6' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='368.00' dy='0.00'>İzole git çalışma</tspan><tspan x='368.00' dy='7.79'>alanı: güvenli</tspan><tspan x='368.00' dy='7.79'>uygulama + commit</tspan></text>
+<rect x='420.00' y='102.00' width='88.00' height='40.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='464.00' y='116.59' font-size='6.6' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='464.00' dy='0.00'>Docker test</tspan><tspan x='464.00' dy='7.79'>çalıştırıcı</tspan><tspan x='464.00' dy='7.79'>--network none</tspan></text>
+<path d='M220.00,122.00 L228.00,122.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M316.00,122.00 L324.00,122.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M412.00,122.00 L420.00,122.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<path d='M112,150 L128.0,150 L128.0,122.0 L132.0,122.0' stroke='#2a78d6' stroke-width='0.9' fill='none' stroke-dasharray='1.5,1.5'/>
+<path d='M442.00,142.00 L442.00,158.00 L176.00,158.00 L176.00,142.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<text x='309.00' y='167.00' font-size='6.2' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>başarısız: yeni deneme (en fazla 3); YD+GB'de yapılandırılmış geri bildirim</text>
+<path d='M486.00,142.00 L486.00,176.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)'/>
+<text x='483.00' y='153.00' font-size='6.2' fill='#4d4d4d' text-anchor='end' font-weight='normal'>geçti</text>
+<rect x='420.00' y='176.00' width='88.00' height='36.00' rx='2.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.7'></rect>
+<text x='464.00' y='188.59' font-size='6.6' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='464.00' dy='0.00'>Fail-closed</tspan><tspan x='464.00' dy='7.79'>doğrulama</tspan><tspan x='464.00' dy='7.79'>(kanıt kontrolü)</tspan></text>
+<rect x='308.00' y='176.00' width='104.00' height='36.00' rx='2.5' fill='white' stroke='#1a1a1a' stroke-width='0.7' stroke-dasharray='3,2'></rect>
+<text x='360.00' y='188.83' font-size='6.3' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='360.00' dy='0.00'>VERIFIED → self-healing/*</tspan><tspan x='360.00' dy='7.43'>dalı + taslak PR</tspan><tspan x='360.00' dy='7.43'>(merge çağrısı yok)</tspan></text>
+<path d='M420.00,194.00 L412.00,194.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)' stroke-dasharray='3,2'/>
+<rect x='198.00' y='176.00' width='96.00' height='36.00' rx='2.5' fill='white' stroke='#1a1a1a' stroke-width='0.9' stroke-dasharray='0.8,1.6'></rect>
+<text x='246.00' y='188.75' font-size='6.4' fill='#1a1a1a' text-anchor='middle' font-weight='normal'><tspan x='246.00' dy='0.00'>İnsan incelemesi</tspan><tspan x='246.00' dy='7.55'>merge kararı</tspan><tspan x='246.00' dy='7.55'>insana aittir</tspan></text>
+<path d='M308.00,194.00 L294.00,194.00' stroke='#1a1a1a' stroke-width='0.7' fill='none' marker-end='url(#ah)' stroke-dasharray='3,2'/>
+<rect x='8.00' y='242.00' width='14.00' height='8.00' rx='1.5' fill='#dbe8f8' stroke='#2a78d6' stroke-width='0.9'></rect>
+<text x='26.00' y='248.00' font-size='6.5' fill='#4d4d4d' text-anchor='start' font-weight='normal'>LLM adımı</text>
+<rect x='69.25' y='242.00' width='14.00' height='8.00' rx='1.5' fill='#f4f4f2' stroke='#1a1a1a' stroke-width='0.9'></rect>
+<text x='87.25' y='248.00' font-size='6.5' fill='#4d4d4d' text-anchor='start' font-weight='normal'>deterministik bileşen</text>
+<rect x='169.50' y='242.00' width='14.00' height='8.00' rx='1.5' fill='white' stroke='#1a1a1a' stroke-width='0.9' stroke-dasharray='3,2'></rect>
+<text x='187.50' y='248.00' font-size='6.5' fill='#4d4d4d' text-anchor='start' font-weight='normal'>uygulandı; canlı GitHub ile çalıştırılmadı (FakeGitHub / yerel bare depo)</text>
+<rect x='438.75' y='242.00' width='14.00' height='8.00' rx='1.5' fill='white' stroke='#1a1a1a' stroke-width='0.9' stroke-dasharray='0.8,1.6'></rect>
+<text x='456.75' y='248.00' font-size='6.5' fill='#4d4d4d' text-anchor='start' font-weight='normal'>sistem dışı (insan)</text></svg>

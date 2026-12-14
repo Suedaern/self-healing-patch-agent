@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='252.0pt' height='358.0pt' viewBox='0 0 252.0 358.0' font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" role='img'><title>Yeniden deneme stratejileri (FAZ 7C-2)</title><defs><pattern id='lg_f6_retry_no_feedback' width='4' height='4' patternUnits='userSpaceOnUse'><rect width='4' height='4' fill='white'/><path d='M-1,1 l2,-2 M0,4 l4,-4 M3,5 l2,-2' stroke='#eb6834' stroke-width='1.3'/></pattern><pattern id='lg_f6_retry_with_feedback' width='4' height='4' patternUnits='userSpaceOnUse'><rect width='4' height='4' fill='white'/><circle cx='2' cy='2' r='1.05' fill='#1baf7a'/></pattern><pattern id='p__a__retry_no_feedback' width='4' height='4' patternUnits='userSpaceOnUse'><rect width='4' height='4' fill='white'/><path d='M-1,1 l2,-2 M0,4 l4,-4 M3,5 l2,-2' stroke='#eb6834' stroke-width='1.3'/></pattern><pattern id='p__a__retry_with_feedback' width='4' height='4' patternUnits='userSpaceOnUse'><rect width='4' height='4' fill='white'/><circle cx='2' cy='2' r='1.05' fill='#1baf7a'/></pattern></defs><rect width='252.0' height='358.0' fill='white'/><rect x='8.00' y='5.50' width='9.00' height='7.00' rx='0' fill='#2a78d6' stroke='#2a78d6' stroke-width='0.7'></rect>
+<text x='20.00' y='12.00' font-size='7.5' fill='#1a1a1a' text-anchor='start' font-weight='normal'>Tek</text>
+<rect x='38.38' y='5.50' width='9.00' height='7.00' rx='0' fill='url(#lg_f6_retry_no_feedback)' stroke='#eb6834' stroke-width='0.7'></rect>
+<text x='50.38' y='12.00' font-size='7.5' fill='#1a1a1a' text-anchor='start' font-weight='normal'>YD</text>
+<rect x='64.62' y='5.50' width='9.00' height='7.00' rx='0' fill='url(#lg_f6_retry_with_feedback)' stroke='#1baf7a' stroke-width='0.7'></rect>
+<text x='76.62' y='12.00' font-size='7.5' fill='#1a1a1a' text-anchor='start' font-weight='normal'>YD+GB</text>
+<text x='8.00' y='23.00' font-size='6.8' fill='#4d4d4d' text-anchor='start' font-weight='normal'>Tek: tek deneme; YD: geri bildirimsiz; YD+GB: geri bildirimli</text>
+<text x='8.00' y='38.00' font-size='8' fill='#1a1a1a' text-anchor='start' font-weight='bold'>(a) Başarı oranı ve başarılı deneme sayısı</text>
+<line x1='38.00' y1='138.00' x2='243.00' y2='138.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='35.00' y='140.50' font-size='7' fill='#4d4d4d' text-anchor='end' font-weight='normal'>0,0</text>
+<line x1='38.00' y1='119.60' x2='243.00' y2='119.60' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='35.00' y='122.10' font-size='7' fill='#4d4d4d' text-anchor='end' font-weight='normal'>0,1</text>
+<line x1='38.00' y1='101.20' x2='243.00' y2='101.20' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='35.00' y='103.70' font-size='7' fill='#4d4d4d' text-anchor='end' font-weight='normal'>0,2</text>
+<line x1='38.00' y1='82.80' x2='243.00' y2='82.80' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='35.00' y='85.30' font-size='7' fill='#4d4d4d' text-anchor='end' font-weight='normal'>0,3</text>
+<line x1='38.00' y1='64.40' x2='243.00' y2='64.40' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='35.00' y='66.90' font-size='7' fill='#4d4d4d' text-anchor='end' font-weight='normal'>0,4</text>
+<line x1='38.00' y1='46.00' x2='243.00' y2='46.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='35.00' y='48.50' font-size='7' fill='#4d4d4d' text-anchor='end' font-weight='normal'>0,5</text>
+<line x1='38.00' y1='138.00' x2='243.00' y2='138.00' stroke='#7a7a7a' stroke-width='0.6'/>
+<text x='14.00' y='92.00' font-size='7.5' fill='#4d4d4d' text-anchor='middle' font-weight='normal' transform='rotate(-90 14.00 92.00)'>Oran</text>
+<rect x='48.77' y='82.93' width='14.80' height='55.07' rx='0' fill='#2a78d6' stroke='#2a78d6' stroke-width='0.7'><title>Tek E2E: 44/147 = 0,299</title></rect>
+<text x='56.17' y='80.43' font-size='6.8' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>44</text>
+<rect x='64.77' y='69.16' width='14.80' height='68.84' rx='0' fill='url(#p__a__retry_no_feedback)' stroke='#eb6834' stroke-width='0.7'><title>YD E2E: 55/147 = 0,374</title></rect>
+<text x='72.17' y='66.66' font-size='6.8' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>55</text>
+<rect x='80.77' y='77.92' width='14.80' height='60.08' rx='0' fill='url(#p__a__retry_with_feedback)' stroke='#1baf7a' stroke-width='0.7'><title>YD+GB E2E: 48/147 = 0,327</title></rect>
+<text x='88.17' y='75.42' font-size='6.8' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>48</text>
+<text x='72.17' y='147.00' font-size='7.5' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>E2E</text>
+<rect x='117.10' y='81.78' width='14.80' height='56.22' rx='0' fill='#2a78d6' stroke='#2a78d6' stroke-width='0.7'><title>Tek Strict: 44/144 = 0,306</title></rect>
+<text x='124.50' y='79.28' font-size='6.8' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>44</text>
+<rect x='133.10' y='67.72' width='14.80' height='70.28' rx='0' fill='url(#p__a__retry_no_feedback)' stroke='#eb6834' stroke-width='0.7'><title>YD Strict: 55/144 = 0,382</title></rect>
+<text x='140.50' y='65.22' font-size='6.8' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>55</text>
+<rect x='149.10' y='77.51' width='14.80' height='60.49' rx='0' fill='url(#p__a__retry_with_feedback)' stroke='#1baf7a' stroke-width='0.7'><title>YD+GB Strict: 48/146 = 0,329</title></rect>
+<text x='156.50' y='75.01' font-size='6.8' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>48</text>
+<text x='140.50' y='147.00' font-size='7.5' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>Strict</text>
+<rect x='185.43' y='82.93' width='14.80' height='55.07' rx='0' fill='#2a78d6' stroke='#2a78d6' stroke-width='0.7'><title>Tek İlk deneme: 44/147 = 0,299</title></rect>
+<text x='192.83' y='80.43' font-size='6.8' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>44</text>
+<rect x='201.43' y='84.18' width='14.80' height='53.82' rx='0' fill='url(#p__a__retry_no_feedback)' stroke='#eb6834' stroke-width='0.7'><title>YD İlk deneme: 43/147 = 0,293</title></rect>
+<text x='208.83' y='81.68' font-size='6.8' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>43</text>
+<rect x='217.43' y='89.18' width='14.80' height='48.82' rx='0' fill='url(#p__a__retry_with_feedback)' stroke='#1baf7a' stroke-width='0.7'><title>YD+GB İlk deneme: 39/147 = 0,265</title></rect>
+<text x='224.83' y='86.68' font-size='6.8' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>39</text>
+<text x='208.83' y='147.00' font-size='7.5' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>İlk deneme</text>
+<text x='140.00' y='160.00' font-size='6.8' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>n = 147 deneme/strateji (Strict: 144 / 144 / 146)</text>
+<text x='8.00' y='178.00' font-size='8' fill='#1a1a1a' text-anchor='start' font-weight='bold'>(b) Eşleşik farklar ve %95 GA (49 vaka)</text>
+<line x1='95.43' y1='188.00' x2='95.43' y2='320.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='95.43' y='328.00' font-size='6.8' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>-0,10</text>
+<line x1='126.29' y1='188.00' x2='126.29' y2='320.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='126.29' y='328.00' font-size='6.8' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,00</text>
+<line x1='157.14' y1='188.00' x2='157.14' y2='320.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='157.14' y='328.00' font-size='6.8' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,10</text>
+<line x1='188.00' y1='188.00' x2='188.00' y2='320.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='188.00' y='328.00' font-size='6.8' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,20</text>
+<line x1='126.29' y1='186.00' x2='126.29' y2='320.00' stroke='#1a1a1a' stroke-width='0.7'/>
+<text x='134.00' y='337.00' font-size='7.2' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>Fark (oran puanı, vaka düzeyi)</text>
+<text x='192.00' y='186.50' font-size='6.8' fill='#4d4d4d' text-anchor='start' font-weight='normal'>p (Holm p)</text>
+<text x='8.00' y='196.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='bold'>E2E (önceden kayıtlı)</text>
+<text x='12.00' y='207.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>YD − Tek</text>
+<line x1='132.58' y1='204.50' x2='168.28' y2='204.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='132.58' y1='202.50' x2='132.58' y2='206.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='168.28' y1='202.50' x2='168.28' y2='206.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<circle cx='149.37' cy='204.50' r='2.60' fill='#1a1a1a' stroke='#1a1a1a' stroke-width='0.9'><title>YD − Tek: +0.0748 [0.0204; 0.1361] p=0.027344</title></circle>
+<text x='192.00' y='207.00' font-size='6.8' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0,027 (0,055)</text>
+<text x='12.00' y='218.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>YD+GB − YD</text>
+<line x1='90.61' y1='215.50' x2='130.48' y2='215.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='90.61' y1='213.50' x2='90.61' y2='217.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='130.48' y1='213.50' x2='130.48' y2='217.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<circle cx='111.60' cy='215.50' r='2.60' fill='#1a1a1a' stroke='#1a1a1a' stroke-width='0.9'><title>YD+GB − YD: -0.0476 [-0.1156; 0.0136] p=0.221191</title></circle>
+<text x='192.00' y='218.00' font-size='6.8' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0,221 (0,221)</text>
+<text x='12.00' y='229.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>YD+GB − Tek</text>
+<line x1='111.60' y1='226.50' x2='157.76' y2='226.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='111.60' y1='224.50' x2='111.60' y2='228.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='157.76' y1='224.50' x2='157.76' y2='228.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<circle cx='134.68' cy='226.50' r='2.60' fill='#1a1a1a' stroke='#1a1a1a' stroke-width='0.9'><title>YD+GB − Tek: +0.0272 [-0.0476; 0.1020] p=0.628906</title></circle>
+<text x='192.00' y='229.00' font-size='6.8' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0,629 (0,629)</text>
+<text x='8.00' y='240.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='bold'>Strict (deney sonrası)</text>
+<text x='12.00' y='251.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>YD − Tek</text>
+<line x1='132.67' y1='248.50' x2='171.34' y2='248.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='132.67' y1='246.50' x2='132.67' y2='250.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='171.34' y1='246.50' x2='171.34' y2='250.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<polygon points='155.66,245.51 158.65,248.50 155.66,251.49 152.67,248.50' fill='white' stroke='#1a1a1a' stroke-width='0.9'><title>YD − Tek: +0.0952 [0.0207; 0.1460] p=0.023438</title></polygon>
+<text x='192.00' y='251.00' font-size='6.8' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0,023 (0,047)</text>
+<text x='12.00' y='262.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>YD+GB − YD</text>
+<line x1='87.99' y1='259.50' x2='126.29' y2='259.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='87.99' y1='257.50' x2='87.99' y2='261.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='126.29' y1='257.50' x2='126.29' y2='261.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<polygon points='105.30,256.51 108.29,259.50 105.30,262.49 102.31,259.50' fill='white' stroke='#1a1a1a' stroke-width='0.9'><title>YD+GB − YD: -0.0680 [-0.1241; 0.0000] p=0.101562</title></polygon>
+<text x='192.00' y='262.00' font-size='6.8' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0,102 (0,102)</text>
+<text x='12.00' y='273.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>YD+GB − Tek</text>
+<line x1='111.17' y1='270.50' x2='161.06' y2='270.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='111.17' y1='268.50' x2='111.17' y2='272.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='161.06' y1='268.50' x2='161.06' y2='272.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<polygon points='134.86,267.51 137.85,270.50 134.86,273.49 131.87,270.50' fill='white' stroke='#1a1a1a' stroke-width='0.9'><title>YD+GB − Tek: +0.0278 [-0.0490; 0.1127] p=0.628906</title></polygon>
+<text x='192.00' y='273.00' font-size='6.8' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0,629</text>
+<text x='8.00' y='284.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='bold'>İlk deneme (deney sonrası)</text>
+<text x='12.00' y='295.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>YD − Tek</text>
+<line x1='115.79' y1='292.50' x2='130.48' y2='292.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='115.79' y1='290.50' x2='115.79' y2='294.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='130.48' y1='290.50' x2='130.48' y2='294.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<polygon points='124.19,289.51 127.18,292.50 124.19,295.49 121.20,292.50' fill='white' stroke='#1a1a1a' stroke-width='0.9'><title>YD − Tek: -0.0068 [-0.0340; 0.0136] p=1.0</title></polygon>
+<text x='192.00' y='295.00' font-size='6.8' fill='#1a1a1a' text-anchor='start' font-weight='normal'>1,000</text>
+<text x='12.00' y='306.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>YD+GB − YD</text>
+<line x1='99.01' y1='303.50' x2='132.58' y2='303.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='99.01' y1='301.50' x2='99.01' y2='305.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='132.58' y1='301.50' x2='132.58' y2='305.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<polygon points='117.89,300.51 120.88,303.50 117.89,306.49 114.90,303.50' fill='white' stroke='#1a1a1a' stroke-width='0.9'><title>YD+GB − YD: -0.0272 [-0.0884; 0.0204] p=0.515625</title></polygon>
+<text x='192.00' y='306.00' font-size='6.8' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0,516</text>
+<text x='12.00' y='317.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>YD+GB − Tek</text>
+<line x1='98.95' y1='314.50' x2='128.38' y2='314.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='98.95' y1='312.50' x2='98.95' y2='316.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='128.38' y1='312.50' x2='128.38' y2='316.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<polygon points='115.79,311.51 118.78,314.50 115.79,317.49 112.80,314.50' fill='white' stroke='#1a1a1a' stroke-width='0.9'><title>YD+GB − Tek: -0.0340 [-0.0886; 0.0068] p=0.34375</title></polygon>
+<text x='192.00' y='317.00' font-size='6.8' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0,344</text>
+<circle cx='12.00' cy='349.00' r='2.40' fill='#1a1a1a' stroke='#1a1a1a' stroke-width='0.6'></circle>
+<text x='18.00' y='351.50' font-size='6.8' fill='#4d4d4d' text-anchor='start' font-weight='normal'>önceden kayıtlı</text>
+<polygon points='82.00,346.24 84.76,349.00 82.00,351.76 79.24,349.00' fill='white' stroke='#1a1a1a' stroke-width='0.9'></polygon>
+<text x='88.00' y='351.50' font-size='6.8' fill='#4d4d4d' text-anchor='start' font-weight='normal'>deney sonrası (doğrulayıcı değil)</text></svg>

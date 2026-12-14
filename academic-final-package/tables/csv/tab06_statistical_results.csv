@@ -1,0 +1,19 @@
+Deney,Karşılaştırma,Ölçüm,Fark,%95 GA,p,Holm p,Birim,Statü
+7C-2,YD − Tek,E2E,"0,0748","[0,0204; 0,1361]","0,027","0,055",147,Birincil (önceden kayıtlı)
+7C-2,YD+GB − YD,E2E,"-0,0476","[-0,1156; 0,0136]","0,221","0,221",147,Birincil (önceden kayıtlı)
+7C-2,YD+GB − Tek,E2E,"0,0272","[-0,0476; 0,1020]","0,629","0,629",147,İkincil (önceden kayıtlı)
+7C-2,YD − Tek,Strict,"0,0952","[0,0207; 0,1460]","0,023","0,047",141,Post hoc
+7C-2,YD − Tek,İlk deneme,"-0,0068","[-0,0340; 0,0136]","1,000",—,147,Post hoc
+7C-2,YD+GB − YD,Strict,"-0,0680","[-0,1241; 0,0000]","0,102","0,102",143,Post hoc
+7C-2,YD+GB − YD,İlk deneme,"-0,0272","[-0,0884; 0,0204]","0,516",—,147,Post hoc
+7C-2,YD+GB − Tek,Strict,"0,0278","[-0,0490; 0,1127]","0,629",—,143,Post hoc
+7C-2,YD+GB − Tek,İlk deneme,"-0,0340","[-0,0886; 0,0068]","0,344",—,147,Post hoc
+7D-2,7B − 3B,E2E,"0,2109","[0,0474; 0,3810]","0,022",—,147,Birincil (önceden kayıtlı)
+7D-2,7B − 3B,İlk deneme,"0,2721","[0,1088; 0,4354]","0,004",—,147,"İkincil (önceden kayıtlı, düzeltmesiz)"
+7D-2,7B − 3B,Strict,"0,1973","[0,0150; 0,3637]","0,030",—,141,"İkincil (önceden kayıtlı, düzeltmesiz)"
+7D-2,7B − 3B,Deneme süresi (s),"85,40","[77,50; 93,72]","< 0,001",—,147,"İkincil (önceden kayıtlı, düzeltmesiz)"
+7D-2,7B − 3B,LLM süresi (s),"86,49","[78,65; 94,66]","< 0,001",—,147,"İkincil (önceden kayıtlı, düzeltmesiz)"
+7D-2,7B − 3B,Token,"-1086,90","[-1722,97; -430,17]","0,002",—,147,"İkincil (önceden kayıtlı, düzeltmesiz)"
+"# Fark: vaka ortalamaları farkının ortalaması; GA: önceden kayıtlı bootstrap güven aralığı. 7C-2 p değerleri tam permütasyon, 7D-2 p değerleri Monte Carlo permütasyondur."
+"# Strict paydası altyapı hatası, desteklenmeyen, yeniden üretilemeyen ve geçersiz çıktı sonuçlarını dışlar (docs/metrics-definition.md); bu nedenle birim sayısı 147'den küçük olabilir. Post hoc satırlar keşif amaçlıdır; birincil sonuç yerine kullanılmamalıdır."
+# Holm p değerleri arşivden aynen alınmıştır: E2E birincil ailesi iki karşılaştırmadır; ikincil satırın arşivdeki Holm değeri ham p'ye eşittir; post hoc strict değerleri supplementary_analysis.json'dandır. Boş hücre: arşivde Holm değeri yok.

@@ -1,0 +1,83 @@
+{
+ "example_id": "A4_classifier_fail_closed",
+ "title": "Sınıflandırıcı reddi: desteklenmeyen hata, LLM çağrısı yapılmadı",
+ "experiment_id": "shpa-v2-pilot-a-r3-1 (final geliştirme pilotu, kol A)",
+ "benchmark": "shpa-validation 1.0.0 (desteklenmeyen vaka)",
+ "source_database": "experiments/final-results/raw/shpa-v2-pilot-a-r3-1/experiment.db",
+ "source_database_sha256": "bc8a23d2e2cf0a79d38d554d43c2338b2d2fec5555318cb5767cfea43b1e608d",
+ "run_id": "45a1d625cd4d412dbb277a9d94394bf6",
+ "trial": {
+  "case_id": "schema-tuple-key-message",
+  "category": "UNKNOWN",
+  "supported": 0,
+  "model_key": "qwen2.5-3b",
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "feedback": "retry_no_feedback",
+  "max_attempts": 3,
+  "patch_format": "block_replacement",
+  "repetition": 0,
+  "seed": 42,
+  "temperature": 0.0,
+  "status": "COMPLETED",
+  "outcome": null,
+  "failure_reason": "unsupported_error_category: only unsupported exception types were found",
+  "attempts_used": 0,
+  "duration_ms": 802,
+  "run_status": "UNSUPPORTED"
+ },
+ "system_version": {
+  "context_builder": "v2",
+  "patch_prompt_version": "patch-v2",
+  "patch_marker_escape": "reversible-v2",
+  "retry_notice": "retry-neutral-v1",
+  "feedback": [
+   "retry_no_feedback"
+  ],
+  "memory_guard": {
+   "min_available_mib": 768,
+   "recheck_seconds": 15.0,
+   "rechecks": 4,
+   "version": "memory-guard-v2"
+  },
+  "model_isolation": true,
+  "experiment_name": "shpa-v2-pilot-a-r3",
+  "config_sha256": "0e6c02eb005cd1653df4e7e6e1bddefa5b8889d98642159695692bae37d7bc9f",
+  "benchmark": "shpa-validation 1.0.0",
+  "git_commit": "3f6e760c0000cee7936fe6ce1995146d0db36a57"
+ },
+ "analysis_records": [
+  {
+   "outcome": "UNSUPPORTED_BY_CLASSIFIER",
+   "error_code": null,
+   "error_detail": null,
+   "prompt_version": "analysis-v1",
+   "classifier_category": "UNKNOWN",
+   "final_category": null,
+   "is_supported": null,
+   "schema_valid": 0,
+   "json_attempts": 0,
+   "llm_calls": 0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "context_files": 0,
+   "context_snippets": 0,
+   "result": "null"
+  }
+ ],
+ "patch_attempts": [],
+ "test_records": [],
+ "repair_outcome": null,
+ "run": {
+  "status": "UNSUPPORTED",
+  "failure_reason": "unsupported_error_category: only unsupported exception types were found",
+  "attempts_count": 0,
+  "max_attempts": 3,
+  "llm_model": null
+ },
+ "note": "Kayıtlı yapılandırılmış çıktılar ve gözlenebilir kararlar; gizli model akıl yürütmesi yoktur ve üretilmemiştir.",
+ "anonymisation": {
+  "replacements": {},
+  "truncated_fields": 0,
+  "max_field_chars": 4000
+ }
+}

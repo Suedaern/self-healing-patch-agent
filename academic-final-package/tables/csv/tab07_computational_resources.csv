@@ -1,0 +1,16 @@
+Ölçüm,Qwen2.5-3B,Qwen2.5-7B
+"Deneme süresi, medyan [Ç1; Ç3] (s)","31,0 [27,1; 35,9] (n=147)","104,8 [93,2; 140,4] (n=147)"
+"LLM süresi, medyan [Ç1; Ç3] (s)","21,7 [17,9; 25,8] (n=147)","96,2 [84,6; 131,6] (n=147)"
+"Docker test süresi, medyan [Ç1; Ç3] (s)","1,4 [1,4; 1,4] (n=245)","1,4 [1,4; 1,4] (n=270)"
+"Model yükleme, medyan [Ç1; Ç3] (s)†","3,5 [3,2; 4,4] (n=20)","9,1 [8,8; 10,1] (n=20)"
+"Çıktı hızı, medyan (token/s)","51,5","5,7"
+"İstem işleme hızı, medyan (token/s)","784,2","287,4"
+Ollama süreç belleği (MiB),"2211,3","5158,5"
+Bunun VRAM kısmı (MiB),"2211,3","2153,3"
+"GPU belleği, medyan (MiB)","2295,0","2235,0"
+LLM mantıksal çağrı / başarısız çağrı,475 / 6,416 / 0
+Başarılı onarım başına deneme süresi (s),"81,8","194,3"
+Başarılı onarım başına token,"16203,3","8764,2"
+# † Model yükleme süresi final r3'ten alınmıştır (n = 20 / model); 7D-2'de model önceden yüklenmişti.
+"# Docker süresi n'i, süresi kayıtlı test çalıştırması sayısıdır; kurulum hatası olan 61 test çalıştırmasının süresi kayıtlı değildir ve dağılıma girmez."
+# Final r3 deneylerinde başarılı onarım olmadığından başarılı onarım başına maliyet TANIMSIZDIR (sıfır değildir). Bellek koruması final r3'te 4 denemede baskı tespit etti; test iptali olmadı.

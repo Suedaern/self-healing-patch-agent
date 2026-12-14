@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='252.0pt' height='259.0pt' viewBox='0 0 252.0 259.0' font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" role='img'><title>Model karşılaştırması (FAZ 7D-2)</title><defs><pattern id='lg_f7_qwen2_5-7b' width='4' height='4' patternUnits='userSpaceOnUse'><rect width='4' height='4' fill='white'/><path d='M-1,1 l2,-2 M0,4 l4,-4 M3,5 l2,-2' stroke='#eb6834' stroke-width='1.3'/></pattern><pattern id='p__a__qwen2_5-7b' width='4' height='4' patternUnits='userSpaceOnUse'><rect width='4' height='4' fill='white'/><path d='M-1,1 l2,-2 M0,4 l4,-4 M3,5 l2,-2' stroke='#eb6834' stroke-width='1.3'/></pattern></defs><rect width='252.0' height='259.0' fill='white'/><rect x='8.00' y='5.50' width='9.00' height='7.00' rx='0' fill='#2a78d6' stroke='#2a78d6' stroke-width='0.7'></rect>
+<text x='20.00' y='12.00' font-size='7.5' fill='#1a1a1a' text-anchor='start' font-weight='normal'>3B</text>
+<rect x='34.25' y='5.50' width='9.00' height='7.00' rx='0' fill='url(#lg_f7_qwen2_5-7b)' stroke='#eb6834' stroke-width='0.7'></rect>
+<text x='46.25' y='12.00' font-size='7.5' fill='#1a1a1a' text-anchor='start' font-weight='normal'>7B</text>
+<text x='64.50' y='12.00' font-size='7' fill='#4d4d4d' text-anchor='start' font-weight='normal'>Qwen2.5, Q4_K_M; geri bildirimsiz yeniden deneme</text>
+<text x='8.00' y='28.00' font-size='8' fill='#1a1a1a' text-anchor='start' font-weight='bold'>(a) Başarı oranı ve başarılı deneme sayısı</text>
+<line x1='38.00' y1='128.00' x2='243.00' y2='128.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='35.00' y='130.50' font-size='7' fill='#4d4d4d' text-anchor='end' font-weight='normal'>0,0</text>
+<line x1='38.00' y1='105.00' x2='243.00' y2='105.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='35.00' y='107.50' font-size='7' fill='#4d4d4d' text-anchor='end' font-weight='normal'>0,2</text>
+<line x1='38.00' y1='82.00' x2='243.00' y2='82.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='35.00' y='84.50' font-size='7' fill='#4d4d4d' text-anchor='end' font-weight='normal'>0,4</text>
+<line x1='38.00' y1='59.00' x2='243.00' y2='59.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='35.00' y='61.50' font-size='7' fill='#4d4d4d' text-anchor='end' font-weight='normal'>0,6</text>
+<line x1='38.00' y1='36.00' x2='243.00' y2='36.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='35.00' y='38.50' font-size='7' fill='#4d4d4d' text-anchor='end' font-weight='normal'>0,8</text>
+<line x1='38.00' y1='128.00' x2='243.00' y2='128.00' stroke='#7a7a7a' stroke-width='0.6'/>
+<text x='14.00' y='82.00' font-size='7.5' fill='#4d4d4d' text-anchor='middle' font-weight='normal' transform='rotate(-90 14.00 82.00)'>Oran</text>
+<rect x='56.77' y='82.63' width='14.80' height='45.37' rx='0' fill='#2a78d6' stroke='#2a78d6' stroke-width='0.7'><title>3B E2E: 58/147 = 0,395</title></rect>
+<text x='64.17' y='80.13' font-size='6.8' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>58</text>
+<rect x='72.77' y='58.37' width='14.80' height='69.63' rx='0' fill='url(#p__a__qwen2_5-7b)' stroke='#eb6834' stroke-width='0.7'><title>7B E2E: 89/147 = 0,605</title></rect>
+<text x='80.17' y='55.87' font-size='6.8' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>89</text>
+<text x='72.17' y='137.00' font-size='7.5' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>E2E</text>
+<rect x='125.10' y='94.36' width='14.80' height='33.64' rx='0' fill='#2a78d6' stroke='#2a78d6' stroke-width='0.7'><title>3B İlk deneme: 43/147 = 0,293</title></rect>
+<text x='132.50' y='91.86' font-size='6.8' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>43</text>
+<rect x='141.10' y='63.07' width='14.80' height='64.93' rx='0' fill='url(#p__a__qwen2_5-7b)' stroke='#eb6834' stroke-width='0.7'><title>7B İlk deneme: 83/147 = 0,565</title></rect>
+<text x='148.50' y='60.57' font-size='6.8' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>83</text>
+<text x='140.50' y='137.00' font-size='7.5' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>İlk deneme</text>
+<rect x='193.43' y='80.70' width='14.80' height='47.30' rx='0' fill='#2a78d6' stroke='#2a78d6' stroke-width='0.7'><title>3B Strict: 58/141 = 0,411</title></rect>
+<text x='200.83' y='78.20' font-size='6.8' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>58</text>
+<rect x='209.43' y='58.37' width='14.80' height='69.63' rx='0' fill='url(#p__a__qwen2_5-7b)' stroke='#eb6834' stroke-width='0.7'><title>7B Strict: 89/147 = 0,605</title></rect>
+<text x='216.83' y='55.87' font-size='6.8' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>89</text>
+<text x='208.83' y='137.00' font-size='7.5' fill='#1a1a1a' text-anchor='middle' font-weight='normal'>Strict</text>
+<text x='140.00' y='150.00' font-size='6.8' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>n = 147 deneme/model (Strict: 141 / 147)</text>
+<text x='8.00' y='168.00' font-size='8' fill='#1a1a1a' text-anchor='start' font-weight='bold'>(b) Eşleşik farklar ve %95 GA (49 vaka)</text>
+<line x1='88.00' y1='178.00' x2='88.00' y2='233.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='88.00' y='241.00' font-size='6.8' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>-0,10</text>
+<line x1='107.33' y1='178.00' x2='107.33' y2='233.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='107.33' y='241.00' font-size='6.8' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,00</text>
+<line x1='126.67' y1='178.00' x2='126.67' y2='233.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='126.67' y='241.00' font-size='6.8' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,10</text>
+<line x1='146.00' y1='178.00' x2='146.00' y2='233.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='146.00' y='241.00' font-size='6.8' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,20</text>
+<line x1='165.33' y1='178.00' x2='165.33' y2='233.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='165.33' y='241.00' font-size='6.8' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,30</text>
+<line x1='184.67' y1='178.00' x2='184.67' y2='233.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='184.67' y='241.00' font-size='6.8' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,40</text>
+<line x1='204.00' y1='178.00' x2='204.00' y2='233.00' stroke='#d9d9d9' stroke-width='0.4'/>
+<text x='204.00' y='241.00' font-size='6.8' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>0,50</text>
+<line x1='107.33' y1='176.00' x2='107.33' y2='233.00' stroke='#1a1a1a' stroke-width='0.7'/>
+<text x='146.00' y='250.00' font-size='7.2' fill='#4d4d4d' text-anchor='middle' font-weight='normal'>Fark (oran puanı, vaka düzeyi)</text>
+<text x='208.00' y='176.50' font-size='6.8' fill='#4d4d4d' text-anchor='start' font-weight='normal'>p</text>
+<text x='8.00' y='186.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='bold'>Birincil (önceden kayıtlı)</text>
+<text x='12.00' y='197.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>E2E: 7B − 3B</text>
+<line x1='116.50' y1='194.50' x2='180.99' y2='194.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='116.50' y1='192.50' x2='116.50' y2='196.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='180.99' y1='192.50' x2='180.99' y2='196.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<circle cx='148.11' cy='194.50' r='2.60' fill='#1a1a1a' stroke='#1a1a1a' stroke-width='0.9'><title>E2E: 7B − 3B: +0.2109 [0.0474; 0.3810] p=0.02196</title></circle>
+<text x='208.00' y='197.00' font-size='6.8' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0,022</text>
+<text x='8.00' y='208.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='bold'>İkincil (düzeltmesiz, keşifsel)</text>
+<text x='12.00' y='219.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>İlk deneme: 7B − 3B</text>
+<line x1='128.37' y1='216.50' x2='191.51' y2='216.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='128.37' y1='214.50' x2='128.37' y2='218.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='191.51' y1='214.50' x2='191.51' y2='218.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<circle cx='159.94' cy='216.50' r='2.60' fill='#1a1a1a' stroke='#1a1a1a' stroke-width='0.9'><title>İlk deneme: 7B − 3B: +0.2721 [0.1088; 0.4354] p=0.00363</title></circle>
+<text x='208.00' y='219.00' font-size='6.8' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0,004</text>
+<text x='12.00' y='230.00' font-size='7.2' fill='#1a1a1a' text-anchor='start' font-weight='normal'>Strict: 7B − 3B</text>
+<line x1='110.23' y1='227.50' x2='177.65' y2='227.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='110.23' y1='225.50' x2='110.23' y2='229.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<line x1='177.65' y1='225.50' x2='177.65' y2='229.50' stroke='#1a1a1a' stroke-width='0.9'/>
+<circle cx='145.48' cy='227.50' r='2.60' fill='#1a1a1a' stroke='#1a1a1a' stroke-width='0.9'><title>Strict: 7B − 3B: +0.1973 [0.0150; 0.3637] p=0.02986</title></circle>
+<text x='208.00' y='230.00' font-size='6.8' fill='#1a1a1a' text-anchor='start' font-weight='normal'>0,030</text></svg>

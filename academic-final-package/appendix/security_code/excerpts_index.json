@@ -1,0 +1,114 @@
+[
+ {
+  "file": "app/core/security.py",
+  "symbol": "verify_github_signature",
+  "start": 86,
+  "end": 97,
+  "file_sha256": "2059e82d249c621481d7aa32ea5a9cd1303c31bceed455ad809cc9a82c3d7b65"
+ },
+ {
+  "file": "app/core/security.py",
+  "symbol": "redact_secrets",
+  "start": 62,
+  "end": 74,
+  "file_sha256": "2059e82d249c621481d7aa32ea5a9cd1303c31bceed455ad809cc9a82c3d7b65"
+ },
+ {
+  "file": "app/api/routes/webhooks.py",
+  "symbol": "_read_body_limited",
+  "start": 49,
+  "end": 58,
+  "file_sha256": "1c4ffbfa42f42ff9aaad77e233b936d1ef6334ebfc051ec40ccefb9b86d0c26e"
+ },
+ {
+  "file": "app/api/routes/webhooks.py",
+  "symbol": "github_webhook",
+  "start": 61,
+  "end": 116,
+  "file_sha256": "1c4ffbfa42f42ff9aaad77e233b936d1ef6334ebfc051ec40ccefb9b86d0c26e"
+ },
+ {
+  "file": "app/services/webhook_service.py",
+  "symbol": "WebhookService._decide",
+  "start": 142,
+  "end": 171,
+  "file_sha256": "aba39ffeb21bf65969970600c15faf2ec8e7d077010ff131234345dfc7be8e56"
+ },
+ {
+  "file": "app/core/file_policy.py",
+  "symbol": "normalize_repo_path",
+  "start": 66,
+  "end": 81,
+  "file_sha256": "eb7d006a986c7a71a24d51c63f812946868134c8d1475813d4e419d0289e04f6"
+ },
+ {
+  "file": "app/core/file_policy.py",
+  "symbol": "is_sensitive_path",
+  "start": 84,
+  "end": 91,
+  "file_sha256": "eb7d006a986c7a71a24d51c63f812946868134c8d1475813d4e419d0289e04f6"
+ },
+ {
+  "file": "app/services/patching/validator.py",
+  "symbol": "PatchValidator.check_path",
+  "start": 60,
+  "end": 75,
+  "file_sha256": "e24364f087401935d8d884dc36d1fbeaaf6997ae25ca3df5809040e12874ba23"
+ },
+ {
+  "file": "app/services/patching/validator.py",
+  "symbol": "PatchValidator.check_post_apply",
+  "start": 156,
+  "end": 200,
+  "file_sha256": "e24364f087401935d8d884dc36d1fbeaaf6997ae25ca3df5809040e12874ba23"
+ },
+ {
+  "file": "app/services/patching/block_replacement.py",
+  "symbol": "build_block_edits",
+  "start": 39,
+  "end": 85,
+  "file_sha256": "297e41ff47cf250114ccdf44865dd6e2a3d2124d1f336a96c417315aa93df484"
+ },
+ {
+  "file": "app/services/patching/safe_apply.py",
+  "symbol": "check_syntax",
+  "start": 204,
+  "end": 224,
+  "file_sha256": "b117ac38b966bf6bcfe0d5a71f9492cffc5788b96e8f0e04cc12256118e97c81"
+ },
+ {
+  "file": "app/infrastructure/docker/test_runner.py",
+  "symbol": "DockerTestRunner._base_args",
+  "start": 339,
+  "end": 376,
+  "file_sha256": "669cd89b0020303d616b1dbb42f26cb5b57664a60ec8a04832cb386a20eb95a8"
+ },
+ {
+  "file": "app/services/verification.py",
+  "symbol": "check_evidence",
+  "start": 115,
+  "end": 223,
+  "file_sha256": "3e61dbdb64ad94c44a8ff6592262308b2bb6d0e0af425e768705545c6b8cd3b6"
+ },
+ {
+  "file": "app/services/prompt_budget.py",
+  "symbol": "fit_analysis_context",
+  "start": 136,
+  "end": 173,
+  "file_sha256": "0005bd3491e10ee99f7b320c2b6d23d6ccb8f2bead916a142361eea0794944a7"
+ },
+ {
+  "file": "app/benchmark/memory_guard.py",
+  "symbol": "TrialMemoryMonitor.gate",
+  "start": 129,
+  "end": 135,
+  "file_sha256": "6d9287263af7f119be7ddb57ef6355f35982bec4d74d0ff03a4f4833ffb12149"
+ },
+ {
+  "file": "app/infrastructure/git/publisher.py",
+  "symbol": "GitBranchPublisher.push",
+  "start": 74,
+  "end": 113,
+  "file_sha256": "516fcb78b8edc1182666ac23284e6bd92a573d9fb2cde0036befdb344b6acbfd"
+ }
+]

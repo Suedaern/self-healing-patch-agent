@@ -1,0 +1,13 @@
+Öğe,Değer
+CPU,"Intel Core i5-10300H (4 çekirdek, 8 iş parçacığı)"
+RAM,"16 GB (15,9 GiB görünür)"
+GPU,"NVIDIA GeForce GTX 1650, 4096 MiB, sürücü 552.44"
+İşletim sistemi,Windows 10 Home 22H2 (10.0.19045)
+LLM sunucusu,"Ollama 0.40.15 (yerel, 127.0.0.1)"
+Test çalıştırıcı,Docker 29.9.2; imaj self-healing-test-runner:py3.13
+Python,3.13 (3.13.3)
+Modeller,"qwen2.5:3b-instruct-q4_K_M, qwen2.5:7b-instruct-q4_K_M (Q4_K_M)"
+Üretim ayarları,temperature 0; seed 42 (7C-2/7D-2/8B: tekrar başına türetilen seed); num_ctx 8192; en fazla 2048 çıktı token'ı; zaman aşımı 600 s; JSON şeması biçimi
+Deneme bütçesi,Tek: 1 yama denemesi; YD ve YD+GB: en fazla 3
+Bağlam bütçesi,v2: sabit bütçe; v4: 3500 token (ceil(karakter/4)); tam istem ≤ 8192 − 2048 = 6144 (final r3 B/C)
+# Tüm deneyler aynı makinede çalıştı. 7B modelin 5158 MiB'ının 2153 MiB'ı VRAM'e sığdı; kalan katmanlar CPU'da çalıştı.

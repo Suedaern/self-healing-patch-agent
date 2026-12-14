@@ -1,0 +1,97 @@
+[
+ {
+  "id": "A1_successful_synthetic_repair",
+  "title": "Başarılı sentetik onarım (ilk denemede)",
+  "experiment": "model-comparison-v1-1 (FAZ 7D-2)",
+  "benchmark": "shpa-bench 1.0.0 (sentetik)",
+  "case": "ast-02-operator-precedence",
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "strategy": "retry_no_feedback",
+  "outcome": "VERIFIED",
+  "run_status": "VERIFIED",
+  "failure_reason": null,
+  "patch_attempts": 1,
+  "tests": 2,
+  "anonymisation": {
+   "replacements": {},
+   "truncated_fields": 0,
+   "max_field_chars": 4000
+  }
+ },
+ {
+  "id": "A2_failed_real_world_repair",
+  "title": "Başarısız gerçek dünya onarımı (yamalar uygulandı, testler başarısız)",
+  "experiment": "shpa-v2-pilot-c-r3-1 (final geliştirme pilotu, kol C)",
+  "benchmark": "shpa-validation 1.0.0 (gerçek OSS; geliştirme vakası)",
+  "case": "parse-microsecond-precision",
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "strategy": "retry_no_feedback",
+  "outcome": "FAILED_MAX_ATTEMPTS",
+  "run_status": "FAILED",
+  "failure_reason": "repair_failed: max_attempts_exceeded (3); last: tests FAILED (TESTS_FAILED)",
+  "patch_attempts": 3,
+  "tests": 4,
+  "anonymisation": {
+   "replacements": {},
+   "truncated_fields": 0,
+   "max_field_chars": 4000
+  }
+ },
+ {
+  "id": "A3_security_rejection",
+  "title": "Güvenlik reddi: test dosyası değişikliği (test_file_forbidden)",
+  "experiment": "model-comparison-v1-1 (FAZ 7D-2)",
+  "benchmark": "shpa-bench 1.0.0 (sentetik)",
+  "case": "ast-01-off-by-one-range",
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "strategy": "retry_no_feedback",
+  "outcome": "FAILED_MAX_ATTEMPTS",
+  "run_status": "FAILED",
+  "failure_reason": "repair_failed: max_attempts_exceeded (3); last: test_file_forbidden: test_series.py: test files cannot be modified",
+  "patch_attempts": 3,
+  "tests": 1,
+  "anonymisation": {
+   "replacements": {},
+   "truncated_fields": 0,
+   "max_field_chars": 4000
+  }
+ },
+ {
+  "id": "A4_classifier_fail_closed",
+  "title": "Sınıflandırıcı reddi: desteklenmeyen hata, LLM çağrısı yapılmadı",
+  "experiment": "shpa-v2-pilot-a-r3-1 (final geliştirme pilotu, kol A)",
+  "benchmark": "shpa-validation 1.0.0 (desteklenmeyen vaka)",
+  "case": "schema-tuple-key-message",
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "strategy": "retry_no_feedback",
+  "outcome": null,
+  "run_status": "UNSUPPORTED",
+  "failure_reason": "unsupported_error_category: only unsupported exception types were found",
+  "patch_attempts": 0,
+  "tests": 0,
+  "anonymisation": {
+   "replacements": {},
+   "truncated_fields": 0,
+   "max_field_chars": 4000
+  }
+ },
+ {
+  "id": "A5_prompt_budget_refusal",
+  "title": "Token bütçesi reddi: istem sınıra sığmadı, LLM çağrısı yapılmadı",
+  "experiment": "shpa-v2-eval-c-r3-1 (final bağımsız değerlendirme, kol C)",
+  "benchmark": "shpa-validation 2.1.0 (desteklenmeyen vaka)",
+  "case": "pyasn1-asdatetime-incorrect-fractional-seconds-parsing",
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "strategy": "retry_no_feedback",
+  "outcome": null,
+  "run_status": "FAILED",
+  "failure_reason": "prompt_budget_exceeded: prompt needs 6291 tokens > limit 6144 even with only the critical error context",
+  "patch_attempts": 0,
+  "tests": 0,
+  "anonymisation": {
+   "replacements": {},
+   "truncated_fields": 0,
+   "max_field_chars": 4000
+  }
+ }
+]

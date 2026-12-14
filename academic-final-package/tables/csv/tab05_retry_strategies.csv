@@ -1,0 +1,5 @@
+Strateji,En fazla deneme,Modele verilen bilgi,Not
+Tek (single),1,—,Yama denemesi başarısızsa çalışma biter
+YD (retry_no_feedback),3,Sabit nötr bildirim retry-neutral-v1; önceki denemelerin içeriği verilmez,Her deneme temiz çalışma alanında başlar
+YD+GB (retry_with_feedback),3,"Önceki denemelerin yapılandırılmış geri bildirimi (ret kodu, test çıktısı)",Her deneme temiz çalışma alanında başlar
+"# 7D-2, 8B ve final r3 YD stratejisini kullandı. Geçersiz, reddedilen ve başarısız yamalar bütçeden düşer."

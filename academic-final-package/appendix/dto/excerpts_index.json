@@ -1,0 +1,86 @@
+[
+ {
+  "file": "app/agents/output_models.py",
+  "symbol": "AnalysisResult",
+  "start": 26,
+  "end": 38,
+  "file_sha256": "a6c3f3d036a47d2b19aed08e12c8502bfa21ec9af31d638347fde0b7b9323865"
+ },
+ {
+  "file": "app/agents/output_models.py",
+  "symbol": "ValidatedAnalysis",
+  "start": 41,
+  "end": 47,
+  "file_sha256": "a6c3f3d036a47d2b19aed08e12c8502bfa21ec9af31d638347fde0b7b9323865"
+ },
+ {
+  "file": "app/agents/output_models.py",
+  "symbol": "analysis_json_schema",
+  "start": 81,
+  "end": 82,
+  "file_sha256": "a6c3f3d036a47d2b19aed08e12c8502bfa21ec9af31d638347fde0b7b9323865"
+ },
+ {
+  "file": "app/agents/output_models.py",
+  "symbol": "extract_json_object",
+  "start": 106,
+  "end": 125,
+  "file_sha256": "a6c3f3d036a47d2b19aed08e12c8502bfa21ec9af31d638347fde0b7b9323865"
+ },
+ {
+  "file": "app/agents/output_models.py",
+  "symbol": "validate_json_model",
+  "start": 96,
+  "end": 103,
+  "file_sha256": "a6c3f3d036a47d2b19aed08e12c8502bfa21ec9af31d638347fde0b7b9323865"
+ },
+ {
+  "file": "app/services/patching/models.py",
+  "symbol": "PatchRejectionCode",
+  "start": 24,
+  "end": 53,
+  "file_sha256": "6751bdefdb135d781dd24d9c64d5da6da30e2f917789973d10933884c55b7ab8"
+ },
+ {
+  "file": "app/services/patching/models.py",
+  "symbol": "_Output",
+  "start": 64,
+  "end": 80,
+  "file_sha256": "6751bdefdb135d781dd24d9c64d5da6da30e2f917789973d10933884c55b7ab8"
+ },
+ {
+  "file": "app/services/patching/models.py",
+  "symbol": "BlockChange",
+  "start": 83,
+  "end": 88,
+  "file_sha256": "6751bdefdb135d781dd24d9c64d5da6da30e2f917789973d10933884c55b7ab8"
+ },
+ {
+  "file": "app/services/patching/models.py",
+  "symbol": "BlockReplacementOutput",
+  "start": 98,
+  "end": 100,
+  "file_sha256": "6751bdefdb135d781dd24d9c64d5da6da30e2f917789973d10933884c55b7ab8"
+ },
+ {
+  "file": "app/services/patching/models.py",
+  "symbol": "DiffChange",
+  "start": 91,
+  "end": 95,
+  "file_sha256": "6751bdefdb135d781dd24d9c64d5da6da30e2f917789973d10933884c55b7ab8"
+ },
+ {
+  "file": "app/services/patching/models.py",
+  "symbol": "UnifiedDiffOutput",
+  "start": 103,
+  "end": 105,
+  "file_sha256": "6751bdefdb135d781dd24d9c64d5da6da30e2f917789973d10933884c55b7ab8"
+ },
+ {
+  "file": "app/agents/structured.py",
+  "symbol": "call_structured",
+  "start": 60,
+  "end": 100,
+  "file_sha256": "1d3111b44459a0dbf2e712e1b5cecb2b1256ec8cf1feb981562f26dc8e9b89ec"
+ }
+]

@@ -1,0 +1,4 @@
+Benchmark,Sürüm,Tür,Vaka,Kullanım,Bağımsızlık
+shpa-bench,1.0.0,Sentetik (proje içinde yazılmış),54 / 49,"7C-2, 7D-2",Geliştirme sırasında kullanıldı
+shpa-validation,1.0.0,Gerçek OSS düzeltme commit'leri,17 / 12,8B; final pilot r3 (5 vaka),8B sonrası geliştirmede incelendi: holdout değil
+shpa-validation,2.1.0,"Gerçek OSS düzeltme commit'leri, 18 proje",52 / 40,Final değerlendirme r3 (4 vaka),Önceden kayıtlı tuzlu SHA-256 seçimi; daha önce çalıştırılmadı

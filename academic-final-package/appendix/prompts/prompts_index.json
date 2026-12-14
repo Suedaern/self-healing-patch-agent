@@ -1,0 +1,146 @@
+[
+ {
+  "version": "analysis-v1",
+  "file": "repair.md",
+  "source": "app/agents/prompts/analysis-v1/repair.md",
+  "sha256": "5c0718b8f1f2fefe6ceec4a3356cd6288c0f9e783d142a0ac927cf12064d6c4c",
+  "bytes": "206",
+  "role": "JSON onarım turu (geçersiz çıktıdan sonra)"
+ },
+ {
+  "version": "analysis-v1",
+  "file": "system.md",
+  "source": "app/agents/prompts/analysis-v1/system.md",
+  "sha256": "b7f4aa901c2ae647bf4fb637c1856952552ea97d2f7026b09371aeb7a9d73ed7",
+  "bytes": "3008",
+  "role": "Sistem mesajı (JSON şeması ile birlikte gönderilir)"
+ },
+ {
+  "version": "analysis-v1",
+  "file": "user.md",
+  "source": "app/agents/prompts/analysis-v1/user.md",
+  "sha256": "6a95de47a7ad6430ebcd3108480533add57ae25ea73ce821e285059521852ef4",
+  "bytes": "537",
+  "role": "Kullanıcı mesajı şablonu ($ yer tutucuları)"
+ },
+ {
+  "version": "analysis-v2",
+  "file": "repair.md",
+  "source": "app/agents/prompts/analysis-v2/repair.md",
+  "sha256": "5c0718b8f1f2fefe6ceec4a3356cd6288c0f9e783d142a0ac927cf12064d6c4c",
+  "bytes": "206",
+  "role": "JSON onarım turu (geçersiz çıktıdan sonra)"
+ },
+ {
+  "version": "analysis-v2",
+  "file": "system.md",
+  "source": "app/agents/prompts/analysis-v2/system.md",
+  "sha256": "26b9170600c4ae581f9cf1ef472c872fce61753f1eeb33077e91ae5c320db109",
+  "bytes": "4094",
+  "role": "Sistem mesajı (JSON şeması ile birlikte gönderilir)"
+ },
+ {
+  "version": "analysis-v2",
+  "file": "user.md",
+  "source": "app/agents/prompts/analysis-v2/user.md",
+  "sha256": "6a95de47a7ad6430ebcd3108480533add57ae25ea73ce821e285059521852ef4",
+  "bytes": "537",
+  "role": "Kullanıcı mesajı şablonu ($ yer tutucuları)"
+ },
+ {
+  "version": "patch-v1",
+  "file": "format_block_replacement.md",
+  "source": "app/agents/prompts/patch-v1/format_block_replacement.md",
+  "sha256": "e125c12e919fbf2e8a20cd1b821eb2ca6590cbea7eb8b8d10a7fd2942aa9d637",
+  "bytes": "547",
+  "role": "Blok değiştirme biçimi talimatı (deneylerde kullanılan biçim)"
+ },
+ {
+  "version": "patch-v1",
+  "file": "format_unified_diff.md",
+  "source": "app/agents/prompts/patch-v1/format_unified_diff.md",
+  "sha256": "a50d30d4f6abf3704cbad16cd57aeaa49edb6cc5c6f9ffd8b9acbcaafa181cdf",
+  "bytes": "750",
+  "role": "Unified diff biçimi talimatı (deneylerde kullanılmadı)"
+ },
+ {
+  "version": "patch-v1",
+  "file": "repair.md",
+  "source": "app/agents/prompts/patch-v1/repair.md",
+  "sha256": "5c0718b8f1f2fefe6ceec4a3356cd6288c0f9e783d142a0ac927cf12064d6c4c",
+  "bytes": "206",
+  "role": "JSON onarım turu (geçersiz çıktıdan sonra)"
+ },
+ {
+  "version": "patch-v1",
+  "file": "system.md",
+  "source": "app/agents/prompts/patch-v1/system.md",
+  "sha256": "d16e2ac71da5008683ce1bbfd6e069a4f52ea2304d9c3ae00ed039913a8503f0",
+  "bytes": "1980",
+  "role": "Sistem mesajı (JSON şeması ile birlikte gönderilir)"
+ },
+ {
+  "version": "patch-v1",
+  "file": "user.md",
+  "source": "app/agents/prompts/patch-v1/user.md",
+  "sha256": "a170b27da7402c8a7108ebf1ab5ada8a2bb2083aa21073109d7af7d542197bcd",
+  "bytes": "469",
+  "role": "Kullanıcı mesajı şablonu ($ yer tutucuları)"
+ },
+ {
+  "version": "patch-v2",
+  "file": "feedback.md",
+  "source": "app/agents/prompts/patch-v2/feedback.md",
+  "sha256": "3c58221475559fe3f048691c9b74a047bb8d5d4642d460260bc7ca0677c90d0d",
+  "bytes": "832",
+  "role": "Önceki denemelerin yapılandırılmış geri bildirimi (YD+GB)"
+ },
+ {
+  "version": "patch-v2",
+  "file": "format_block_replacement.md",
+  "source": "app/agents/prompts/patch-v2/format_block_replacement.md",
+  "sha256": "e125c12e919fbf2e8a20cd1b821eb2ca6590cbea7eb8b8d10a7fd2942aa9d637",
+  "bytes": "547",
+  "role": "Blok değiştirme biçimi talimatı (deneylerde kullanılan biçim)"
+ },
+ {
+  "version": "patch-v2",
+  "file": "format_unified_diff.md",
+  "source": "app/agents/prompts/patch-v2/format_unified_diff.md",
+  "sha256": "a50d30d4f6abf3704cbad16cd57aeaa49edb6cc5c6f9ffd8b9acbcaafa181cdf",
+  "bytes": "750",
+  "role": "Unified diff biçimi talimatı (deneylerde kullanılmadı)"
+ },
+ {
+  "version": "patch-v2",
+  "file": "repair.md",
+  "source": "app/agents/prompts/patch-v2/repair.md",
+  "sha256": "5c0718b8f1f2fefe6ceec4a3356cd6288c0f9e783d142a0ac927cf12064d6c4c",
+  "bytes": "206",
+  "role": "JSON onarım turu (geçersiz çıktıdan sonra)"
+ },
+ {
+  "version": "patch-v2",
+  "file": "system.md",
+  "source": "app/agents/prompts/patch-v2/system.md",
+  "sha256": "d16e2ac71da5008683ce1bbfd6e069a4f52ea2304d9c3ae00ed039913a8503f0",
+  "bytes": "1980",
+  "role": "Sistem mesajı (JSON şeması ile birlikte gönderilir)"
+ },
+ {
+  "version": "patch-v2",
+  "file": "user.md",
+  "source": "app/agents/prompts/patch-v2/user.md",
+  "sha256": "29dba85b674209dc9d5d55b3c81e2bb70cf5de045bbe659a00b21dd54a861474",
+  "bytes": "486",
+  "role": "Kullanıcı mesajı şablonu ($ yer tutucuları)"
+ },
+ {
+  "version": "retry_notices",
+  "file": "retry-neutral-v1.md",
+  "source": "app/agents/retry_notices/retry-neutral-v1.md",
+  "sha256": "a767fe3c857e872fdeaa981bd949ee4adc8b8342bcfea29bdb83d2a108336dd8",
+  "bytes": "635",
+  "role": "Nötr yeniden deneme bildirimi (YD); önceki denemenin içeriğini vermez"
+ }
+]

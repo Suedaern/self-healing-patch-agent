@@ -1,0 +1,92 @@
+{
+ "example_id": "A5_prompt_budget_refusal",
+ "title": "Token bütçesi reddi: istem sınıra sığmadı, LLM çağrısı yapılmadı",
+ "experiment_id": "shpa-v2-eval-c-r3-1 (final bağımsız değerlendirme, kol C)",
+ "benchmark": "shpa-validation 2.1.0 (desteklenmeyen vaka)",
+ "source_database": "experiments/final-results/raw/shpa-v2-eval-c-r3-1/experiment.db",
+ "source_database_sha256": "de3da705593d2e231317bb971838e6acf26941b30515873ab8f1fcb17476f31a",
+ "run_id": "71bcb856006c420797abfb1cddfdd4da",
+ "trial": {
+  "case_id": "pyasn1-asdatetime-incorrect-fractional-seconds-parsing",
+  "category": "UNKNOWN",
+  "supported": 0,
+  "model_key": "qwen2.5-3b",
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "feedback": "retry_no_feedback",
+  "max_attempts": 3,
+  "patch_format": "block_replacement",
+  "repetition": 0,
+  "seed": 42,
+  "temperature": 0.0,
+  "status": "COMPLETED",
+  "outcome": null,
+  "failure_reason": "prompt_budget_exceeded: prompt needs 6291 tokens > limit 6144 even with only the critical error context",
+  "attempts_used": 1,
+  "duration_ms": 11939,
+  "run_status": "FAILED"
+ },
+ "system_version": {
+  "context_builder": "v4",
+  "context_max_tokens": 3500,
+  "analysis_prompt_version": "analysis-v2",
+  "analysis_validation": "analysis-validation-v3",
+  "patch_prompt_version": "patch-v2",
+  "patch_apply_policy": "safe-v2",
+  "patch_marker_escape": "reversible-v2",
+  "prompt_budget": {
+   "num_ctx": 8192,
+   "reserve_output": 2048,
+   "tokenizer": "ollama-model-gguf"
+  },
+  "retry_notice": "retry-neutral-v1",
+  "feedback": [
+   "retry_no_feedback"
+  ],
+  "memory_guard": {
+   "min_available_mib": 768,
+   "recheck_seconds": 15.0,
+   "rechecks": 4,
+   "version": "memory-guard-v2"
+  },
+  "model_isolation": true,
+  "experiment_name": "shpa-v2-eval-c-r3",
+  "config_sha256": "7e8706b4e5e405c7d73093229319c6f32070a1d23e148dc9b3cdf762d33b26c8",
+  "benchmark": "shpa-validation 2.1.0",
+  "git_commit": "3f6e760c0000cee7936fe6ce1995146d0db36a57"
+ },
+ "analysis_records": [
+  {
+   "outcome": "PROVIDER_ERROR",
+   "error_code": "prompt_budget_exceeded",
+   "error_detail": "prompt needs 6291 tokens > limit 6144 even with only the critical error context",
+   "prompt_version": "analysis-v2",
+   "classifier_category": "PYTEST_ASSERTION_FAILURE",
+   "final_category": null,
+   "is_supported": null,
+   "schema_valid": 0,
+   "json_attempts": 0,
+   "llm_calls": 0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "context_files": 3,
+   "context_snippets": 18,
+   "result": "null"
+  }
+ ],
+ "patch_attempts": [],
+ "test_records": [],
+ "repair_outcome": null,
+ "run": {
+  "status": "FAILED",
+  "failure_reason": "prompt_budget_exceeded: prompt needs 6291 tokens > limit 6144 even with only the critical error context",
+  "attempts_count": 1,
+  "max_attempts": 3,
+  "llm_model": null
+ },
+ "note": "Kayıtlı yapılandırılmış çıktılar ve gözlenebilir kararlar; gizli model akıl yürütmesi yoktur ve üretilmemiştir.",
+ "anonymisation": {
+  "replacements": {},
+  "truncated_fields": 0,
+  "max_field_chars": 4000
+ }
+}
