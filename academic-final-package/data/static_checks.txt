@@ -1,0 +1,9 @@
+# Statik kontroller (FAZ 9, 2026-12-14T16:51Z); kod değiştirilmedi (--fix yok)
+## ruff check app tests scripts
+ruff 0.17.5
+All checks passed!
+## ruff format --check app tests scripts
+257 files already formatted
+## mypy (pyproject ayarları)
+mypy 2.4.1 (compiled: yes)
+Success: no issues found in 259 source files

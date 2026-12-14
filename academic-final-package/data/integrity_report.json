@@ -1,0 +1,242 @@
+{
+ "branch": "main",
+ "head": "a806ac37d29500dd1d4be57da882b81f24eeaba1",
+ "status_porcelain": [
+  "?? academic-final-package/"
+ ],
+ "freeze_source_commit": "8dd84998ad6dd21683411a14fadba8e149e52798",
+ "diff_since_freeze_app_scripts_tests_configs": "",
+ "working_tree_diff_app_scripts_tests_experiments": "",
+ "sha256sums_files": 37,
+ "sha256sums_entries_ok": 1029,
+ "sha256sums_mismatch": [],
+ "sha256sums_missing": [],
+ "freeze_manifest_files": 22,
+ "freeze_manifest_match": 22,
+ "freeze_manifest_problems": [],
+ "freeze_manifest_passed_flag": true,
+ "per_sums_file": [
+  {
+   "file": "experiments/archive/comparison-v1-confirm-vs-v2/SHA256SUMS",
+   "ok": 2,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/feedback-ablation-v2-1/SHA256SUMS",
+   "ok": 20,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/model-comparison-v1-1/SHA256SUMS",
+   "ok": 29,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/model-comparison-v1-oracle-validation-r1/SHA256SUMS",
+   "ok": 14,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/model-comparison-v1-precheck-1/SHA256SUMS",
+   "ok": 5,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/model-pilot-7b-v1-1/SHA256SUMS",
+   "ok": 29,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/oracle-docker-v1/SHA256SUMS",
+   "ok": 11,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/oracle-docker-v1-confirm/SHA256SUMS",
+   "ok": 11,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/oracle-docker-v2/SHA256SUMS",
+   "ok": 11,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/oracle-validation-441-r2/SHA256SUMS",
+   "ok": 7,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/prompt-cache-v1-1/SHA256SUMS",
+   "ok": 12,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/shpa-v2-pilot-1/frozen_plan/SHA256SUMS",
+   "ok": 8,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/shpa-v2-pilot-1/SHA256SUMS",
+   "ok": 75,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/smoke-llm-1/SHA256SUMS",
+   "ok": 12,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/strategy-ablation-v1-1/SHA256SUMS",
+   "ok": 27,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/strategy-pilot-v1-1/SHA256SUMS",
+   "ok": 22,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/archive/validation-v1-1/SHA256SUMS",
+   "ok": 32,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/audits/model-comparison-v1-1/SHA256SUMS",
+   "ok": 5,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/audits/shpa-v2-pilot-1-rca/SHA256SUMS",
+   "ok": 19,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/audits/validation-v1-1-rca/SHA256SUMS",
+   "ok": 10,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/context-eval/context-v3-eval-1/SHA256SUMS",
+   "ok": 17,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/context-eval/context-v4-eval-1/SHA256SUMS",
+   "ok": 11,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/dev-eval/faz8c1c-reliability-1/SHA256SUMS",
+   "ok": 6,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/errata/shpa-v2-pilot-1/SHA256SUMS",
+   "ok": 1,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/errata/shpa-v2-pilot-1-e3/SHA256SUMS",
+   "ok": 1,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/errata/strategy-ablation-v1-1/SHA256SUMS",
+   "ok": 5,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/errata/validation-v1-1/SHA256SUMS",
+   "ok": 1,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/errata/validation-v1-1-e3/SHA256SUMS",
+   "ok": 2,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/final-results/raw/SHA256SUMS",
+   "ok": 526,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/plans/shpa-v2-ablation/SHA256SUMS",
+   "ok": 6,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/plans/shpa-v2-ablation-r2/SHA256SUMS",
+   "ok": 6,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/plans/shpa-v2-ablation-r3/SHA256SUMS",
+   "ok": 8,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/plans/shpa-v2-pilot/SHA256SUMS",
+   "ok": 8,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/plans/shpa-v2-pilot-r3/SHA256SUMS",
+   "ok": 8,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/validation-set/validation-v1/SHA256SUMS",
+   "ok": 20,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/validation-set/validation-v2/SHA256SUMS",
+   "ok": 15,
+   "mismatch": [],
+   "missing": []
+  },
+  {
+   "file": "experiments/validation-set/validation-v2-1/SHA256SUMS",
+   "ok": 27,
+   "mismatch": [],
+   "missing": []
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+phase,arm,level,stage,label,k,n
+pilot,A,deneme,planned_supported,Desteklenen deneme,8,8
+pilot,A,deneme,reached_llm,LLM'e ulaştı,8,8
+pilot,A,deneme,analysis_valid,Şema geçerli analiz,5,8
+pilot,A,deneme,analysis_correct_file,Analiz doğru dosya,1,8
+pilot,A,deneme,patch_step,≥1 yama adımı,5,8
+pilot,A,deneme,patch_applied,≥1 uygulanan yama,1,8
+pilot,A,deneme,patched_tests,Yamalı test koşusu,1,8
+pilot,A,deneme,verified,VERIFIED,0,8
+pilot,A,yama adımı,schema_valid_steps,Şema geçerli adım,12,13
+pilot,A,yama adımı,applied_steps,Uygulanan adım,2,13
+pilot,A,yama adımı,security_rejected_steps,Güvenlik reddi,6,13
+pilot,B,deneme,planned_supported,Desteklenen deneme,8,8
+pilot,B,deneme,reached_llm,LLM'e ulaştı,8,8
+pilot,B,deneme,analysis_valid,Şema geçerli analiz,8,8
+pilot,B,deneme,analysis_correct_file,Analiz doğru dosya,4,8
+pilot,B,deneme,patch_step,≥1 yama adımı,8,8
+pilot,B,deneme,patch_applied,≥1 uygulanan yama,2,8
+pilot,B,deneme,patched_tests,Yamalı test koşusu,2,8
+pilot,B,deneme,verified,VERIFIED,0,8
+pilot,B,yama adımı,schema_valid_steps,Şema geçerli adım,24,24
+pilot,B,yama adımı,applied_steps,Uygulanan adım,3,24
+pilot,B,yama adımı,security_rejected_steps,Güvenlik reddi,6,24
+pilot,C,deneme,planned_supported,Desteklenen deneme,8,8
+pilot,C,deneme,reached_llm,LLM'e ulaştı,8,8
+pilot,C,deneme,analysis_valid,Şema geçerli analiz,7,8
+pilot,C,deneme,analysis_correct_file,Analiz doğru dosya,7,8
+pilot,C,deneme,patch_step,≥1 yama adımı,7,8
+pilot,C,deneme,patch_applied,≥1 uygulanan yama,5,8
+pilot,C,deneme,patched_tests,Yamalı test koşusu,5,8
+pilot,C,deneme,verified,VERIFIED,0,8
+pilot,C,yama adımı,schema_valid_steps,Şema geçerli adım,21,21
+pilot,C,yama adımı,applied_steps,Uygulanan adım,8,21
+pilot,C,yama adımı,security_rejected_steps,Güvenlik reddi,0,21
+eval,A,deneme,planned_supported,Desteklenen deneme,6,6
+eval,A,deneme,reached_llm,LLM'e ulaştı,4,6
+eval,A,deneme,analysis_valid,Şema geçerli analiz,4,6
+eval,A,deneme,analysis_correct_file,Analiz doğru dosya,0,6
+eval,A,deneme,patch_step,≥1 yama adımı,4,6
+eval,A,deneme,patch_applied,≥1 uygulanan yama,1,6
+eval,A,deneme,patched_tests,Yamalı test koşusu,1,6
+eval,A,deneme,verified,VERIFIED,0,6
+eval,A,yama adımı,schema_valid_steps,Şema geçerli adım,12,12
+eval,A,yama adımı,applied_steps,Uygulanan adım,1,12
+eval,A,yama adımı,security_rejected_steps,Güvenlik reddi,5,12
+eval,B,deneme,planned_supported,Desteklenen deneme,6,6
+eval,B,deneme,reached_llm,LLM'e ulaştı,4,6
+eval,B,deneme,analysis_valid,Şema geçerli analiz,4,6
+eval,B,deneme,analysis_correct_file,Analiz doğru dosya,1,6
+eval,B,deneme,patch_step,≥1 yama adımı,4,6
+eval,B,deneme,patch_applied,≥1 uygulanan yama,1,6
+eval,B,deneme,patched_tests,Yamalı test koşusu,1,6
+eval,B,deneme,verified,VERIFIED,0,6
+eval,B,yama adımı,schema_valid_steps,Şema geçerli adım,12,12
+eval,B,yama adımı,applied_steps,Uygulanan adım,1,12
+eval,B,yama adımı,security_rejected_steps,Güvenlik reddi,6,12
+eval,C,deneme,planned_supported,Desteklenen deneme,6,6
+eval,C,deneme,reached_llm,LLM'e ulaştı,4,6
+eval,C,deneme,analysis_valid,Şema geçerli analiz,3,6
+eval,C,deneme,analysis_correct_file,Analiz doğru dosya,3,6
+eval,C,deneme,patch_step,≥1 yama adımı,3,6
+eval,C,deneme,patch_applied,≥1 uygulanan yama,0,6
+eval,C,deneme,patched_tests,Yamalı test koşusu,0,6
+eval,C,deneme,verified,VERIFIED,0,6
+eval,C,yama adımı,schema_valid_steps,Şema geçerli adım,9,9
+eval,C,yama adımı,applied_steps,Uygulanan adım,0,9
+eval,C,yama adımı,security_rejected_steps,Güvenlik reddi,0,9

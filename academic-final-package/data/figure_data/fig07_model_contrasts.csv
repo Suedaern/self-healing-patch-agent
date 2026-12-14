@@ -1,0 +1,7 @@
+contrast,metric,difference,ci_low,ci_high,p,cases,units,test,status
+qwen2.5-7b - qwen2.5-3b,e2e_rsr,0.2109,0.0474,0.381,0.02196,49,147,paired sign-flip permutation on case means (monte_carlo),primary_preregistered
+qwen2.5-7b - qwen2.5-3b,first_attempt_success,0.2721,0.1088,0.4354,0.00363,49,147,paired sign-flip permutation on case means (monte_carlo),secondary_preregistered_unadjusted
+qwen2.5-7b - qwen2.5-3b,strict_success,0.1973,0.015,0.3637,0.02986,49,141,paired sign-flip permutation on case means (monte_carlo),secondary_preregistered_unadjusted
+qwen2.5-7b - qwen2.5-3b,trial_s,85.4006,77.4973,93.7197,1e-05,49,147,paired sign-flip permutation on case means (monte_carlo),secondary_preregistered_unadjusted
+qwen2.5-7b - qwen2.5-3b,llm_provider_s,86.4907,78.6512,94.6619,1e-05,49,147,paired sign-flip permutation on case means (monte_carlo),secondary_preregistered_unadjusted
+qwen2.5-7b - qwen2.5-3b,tokens,-1086.898,-1722.9736,-430.1687,0.00181,49,147,paired sign-flip permutation on case means (monte_carlo),secondary_preregistered_unadjusted

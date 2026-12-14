@@ -1,0 +1,58 @@
+[
+ {
+  "figure": "fig06",
+  "svg_labels": 9,
+  "csv_rows": 9,
+  "labels_not_in_csv": [],
+  "csv_rows_not_drawn": [],
+  "ok": true
+ },
+ {
+  "figure": "fig07",
+  "svg_labels": 6,
+  "csv_rows": 6,
+  "labels_not_in_csv": [],
+  "csv_rows_not_drawn": [],
+  "ok": true
+ },
+ {
+  "figure": "fig08",
+  "svg_labels": 9,
+  "csv_rows": 9,
+  "labels_not_in_csv": [],
+  "csv_rows_not_drawn": [],
+  "ok": true
+ },
+ {
+  "figure": "fig11",
+  "svg_labels": 54,
+  "csv_rows": 54,
+  "labels_not_in_csv": [],
+  "csv_rows_not_drawn": [],
+  "ok": true,
+  "zero_rows_trial_level": 9,
+  "zero_text_labels_trial_level": 9,
+  "zero_rows_step_level": {
+   "0/21": 1,
+   "0/9": 2
+  },
+  "zero_text_labels_step_level": {
+   "0/21": 1,
+   "0/9": 2
+  }
+ },
+ {
+  "figure": "fig12",
+  "svg_labels": 35,
+  "csv_rows": 35,
+  "labels_not_in_csv": [],
+  "csv_rows_not_drawn": [],
+  "ok": true
+ },
+ {
+  "figure": "fig09",
+  "boxes": 8,
+  "csv_rows": 8,
+  "ok": true
+ }
+]

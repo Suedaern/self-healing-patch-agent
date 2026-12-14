@@ -1,0 +1,7 @@
+model,label,metric,k,n,rate,status
+qwen2.5-3b,Qwen2.5-3B,e2e_rsr,58,147,0.3946,primary_preregistered
+qwen2.5-3b,Qwen2.5-3B,first_attempt_success,43,147,0.2925,secondary_preregistered
+qwen2.5-3b,Qwen2.5-3B,strict_rsr,58,141,0.4113,secondary_preregistered
+qwen2.5-7b,Qwen2.5-7B,e2e_rsr,89,147,0.6054,primary_preregistered
+qwen2.5-7b,Qwen2.5-7B,first_attempt_success,83,147,0.5646,secondary_preregistered
+qwen2.5-7b,Qwen2.5-7B,strict_rsr,89,147,0.6054,secondary_preregistered

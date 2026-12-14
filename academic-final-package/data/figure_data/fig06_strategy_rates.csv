@@ -1,0 +1,10 @@
+strategy,label,metric,k,n,rate,status
+single,Tek deneme,e2e_rsr,44,147,0.2993,primary_preregistered
+single,Tek deneme,strict_rsr,44,144,0.3056,descriptive_preregistered
+single,Tek deneme,first_attempt_success,44,147,0.2993,descriptive
+retry_no_feedback,Geri bildirimsiz yeniden deneme,e2e_rsr,55,147,0.3741,primary_preregistered
+retry_no_feedback,Geri bildirimsiz yeniden deneme,strict_rsr,55,144,0.3819,descriptive_preregistered
+retry_no_feedback,Geri bildirimsiz yeniden deneme,first_attempt_success,43,147,0.2925,descriptive
+retry_with_feedback,Geri bildirimli yeniden deneme,e2e_rsr,48,147,0.3265,primary_preregistered
+retry_with_feedback,Geri bildirimli yeniden deneme,strict_rsr,48,146,0.3288,descriptive_preregistered
+retry_with_feedback,Geri bildirimli yeniden deneme,first_attempt_success,39,147,0.2653,descriptive

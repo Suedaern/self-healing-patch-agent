@@ -1,0 +1,135 @@
+[
+ {
+  "check": "7C-2 single trials",
+  "expected": 147,
+  "actual": 147,
+  "ok": true,
+  "source": "experiments/archive/strategy-ablation-v1-1/trials.csv"
+ },
+ {
+  "check": "7C-2 single E2E rate",
+  "expected": 0.2993,
+  "actual": 0.2993,
+  "ok": true,
+  "source": "experiments/archive/strategy-ablation-v1-1/strategy_analysis.json"
+ },
+ {
+  "check": "7C-2 single first attempt",
+  "expected": 44,
+  "actual": 44,
+  "ok": true,
+  "source": "experiments/archive/strategy-ablation-v1-1/strategy_analysis.json"
+ },
+ {
+  "check": "7C-2 retry_no_feedback trials",
+  "expected": 147,
+  "actual": 147,
+  "ok": true,
+  "source": "experiments/archive/strategy-ablation-v1-1/trials.csv"
+ },
+ {
+  "check": "7C-2 retry_no_feedback E2E rate",
+  "expected": 0.3741,
+  "actual": 0.3741,
+  "ok": true,
+  "source": "experiments/archive/strategy-ablation-v1-1/strategy_analysis.json"
+ },
+ {
+  "check": "7C-2 retry_no_feedback first attempt",
+  "expected": 43,
+  "actual": 43,
+  "ok": true,
+  "source": "experiments/archive/strategy-ablation-v1-1/strategy_analysis.json"
+ },
+ {
+  "check": "7C-2 retry_with_feedback trials",
+  "expected": 147,
+  "actual": 147,
+  "ok": true,
+  "source": "experiments/archive/strategy-ablation-v1-1/trials.csv"
+ },
+ {
+  "check": "7C-2 retry_with_feedback E2E rate",
+  "expected": 0.3265,
+  "actual": 0.3265,
+  "ok": true,
+  "source": "experiments/archive/strategy-ablation-v1-1/strategy_analysis.json"
+ },
+ {
+  "check": "7C-2 retry_with_feedback first attempt",
+  "expected": 39,
+  "actual": 39,
+  "ok": true,
+  "source": "experiments/archive/strategy-ablation-v1-1/strategy_analysis.json"
+ },
+ {
+  "check": "7D-2 qwen2.5-3b E2E",
+  "expected": 0.3946,
+  "actual": 0.3946,
+  "ok": true,
+  "source": "experiments/archive/model-comparison-v1-1/model_analysis.json"
+ },
+ {
+  "check": "7D-2 qwen2.5-3b first attempt",
+  "expected": 43,
+  "actual": 43,
+  "ok": true,
+  "source": "experiments/archive/model-comparison-v1-1/model_analysis.json"
+ },
+ {
+  "check": "7D-2 qwen2.5-7b E2E",
+  "expected": 0.6054,
+  "actual": 0.6054,
+  "ok": true,
+  "source": "experiments/archive/model-comparison-v1-1/model_analysis.json"
+ },
+ {
+  "check": "7D-2 qwen2.5-7b first attempt",
+  "expected": 83,
+  "actual": 83,
+  "ok": true,
+  "source": "experiments/archive/model-comparison-v1-1/model_analysis.json"
+ },
+ {
+  "check": "7D-2 test runs without duration (install failures)",
+  "expected": 61,
+  "actual": 61,
+  "ok": true,
+  "source": "experiments/archive/model-comparison-v1-1/test.csv"
+ },
+ {
+  "check": "8B qwen2.5-3b trials",
+  "expected": 36,
+  "actual": 36,
+  "ok": true,
+  "source": "experiments/archive/validation-v1-1/model_analysis.json"
+ },
+ {
+  "check": "8B qwen2.5-3b successes",
+  "expected": 0,
+  "actual": 0,
+  "ok": true,
+  "source": "experiments/archive/validation-v1-1/trials.csv"
+ },
+ {
+  "check": "8B qwen2.5-7b trials",
+  "expected": 36,
+  "actual": 36,
+  "ok": true,
+  "source": "experiments/archive/validation-v1-1/model_analysis.json"
+ },
+ {
+  "check": "8B qwen2.5-7b successes",
+  "expected": 0,
+  "actual": 0,
+  "ok": true,
+  "source": "experiments/archive/validation-v1-1/trials.csv"
+ },
+ {
+  "check": "final trials",
+  "expected": 54,
+  "actual": 54,
+  "ok": true,
+  "source": "experiments/final-results/results/trials_long.csv"
+ }
+]

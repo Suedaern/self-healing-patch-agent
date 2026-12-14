@@ -1,0 +1,10 @@
+group,label,benchmark,system,model,k,n,cases,rate,ci_low,ci_high,ci_method,status,source
+sentetik,FAZ 7C-2,shpa-bench 1.0.0,context v2 / verify-v1,3B,55,147,49,0.3741,0.2517,0.4966,"vaka kümeli bootstrap, 10000 örnek, seed 20261214",post_hoc_descriptive,experiments/archive/strategy-ablation-v1-1/trials.csv
+sentetik,FAZ 7D-2,shpa-bench 1.0.0,context v2 / verify-v1,3B,58,147,49,0.3946,0.2721,0.517,"vaka kümeli bootstrap, 10000 örnek, seed 20261214",post_hoc_descriptive,experiments/archive/model-comparison-v1-1/trials.csv
+sentetik,FAZ 7D-2,shpa-bench 1.0.0,context v2 / verify-v1,7B,89,147,49,0.6054,0.4694,0.7415,"vaka kümeli bootstrap, 10000 örnek, seed 20261214",post_hoc_descriptive,experiments/archive/model-comparison-v1-1/trials.csv
+gerçek,FAZ 8B,shpa-validation 1.0.0,context v2 / verify-v1,3B,0,36,12,0.0,0.0,0.2425,sıfır başarı: vaka düzeyinde Wilson (0/12 vaka),post_hoc_descriptive,experiments/archive/validation-v1-1/trials.csv
+gerçek,FAZ 8B,shpa-validation 1.0.0,context v2 / verify-v1,7B,0,36,12,0.0,0.0,0.2425,sıfır başarı: vaka düzeyinde Wilson (0/12 vaka),post_hoc_descriptive,experiments/archive/validation-v1-1/trials.csv
+gerçek,Pilot r3,shpa-validation 1.0.0,"SHPA-v2 r3, A/B/C birleşik",3B,0,12,4,0.0,0.0,0.4899,sıfır başarı: vaka düzeyinde Wilson (0/4 vaka),post_hoc_descriptive,experiments/final-results/results/trials_long.csv
+gerçek,Pilot r3,shpa-validation 1.0.0,"SHPA-v2 r3, A/B/C birleşik",7B,0,12,4,0.0,0.0,0.4899,sıfır başarı: vaka düzeyinde Wilson (0/4 vaka),post_hoc_descriptive,experiments/final-results/results/trials_long.csv
+gerçek,Değerlendirme r3,shpa-validation 2.1.0,"SHPA-v2 r3, A/B/C birleşik",3B,0,9,3,0.0,0.0,0.5615,sıfır başarı: vaka düzeyinde Wilson (0/3 vaka),post_hoc_descriptive,experiments/final-results/results/trials_long.csv
+gerçek,Değerlendirme r3,shpa-validation 2.1.0,"SHPA-v2 r3, A/B/C birleşik",7B,0,9,3,0.0,0.0,0.5615,sıfır başarı: vaka düzeyinde Wilson (0/3 vaka),post_hoc_descriptive,experiments/final-results/results/trials_long.csv
